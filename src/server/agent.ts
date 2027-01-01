@@ -3654,7 +3654,7 @@ async function serve(request: Request) {
     allFiles,
     canEdit: !!(Number(grant.writeAccess) & 12),
   })
-  if (canRun) circuitTools(server, { fileInput, access: (fileId) => access(fileId), announce, signal: file => toolSignal(String(grant.id), file) })
+  if (canRun) circuitTools(server, { grant: String(grant.id), fileInput, access: (fileId) => access(fileId), announce, signal: file => toolSignal(String(grant.id), file) })
   // It reads one file and writes another, so a key for a single file has no use for it.
   if (Number(grant.writeAccess) & 8) partTools(server, { access: (fileId) => access(fileId), announce, suggests: (p) => onlySuggests(owner, grant, p) })
   const transport = new WebStandardStreamableHTTPServerTransport({

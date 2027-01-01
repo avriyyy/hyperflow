@@ -44,7 +44,7 @@ void loop() { ${port}.println("HYPERFLOW_SIM_OK"); digitalWrite(${pin}, HIGH); d
       let result
       for (let attempt = 0; attempt < 16; attempt++) {
         result = await tool('run_circuit', { fileId, seconds: 1.5, steps: [] })
-        if (result.ran || !/first build|still compiling/i.test(result.why)) break
+        if (!result.pending && (result.ran || !/first build|still compiling/i.test(result.why))) break
       }
       assert.equal(result.ran, true, JSON.stringify(result).slice(0, 2000))
       assert.match(JSON.stringify(result.serial), /HYPERFLOW_SIM_OK/, JSON.stringify(result).slice(-900))

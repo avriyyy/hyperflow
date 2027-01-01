@@ -58,8 +58,10 @@ pub fn open(app: &AppHandle) -> tauri::Result<()> {
         .background_color(if theme == "Dark" { NIGHT } else { DAY })
         .inner_size(1360.0, 860.0)
         .min_inner_size(420.0, 480.0)
-        // On a small laptop the bar of the system would cover the lower edge.
-        .prevent_overflow()
+        // The OS normally cascades new windows. Even a window sized to the
+        // work area can then slip behind the Windows taskbar.
+        .center()
+        .prevent_overflow_with_margin(tauri::LogicalSize::new(24.0, 24.0))
         // Files are dropped on the page, which knows where they go.
         .disable_drag_drop_handler()
         .on_navigation(move |url| stays(&a, url))

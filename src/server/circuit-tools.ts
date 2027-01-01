@@ -34,12 +34,12 @@ async function png({ w, h, mono, rgb }: NonNullable<Shown['screen']>) {
   return (await sharp(data, { raw: { width: w, height: h, channels: mono ? 1 : 3 } }).resize(w * by, h * by, { kernel: 'nearest' }).png().toBuffer()).toString('base64')
 }
 
-export function circuitTools(server: McpServer, { fileInput, access, announce, signal }: { signal(file: string): AbortSignal | undefined; fileInput: { fileId: z.ZodOptional<typeof uid> } | Record<string, never>; access(fileId?: string): { p: Project; record(tool: string): void }; announce(action: string): void }) {
+export function circuitTools(server: McpServer, { fileInput, access, announce, signal, grant }: { grant: string; signal(file: string): AbortSignal | undefined; fileInput: { fileId: z.ZodOptional<typeof uid> } | Record<string, never>; access(fileId?: string): { p: Project; record(tool: string): void }; announce(action: string): void }) {
   server.registerTool(
     'run_circuit',
     {
       description:
-        'Try a circuit: it compiles the program of every board and runs the whole circuit in the simulation, then says what came over serial, what each part did and when, and what burned out. steps is a scenario: press a button, change what a sensor feels, send a line. When the program keeps something at a value (a limit, two limits, a PID) loops says how well: rise, overshoot, settle, error, switches a minute, and plot as [seconds, value, target, output]. An item of the type world lets an actuator move what a sensor feels, so the loop closes. Use it after the code is written and check_file is clean, and again after each repair. Nothing in the file changes and no real board is touched.',
+        'Try a circuit: it compiles the program of every board and runs the whole circuit in the simulation, then says what came over serial, what each part did and when, and what burned out. steps is a scenario: press a button, change what a sensor feels, send a line. When the program keeps something at a value (a limit, two limits, a PID) loops says how well: rise, overshoot, settle, error, switches a minute, and plot as [seconds, value, target, output]. An item of the type world lets an actuator move what a sensor feels, so the loop closes. Use it after the code is written and check_file is clean, and again after each repair. If pending is true, repeat the same call to collect the result. Nothing in the file changes and no real board is touched.',
       inputSchema: { ...fileInput, seconds: z.number().min(0.1).max(120).default(5).describe('How long it runs, in seconds of the board.'), steps: scenario.default([]) },
     },
     async ({ fileId, seconds, steps }: { fileId?: string; seconds: number; steps: z.infer<typeof scenario> }) => {
@@ -66,7 +66,7 @@ export function circuitTools(server: McpServer, { fileInput, access, announce, s
           list.push({ at: s.at, do: 'send', board: s.part, text: s.send })
         }
       }
-      const { screens, loops: samples = [], programs, ...told } = await tryCircuit(p, seconds, list, signal(p.id))
+      const { screens, loops: samples = [], programs, ...told } = await tryCircuit(p, seconds, list, signal(p.id), grant)
       // What a person reads in the Control tab.
       const loops = Object.entries((programs ?? {}) as Record<string, BoardNow>).flatMap(([board, b]) =>
         (b.loops ?? []).map(({ kind, line, file, value, limits, output, slots }) => {

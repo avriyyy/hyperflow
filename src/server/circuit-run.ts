@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { readdir, readFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { setTimeout as later } from 'node:timers/promises'
+import { CircuitTrials } from './circuit-trials'
 import { Worker } from 'node:worker_threads'
 import { z } from 'zod'
 import { instrument, type Loop, type Slots } from '../kinds/circuit/control'
@@ -191,12 +191,19 @@ async function start(p: Project, r: Run, stop: AbortController) {
   r.worker = w
   syncViewers(r)
 }
-// One run for an agent, beside the one the person may be watching. A first build can take minutes, longer than an agent
-// waits for an answer, so it goes on and the next call finds it.
-const building = new Map<string, Promise<unknown>>()
-export async function tryCircuit(p: Project, seconds: number, steps: Step[], signal = new AbortController().signal): Promise<Partial<Tried> & Record<string, unknown>> {
+type TrialResult = Partial<Tried> & Record<string, unknown>
+const trials = new CircuitTrials<TrialResult>()
+
+export async function tryCircuit(p: Project, seconds: number, steps: Step[], stop?: AbortSignal, grant = ''): Promise<TrialResult> {
   if (!canRun) throw new Issue('Circuits run in the desktop app.')
-  const items = itemsOf(p)
+  const key = JSON.stringify([p.version, seconds, steps])
+  return trials.run(grant + '/' + p.id, key, stop, signal => simulate(p, seconds, steps, signal))
+}
+
+async function simulate(p: Project, seconds: number, steps: Step[], signal: AbortSignal): Promise<TrialResult> {
+  // The live map changes in place on the next edit. Keep firmware and wiring
+  // from exactly the revision for which this run was requested.
+  const items = new Map(itemsOf(p))
   const programmed = boardsOf(items).filter((board) => board.files.length)
   if (!programmed.length) return { ran: false, why: 'No board has a program yet. Add an item of the type code for it.' }
   const unsupported = programmed.filter((board) => !board.chip.runs).map(({ id, name, chip }) => ({ id, name, chip: chip.name }))
@@ -210,14 +217,7 @@ export async function tryCircuit(p: Project, seconds: number, steps: Step[], sig
   }
   signal.throwIfAborted()
   const programsOf: Record<string, unknown> = {}
-  await Promise.race([building.get(p.id)?.catch(() => {}), later(45_000, undefined, { ref: false })])
-  signal.throwIfAborted()
-  if (building.has(p.id)) return { ran: false, why: 'Still compiling. Call this again.' }
-  const work = programs(p.id, items, () => {}, (board, now) => (programsOf[board] = now.troubles.length ? { troubles: now.troubles.slice(0, 12), loops: now.loops } : { flash: now.flash, ram: now.ram, loops: now.loops }), signal)
-  building.set(p.id, work)
-  void work.catch(() => {}).finally(() => building.delete(p.id))
-  const made = await Promise.race([work, later(45_000, undefined, { ref: false }).then(() => 'late' as const)])
-  if (made === 'late') return { ran: false, why: 'The first build for a board takes a few minutes and goes on. Call this again.' }
+  const made = await programs(p.id, items, () => {}, (board, now) => (programsOf[board] = now.troubles.length ? { troubles: now.troubles.slice(0, 12), loops: now.loops } : { flash: now.flash, ram: now.ram, loops: now.loops }), signal)
   if (!made) return { ran: false, why: 'Firmware build failed.', programs: programsOf }
   signal.throwIfAborted()
   return new Promise((done, fail) => {
@@ -231,7 +231,7 @@ export async function tryCircuit(p: Project, seconds: number, steps: Step[], sig
       if ('tried' in t || 'failed' in t) signal.removeEventListener('abort', abort)
       if ('tried' in t) done({ ran: true, ...(unsupported.length && { unsupported }), ...(t.tried.seconds < seconds && { note: 'It is slower than a real board and the time was up. Ask for fewer seconds.' }), ...t.tried, programs: programsOf })
       else if ('failed' in t) fail(new Issue(t.failed))
-    }, { seconds, steps, limit: 40_000 }).then(w => {
+    }, { seconds, steps, limit: programmed.some(b => b.chip.runs === 'arm' || b.chip.runs === 'esp') ? 180_000 : 40_000 }).then(w => {
       thread = w
       if (signal.aborted) abort()
     }, error => {
