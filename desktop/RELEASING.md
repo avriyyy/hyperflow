@@ -9,6 +9,8 @@ The [desktop workflow](../.github/workflows/desktop.yml) builds Linux x64, Windo
 3. Tag the tested commit with `v` followed by the three-part version. Push that tag to the release repository.
 4. Check the published `latest.json` and `SHA256SUMS`. The manifest must reference packages from this tag. Follow the [website release instructions](../website/README.md) to refresh download links and checksums.
 
+If GitHub cannot allocate the standard Apple silicon runner, open **Actions → Desktop → Run workflow** on `main` and enter the existing release tag in **apple_silicon_tag**. This builds the tagged code on macOS 26 and runs the same installed-app tests. It uploads the DMG, updater archive and screenshots without signing or publishing a release. Leaving the field empty runs the full matrix.
+
 ## How the app updates
 
 The package type embedded in the running app determines which entry it requests from the GitHub release manifest. Each entry has a unique key. There is no generic Linux fallback.
