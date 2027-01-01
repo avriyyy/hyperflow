@@ -11,15 +11,8 @@
 
 <p align="center">
   <a href="https://github.com/avriyyy/hyperflow/releases/latest"><img src="https://img.shields.io/github/v/release/avriyyy/hyperflow?color=c92573&amp;label=release" alt="Latest stable release"></a>
+  <a href="https://hyperflow.ink/download"><img src="https://img.shields.io/github/downloads/avriyyy/hyperflow/total?label=downloads&amp;color=287d65" alt="Total GitHub release asset downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-52525b" alt="License AGPL-3.0-only"></a>
-</p>
-
-<p align="center">
-  <a href="https://hyperflow.ink/download"><strong>Download Hyperflow</strong></a> ·
-  <a href="https://hyperflow.ink/docs">Documentation</a> ·
-  <a href="https://hyperflow.ink/library#templates">Templates</a> ·
-  <a href="#run-from-source">Run from source</a> ·
-  <a href="#contributing">Contributing</a>
 </p>
 
 <p align="center">
@@ -48,7 +41,7 @@ If you use 0.6.3 or earlier, [download the latest version](https://github.com/av
 
 ## Explore the editors
 
-Keep related files in one project. You can [insert a chart from a sheet into a slide](https://hyperflow.ink/docs/brand-and-parts) and refresh it when the numbers change.
+Start with a [template](https://hyperflow.ink/library#templates) or follow the [editor guides](https://hyperflow.ink/docs). Keep related files in one project. You can [insert a chart from a sheet into a slide](https://hyperflow.ink/docs/brand-and-parts) and refresh it when the numbers change.
 
 | Editor | What you can do |
 | --- | --- |
