@@ -155,7 +155,7 @@ export function DownloadPage({ release, machine: first = {} }: Here) {
           {[
             ['First launch', 'Enter a display name and choose a theme. Open a project, Drafts or a template.'],
             ['Your files', 'Changes are saved locally. Keep a separate backup before moving your workspace to another computer.'],
-            ['New versions', 'Check GitHub Releases for updates. Close Hyperflow before replacing the app.'],
+            ['New versions', 'Click Update in the sidebar. Hyperflow picks the matching package and restarts. On 0.6.3 or earlier, update once from this page.'],
             ['Installer checks', 'Compare the SHA-256 checksum below. Windows builds are unsigned. Mac builds are ad hoc signed and not notarized.'],
             ['Offline work', 'Edit existing files offline. Fonts, initial simulator setup and remote models may need a connection.'],
             ['Agents', 'Use your own installed agent. Its provider may receive content and charge for usage.'],

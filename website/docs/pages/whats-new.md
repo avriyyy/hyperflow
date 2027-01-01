@@ -2,6 +2,17 @@
 
 See the [GitHub releases](https://github.com/avriyyy/hyperflow/releases) for the latest packages and their checksums.
 
+## Desktop 0.6.6
+
+- Linux packages now run on Debian 12. If the 0.6.5 AppImage fails to open with a `GLIBC` error, [download the latest AppImage](/download), replace the file in place and keep it executable. Your projects stay in the same folder.
+- RPM updates use the verified package directly, so future updates can skip refreshing the system's repository metadata.
+
+## Desktop 0.6.5
+
+- Click **Update** in the sidebar to update in place. Hyperflow detects the installed package, checks its signature and version, and restarts with the same workspace.
+- Read the release notes or skip a version. [Check for updates](/docs/desktop-app) under **Settings → General → Updates**, even if automatic checks are off.
+- Upgrading from 0.6.3 or earlier requires one manual [download](/download).
+
 ## Desktop 0.6.3
 
 - Circuit simulation pauses when no window showing the circuit is visible. Bring the window back to resume. A manual pause stays in effect until you press Play.

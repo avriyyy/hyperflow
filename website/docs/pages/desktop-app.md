@@ -27,9 +27,25 @@ On Windows, launch the installer. On macOS, open the disk image and drag Hyperfl
 2. Open **Home** and create a file or pick a template in **Library**.
 3. To work with a model, open [Agents](/docs/flowy). Your agent may ask for its own sign-in.
 
-## Update
+## Check for updates
 
-Close Hyperflow, back up the [data folder](/docs/share-and-sync), and install the newer build from [Releases](https://github.com/avriyyy/hyperflow/releases). Keep the same data folder. If an external agent points at a moved executable, reconnect it under **Settings → External access**.
+Starting with **0.6.5**, Hyperflow checks GitHub Releases shortly after launch and every six hours. When a newer stable version is ready, a notice appears above your profile.
+
+1. Finish any edits and active agent tasks. Click **Update** in the sidebar. If the sidebar is folded, click the download arrow and then **Update**.
+2. Hyperflow downloads the matching package and checks its signature and version. Approve the system prompt if one appears.
+3. Hyperflow updates in place and restarts with the same data folder. Check the installed version under **Settings → General → Updates**.
+
+Click the version in the sidebar to read the release notes. **Skip this version** hides that notice until a later release. Use **Check for updates** to check manually. You can turn off **Check automatically** in the same settings.
+
+If the download or verification fails, Hyperflow keeps the current version. Check your connection and select **Retry**.
+
+### If version 0.6.5 cannot open on Linux
+
+If you see a `GLIBC` version error on Debian 12, [download version 0.6.6 or later](/download) in the same format. Update the existing package or replace the AppImage at the same path and mark it executable. Keep your data folder.
+
+### Updating from 0.6.3 or earlier
+
+These versions need a one-time [manual update](/download). Quit the app, [back up your workspace](/docs/share-and-sync) and install the new version over the previous copy. Use the same package format. For an AppImage, replace the file at its existing path and keep it executable. If an external agent points at a moved executable, reconnect it under **Settings → External access**.
 
 ## Offline use
 

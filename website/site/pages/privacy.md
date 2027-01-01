@@ -18,6 +18,8 @@ This site delivers pages, media and documentation. Hosting services receive ordi
 
 The desktop app can request third-party resources such as fonts and simulator tools. Those services can receive information about the request.
 
+Hyperflow checks GitHub Releases for new versions at startup and every six hours. GitHub receives your IP address and a request for the public release information. The check sends no project content, display name or device identifier. You can turn off **Check automatically** in **Settings → General → Updates**.
+
 ## Removing data
 
 See [files and backups](/docs/share-and-sync) before deleting anything. Uninstalling the app can leave your workspace and backups on disk. Agent providers may keep separate histories. Manage those with the provider.
