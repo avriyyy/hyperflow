@@ -58,7 +58,14 @@ jobs:
           cd target/release/bundle
           case "$RUNNER_OS" in
             Windows) cp nsis/*-setup.exe ../../../out/ ;;
-            macOS) cp dmg/*.dmg ../../../out/ ;;
+            macOS)
+              cp dmg/*.dmg ../../../out/
+              if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+                dmg=(dmg/*.dmg)
+                name=$(basename "${dmg[0]}" .dmg)
+                COPYFILE_DISABLE=1 tar -czf "../../../out/$name.app.tar.gz" -C macos Hyperflow.app
+              fi
+              ;;
             Linux) cp appimage/*.AppImage rpm/*.rpm deb/*.deb ../../../out/ ;;
           esac
       - name: Install and test desktop, MCP, persistence and all editors
@@ -106,18 +113,46 @@ jobs:
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
       - uses: actions/download-artifact@v4
         with:
           pattern: packages-*
           merge-multiple: true
           path: installers
-      - working-directory: installers
+      - name: Prepare the signing tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y minisign
+          npm install --prefix "$RUNNER_TEMP/sign-tools" --no-audit --no-fund --ignore-scripts @tauri-apps/cli@2.13.1
+      - name: Sign the six update packages
+        working-directory: installers
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.HYPERFLOW_UPDATER_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ""
+        run: |
+          set -euo pipefail
+          test -n "$TAURI_SIGNING_PRIVATE_KEY"
+          for file in *.deb *.rpm *.AppImage *-setup.exe *.app.tar.gz; do
+            "$RUNNER_TEMP/sign-tools/node_modules/.bin/tauri" signer sign --app-version "${GITHUB_REF_NAME#v}" "$file" >/dev/null
+          done
+      - name: Verify signatures and build the update manifest
+        run: node desktop/updates.mjs installers "$GITHUB_REF_NAME"
+      - name: Publish desktop installers and updates
+        working-directory: installers
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha256sum * > SHA256SUMS
-          gh release create "$GITHUB_REF_NAME" ./* -R "$GITHUB_REPOSITORY" --verify-tag --title "Hyperflow ${GITHUB_REF_NAME#v}" --notes "Local desktop workspace with MCP agents and circuit simulation. Windows installers are unsigned. macOS builds are ad hoc signed and not notarized. Verify downloaded files against SHA256SUMS."
+          files=(*.deb *.rpm *.AppImage *-setup.exe *.dmg *.app.tar.gz latest.json)
+          sha256sum "${files[@]}" > SHA256SUMS
+          notes=$(node -p "require('../engine/version.json').notes")
+          printf '%s\n\n%s\n' "$notes" 'Use the installer for your system for a first install or when upgrading from 0.6.3 or earlier. Windows installers are unsigned. Mac builds are ad hoc signed and not notarized. Verify downloads against SHA256SUMS.' > ../release-notes.md
+          gh release create "$GITHUB_REF_NAME" "${files[@]}" SHA256SUMS -R "$GITHUB_REPOSITORY" --verify-tag --title "Hyperflow ${GITHUB_REF_NAME#v}" --notes-file ../release-notes.md

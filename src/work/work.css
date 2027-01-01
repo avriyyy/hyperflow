@@ -186,22 +186,23 @@
   }
 }
 .w-update {
+  display: flex;
+  align-items: center;
+  gap: 4px;
   margin: 0 8px 2px;
-  & .w-button {
-    gap: 9px;
+  padding-right: 8px;
+  border-radius: 9px;
+  background: var(--w-soft);
+  & .w-update-info {
+    flex: 1;
+    gap: 7px;
     justify-content: flex-start;
-    width: 100%;
     height: auto;
     min-height: 36px;
     padding: 8px !important;
-    border-radius: 9px;
-    background: var(--w-soft);
     text-align: left;
-    &:enabled:hover {
-      background: var(--w-press);
-    }
   }
-  & svg:first-child {
+  & svg {
     color: var(--w-accent);
   }
   & span {
@@ -215,8 +216,23 @@
   & b {
     color: var(--w-text);
     font-weight: 560;
-    font-size: 12.5px;
+    font-size: 12px;
   }
+  & .w-main {
+    flex: none;
+    padding: 0 10px !important;
+    font-size: 12px;
+  }
+}
+.w-update-progress {
+  display: grid;
+  gap: 6px;
+}
+:is(.w-update, .w-update-progress) progress {
+  width: 100%;
+  height: 5px;
+  margin-top: 6px;
+  accent-color: var(--w-accent);
 }
 .w-release-notes {
   max-height: 32dvh;
@@ -226,15 +242,9 @@
 }
 .w-release-actions {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: 6px;
-  & button {
-    margin-right: auto;
-  }
-  & a {
-    text-decoration: none;
-  }
 }
 .w-me {
   height: 38px;
@@ -353,9 +363,12 @@
   display: none;
 }
 @container side (max-width: 80px) {
-  .w-update .w-button {
-    justify-content: center;
-    & span, & svg:last-child {
+  .w-update {
+    padding: 0;
+    & .w-update-info {
+      justify-content: center;
+    }
+    & span, & .w-main {
       display: none;
     }
   }

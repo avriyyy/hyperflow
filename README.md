@@ -42,9 +42,9 @@ On first launch, enter a display name and choose a theme. You can start in **Dra
 
 ### Updates
 
-Open **Update available** above your profile to read the release notes and choose an installer. Use **Settings → General → Updates** to check manually or turn off automatic checks.
+Starting with 0.6.5, click **Update** above your profile. Hyperflow selects the right package for your installation, verifies the signature and version, updates in place and restarts. Your system may ask for permission. To check manually or turn off automatic checks, open **Settings → General → Updates**.
 
-If you have 0.6.3 or earlier, [download the latest version](https://github.com/avriyyy/hyperflow/releases/latest) once to enable notifications.
+If you use 0.6.3 or earlier, [download the latest version](https://github.com/avriyyy/hyperflow/releases/latest) once and install it over your existing copy. Keep the same package format and data folder.
 
 ## Explore the editors
 
@@ -153,7 +153,7 @@ cd desktop/src-tauri
 | macOS | `npx --yes @tauri-apps/cli@2.13.1 build --bundles app,dmg` |
 | Linux | `npx --yes @tauri-apps/cli@2.13.1 build --bundles deb,rpm,appimage` |
 
-The [desktop workflow](.github/workflows/desktop.yml) shows the release configuration and installed-app tests.
+The [desktop workflow](.github/workflows/desktop.yml) tests installed packages. The [release guide](desktop/RELEASING.md) explains how official builds sign and verify updates and how to configure a fork.
 
 </details>
 
@@ -182,7 +182,7 @@ node tests/work/circuit-route.mjs
 node tests/work/circuit-trials.mjs
 ```
 
-After `npm run pack:desktop`, run `ENGINE=desktop/engine npm test` in a POSIX shell to test the packaged engine. On Linux with Python Playwright and Chromium installed, `python3 tests/local_ui.py` exercises the editors with a simulated agent. `python3 tests/updates_ui.py` tests update notifications with simulated releases.
+After `npm run pack:desktop`, run `ENGINE=desktop/engine npm test` in a POSIX shell to test the packaged engine. On Linux with Python Playwright and Chromium installed, `python3 tests/local_ui.py` exercises the editors with a simulated agent. `python3 tests/updates_ui.py` exercises the update controls with a simulated desktop bridge.
 
 ## License
 

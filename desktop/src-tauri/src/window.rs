@@ -10,7 +10,7 @@ use std::{
 };
 
 use tauri::{
-    webview::{Cookie, DownloadEvent, NewWindowResponse, WebviewWindowBuilder},
+    webview::{Cookie, DownloadEvent, NewWindowResponse, PageLoadEvent, WebviewWindowBuilder},
     window::Color,
     AppHandle, Manager, Theme, Url, WebviewUrl, WindowEvent,
 };
@@ -65,6 +65,11 @@ pub fn open(app: &AppHandle) -> tauri::Result<()> {
         // Files are dropped on the page, which knows where they go.
         .disable_drag_drop_handler()
         .on_navigation(move |url| stays(&a, url))
+        .on_page_load(|w, event| {
+            if matches!(event.event(), PageLoadEvent::Finished) && is_workspace(w.app_handle(), event.url()) {
+                crate::update::tell(w.app_handle());
+            }
+        })
         .on_new_window(move |url, _| {
             if url.scheme() == "hyperflow" {
                 asks(&b, &url);
@@ -95,7 +100,9 @@ pub fn open(app: &AppHandle) -> tauri::Result<()> {
             // What was typed in the last second is still in the page. It sends that when it hears
             // that it goes away.
             api.prevent_close();
-            leave(&own, false);
+            if !crate::update::installing(&own) {
+                leave(&own, false);
+            }
         }
     });
     Ok(())
@@ -127,9 +134,19 @@ pub fn run(app: &AppHandle, script: &str) {
     }
 }
 
+fn is_workspace(app: &AppHandle, url: &Url) -> bool {
+    app.state::<Home>().origin.lock().unwrap().as_deref() == Some(&url.origin().ascii_serialization())
+}
+
 /// The page can ask the shell for these, and for nothing else.
 fn asks(app: &AppHandle, url: &Url) {
     match url.host_str() {
+        Some("updates") => {
+            let Some(w) = app.get_webview_window(NAME) else { return };
+            if w.url().is_ok_and(|current| is_workspace(app, &current)) {
+                crate::update::request(app, url.path());
+            }
+        }
         Some("again") => {
             let home = app.state::<Home>();
             if home.renderer_failed.swap(false, Ordering::Relaxed) {

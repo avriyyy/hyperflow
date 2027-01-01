@@ -232,12 +232,6 @@
   .setting-card .set-row small {
     margin: 0;
   }
-  .set-row .release-link {
-    padding: 0;
-    color: inherit;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
   .set-row span > small {
     display: block;
     line-height: 17px;

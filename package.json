@@ -1,6 +1,6 @@
 {
   "name": "hyperflow",
-  "version": "0.6.4",
+  "version": "0.6.5",
   "description": "Local desktop workspace for designs, documents, slides, spreadsheets, diagrams, circuits and motion",
   "license": "AGPL-3.0-only",
   "private": true,

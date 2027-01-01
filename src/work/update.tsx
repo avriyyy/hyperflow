@@ -1,115 +1,135 @@
-import { ArrowDownToLine, ChevronRight } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { ArrowDownToLine } from 'lucide-react'
+import { useState, useSyncExternalStore } from 'react'
 import installed from '../../engine/version.json'
-import type { DesktopRelease, ReleaseCheck } from '../server/releases'
-import { api } from '../studio/client'
 import { Button, Dialog } from './parts'
 import { keep, kept } from './places'
 
-const automatic = 'release-checks'
+// Only the native shell knows the installer and the signing key to trust.
+// The UI can request an action for the exact version the person has seen.
+type News = {
+  send(action: string): void
+  automatic: boolean
+  checking: boolean
+  state: 'idle' | 'current' | 'unsupported' | 'offline' | 'new' | 'loading' | 'installing' | 'failed'
+  version?: string
+  notes?: string
+  percent?: number
+  why?: string
+}
+type Shell = Window & { hyperflowUpdate?: News }
+const read = () => (window as Shell).hyperflowUpdate
+const subscribe = (notify: () => void) => {
+  window.addEventListener('hyperflow:update', notify)
+  return () => window.removeEventListener('hyperflow:update', notify)
+}
+const useNews = () => useSyncExternalStore(subscribe, read, () => undefined)
 const skipped = (version: string) => 'skip-release:' + version
+const busy = (v: News) => v.state === 'loading' || v.state === 'installing'
+const title = (v: News) => {
+  if (v.state === 'installing') return 'Installing…'
+  if (v.state === 'loading') return v.percent ? `Downloading ${v.percent}%` : 'Downloading…'
+  if (v.state === 'failed') return 'Update failed'
+  return 'Update available'
+}
+const error = (v: News) =>
+  v.why === 'download'
+    ? 'Could not download or verify this update.'
+    : v.why === 'package'
+      ? 'The installed version changed. Quit Hyperflow and reopen it before updating.'
+      : v.why === 'space'
+        ? 'Free up space and try again.'
+        : 'Installation failed. Check your permissions and try again.'
 
-function ReleaseDialog({ release, close, skip }: { release: DesktopRelease; close(): void; skip(): void }) {
-  const { version, notes, page, packages } = release
+function Install({ news, settings }: { news: News; settings?: boolean }) {
+  const label = news.state === 'failed' ? 'Retry' : 'Update'
   return (
-    <Dialog title={`Hyperflow ${version} is available`} close={close}>
-      <p>You have version {installed.version}. Download the installer, then quit Hyperflow before installing it.</p>
-      {notes && (
-        <p className="w-release-notes" tabIndex={0}>
-          {notes}
-        </p>
-      )}
-      <p>
-        <a href={page} target="_blank" rel="noreferrer">
-          View release and checksums on GitHub
-        </a>
-      </p>
-      <div className="w-release-actions">
-        <Button onClick={skip}>Skip this version</Button>
-        {packages.map(({ label, url }) => (
-          <a
-            key={url}
-            className="w-button w-main"
-            href={url}
-            target="_blank"
-            rel="noreferrer"
-            aria-label={label.startsWith('Download') ? label : 'Download ' + label}
-          >
-            {label}
-          </a>
-        ))}
-      </div>
-    </Dialog>
+    <button
+      type="button"
+      className={settings ? 'f-button primary' : 'w-button w-main'}
+      disabled={news.checking}
+      title={`Install Hyperflow ${news.version} and restart`}
+      onClick={() => news.send('install/' + news.version)}
+    >
+      {label}
+    </button>
   )
 }
 
+function Progress({ news }: { news: News }) {
+  const percent = news.state === 'loading' ? news.percent : undefined
+  return <progress aria-label={title(news)} max={100} value={percent || undefined} />
+}
+
 export function UpdateNote() {
-  const [release, show] = useState<DesktopRelease | null>(null)
+  const news = useNews()
   const [open, expand] = useState(false)
-  useEffect(() => {
-    if (!kept(automatic, true)) return
-    let done = false
-    let timer: number
-    async function check() {
-      let delay = 15 * 60_000
-      try {
-        const { update, retryIn } = await api<ReleaseCheck>('desktop-release')
-        if (done) return
-        show(update && !kept(skipped(update.version)) ? update : null)
-        delay = retryIn
-      } catch {
-        // A background check must never interrupt editing.
-      }
-      if (!done) timer = window.setTimeout(check, Math.max(1000, delay))
-    }
-    void check()
-    return () => {
-      done = true
-      window.clearTimeout(timer)
-    }
-  }, [])
-  if (!release) return null
-  const label = `Hyperflow ${release.version} is available`
+  const [hidden, hide] = useState('')
+  if (!news?.version) return null
+  const { version, notes } = news
+  if (!busy(news) && (hidden === version || kept(skipped(version)))) return null
+  const label = title(news)
   return (
     <>
-      <div className="w-update" role="status">
-        <Button tip={label} aria-haspopup="dialog" onClick={() => expand(true)}>
+      <div className="w-update" role="status" data-busy={busy(news) || undefined}>
+        <Button className="w-update-info" tip={`${label} · Hyperflow ${version}`} aria-haspopup="dialog" onClick={() => expand(true)}>
           <ArrowDownToLine />
           <span>
-            <b>Update available</b>Version {release.version}
+            <b>{label}</b>
+            {busy(news) ? <Progress news={news} /> : `Version ${version}`}
           </span>
-          <ChevronRight />
         </Button>
+        {!busy(news) && <Install news={news} />}
       </div>
       {open && (
-        <ReleaseDialog
-          release={release}
-          close={() => expand(false)}
-          skip={() => {
-            keep(skipped(release.version), true)
-            show(null)
-            expand(false)
-          }}
-        />
+        <Dialog title={`Hyperflow ${version}`} close={() => expand(false)}>
+          {notes && (
+            <p className="w-release-notes" tabIndex={0}>
+              {notes}
+            </p>
+          )}
+          {busy(news) ? (
+            <div role="status" className="w-update-progress">
+              {label}
+              <Progress news={news} />
+            </div>
+          ) : (
+            <>
+              {news.state === 'failed' && <p role="alert">{error(news)}</p>}
+              <p>You have version {installed.version}. Hyperflow will install the update and restart. Your system may ask for permission.</p>
+              <div className="w-release-actions">
+                <Button
+                  onClick={() => {
+                    keep(skipped(version), true)
+                    hide(version)
+                    expand(false)
+                  }}
+                >
+                  Skip this version
+                </Button>
+                <Install news={news} />
+              </div>
+            </>
+          )}
+        </Dialog>
       )}
     </>
   )
 }
 
 export function UpdateSettings() {
-  const [enabled, enable] = useState(() => kept(automatic, true))
-  const [result, set] = useState<ReleaseCheck>()
-  const [busy, wait] = useState(false)
-  const check = async () => {
-    wait(true)
-    try {
-      set(await api<ReleaseCheck>('desktop-release?manual'))
-    } catch {
-      set({ failed: true, update: null, retryIn: 0 })
-    } finally {
-      wait(false)
-    }
-  }
+  const news = useNews()
+  if (!news || news.state === 'unsupported') return null
+  const status = news.checking
+    ? 'Checking GitHub…'
+    : news.state === 'offline'
+      ? 'Could not check for updates. Try again later.'
+      : news.state === 'current'
+        ? 'Hyperflow is up to date.'
+        : news.state === 'failed'
+          ? error(news)
+          : news.version
+            ? `${title(news)} · ${news.version}`
+            : ''
   return (
     <>
       <h2>Updates</h2>
@@ -117,37 +137,24 @@ export function UpdateSettings() {
         <div className="set-row">
           <span>
             Hyperflow {installed.version}
-            <small aria-live="polite">
-              {busy ? (
-                'Checking GitHub…'
-              ) : result?.failed ? (
-                'Could not reach GitHub. Try again later.'
-              ) : result?.update ? (
-                <a className="release-link" href={result.update.page} target="_blank" rel="noreferrer">
-                  Download {result.update.version} on GitHub
-                </a>
-              ) : result ? (
-                'Hyperflow is up to date.'
-              ) : null}
-            </small>
+            <small aria-live="polite">{status}</small>
           </span>
-          <button type="button" className="f-button" disabled={busy} onClick={check}>
-            Check for updates
-          </button>
+          {busy(news) ? (
+            <Progress news={news} />
+          ) : news.version ? (
+            <Install news={news} settings />
+          ) : (
+            <button type="button" className="f-button" disabled={news.checking} onClick={() => news.send('check')}>
+              Check for updates
+            </button>
+          )}
         </div>
         <label className="set-row">
           <span>
             Check automatically<small>Check GitHub Releases at startup and every six hours.</small>
           </span>
           <span>
-            <input
-              type="checkbox"
-              checked={enabled}
-              onChange={e => {
-                keep(automatic, e.target.checked)
-                enable(e.target.checked)
-              }}
-            />
+            <input type="checkbox" checked={news.automatic} onChange={e => news.send(e.target.checked ? 'enable' : 'disable')} />
           </span>
         </label>
       </div>

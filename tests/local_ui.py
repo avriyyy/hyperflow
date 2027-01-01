@@ -37,8 +37,6 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         errors, outside, scans = [], [], []
         page.on('pageerror', lambda error: errors.append(str(error)))
         def route(r):
-            if r.request.url == origin + '/api/desktop-release':
-                return r.fulfill(json=dict(update=None, failed=False, retryIn=21600000))
             if r.request.url.startswith(origin + '/api/runners') and r.request.method == 'GET':
                 scans.append(r.request.url)
                 if len(scans) == 1:
