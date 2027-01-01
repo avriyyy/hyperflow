@@ -117,11 +117,37 @@
     0 10px 34px #4a10260f;
   font-size: 15px;
   font-weight: 560;
-  .go {
+  .go.bar-github {
+    flex: none;
+    gap: 7px;
     min-height: 44px;
-    padding: 0 18px;
+    padding: 0 15px 0 13px;
     font-size: 15px;
     border-radius: 14px 6px;
+    img {
+      filter: brightness(0) invert(1);
+    }
+    .bar-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: 4px;
+      padding-left: 11px;
+      border-left: 1px solid #ffffff4d;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+      line-height: 18px;
+    }
+    svg {
+      width: 15px;
+      height: 15px;
+      color: #ffd377;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      &:hover {
+        border-radius: 6px 14px;
+      }
+    }
   }
 }
 .bar-brand {
@@ -161,6 +187,7 @@
 }
 .bar-all {
   display: none;
+  flex: none;
   place-items: center;
   width: 44px;
   height: 44px;
@@ -240,6 +267,12 @@
     animation: none;
   }
 }
+@media (min-width: 860px) and (max-width: 920px) {
+  .bar > nav a,
+  .bar-make {
+    padding-inline: 10px;
+  }
+}
 @media (max-width: 859px) {
   .bar > nav,
   .bar-make {
@@ -284,13 +317,29 @@
     }
   }
 }
-@media (max-width: 420px) {
+@media (max-width: 440px) {
   .bar {
-    padding-left: 14px;
+    padding-left: 12px;
   }
   .bar-brand {
-    --mark: 25px;
-    gap: 7px;
+    --mark: 24px;
+    gap: 6px;
+  }
+  .bar .go.bar-github {
+    gap: 6px;
+    padding: 0 10px;
+    font-size: 14px;
+    .bar-stars {
+      margin-left: 2px;
+      padding-left: 8px;
+      gap: 4px;
+      font-size: 13px;
+    }
+  }
+}
+@media (max-width: 374px) {
+  .bar-github-name {
+    display: none;
   }
 }
 /* A way on to a page that says more */
@@ -988,11 +1037,6 @@
   &:not(:has(canvas[data-ready])) {
     background: url(/flow/rose.webp) center / cover;
     mask: url(/art/wordmark.svg) center / contain no-repeat;
-  }
-}
-@media (max-width: 345px) {
-  .landing .bar .go {
-    padding: 0 12px;
   }
 }
 @media (max-width: 859px) {

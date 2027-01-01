@@ -11,7 +11,7 @@ const pages: [string, string, string][] = [
   ['/agents', 'Agents', 'Choose a local agent and let it work in your editor. Connect an external agent through MCP.'],
   ['/library', 'Library', 'Explore editable templates, illustrations and sounds included with Hyperflow.'],
   ['/download', 'Download Hyperflow', 'Get Hyperflow for Linux, Windows and macOS from GitHub Releases. Compare installer checksums and find setup instructions.'],
-  ['/open-source', 'Open source', 'Read the license, inspect the code and learn how to contribute.'],
+  ['/pricing', 'Pricing', 'Hyperflow is free and open source. Explore all seven desktop editors, licensing and optional agent costs.'],
   ['/about', 'About', 'How Hyperflow brings seven editors and your agent together on your computer.'],
   ['/status', 'Website status', 'Check your connection to the Hyperflow website.'],
   ['/support', 'Support', 'Find installation, editor, simulator and agent help or report an issue.'],
@@ -38,7 +38,9 @@ ${meta}
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:image" content="${origin}/art/share.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="/art/hyperflow.svg">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="stylesheet" href="/${style}">
 <script type="module" src="/${script}"></script>
 </head><body><div id="root" data-page="${path}">${renderToString(<App path={path} />)}</div></body></html>`

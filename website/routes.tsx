@@ -3,7 +3,7 @@ import { Landing } from './landing/landing'
 import { AgentsPage } from './site/agents-page'
 import { DownloadPage } from './site/download'
 import { LibraryPage } from './site/library-page'
-import { OpenSource } from './site/pricing'
+import { Pricing } from './site/pricing'
 import { About, Status, Support, Legal, Lost } from './site/site'
 import { KindPage } from './site/kind-page'
 import { products } from './site/product'
@@ -35,7 +35,7 @@ export function App({ path }: { path: string }) {
     case '/agents': return <AgentsPage {...here} />
     case '/download': return <DownloadPage {...here} />
     case '/library': return <LibraryPage {...here} key={filter} kind={filter} />
-    case '/open-source': return <OpenSource {...here} />
+    case '/pricing': return <Pricing {...here} />
     case '/about': return <About />
     case '/status': return <Status />
     case '/support': return <Support />

@@ -25,7 +25,8 @@ for (const p of pages) {
     if (!html.includes(`rel="canonical" href="${host}${route}"`)) errors(p, 'canonical URL')
     if (!sitemap.includes(`<loc>${host}${route}</loc>`)) errors(p, 'missing from sitemap')
   }
-  if (/mcp\.hyperflow\.ink|\/api\/auth|href="\/app|{{MCP_URL}}|\?v=undefined/i.test(html)) errors(p, 'stale connection or media URL')
+  if (/mcp\.hyperflow\.ink|\/api\/auth|href="\/app[/"?#]|{{MCP_URL}}|\?v=undefined/i.test(html)) errors(p, 'stale connection or media URL')
+  if (!html.includes('rel="icon" type="image/svg+xml" href="/favicon.svg"')) errors(p, 'missing favicon')
   if (p.startsWith('docs/') && !files.has(p.slice(0, -5) + '.md')) errors(p, 'no Markdown copy')
   ids.set(p, new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1])))
 }

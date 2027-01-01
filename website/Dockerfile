@@ -15,6 +15,7 @@ RUN npm run build:site
 FROM nginx:stable-alpine
 RUN rm -rf /usr/share/nginx/html/*
 COPY website/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --chmod=755 website/github-stars.sh /docker-entrypoint.d/40-github-stars.sh
 COPY --from=build /app/website/.ssr/redirects.conf /etc/nginx/hyperflow/redirects.conf
 COPY --from=build /app/website/.ssr/policy.conf /etc/nginx/hyperflow/policy.conf
 COPY --from=build /app/website/dist/ /usr/share/nginx/html/

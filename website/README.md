@@ -4,6 +4,8 @@ Run `npm ci` from the repository root with Node.js 24 or later. Use `npm run che
 
 The production site uses the Dockerfile at `website/Dockerfile` with the repository root as its build context. It serves static content on port 3000 with a health check at `/api/status`. The image has no desktop engine, database or provider credentials.
 
+The build reads the public GitHub star count for the navbar when available. The container refreshes `/github-stars.json` every ten minutes and keeps the last valid count if GitHub is unavailable. Browsers read the count from this site.
+
 ```sh
 docker build -f website/Dockerfile -t hyperflow-site .
 docker run --rm -p 127.0.0.1:3000:3000 hyperflow-site

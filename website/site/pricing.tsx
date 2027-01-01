@@ -2,9 +2,9 @@ import { ArrowRight } from 'lucide-react'
 import { Get, type Here } from '../landing/get'
 import { Frame } from './frame'
 
-export function OpenSource(here: Here) {
+export function Pricing(here: Here) {
   return (
-    <Frame path="/open-source">
+    <Frame path="/pricing">
       <header className="wide plain-top">
         <h1>Free and open source</h1>
         <p>One desktop app for all seven editors. No Hyperflow subscription, file quota or weekly limit on agent edits.</p>

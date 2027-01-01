@@ -10,6 +10,12 @@ const media = join(site, 'media')
 const films = join(media, 'films')
 const outDir = join(site, 'dist')
 const ssr = join(site, '.ssr')
+// Seed both renders with the same count. Offline builds still produce the full site.
+const stars = await fetch('https://api.github.com/repos/avriyyy/hyperflow/stargazers/count', {
+  signal: AbortSignal.timeout(4000),
+}).then(res => res.ok ? res.json() : null).then(data =>
+  Number.isSafeInteger(data?.count) && data.count >= 0 ? data.count : null
+).catch(() => null)
 const marks = {}
 for (const file of readdirSync(films).filter(f => f.endsWith('.mp4')).sort()) {
   const stem = file.slice(0, -4)
@@ -22,7 +28,7 @@ const base = {
   root: resolve(site, '..'),
   publicDir: 'public',
 
-  define: { __FILMS__: JSON.stringify(marks) },
+  define: { __FILMS__: JSON.stringify(marks), __GITHUB_STARS__: JSON.stringify(stars) },
   logLevel: 'warn',
 }
 await build({
@@ -54,6 +60,7 @@ function write(file, content) {
   writeFileSync(path, content)
 }
 const { count, moved } = generate(script, style, write)
+write('github-stars.json', JSON.stringify({ count: stars }) + '\n')
 const policy = `default-src 'self'; script-src 'self' ${[...allowed].join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`
 writeFileSync(join(ssr, 'policy.conf'), `add_header Content-Security-Policy "${policy}" always;\n`)
 const redirects = Object.entries(moved).flatMap(([from, to]) => ['', '.md'].map(ext => `location = /docs/${from}${ext} { return 301 /docs/${to}${ext}; }`))

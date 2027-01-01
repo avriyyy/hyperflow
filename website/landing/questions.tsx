@@ -22,7 +22,7 @@ export function Questions(_: Here) {
           <h3>Your choice of agent</h3>
           <p>Use an agent you already have. Its provider sets any model fees and usage limits.</p>
         </div>
-        <a className="more" href="/open-source" data-in>Explore the source and license<ArrowRight aria-hidden /></a>
+        <a className="more" href="/pricing" data-in>See pricing details<ArrowRight aria-hidden /></a>
       </div>
       <div className="faq">
         {questions.map(([q, a], i) => (

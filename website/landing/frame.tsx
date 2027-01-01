@@ -1,21 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronDown, Menu, X } from 'lucide-react'
+import { ChevronDown, Menu, Star, X } from 'lucide-react'
 import { Lockup } from '../../src/flow/mark'
 import { about } from '../icons'
 import { products } from '../site/product'
 
 // What stands above and below every page that is open without an account.
+const repository = 'https://github.com/avriyyy/hyperflow'
 const more: [string, string][] = [
   ['Agents', '/agents'],
   ['Library', '/library'],
   ['Download', '/download'],
-  ['Open source', '/open-source'],
+  ['Pricing', '/pricing'],
   ['Docs', '/docs'],
 ]
 const groups: [string, [string, string][]][] = [
   ['Editors', products.map((p) => [p.name, '/' + p.slug])],
-  ['Hyperflow', [['Agents', '/agents'], ['Library', '/library'], ['Download', '/download'], ['Open source', '/open-source'], ['About', '/about']]],
-  ['Help', [['Docs', '/docs'], ['Release notes', '/docs/whats-new'], ['Support', '/support'], ['Status', '/status'], ['GitHub', 'https://github.com/avriyyy/hyperflow']]],
+  ['Hyperflow', [['Agents', '/agents'], ['Library', '/library'], ['Download', '/download'], ['Pricing', '/pricing'], ['About', '/about']]],
+  ['Help', [['Docs', '/docs'], ['Release notes', '/docs/whats-new'], ['Support', '/support'], ['Status', '/status'], ['GitHub', repository]]],
 ]
 const legal: [string, string][] = [
   ['Privacy', '/legal/privacy'],
@@ -23,6 +24,31 @@ const legal: [string, string][] = [
   ['Acceptable use', '/legal/acceptable-use'],
 ]
 const now = (path: string | undefined, to: string) => (to === path ? 'page' : undefined)
+
+declare const __GITHUB_STARS__: number | null
+const compact = new Intl.NumberFormat('en', { notation: 'compact' })
+
+function GitHubLink() {
+  const [stars, setStars] = useState(__GITHUB_STARS__)
+  useEffect(() => {
+    // Keep the prerendered count if the site's snapshot is unavailable.
+    fetch('/github-stars.json')
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (Number.isSafeInteger(data?.count) && data.count >= 0) setStars(data.count)
+      })
+      .catch(() => {})
+  }, [])
+  const label = stars === null ? 'Hyperflow on GitHub' : `Hyperflow on GitHub, ${stars} ${stars === 1 ? 'star' : 'stars'}`
+  return (
+    <a className="go bar-github" href={repository} aria-label={label} title={label}>
+      <img src="/library/graphics/logo-github.svg" width="19" height="19" alt="" />
+      <span className="bar-github-name">GitHub</span>
+      <span className="bar-stars"><Star aria-hidden fill="currentColor" />{stars === null ? '–' : compact.format(stars)}</span>
+    </a>
+  )
+}
+
 export function Bar({ home = '/', path }: { home?: string; path?: string }) {
   const bar = useRef<HTMLElement>(null)
   // Which part hangs open: the kinds of files, or everything on a phone.
@@ -62,9 +88,7 @@ export function Bar({ home = '/', path }: { home?: string; path?: string }) {
           </a>
         ))}
       </nav>
-      <a className="go" href="/download">
-        Get started
-      </a>
+      <GitHubLink />
       <button type="button" className="bar-all" aria-label="Menu" aria-expanded={open === 'all'} aria-controls="bar-more" onClick={() => show(open === 'all' ? undefined : 'all')}>
         {open === 'all' ? <X /> : <Menu />}
       </button>
@@ -84,7 +108,7 @@ export function Bar({ home = '/', path }: { home?: string; path?: string }) {
           })}
         </ul>
         <nav aria-label="More">
-          {[...more, ['GitHub', 'https://github.com/avriyyy/hyperflow'] as const].map(([name, to]) => (
+          {more.map(([name, to]) => (
             <a key={to} href={to} aria-current={now(path, to)}>
               {name}
             </a>

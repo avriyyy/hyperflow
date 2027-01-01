@@ -13,7 +13,7 @@ site = Path(__file__).resolve().parent
 release = json.loads((site / 'release.json').read_text())
 pages = ['/', '/circuits', '/download', '/docs/circuits', '/library?kind=circuits', '/agents',
          '/documents', '/slides', '/sheets', '/diagrams', '/designs', '/motion', '/docs',
-         '/open-source', '/support', '/about', '/legal/privacy', '/status']
+         '/pricing', '/support', '/about', '/legal/privacy', '/status']
 errors=[]
 expect.set_options(timeout=45000)
 with sync_playwright() as pw:
@@ -41,18 +41,27 @@ with sync_playwright() as pw:
             }""")
             if overflow: errors.append((width,path,overflow))
             name=path.split('?')[0].strip('/').replace('/','-') or 'home'
-            if name in ['home','circuits','download','docs-circuits','agents','library','docs']: capture(name)
+            if name in ['home','circuits','download','docs-circuits','agents','library','docs','pricing']: capture(name)
             if path=='/':
+                github=p.locator('.bar a[href="https://github.com/avriyyy/hyperflow"]')
+                expect(github).to_have_count(1)
+                expect(github).to_be_visible()
+                expect(github.locator('.bar-stars')).to_be_visible()
+                expect(p.locator('footer a[href="/pricing"]')).to_have_text('Pricing')
                 trigger=p.locator('.bar-all' if width<860 else '.bar-make')
                 trigger.click()
                 expect(trigger).to_have_attribute('aria-expanded','true')
                 expect(p.locator('#bar-more a[href="/circuits"]').first).to_be_visible()
+                expect(p.locator('.bar a[href="/pricing"]:visible')).to_have_text('Pricing')
                 capture('menu')
                 p.keyboard.press('Escape')
                 expect(trigger).to_have_attribute('aria-expanded','false')
                 question=p.locator('.faq button').nth(2)
                 question.click()
                 expect(question).to_have_attribute('aria-expanded','true')
+            if path=='/pricing':
+                expect(p.locator('h1')).to_have_text('Free and open source')
+                expect(p.locator('.bar > nav [aria-current="page"]')).to_have_text('Pricing')
             if path=='/circuits':
                 slider=p.locator('#distance')
                 slider.fill('50')
