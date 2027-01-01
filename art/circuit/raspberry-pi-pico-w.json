@@ -5,7 +5,7 @@
   "ref": "U",
   "group": "Boards",
   "words": "raspberry pi pico w rp2040 raspi wifi board papan mikrokontroler",
-  "about": "Use 3.3 V logic. VSYS takes 1.8–5.5 V and VBUS connects to USB power.",
+  "about": "RP2040 simulation covers the microcontroller. Wi-Fi requires the physical board. Use 3.3 V logic. VSYS takes 1.8–5.5 V and VBUS connects to USB power.",
   "plugs": true,
   "chip": {
     "name": "RP2040",

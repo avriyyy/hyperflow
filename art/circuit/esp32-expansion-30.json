@@ -293,12 +293,8 @@
       "high": 3.3,
       "care": "Strapping pin sampled at reset."
     },
-    "5V": {
-      "gives": 5
-    },
-    "3V3": {
-      "gives": 3.3
-    },
+    "5V": {},
+    "3V3": {},
     "GND": {
       "ground": true
     }

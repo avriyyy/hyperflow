@@ -64,7 +64,7 @@ async function cli() {
     .filter(Boolean).map((dir) => join(dir, cliName))
   const candidates = [process.env.HYPERFLOW_ARDUINO_CLI, ownCli, ...paths,
     ...ide.filter(Boolean).map((dir) => join(dir!, mac ? 'Resources' : 'resources', 'app/lib/backend/resources', cliName))]
-  return (await Promise.all(candidates.map(async (file) => {
+  return (await Promise.all([...new Set(candidates)].map(async (file) => {
     if (file && await exists(file, fs.X_OK) && (await stat(file).catch(() => undefined))?.isFile()) return resolve(file)
   }))).find(Boolean)
 }
@@ -391,16 +391,26 @@ async function localBooks(file: string) {
 }
 const ownLibraries = join(user, 'libraries')
 type Installed = Library & { path: string; stamp: number }
+// Recheck every manifest on disk, but avoid opening and parsing unchanged ones
+// for each click of Run. Limit the cache even if sketchbook paths change.
+const manifests = new Map<string, { key: string; library: Installed }>()
 async function visibleLibraries(folders: string[]) {
   return (await Promise.all(folders.map(async (folder) => Promise.all((await dirs(folder)).map(async (entry): Promise<Installed | undefined> => {
     if (!entry.isDirectory() && !entry.isSymbolicLink()) return
     const path = join(folder, entry.name), props = join(path, 'library.properties')
     const info = await stat(props).catch(() => undefined)
     if (!info?.isFile()) return
+    const key = [info.dev, info.ino, info.size, info.mtimeMs, info.ctimeMs].join(':')
+    const cached = manifests.get(props)
+    if (cached?.key === key) return cached.library
     const text = await readFile(props, 'utf8').catch(() => '')
     const name = /^name\s*=\s*(.+)$/m.exec(text)?.[1]?.trim()
     const version = /^version\s*=\s*(.+)$/m.exec(text)?.[1]?.trim()
-    if (name && version) return { name, version, path, stamp: info.mtimeMs }
+    if (!name || !version) return
+    const library = { name, version, path, stamp: info.mtimeMs }
+    if (manifests.size >= 2048) manifests.clear()
+    manifests.set(props, { key, library })
+    return library
   }))))).flat().filter((item): item is Installed => !!item).sort((a, b) => a.path.localeCompare(b.path))
 }
 
@@ -558,27 +568,32 @@ export async function build(input: Input): Promise<Built> {
       if (!/^[\w-]+:[\w-]+:[\w-]+(?::[\w.=-]+(?:,[\w.=-]+)*)?$/.test(fqbn)) throw new Error('Choose an Arduino board to compile for.')
       const requests = (input.libraries ?? []).map(libraryRequest)
       const { primary, sketch, wrapper } = checkedFiles(files)
-      const file = await cli()
-      if (!file) throw new Error('Set up Arduino CLI before building this sketch.')
       const wrapped = simulate && espBoard(fqbn)
       const parent = join(root, 'build')
-      await mkdir(parent, { recursive: true })
-      const base = join(await realpath(parent), key)
+      const core = boardId(fqbn), arch = core.split(':')[1]
+      const [file, directory, versions, own] = await Promise.all([
+        cli(), mkdir(parent, { recursive: true }).then(() => realpath(parent)),
+        coreVersions(core), realpath(user).catch(() => user),
+      ])
+      if (!file) throw new Error('Set up Arduino CLI before building this sketch.')
+      const base = join(directory, key)
       // A queued simulation and upload can both hand their images to a caller.
       const variant = createHash('sha256').update(JSON.stringify([fqbn, wrapped ? 'shared-core' : false])).digest('hex').slice(0, 16)
       const folder = join(base, 'out-' + variant), source = join(base, sketch), save = join(base, 'built.json')
-      for (const dir of [base, source, folder])
-        if ((await lstat(dir).catch(() => undefined))?.isSymbolicLink()) throw new Error('The build folder points outside the cache.')
-      const old = await jsonFile<Saved>(save)
-      const core = boardId(fqbn), arch = core.split(':')[1]
-      const signature = JSON.stringify([1, fqbn, simulate, await coreVersions(core), file, (await stat(file)).mtimeMs, wrapped ? idle : ''])
-      const own = await realpath(user).catch(() => user)
-      const bookFolders = (await Promise.all((await localBooks(file)).map((path) => realpath(path).catch(() => undefined))))
-        .filter((path): path is string => !!path && path !== join(own, 'libraries'))
+      const [, modified, paths] = await Promise.all([
+        Promise.all([base, source, folder].map(async (dir) => {
+          if ((await lstat(dir).catch(() => undefined))?.isSymbolicLink()) throw new Error('The build folder points outside the cache.')
+        })),
+        stat(file),
+        localBooks(file).then((books) => Promise.all(books.map((path) => realpath(path).catch(() => undefined)))),
+      ])
+      const signature = JSON.stringify([1, fqbn, simulate, versions, file, modified.mtimeMs, wrapped ? idle : ''])
+      const bookFolders = paths.filter((path): path is string => !!path && path !== join(own, 'libraries'))
       const installed = () => visibleLibraries([ownLibraries, ...bookFolders])
       const ordered = [primary, ...files.filter((entry) => entry !== primary).sort((a, b) => a.name.localeCompare(b.name))]
       const hash = (libraries: Installed[]) => createHash('sha256').update(JSON.stringify([signature, ordered, requests, libraries])).digest('hex')
-      let known = await installed()
+      const [old, current] = await Promise.all([jsonFile<Saved>(save), installed()])
+      let known = current
       if (old?.hash === hash(known) && old.good.program.folder === folder &&
         (await Promise.all(old.artifacts.map((name) => exists(join(folder, name))))).every(Boolean))
         return { ...old.good, ok: true, fresh: false, log: old.log, troubles: old.troubles, ms: ms() }

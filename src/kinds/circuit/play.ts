@@ -38,6 +38,7 @@ export class Play {
       if (this.on && !this.stale && this.sum() !== this.was) this.tell(() => (this.stale = true))
     })
     this.listen()
+    document.addEventListener('visibilitychange', this.listen)
   }
   get on() {
     return this.now.state === 'running' || this.now.state === 'paused'
@@ -49,9 +50,14 @@ export class Play {
   private sum() {
     return JSON.stringify([...this.file.items.values()].flatMap((i) => (i.type === 'part' ? [[i.id, i.part, i.on, i.hole, i.turn, i.flip, i.set]] : i.type === 'wire' ? [[i.id, i.a, i.b]] : i.type === 'code' ? [[i.id, i.for, i.name, i.text]] : [])))
   }
-  private listen() {
-    const line = new EventSource(`/api/work/${this.file.id}/run`)
-    line.onmessage = (e) => this.heard(JSON.parse(e.data))
+  private listen = () => {
+    // A minimized window keeps the circuit and its inputs, but does not need
+    // emulation time. A second visible window can keep the same board running.
+    this.line?.close()
+    const line = new EventSource(`/api/work/${this.file.id}/run${document.hidden ? '?hidden=1' : ''}`)
+    line.onmessage = (e) => {
+      if (this.line === line) this.heard(JSON.parse(e.data))
+    }
     this.line = line
   }
   private heard(h: Heard) {
@@ -131,6 +137,7 @@ export class Play {
     void this.ask({ do: 'press', part, name, down })
   }
   destroy() {
+    document.removeEventListener('visibilitychange', this.listen)
     this.stop()
     this.line?.close()
   }

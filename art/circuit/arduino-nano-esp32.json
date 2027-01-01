@@ -5,7 +5,7 @@
   "ref": "U",
   "group": "Boards",
   "words": "arduino nano esp32 esp32-s3 wifi bluetooth board papan mikrokontroler",
-  "about": "Default Arduino numbering. B0 and B1 share the RGB LED, and VBUS only supplies 5 V on USB.",
+  "about": "Use D0–D13 and A0–A7 in sketches with the default Arduino numbering. B0 and B1 share the RGB LED, and VBUS only supplies 5 V on USB.",
   "plugs": true,
   "chip": {
     "name": "ESP32-S3",
@@ -13,7 +13,7 @@
   },
   "pins": {
     "D13": {
-      "io": "13",
+      "io": "48",
       "can": [
         "in",
         "out",
@@ -27,7 +27,7 @@
       "gives": 3.3
     },
     "B0": {
-      "io": "14",
+      "io": "46",
       "can": [
         "in",
         "out",
@@ -38,7 +38,7 @@
       "care": "Strapping pin sampled at reset."
     },
     "A0": {
-      "io": "17",
+      "io": "1",
       "can": [
         "in",
         "out",
@@ -50,7 +50,7 @@
       "high": 3.3
     },
     "A1": {
-      "io": "18",
+      "io": "2",
       "can": [
         "in",
         "out",
@@ -62,7 +62,7 @@
       "high": 3.3
     },
     "A2": {
-      "io": "19",
+      "io": "3",
       "can": [
         "in",
         "out",
@@ -75,7 +75,7 @@
       "care": "Strapping pin sampled at reset."
     },
     "A3": {
-      "io": "20",
+      "io": "4",
       "can": [
         "in",
         "out",
@@ -87,7 +87,7 @@
       "high": 3.3
     },
     "A4": {
-      "io": "21",
+      "io": "11",
       "can": [
         "in",
         "out",
@@ -100,7 +100,7 @@
       "high": 3.3
     },
     "A5": {
-      "io": "22",
+      "io": "12",
       "can": [
         "in",
         "out",
@@ -113,7 +113,7 @@
       "high": 3.3
     },
     "A6": {
-      "io": "23",
+      "io": "13",
       "can": [
         "in",
         "out",
@@ -125,7 +125,7 @@
       "high": 3.3
     },
     "A7": {
-      "io": "24",
+      "io": "14",
       "can": [
         "in",
         "out",
@@ -140,7 +140,7 @@
       "gives": 5
     },
     "B1": {
-      "io": "15",
+      "io": "0",
       "can": [
         "in",
         "out",
@@ -160,7 +160,7 @@
       ]
     },
     "D12": {
-      "io": "12",
+      "io": "47",
       "can": [
         "in",
         "out",
@@ -171,7 +171,7 @@
       "high": 3.3
     },
     "D11": {
-      "io": "11",
+      "io": "38",
       "can": [
         "in",
         "out",
@@ -182,7 +182,7 @@
       "high": 3.3
     },
     "D10": {
-      "io": "10",
+      "io": "21",
       "can": [
         "in",
         "out",
@@ -193,7 +193,7 @@
       "high": 3.3
     },
     "D9": {
-      "io": "9",
+      "io": "18",
       "can": [
         "in",
         "out",
@@ -204,7 +204,7 @@
       "high": 3.3
     },
     "D8": {
-      "io": "8",
+      "io": "17",
       "can": [
         "in",
         "out",
@@ -215,7 +215,7 @@
       "high": 3.3
     },
     "D7": {
-      "io": "7",
+      "io": "10",
       "can": [
         "in",
         "out",
@@ -227,7 +227,7 @@
       "high": 3.3
     },
     "D6": {
-      "io": "6",
+      "io": "9",
       "can": [
         "in",
         "out",
@@ -239,7 +239,7 @@
       "high": 3.3
     },
     "D5": {
-      "io": "5",
+      "io": "8",
       "can": [
         "in",
         "out",
@@ -251,7 +251,7 @@
       "high": 3.3
     },
     "D4": {
-      "io": "4",
+      "io": "7",
       "can": [
         "in",
         "out",
@@ -263,7 +263,7 @@
       "high": 3.3
     },
     "D3": {
-      "io": "3",
+      "io": "6",
       "can": [
         "in",
         "out",
@@ -275,7 +275,7 @@
       "high": 3.3
     },
     "D2": {
-      "io": "2",
+      "io": "5",
       "can": [
         "in",
         "out",
@@ -291,7 +291,7 @@
     },
     "RST": {},
     "D0": {
-      "io": "0",
+      "io": "44",
       "can": [
         "in",
         "out",
@@ -302,7 +302,7 @@
       "high": 3.3
     },
     "D1": {
-      "io": "1",
+      "io": "43",
       "can": [
         "in",
         "out",

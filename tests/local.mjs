@@ -1,3 +1,4 @@
+import { simulationWindow } from './simulation-window.mjs'
 import { askMcp, toolText } from './mcp.mjs'
 // Run against the source build or a packaged engine with ENGINE=desktop/engine.
 import assert from 'node:assert/strict'
@@ -182,8 +183,12 @@ try {
   assert.ok(tools.includes('tidy_diagram') && tools.includes('fill_fields'))
   console.log('Design MCP, retry, file checks, diagram and document tools passed')
   for (const kind of Object.keys(files)) assert.ok(list.includes('My ' + kind), kind)
+  // Synchronous MCP clients can block the event loop past the server's keep-alive
+  // window. Let the client observe closed sockets before the next HTTP request.
+  await sleep(0)
   for (const page of ['/app', '/app/settings/agents']) assert.equal((await fetch(origin + page, { headers: { cookie } })).status, 200, page)
 
+  await simulationWindow(origin, cookie, api, empty.circuit.id)
   await sleep(2500)
   const mem = process.platform === 'linux' ? Math.round(+/VmRSS:\s+(\d+)/.exec(readFileSync(`/proc/${one.c.pid}/status`, 'utf8'))[1] / 1024) + ' MB' : 'memory not measured'
   const t = performance.now()

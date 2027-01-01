@@ -170,9 +170,7 @@
       "high": 5,
       "care": "Shared with the USB serial bridge."
     },
-    "5V": {
-      "gives": 5
-    },
+    "5V": {},
     "GND": {
       "ground": true
     },
@@ -254,9 +252,7 @@
       "most": 5.5,
       "high": 5
     },
-    "3V3": {
-      "gives": 3.3
-    },
+    "3V3": {},
     "GND.2": {
       "ground": true
     }

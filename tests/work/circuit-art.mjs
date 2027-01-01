@@ -39,8 +39,16 @@ for (const file of readdirSync(from).filter((f) => f.endsWith('.json')).sort()) 
   if (!p.plugs) delete p.plugs
   for (const v of Object.values(p.pins)) if (!v.can?.length) delete v.can
   const all = Object.values(p.pins)
-if (!p.chip && all.some((v) => v.needs) && !all.some((v) => v.ground)) floating.push(p.id)
-  if (p.chip) p.chip.runs = p.chip.fqbn.startsWith('arduino:avr') ? 'avr' : p.chip.fqbn.startsWith('esp32:') ? 'esp' : p.chip.fqbn.startsWith('rp2040:') ? 'pico' : false
+  if (!p.chip && all.some((v) => v.needs) && !all.some((v) => v.ground)) floating.push(p.id)
+  if (p.chip) {
+    const core = p.chip.fqbn.split(':').slice(0, 2).join(':')
+    p.chip.runs = ({
+      'arduino:avr': 'avr', 'digistump:avr': 'avr',
+      'esp32:esp32': 'esp', 'esp8266:esp8266': 'esp',
+      'rp2040:rp2040': 'pico',
+      'arduino:renesas_uno': 'arm', 'STMicroelectronics:stm32': 'arm',
+    })[core] ?? false
+  }
   more.push(p)
 }
 const text = `// Made from the sheets in art/circuit by tests/work/circuit-art.mjs --write\nimport type { Part } from '../kit'\nexport const more: Part[] = [\n${more.map((p) => '  ' + JSON.stringify(p) + ',\n').join('')}]\n`

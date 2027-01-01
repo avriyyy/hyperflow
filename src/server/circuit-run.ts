@@ -37,6 +37,8 @@ export type Heard = { now: Now } | { frame: Frame } | { serial: Record<string, s
 type Run = {
   now: Now
   ears: Set<(h: Heard) => void>
+  visible: number
+  idle?: ReturnType<typeof setTimeout>
   worker?: Worker
   stop?: AbortController
   // The last of each serial line, for whoever comes later.
@@ -47,7 +49,7 @@ const runs = new Map<string, Run>()
 const kept = 60_000
 const runOf = (id: string) => {
   let r = runs.get(id)
-  if (!r) runs.set(id, (r = { now: { state: 'off', boards: {} }, ears: new Set(), serial: new Map(), shown: new Map() }))
+  if (!r) runs.set(id, (r = { now: { state: 'off', boards: {} }, ears: new Set(), visible: 0, serial: new Map(), shown: new Map() }))
   return r
 }
 const tell = (r: Run, now: Partial<Now>) => {
@@ -151,10 +153,8 @@ export async function worker(items: Items, made: Map<string, Program>, hear: (t:
   return w
 }
 
-async function start(p: Project, r: Run) {
-  await halt(r)
-  const items = itemsOf(p),
-    stop = (r.stop = new AbortController())
+async function start(p: Project, r: Run, stop: AbortController) {
+  const items = itemsOf(p)
   const off = () => stop.signal.aborted
   r.serial.clear()
   r.shown.clear()
@@ -166,7 +166,9 @@ async function start(p: Project, r: Run) {
     p.id,
     items,
     (step, share) => !off() && tell(r, { state: 'building', step, share }),
-    (board, now) => (r.now.boards = { ...r.now.boards, [board]: now }),
+    (board, now) => {
+      if (!off()) r.now.boards = { ...r.now.boards, [board]: now }
+    },
     stop.signal,
   )
   if (off()) return
@@ -187,6 +189,7 @@ async function start(p: Project, r: Run) {
   })
   if (off()) return void w.terminate()
   r.worker = w
+  syncViewers(r)
 }
 // One run for an agent, beside the one the person may be watching. A first build can take minutes, longer than an agent
 // waits for an answer, so it goes on and the next call finds it.
@@ -237,7 +240,23 @@ export async function tryCircuit(p: Project, seconds: number, steps: Step[], sig
     })
   })
 }
+// Only affects the interactive worker. Agent test runs have their own lifetime.
+// Recheck after a slow build too: the last viewer may have left before it finished.
+function syncViewers(r: Run) {
+  clearTimeout(r.idle)
+  const worker = r.worker
+  if (!worker) return
+  worker.postMessage({ do: 'pause', on: !r.visible || r.now.state === 'paused' } satisfies Ask)
+  if (r.ears.size) return
+  r.idle = setTimeout(() => {
+    if (r.ears.size || r.worker !== worker) return
+    void halt(r)
+    tell(r, { state: 'off' })
+  }, 20_000)
+  r.idle.unref()
+}
 async function halt(r: Run) {
+  clearTimeout(r.idle)
   r.stop?.abort()
   r.stop = undefined
   const w = r.worker
@@ -267,31 +286,41 @@ export async function runPost(p: Project, input: unknown) {
   if (!canRun) throw new Issue('Circuits run in the desktop app.')
   const a = asks.parse(input),
     r = runOf(p.id)
-  if (a.do === 'start') void start(p, r).catch((e) => tell(r, { state: 'failed', why: e instanceof Error ? e.message : String(e) }))
+  if (a.do === 'start' || a.do === 'get') void begin(p, r, a.do === 'get')
   else if (a.do === 'stop') {
-    await halt(r)
+    const done = halt(r)
     tell(r, { state: 'off' })
-  } else if (a.do === 'get') void get(p, r)
-  else if (r.worker) {
-    r.worker.postMessage((a.do === 'world' ? { do: 'world', links: linksOf(itemsOf(p)) } : a) satisfies Ask)
-    if (a.do === 'pause') tell(r, { state: a.on ? 'paused' : 'running' })
+    await done
+  } else if (r.worker) {
+    if (a.do === 'pause') {
+      tell(r, { state: a.on ? 'paused' : 'running' })
+      syncViewers(r)
+    } else r.worker.postMessage((a.do === 'world' ? { do: 'world', links: linksOf(itemsOf(p)) } : a) satisfies Ask)
   }
   return { ok: true }
 }
-// The person has seen what it is and how big, and pressed the button.
-async function get(p: Project, r: Run) {
-  await halt(r)
+async function begin(p: Project, r: Run, prepare: boolean) {
+  // Reserve this run before waiting for an old worker to exit. Stop or a new
+  // Run during that wait must also cancel this pending start.
+  const done = halt(r)
   const stop = (r.stop = new AbortController())
   try {
-    for (const n of await missing(itemsOf(p))) await getNeed(n.id, (s) => !stop.signal.aborted && tell(r, { state: 'building', step: s.text, share: s.share }), stop.signal)
-    if (!stop.signal.aborted) await start(p, r)
+    await done
+    stop.signal.throwIfAborted()
+    if (prepare) {
+      for (const n of await missing(itemsOf(p))) {
+        stop.signal.throwIfAborted()
+        await getNeed(n.id, (s) => !stop.signal.aborted && tell(r, { state: 'building', step: s.text, share: s.share }), stop.signal)
+      }
+    }
+    if (!stop.signal.aborted) await start(p, r, stop)
   } catch (e) {
     if (!stop.signal.aborted) tell(r, { state: 'failed', why: e instanceof Error ? e.message : String(e) })
   }
 }
 // Pictures of displays are bytes.
 const plain = (_: string, v: unknown) => (v instanceof Uint8Array ? Buffer.from(v).toString('base64') : v)
-export function runStream(p: Project, signal: AbortSignal) {
+export function runStream(p: Project, signal: AbortSignal, hidden = false) {
   const r = runOf(p.id),
     encoder = new TextEncoder()
   let stop = () => {}
@@ -306,10 +335,10 @@ export function runStream(p: Project, signal: AbortSignal) {
       stop = () => {
         clearInterval(beat)
         r.ears.delete(send)
+        if (!hidden) r.visible--
+        syncViewers(r)
         signal.removeEventListener('abort', stop)
         stop = () => {}
-        // Nobody looks any more, so nothing has to turn.
-        setTimeout(() => !r.ears.size && r.worker && void halt(r).then(() => tell(r, { state: 'off' })), 20_000).unref()
         try {
           controller.close()
         } catch {
@@ -318,6 +347,9 @@ export function runStream(p: Project, signal: AbortSignal) {
       }
       signal.addEventListener('abort', stop)
       r.ears.add(send)
+      if (!hidden) r.visible++
+      if (signal.aborted) return stop()
+      syncViewers(r)
       send({ now: r.now })
       if (r.worker) send({ serial: Object.fromEntries(r.serial), shown: [...r.shown] })
     },

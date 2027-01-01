@@ -9,7 +9,7 @@
   "plugs": false,
   "chip": {
     "name": "ATtiny85",
-    "fqbn": "digistump:avr:digispark-tiny"
+    "fqbn": "digistump:avr:digispark-tiny:clock=clock16"
   },
   "pins": {
     "P5": {

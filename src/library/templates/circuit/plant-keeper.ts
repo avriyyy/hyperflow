@@ -20,32 +20,52 @@ export default board(
   `
 #define SOIL 34
 #define PUMP 26
-// Read both once with your own sensor: in the air, and in a glass of water.
-const int DRY = 2800;
-const int WET = 1300;
+// ESP32 ADC readings in the simulator at 0%, 10%, ... 100% moisture.
+// Calibrate these points again for a physical sensor and your soil.
+const int ADC[] = {3587, 3309, 3071, 2849, 2656, 2463, 2270, 2078, 1885, 1693, 1501};
 const int WATER_BELOW = 35;
+bool running = false;
+bool resting = false;
+unsigned long changed = 0;
 
 void setup() {
   Serial.begin(115200);
   pinMode(PUMP, OUTPUT);
+  digitalWrite(PUMP, LOW);
 }
 
 int moisture() {
   long sum = 0;
   for (int i = 0; i < 16; i++) sum += analogRead(SOIL);
-  return constrain(map(sum / 16, DRY, WET, 0, 100), 0, 100);
+  int raw = sum / 16;
+  if (raw >= ADC[0]) return 0;
+  for (int i = 0; i < 10; i++) {
+    if (raw >= ADC[i + 1]) {
+      int span = ADC[i] - ADC[i + 1];
+      return 10 * i + ((ADC[i] - raw) * 10 + span / 2) / span;
+    }
+  }
+  return 100;
 }
 
 void loop() {
-  int now = moisture();
-  Serial.println(now);
-  if (now < WATER_BELOW) {
-    digitalWrite(PUMP, HIGH);
-    delay(3000);
+  int percent = moisture();
+  unsigned long now = millis();
+  // Keep reporting while the water seeps into the soil.
+  if (running && (now - changed >= 3000 || percent >= WATER_BELOW)) {
     digitalWrite(PUMP, LOW);
-    // The water needs a while to reach the sensor.
-    delay(60000);
+    running = false;
+    resting = true;
+    changed = now;
   }
-  delay(5000);
+  if (resting && now - changed >= 60000) resting = false;
+  if (!running && !resting && percent < WATER_BELOW) {
+    digitalWrite(PUMP, HIGH);
+    running = true;
+    changed = now;
+  }
+  Serial.print(percent);
+  Serial.println(running ? "%  Pump on" : "%  Pump off");
+  delay(250);
 }`,
 )

@@ -126,11 +126,11 @@ function monitor(executable: string, cwd: string) {
   child.on('exit', close)
   child.stdin.on('error', close)
   return {
-    call(lines: string[]) {
+    call(lines: string[], timeoutMs = 30_000) {
       if (closed) return Promise.reject(Error(problem || 'The Arm emulator stopped.'))
       return new Promise<string>((done, fail) => {
         const finish = () => { clearTimeout(timeout); waiting = undefined }
-        const timeout = setTimeout(() => { problem += '\nThe Arm emulator timed out.'; close() }, 30_000)
+        const timeout = setTimeout(() => { problem += '\nThe Arm emulator timed out.'; close() }, timeoutMs)
         waiting = {
           done(line) { finish(); done(line) },
           fail(error) { finish(); fail(error) },
@@ -182,8 +182,10 @@ export const arm: MakeChip = async (program, part, hooks) => {
     await rm(cwd, { recursive: true, force: true })
   }
   try {
+    // The first reply includes starting Renode and loading the platform and ELF.
+    // On a cold start under memory pressure this can outlast a normal step.
     await own.call(['mach create', 'machine LoadPlatformDescription @board.repl', ...load,
-      script("execfile(u''.join(map(unichr, " + JSON.stringify([...bridge].map((char) => char.codePointAt(0))) + ")))"), script('hf_read()')])
+      script("execfile(u''.join(map(unichr, " + JSON.stringify([...bridge].map((char) => char.codePointAt(0))) + ")))"), script('hf_read()')], 90_000)
   } catch (e) {
     await end()
     throw e

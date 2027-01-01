@@ -5,7 +5,7 @@
   "ref": "U",
   "group": "Boards",
   "words": "esp 01 esp8266ex wifi board papan mikrokontroler",
-  "about": "Use a regulated 3.3 V supply, pull EN high and fit a breadboard adapter.",
+  "about": "Use a regulated 3.3 V supply, pull EN high and fit a breadboard adapter. Run uses ESP32 compatibility mode for Arduino sketches.",
   "plugs": false,
   "chip": {
     "name": "ESP8266EX",

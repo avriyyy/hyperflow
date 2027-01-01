@@ -173,9 +173,7 @@
       "care": "Shared with the USB serial bridge."
     },
     "RESET": {},
-    "5V": {
-      "gives": 5
-    },
+    "5V": {},
     "GND.2": {
       "ground": true
     },

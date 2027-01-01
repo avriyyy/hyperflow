@@ -1445,7 +1445,7 @@ dependencies = [
 
 [[package]]
 name = "hyperflow"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "gtk",
  "serde_json",

@@ -44,7 +44,7 @@ export async function workGet(owner: string, url: URL, path: string, signal: Abo
   const { p } = open(owner, file)
   if (part === 'picture') return picture(owner, p.id, name)
   if (part === 'history') return json(history(p.id))
-  if (part === 'run' && p.kind === 'circuit') return (await import('./circuit-run')).runStream(p, signal)
+  if (part === 'run' && p.kind === 'circuit') return (await import('./circuit-run')).runStream(p, signal, url.searchParams.get('hidden') === '1')
   if (part) throw new Issue('Not found.', 404)
   return json({
     ...pull(p, count.parse(url.searchParams.get('since') ?? 0)),

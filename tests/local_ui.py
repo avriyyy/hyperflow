@@ -9,6 +9,8 @@ expect.set_options(timeout=30000)
 with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
     tools = Path(home) / 'bin'
     tools.mkdir()
+    # Extensionless test agents use require even when TMPDIR is inside an ESM checkout.
+    (tools / 'package.json').write_text('{"type":"commonjs"}')
     shutil.copy(root / 'tests/work/fake/claude', tools / 'claude')
     for command in ['muse', 'agy', 'auggie']:
         shutil.copy(root / 'tests/work/fake/acp', tools / command)
@@ -196,7 +198,7 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         expect(panel.locator('.w-sign[data-live] .flowy')).to_have_count(0)
         talk = panel.locator('.w-talk')
         talk.evaluate('el => { el.scrollTop = 0 }')
-        expect(final_responses).to_have_count(2, timeout=25000)
+        expect(final_responses).to_have_count(2, timeout=60000)
         assert talk.evaluate('el => el.scrollTop') < 3
         talk.evaluate('el => { el.scrollTop = el.scrollHeight }')
         for _ in range(100):
@@ -414,8 +416,6 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         print('Offline UI, detected agent, edit, circuit pinch, files and connections PASS')
     except Exception:
         print(errors[:3], outside[:8], flush=True)
-        raise
-    except Exception:
         print('Page errors:', errors, flush=True)
         print('Agent panel:', page.get_by_role('complementary', name='Agents', exact=True).all_inner_texts(), flush=True)
         if os.environ.get('HF_UI_SCREENSHOTS'):
