@@ -35,7 +35,7 @@ A document edit can add a paragraph like this. Replace the file ID and choose an
 | --- | --- |
 | `fill_fields` | Fill repeated document fields by name. |
 | `tidy_diagram` | Reorganize nodes and connectors. Inspect the labels again after layout. |
-| `run_circuit` | Compile and run a virtual circuit, change inputs at specified times and inspect serial output. Board tools may need to be installed first. |
+| `run_circuit` | Compile and run a virtual circuit, change inputs at specified times and inspect serial output. If `pending` is true, call again with the same arguments to collect the result. Board tools may need to be installed first. |
 | `compare_versions` | Review the difference between versions. |
 | `undo_change` | Reverse an eligible change. Confirm the affected file first. |
 
