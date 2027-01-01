@@ -84,7 +84,7 @@ function MeetFlowy({ on, done }: { on: string; done: () => void }) {
           </li>
           <li>
             <b>Work from another app</b>
-            <span>Optional. Add the Hyperflow skill in Settings → External access to work from another app.</span>
+            <span>Connect an MCP client in Settings → External access. Keep Hyperflow open while it works.</span>
           </li>
         </ul>
         <button type="button" className="primary" onClick={done}>
