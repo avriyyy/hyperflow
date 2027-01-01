@@ -24,6 +24,20 @@ The package type embedded in the running app determines which entry it requests 
 
 The release job signs each payload with its version. [The manifest builder](updates.mjs) verifies each signature against the public key in [the desktop configuration](src-tauri/tauri.conf.json). The [updater](src-tauri/src/update.rs) checks the package URL, verifies the signed payload and runs the platform update after the user selects **Update**. Mac disk images are for manual installation.
 
+## Verify an in-place update
+
+The first public build with the updater is 0.6.5. Users on 0.6.3 or earlier need to download a matching package once and update their existing copy. They can keep their data folder.
+
+For each package in the table, use a disposable desktop with the previous updater-enabled release installed. Use an empty directory for `HYPERFLOW_HOME` in both Hyperflow and the MCP client.
+
+1. Save a document with recognizable text, change the theme and record the file ID returned by `list_files`. Record the executable path and package version.
+2. Open **Settings → General → Updates** or wait for the sidebar notice. Check that there is one **Update** action and no package picker.
+3. Click **Update**. If the system asks for permission, cancel once. Verify the current build still works and the notice remains available. Retry and approve the update.
+4. After restart, confirm the new version, original executable path, theme and document contents. Run `read_file` with the original ID using the same MCP client configuration.
+5. On DEB and RPM systems, check the package manager lists a single upgraded version. For AppImage, compare the file with its entry in `SHA256SUMS` and check that it is executable.
+
+The [interface tests](../tests/updates_ui.py) simulate the native bridge. Use the installed application to verify package selection, signature verification and restart.
+
 ## Maintaining a fork
 
 Before distributing your own app, give it a distinct identifier and configure your own release repository and key pair. Replace the endpoint and public key in `tauri.conf.json`, the repository URL in `src/update.rs` and `updates.mjs`, and the expected endpoint in `tests/work/desktop-release.mjs`. Update package names in both mappings if you rename the app.
