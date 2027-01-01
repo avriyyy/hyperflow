@@ -19,6 +19,8 @@ Open [Download](/download) to see the file name and checksum. Compare the SHA-25
 
 On Linux, open a package in your software installer. To use an AppImage, mark the file as executable and open it. Keep it somewhere permanent if you intend to connect external tools.
 
+The AppImage needs the ALSA audio library, even if you keep sound off. If it fails to open with a `libasound.so.2` error on a minimal Linux installation, install `libasound2` on Debian 12 or `libasound2t64` on Ubuntu 24.04 using your system package manager. Then reopen the same AppImage.
+
 On Windows, launch the installer. On macOS, open the disk image and drag Hyperflow into Applications. The Windows package is unsigned. The Mac builds are ad hoc signed and have not been notarized. Review any operating system warnings before proceeding.
 
 ## First run
