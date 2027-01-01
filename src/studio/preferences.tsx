@@ -5,6 +5,7 @@ import { Form, Modal, api, loadAccount } from './client'
 import { Avatar } from './profile'
 import { homeOf, type Account } from './model'
 import { amount, type Limits } from '../work/plan'
+import { UpdateSettings } from '../work/update'
 
 // How full the account is. Reading and export always work, so this only warns.
 function Room() {
@@ -93,6 +94,7 @@ export function Preferences({ a }: { a: Account }) {
           values={['Light', 'System', 'Dark']}
         />
       </div>
+      <UpdateSettings />
       <h2>Canvas</h2>
       <div className="setting-card">
         <Options

@@ -37,6 +37,8 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         errors, outside, scans = [], [], []
         page.on('pageerror', lambda error: errors.append(str(error)))
         def route(r):
+            if r.request.url == origin + '/api/desktop-release':
+                return r.fulfill(json=dict(update=None, failed=False, retryIn=21600000))
             if r.request.url.startswith(origin + '/api/runners') and r.request.method == 'GET':
                 scans.append(r.request.url)
                 if len(scans) == 1:
@@ -271,6 +273,9 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         question.get_by_role('button', name='Practice mode').click()
         expect(panel.locator('.w-mine').last).to_have_text('Practice mode')
         expect(question).to_have_count(0)
+        # Finish the reply first. A message sent mid-tool is delivered in the tool
+        # result, whereas the simulated ACP agent reads only the next prompt.
+        expect(panel.locator('.w-theirs').filter(has_text='Sample reply from ACP').locator('.w-answer')).to_have_count(2)
         expect(panel.get_by_role('button', name='Send', exact=True)).to_be_visible()
         composer.fill('Question regression with free text')
         composer.press('Enter')

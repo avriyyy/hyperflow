@@ -1,6 +1,6 @@
 [package]
 name = "hyperflow"
-version = "0.6.3"
+version = "0.6.4"
 license = "AGPL-3.0-only"
 description = "Designs, slides, documents, sheets, diagrams, circuits and motion, with your agent beside you"
 edition = "2021"

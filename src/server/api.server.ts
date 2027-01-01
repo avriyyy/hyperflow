@@ -41,6 +41,7 @@ import { collect, lent, receive } from "./downloads";
 import { alone, openWindow, inWindow } from "./here";
 import { letPrograms, local, manageRunner, runners, watch } from "./runners";
 import { programs, setProgram, bridge } from "./programs";
+import { checkRelease } from "./releases";
 import { attach, attachedPicture } from "./attached";
 import { focusShape, keepFocus } from "./focus";
 import { again, answer, ask, desk, moved as taskMoved, release, remove as removeTask, rename as renameTask, stop as stopTask, taskShape, undoTask, viewTask } from "./tasks";
@@ -245,6 +246,7 @@ async function route(request: Request) {
     if (path.startsWith("attached/"))
       return file(await attachedPicture(owner, uid.parse(path.slice(9))), "image/webp");
     if (path === "desk") return desk(request, owner);
+    if (path === "desktop-release") return json(await checkRelease(url.searchParams.has("manual")));
     if (path === "programs/command") return json({command:bridge()});
     if (path === "programs") return json(await programs());
     if (path === "runners") return json(await runners(url.searchParams.has("scan") || url.searchParams.has("fresh"), url.searchParams.has("fresh")));

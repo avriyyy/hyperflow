@@ -232,6 +232,12 @@
   .setting-card .set-row small {
     margin: 0;
   }
+  .set-row .release-link {
+    padding: 0;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
   .set-row span > small {
     display: block;
     line-height: 17px;
@@ -698,7 +704,7 @@
 }
 :root[data-studio-theme='Dark'] .studio .side-page {
   .side-group a,
-  :is(.side-title, .side-switch) > :not(svg, .face),
+  :is(.side-title, .side-switch) > :not(svg),
   .side-open,
   .f-button:not(.primary) {
     color: #efeff2;

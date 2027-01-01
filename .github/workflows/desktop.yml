@@ -32,6 +32,7 @@ jobs:
       - run: npm run typecheck
       - run: node tests/work/circuit-relay.mjs
       - run: node tests/work/circuit-trials.mjs
+      - run: node tests/work/desktop-release.mjs
       - run: npm run build && npm run pack:desktop
         env:
           NODE_OPTIONS: --max-old-space-size=4096

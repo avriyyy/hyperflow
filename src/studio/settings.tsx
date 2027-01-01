@@ -104,7 +104,7 @@ type Entry = [key: string, label: string, words: string, icon: LucideIcon]
 const pages: Entry[][] = [
   [
     ['profile', 'Profile', 'avatar photo name username profile', UserRound],
-    ['workspace', 'General', 'workspace name theme dark light appearance canvas selection nudge', SlidersHorizontal],
+    ['workspace', 'General', 'workspace name theme dark light appearance updates version releases canvas selection nudge', SlidersHorizontal],
     ['agents', 'External access', 'connections mcp agent cli skill codex claude terminal', Plug],
 ]]
 export function SettingsShell({ a, tab, children }: { a: Account; tab: string; children: ReactNode }) {

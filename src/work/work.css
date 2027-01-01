@@ -186,39 +186,54 @@
   }
 }
 .w-update {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 8px;
-  padding: 8px 8px 8px 10px;
-  border-radius: 10px;
-  background: var(--w-soft);
-  font-size: 12px;
-  & p {
-    display: grid;
+  margin: 0 8px 2px;
+  & .w-button {
+    gap: 9px;
+    justify-content: flex-start;
+    width: 100%;
+    height: auto;
+    min-height: 36px;
+    padding: 8px !important;
+    border-radius: 9px;
+    background: var(--w-soft);
+    text-align: left;
+    &:enabled:hover {
+      background: var(--w-press);
+    }
+  }
+  & svg:first-child {
+    color: var(--w-accent);
+  }
+  & span {
     flex: 1;
-    gap: 2px;
+    display: grid;
     min-width: 0;
-    margin: 0;
-    color: var(--w-muted);
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 12px;
   }
   & b {
     color: var(--w-text);
     font-weight: 560;
+    font-size: 12.5px;
+  }
+}
+.w-release-notes {
+  max-height: 32dvh;
+  overflow: auto;
+  white-space: pre-wrap;
+  color: var(--w-muted);
+}
+.w-release-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  & button {
+    margin-right: auto;
   }
   & a {
-    text-decoration: underline;
-    text-underline-offset: 2px;
-  }
-  & progress {
-    width: 100%;
-    height: 4px;
-    accent-color: var(--w-text);
-  }
-  & .w-button {
-    padding: 0 10px;
-    background: var(--w-text);
-    color: var(--w-bg);
+    text-decoration: none;
   }
 }
 .w-me {
@@ -338,33 +353,10 @@
   display: none;
 }
 @container side (max-width: 80px) {
-  .w-update {
-    grid-template-columns: auto;
+  .w-update .w-button {
     justify-content: center;
-    padding: 0;
-    background: none;
-    & > :is(p, a),
-    & .w-getting > :is(b, span),
-    & .w-main > span {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-    & > .w-news {
+    & span, & svg:last-child {
       display: none;
-    }
-    & .w-main {
-      width: 32px;
-      height: 32px;
-      padding: 0 !important;
-      & svg {
-        display: block;
-      }
-    }
-    & .w-getting {
-      grid-template-columns: 34px;
     }
   }
   .w-side > header {

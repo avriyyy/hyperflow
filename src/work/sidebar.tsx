@@ -11,6 +11,7 @@ import { desktop } from './desktop'
 import { filesOf, folderOf, foldersOf, keep, kept, orgOf, projectURL, resumeURL } from './places'
 import type { Task } from './task'
 import { forgetPast } from './past'
+import { UpdateNote } from './update'
 
 function Row({ href, on, icon, children, action }: { href: string; on?: boolean; icon: ReactNode; children: string; action?: ReactNode }) {
   return (
@@ -201,6 +202,7 @@ export function Sidebar({
           )}
         </ul>
       </div>
+      <UpdateNote />
       <footer>
         <Menu
           label="Account"
