@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main, local-first]
+    paths-ignore: ["docs/**", "README.md"]
     tags: ['v*']
 permissions:
   contents: read
@@ -29,6 +30,7 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf rpm xdotool xvfb imagemagick
       - run: npm ci --no-audit --no-fund
       - run: npm run typecheck
+      - run: node tests/work/circuit-relay.mjs
       - run: npm run build && npm run pack:desktop
         env:
           NODE_OPTIONS: --max-old-space-size=4096
@@ -77,13 +79,14 @@ jobs:
             sudo dpkg -i "$out"/*.deb
             rpm -qpl "$out"/*.rpm | grep hyperflow
             program=/usr/bin/hyperflow
-            export ENGINE=/usr/lib/hyperflow/engine
+            export ENGINE=/usr/lib/Hyperflow/engine
+            test -x "$ENGINE/node"
             export WEBKIT_DISABLE_DMABUF_RENDERER=1
           fi
           export KEEP="$(node -p "require('path').resolve('trial')")"
           npm test
           if [ "$RUNNER_OS" = Linux ]; then
-            xvfb-run -a node desktop/try.mjs "$program" "$KEEP" tried
+            dbus-run-session -- xvfb-run -a node desktop/try.mjs "$program" "$KEEP" tried
           else
             node desktop/try.mjs "$program" "$KEEP" tried
           fi

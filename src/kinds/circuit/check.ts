@@ -189,7 +189,16 @@ export function check(items: Items, changed?: Set<string>): Problem[] {
       for (const [pin, v] of Object.entries(p.part.pins)) {
         const net = on(pin)
         if (v.ground && !net?.ground) say('error', p.id, `${name} has no ground. Connect ${pin} to a GND pin.`, (m) => m.feed(p.id + '.' + pin))
-        if (v.needs && !net?.volts && !net?.ground) {
+        // A relay contact conducts only while closed. Never auto-wire around the switch.
+        const switched = v.needs && net?.pins.some(end => {
+          const [id, contact] = split(end)
+          if (!b.parts.get(id)?.part.id.startsWith('relay-')) return false
+          const match = /^(NO|NC|COM)(\.\d+)?$/.exec(contact)
+          if (!match) return false
+          const peers = match[1] === 'COM' ? ['NO', 'NC'] : ['COM']
+          return peers.some(peer => !!b.netOf.get(id + '.' + peer + (match[2] ?? ''))?.volts)
+        })
+        if (v.needs && !net?.volts && !net?.ground && !switched) {
           const own = boards.length > 0 && !boards.some((c) => reach(c, v))
           say(own ? 'warning' : 'error', p.id, own ? `${name} needs ${v.needs[0] === v.needs[1] ? v.needs[0] : v.needs.join(' to ')} V on ${pin}, and the board does not give that. Add a battery or an adapter for it.` : `${name} has no supply. Connect ${pin} to ${v.needs[1] < 4.5 || v.needs[0] < 3.4 ? '3V3' : '5 V'}.`, (m) => m.feed(p.id + '.' + pin, v.needs, m.home(p.id) && m.level(m.home(p.id)!)))
         }
