@@ -15,3 +15,4 @@ auth.key
 /desktop/engine/
 /desktop/src-tauri/target/
 /desktop/src-tauri/gen/
+/website/.ssr/

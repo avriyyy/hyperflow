@@ -1,6 +1,6 @@
 # Hyperflow
 
-[Desktop guide](https://avriyyy.github.io/hyperflow/guide.html) · [Download from GitHub Releases](https://github.com/avriyyy/hyperflow/releases)
+[Hyperflow](https://hyperflow.ink) · [Desktop guide](https://hyperflow.ink/docs) · [Download from GitHub Releases](https://github.com/avriyyy/hyperflow/releases)
 
 A desktop workspace for designs, documents, slides, sheets, diagrams, circuits and motion. On first launch, enter your display name and choose a theme. Change the name in Settings → Profile. It is included in each message sent to a panel agent, including resumed conversations. There is no Hyperflow account, hosted workspace, paid tier, or cloud sync.
 

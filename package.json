@@ -10,6 +10,8 @@
   "type": "module",
   "scripts": {
     "build": "vite build && node scripts/sim-build.mjs",
+    "build:site": "node website/build.mjs && node website/verify.mjs",
+    "check:site": "tsc --noEmit -p website",
     "start": "node engine/main.mjs",
     "typecheck": "tsc --noEmit",
     "pack:desktop": "node desktop/pack.mjs",
@@ -76,6 +78,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "gsap": "^3.15.1",
     "prettier": "^3.10.3",
     "typescript": "^7.1.2",
     "vite": "^8.4.6"

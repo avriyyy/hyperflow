@@ -1,0 +1,206 @@
+.journey {
+  --rose: #d11a6c;
+  --wine: #4a0826;
+  --blush: #fff0f6;
+  margin-top: var(--gap);
+  overflow: clip;
+  text-align: center;
+  &[data-live] {
+    height: 215svh;
+    margin-top: 6svh;
+  }
+  &[data-live] .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: max(98px, 11svh);
+  }
+  h2,
+  p {
+    padding-inline: var(--edge);
+  }
+  p {
+    margin: 18px auto 0;
+    font-size: clamp(17px, 1.3vw, 20px);
+    text-wrap: balance;
+  }
+  .scene {
+    position: relative;
+    padding-block: clamp(48px, 6svh, 90px);
+    isolation: isolate;
+  }
+  .silk {
+    position: absolute;
+    width: 150%;
+    height: 88%;
+    left: -35%;
+    top: 6%;
+    z-index: -1;
+    clip-path: url(#journey-silk);
+    pointer-events: none;
+  }
+  .paper {
+    width: min(75vw, 96svh, 1080px);
+    aspect-ratio: 16 / 9;
+    margin: auto;
+    background: white;
+    border-radius: 9px;
+    box-shadow:
+      0 22px 50px #49122922,
+      0 3px 9px #33192217;
+    position: relative;
+    container-type: inline-size;
+    text-align: left;
+    color: var(--wine);
+    transform: rotate(2deg);
+    overflow: clip;
+  }
+  .deck,
+  .sheet {
+    position: absolute;
+    inset: 0;
+    padding: 5cqw;
+    clip-path: inset(0);
+  }
+  .deck {
+    background: var(--blush);
+  }
+  strong {
+    display: block;
+    font: 720 6.4cqw/0.96 var(--display);
+    letter-spacing: -0.06em;
+  }
+  .headline span {
+    display: block;
+    margin-top: 2cqw;
+    font-size: max(13px, 2.1cqw);
+  }
+  .guest {
+    position: absolute;
+    bottom: -7%;
+    left: 7%;
+    width: 25%;
+    rotate: 8deg;
+    svg {
+      display: block;
+      width: 100% !important;
+      height: auto !important;
+    }
+  }
+  table {
+    border-spacing: 2px;
+    width: 40cqw;
+    text-align: left;
+    font-size: max(13px, 2cqw);
+    font-variant-numeric: tabular-nums;
+    caption {
+      text-align: left;
+      font: 680 4cqw/1.1 var(--display);
+      margin-bottom: 2.2cqw;
+    }
+    th,
+    td {
+      padding: 0.7cqw 1.25cqw;
+      background: #fdf3f7;
+    }
+    th {
+      font-weight: 600;
+    }
+    thead th,
+    th:first-child {
+      text-align: center;
+      background: #f8e1eb;
+    }
+    tbody :last-child {
+      text-align: right;
+    }
+    tbody tr:first-child th:not(:first-child) {
+      background: var(--rose);
+      color: white;
+    }
+    tbody tr:last-child td {
+      font-weight: 700;
+      background: #fbd0e2;
+    }
+  }
+  .chart {
+    position: absolute;
+    inset: 6% 3.5% 10% 47%;
+    font-size: max(12.5px, 1.75cqw);
+    text-align: center;
+    b {
+      font-size: 1.22em;
+      font-weight: 600;
+    }
+  }
+  .plot {
+    position: absolute;
+    inset: 21% 0 0;
+    display: flex;
+    > div {
+      width: calc(100% / 6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: end;
+      gap: 1cqw;
+      font-weight: 500;
+    }
+    span {
+      width: 78%;
+      flex-shrink: 0;
+      background: var(--rose);
+      color: white;
+      padding-top: 1.6cqw;
+      border-radius: 1cqw 1cqw 0 0;
+      font: 680 3cqw/1.2 var(--display);
+    }
+    > div:nth-child(even) span {
+      background: var(--wine);
+    }
+  }
+}
+@media (max-width: 859px), (max-height: 559px) {
+  .journey {
+    .paper {
+      width: min(88vw, 520px);
+      aspect-ratio: 4/5;
+    }
+    .sheet {
+      display: none;
+    }
+    .deck {
+      padding: 7cqw;
+    }
+    strong {
+      font-size: 9cqw;
+    }
+    .guest {
+      width: 30%;
+      left: 64%;
+      bottom: auto;
+      top: 20%;
+    }
+    .headline span {
+      font-size: max(13px, 3.6cqw);
+      width: 45%;
+      text-wrap: balance;
+    }
+    .chart {
+      inset: 44% 5% 7%;
+      font-size: max(13px, 3.55cqw);
+    }
+    .plot span {
+      font-size: 6cqw;
+      padding-top: 3cqw;
+      border-radius: 2cqw 2cqw 0 0;
+    }
+    .silk {
+      width: 185%;
+      left: -49%;
+    }
+  }
+}
