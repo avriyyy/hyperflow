@@ -1,5 +1,7 @@
 # Hyperflow
 
+[Desktop guide](https://avriyyy.github.io/hyperflow/guide.html) · [Download from GitHub Releases](https://github.com/avriyyy/hyperflow/releases)
+
 A desktop workspace for designs, documents, slides, sheets, diagrams, circuits and motion. On first launch, enter your display name and choose a theme. Change the name in Settings → Profile. It is included in each message sent to a panel agent, including resumed conversations. There is no Hyperflow account, hosted workspace, paid tier, or cloud sync.
 
 Opening a new blank tab does not create a saved file. The first edit, including an explicit rename or move, saves it. Closing an untouched tab leaves nothing in Drafts, Recent files or Trash. Imports, templates and files explicitly created by an agent are saved immediately.
