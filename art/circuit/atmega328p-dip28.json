@@ -1,0 +1,249 @@
+{
+  "id": "atmega328p-dip28",
+  "name": "ATmega328P-PU Microcontroller (DIP-28)",
+  "short": "ATmega328P",
+  "ref": "U",
+  "group": "Chips",
+  "words": "atmega328p atmega328p-pu avr arduino uno microcontroller dip28 mikrokontroler",
+  "about": "8-bit AVR microcontroller used on Arduino Uno, running 1.8 to 5.5 V (4.5 to 5.5 V for 16–20 MHz). Connect both GND pins (8 and 22) and both VCC/AVCC (7 and 20), plus a 10 kΩ pull-up on RESET and a crystal with two 22 pF caps on PB6/PB7 if not using the internal 8 MHz clock.",
+  "plugs": true,
+  "pins": {
+    "RESET": {},
+    "PD0": {
+      "io": "0",
+      "can": [
+        "in",
+        "out",
+        "rx"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PD1": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "tx"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PD2": {
+      "io": "2",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PD3": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PD4": {
+      "io": "4",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "VCC": {
+      "needs": [
+        4.5,
+        5.5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "PB6": {},
+    "PB7": {},
+    "PD5": {
+      "io": "5",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PD6": {
+      "io": "6",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PD7": {
+      "io": "7",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PB0": {
+      "io": "8",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PB1": {
+      "io": "9",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PB2": {
+      "io": "10",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "cs"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PB3": {
+      "io": "11",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "mosi"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PB4": {
+      "io": "12",
+      "can": [
+        "in",
+        "out",
+        "miso"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PB5": {
+      "io": "13",
+      "can": [
+        "in",
+        "out",
+        "sck"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "AVCC": {
+      "needs": [
+        1.8,
+        5.5
+      ]
+    },
+    "AREF": {},
+    "GND.2": {
+      "ground": true
+    },
+    "PC0": {
+      "io": "A0",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PC1": {
+      "io": "A1",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PC2": {
+      "io": "A2",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PC3": {
+      "io": "A3",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PC4": {
+      "io": "A4",
+      "can": [
+        "in",
+        "out",
+        "adc",
+        "sda"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "PC5": {
+      "io": "A5",
+      "can": [
+        "in",
+        "out",
+        "adc",
+        "scl"
+      ],
+      "most": 5.5,
+      "high": 5
+    }
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2"
+    ]
+  ],
+  "look": "Long black plastic DIP-28 package about 34.7 x 7.3 mm seen from above with a semicircle notch on the left short edge. Pin 1 is at the bottom left when the notch is at the left; pins 1 to 14 run left to right along the bottom, and pins 15 to 28 run right to left along the top, on a 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf",
+    "https://deepbluembedded.com/atmega328p-pinout-datasheet-specifications/"
+  ],
+  "chip": {
+    "name": "ATmega328P",
+    "fqbn": "arduino:avr:uno"
+  }
+}

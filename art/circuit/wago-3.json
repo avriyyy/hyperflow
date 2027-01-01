@@ -1,0 +1,26 @@
+{
+  "id": "wago-3",
+  "name": "WAGO 221-413 Lever Connector 3-Pole",
+  "short": "WAGO 3 pole",
+  "ref": "J",
+  "group": "Connectors",
+  "words": "wago 221 lever connector 3 pole splicing konektor tuas",
+  "about": "Three-way lever splicing connector for solid and stranded copper from 0.14 mm2 to 4 mm2, rated 32 A and 450 V: lift a lever, push the stripped wire in, and close the lever. All three entries are joined to one potential inside, so it joins three wires of the same net and does not separate them.",
+  "pins": {
+    "1": {},
+    "2": {},
+    "3": {}
+  },
+  "joins": [
+    [
+      "1",
+      "2",
+      "3"
+    ]
+  ],
+  "look": "Translucent white body about 19 x 19 mm seen from above with three orange levers in a row on top. Three round wire entry holes stand in a row in the front face, left to right 1, 2, 3, about 6 mm apart, with no solder pins.",
+  "sources": [
+    "https://www.ledsupply.com/accessories/wago-221-series",
+    "https://manuals.plus/wago/221-413-3-way-splicing-connector-with-lever-lock-manual"
+  ]
+}

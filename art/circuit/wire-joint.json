@@ -1,0 +1,12 @@
+{
+  "id": "wire-joint",
+  "name": "Wire joint",
+  "short": "Joint",
+  "ref": "J",
+  "group": "Connectors",
+  "words": "joint splice junction solder node wire cable sambungan percabangan kabel solder lever connector",
+  "about": "Where cables meet and are one: soldered together, or held in a lever connector. As many as you like start at its only pin.",
+  "pins": { "1": {} },
+  "look": "A drop of solder seen from above, with the cables ending in its middle.",
+  "sources": ["https://en.wikipedia.org/wiki/Electrical_connector"]
+}

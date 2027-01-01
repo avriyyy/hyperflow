@@ -1,0 +1,29 @@
+{
+  "id": "lm7812-to220",
+  "name": "LM7812 Voltage Regulator TO-220",
+  "short": "LM7812",
+  "ref": "U",
+  "group": "Power",
+  "words": "lm7812 7812 regulator 12v to220 linear tegangan",
+  "about": "Fixed linear 12 V regulator delivering up to about 1.5 A with a heatsink: INPUT needs at least about 14.5 V (35 V absolute maximum) and OUTPUT gives 12 V, with GND as the common return and the metal tab joined to GND. It wastes the extra input voltage as heat, so fit a heatsink and the usual 0.33 uF input and 0.1 uF output capacitors.",
+  "plugs": true,
+  "pins": {
+    "INPUT": {
+      "needs": [
+        14.5,
+        35.0
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "OUTPUT": {
+      "gives": 12
+    }
+  },
+  "look": "Black TO-220 body about 10 x 15 mm seen from above with the printed face up and a mounting hole in the metal tab at the top centre. Three legs stand in one row along the bottom edge, left to right INPUT, GND, OUTPUT, on a 2.54 mm pitch; the tab is GND inside.",
+  "sources": [
+    "https://voltdocs.dev/components/power.regulator.lm7812/",
+    "https://www.ourpcb.com/7812-pinout.html"
+  ]
+}

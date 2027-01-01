@@ -1,0 +1,68 @@
+{
+  "id": "cd4511-dip16",
+  "name": "CD4511 BCD-to-7-Segment Driver (DIP-16)",
+  "short": "CD4511 driver",
+  "ref": "U",
+  "group": "Chips",
+  "words": "cd4511 cd4511be bcd 7 segment decoder driver dip16 tampilan",
+  "about": "BCD-to-7-segment latch/decoder/driver for common-cathode displays running from 3 to 18 V (up to 25 mA per segment with series resistors). Tie LT and BL high and LE low for normal live decoding.",
+  "plugs": true,
+  "pins": {
+    "B": {
+      "wants": "out"
+    },
+    "C": {
+      "wants": "out"
+    },
+    "LT": {
+      "wants": "out"
+    },
+    "BL": {
+      "wants": "out"
+    },
+    "LE": {
+      "wants": "out"
+    },
+    "D": {
+      "wants": "out"
+    },
+    "A": {
+      "wants": "out"
+    },
+    "VSS": {
+      "ground": true
+    },
+    "e": {
+      "wants": "in"
+    },
+    "d": {
+      "wants": "in"
+    },
+    "c": {
+      "wants": "in"
+    },
+    "b": {
+      "wants": "in"
+    },
+    "a": {
+      "wants": "in"
+    },
+    "g": {
+      "wants": "in"
+    },
+    "f": {
+      "wants": "in"
+    },
+    "VDD": {
+      "needs": [
+        3.0,
+        18.0
+      ]
+    }
+  },
+  "look": "Black plastic DIP-16 package about 19.3 x 6.4 mm seen from above with a semicircle notch on the left short edge. Pin 1 is at the bottom left when the notch is at the left; pins 1 to 8 run left to right along the bottom, and pins 9 to 16 run right to left along the top, on a 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/cd4511b.pdf",
+    "https://www.build-electronic-circuits.com/4000-series-integrated-circuits/ic-4511/"
+  ]
+}

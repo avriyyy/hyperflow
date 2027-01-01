@@ -1,0 +1,27 @@
+{
+  "id": "pin-header-male",
+  "name": "Pin Header Strip Male 1x10",
+  "short": "Pin header male",
+  "ref": "J",
+  "group": "Connectors",
+  "words": "pin header male 2.54mm strip pin jantan",
+  "about": "Breakable strip of square male pins on the standard 2.54 mm grid for soldering to a board or pushing into a breadboard, used to break out signals and power. Any length of the 40-pin strip can be snapped off, and every pin here is a plain contact numbered 1 to 10 along the strip.",
+  "plugs": true,
+  "pins": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {},
+    "5": {},
+    "6": {},
+    "7": {},
+    "8": {},
+    "9": {},
+    "10": {}
+  },
+  "look": "Black plastic strip about 25 x 2.5 mm seen from above with ten gold square pins in a row through it, each pin 0.64 mm square. Pins stand left to right 1 to 10 on a 2.54 mm pitch, with about 6 mm of pin above the strip and 3 mm below it.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pin_header",
+    "https://f97.be/conexio/en/electronics/cx-10-001-pin-header-2-54-mm.html"
+  ]
+}

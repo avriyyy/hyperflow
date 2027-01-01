@@ -1,0 +1,20 @@
+{
+  "id": "ir-receiver-vs1838b",
+  "name": "VS1838B IR Receiver",
+  "short": "IR receiver",
+  "ref": "U",
+  "group": "Input",
+  "words": "vs1838b ir receiver infrared 38khz penerima inframerah",
+  "about": "Bare 38 kHz receiver: OUT is active-low demodulated data and goes high near the supply voltage, so power it at 3.3 V for 3.3 V boards. Packet order facing the dome is OUT, GND, VCC; lose parts differ.",
+  "plugs": true,
+  "pins": {
+    "OUT": { "wants": "in", "high": 5 },
+    "GND": { "ground": true },
+    "VCC": { "needs": [2.7, 5.5] }
+  },
+  "look": "Small black epoxy body about 6 x 5 mm seen from above with a round dome lens facing forward. Three flat legs stand in one row underneath, left to right OUT, GND, VCC facing the dome, on a 2.54 mm pitch.",
+  "sources": [
+    "https://epartners.co.nz/products/sp0208",
+    "https://docs.cirkitdesigner.com/component/172e959d-60fc-42e9-9c06-13546d65cd91/vs1838b-ir-receiver"
+  ]
+}

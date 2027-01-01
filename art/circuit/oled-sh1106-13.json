@@ -1,0 +1,24 @@
+{
+  "id": "oled-sh1106-13",
+  "name": "SH1106 OLED 1.3 inch I2C",
+  "short": "OLED 1.3 inch",
+  "ref": "U",
+  "group": "Displays",
+  "words": "sh1106 oled 1.3 inch i2c display layar oled",
+  "about": "128x64 I2C OLED; read the silk before powering because common boards swap the first two pins as VCC, GND, SCL, SDA. This sheet uses the GND, VCC, SCL, SDA order and address 0x3C.",
+  "plugs": true,
+  "library": "U8g2",
+  "address": ["0x3C", "0x3D"],
+  "unsure": "Power pin order differs by seller (GND,VCC vs VCC,GND); sheet follows GND, VCC, SCL, SDA.",
+  "pins": {
+    "GND": { "ground": true },
+    "VCC": { "needs": [3.3, 5.0] },
+    "SCL": { "wants": "scl" },
+    "SDA": { "wants": "sda" }
+  },
+  "look": "Black board about 36 x 34 mm seen from above with a wide blue or white OLED window across the upper half. Four header pins stand in one row along the bottom edge, left to right GND, VCC, SCL, SDA, on a 2.54 mm pitch.",
+  "sources": [
+    "https://solderhub.com/en/displays/sh1106-13",
+    "https://voltdocs.dev/components/display.oled.sh1106/"
+  ]
+}

@@ -1,0 +1,177 @@
+import { z } from 'zod'
+import { itemId, type Item } from '../../work/model'
+
+export const sourceTypes = ['article', 'book', 'chapter', 'web page', 'thesis', 'report', 'conference'] as const
+export const citationStyles = ['APA 7', 'IEEE', 'Harvard', 'MLA 9', 'Chicago author-date', 'Vancouver'] as const
+const short = z.string().trim().max(500)
+const person = z.strictObject({ family: short, given: short.optional(), literal: z.boolean().optional() })
+export const sourceFields = z.strictObject({
+  kind: z.enum(sourceTypes),
+  title: short,
+  authors: z.array(person).max(200),
+  editors: z.array(person).max(200).optional(),
+  year: z.number().int().min(1).max(9999).optional(),
+  date: short.optional(),
+  container: short.optional(),
+  publisher: short.optional(),
+  place: short.optional(),
+  volume: short.optional(),
+  issue: short.optional(),
+  pages: short.optional(),
+  edition: short.optional(),
+  number: short.optional(),
+  doi: short.optional(),
+  url: z.string().max(2000).regex(/^https?:\/\//i).optional(),
+  accessed: short.optional(),
+})
+export const copiedSource = sourceFields.extend({ id: z.string().regex(itemId) })
+export const citation = z.strictObject({
+  sources: z.array(z.strictObject({ id: z.string().regex(/^[\w-]{1,64}$/), page: short.optional() })).min(1).max(30),
+  narrative: z.boolean().optional(),
+})
+export type SourceFields = z.infer<typeof sourceFields>
+export type Source = Item & { type: 'source' } & SourceFields
+export type Citation = z.infer<typeof citation>
+export type CitationStyle = typeof citationStyles[number]
+const initial = (name = '', dot = '. ') => name.split(/[\s-]+/).filter(Boolean).map((v) => v[0]).join(dot) + (name ? dot.trimEnd() : '')
+const ordered = (a: string, b: string, locale: Intl.Collator) => locale.compare(a, b)
+const stop = (s: string) => s ? s + (/[.!?]$/.test(s) ? '' : '.') : ''
+const join = (values: (string | undefined)[], separator = ', ') => values.filter(Boolean).join(separator)
+const lead = (prefix: string, val?: string) => val ? prefix + val : ''
+const family = (s: Source) => s.authors.map((a) => a.family).join(' ') || s.title
+const initialsLast = (a: SourceFields['authors'][number]) => join([a.family, initial(a.given)])
+const full = (a: SourceFields['authors'][number]) => join([a.given, a.family], ' ')
+
+export function references(sources: readonly Source[], citations: Iterable<Citation>, style: CitationStyle, language: string) {
+  const indonesian = /^id(?:-|$)/i.test(language),
+    and = indonesian ? 'dan' : 'and',
+    etc = indonesian ? 'dkk.' : 'et al.',
+    missingYear = indonesian ? 't.t.' : 'n.d.',
+    numeric = style === 'IEEE' || style === 'Vancouver',
+    mla = style === 'MLA 9',
+    chicago = style === 'Chicago author-date',
+    apa = style === 'APA 7',
+    collator = new Intl.Collator(indonesian ? 'id' : 'en', { sensitivity: 'base', numeric: true })
+  const compare = (a: string, b: string) => ordered(a, b, collator)
+  const byId = new Map(sources.map((source) => [source.id, source]))
+  const cited = new Map<string, number>()
+  for (const cite of citations)
+    for (const { id } of cite.sources)
+      if (byId.has(id) && !cited.has(id)) cited.set(id, cited.size + 1)
+  const alphabetical = [...sources].sort((a, b) =>
+    compare(family(a), family(b)) || (a.year ?? 0) - (b.year ?? 0) || compare(a.title, b.title) || compare(a.id, b.id),
+  )
+  const groups = new Map<string, Source[]>()
+  for (const source of alphabetical) {
+    const key = (family(source) + '/' + (source.year ?? '')).toLocaleLowerCase()
+    const group = groups.get(key)
+    if (group) group.push(source)
+    else groups.set(key, [source])
+  }
+  const suffixes = new Map<string, string>()
+  for (const group of groups.values()) if (group.length > 1)
+    group.forEach((source, i) => {
+      let suffix = ''
+      for (let n = i + 1; n; n = Math.floor((n - 1) / 26)) suffix = String.fromCharCode(97 + (n - 1) % 26) + suffix
+      suffixes.set(source.id, suffix)
+    })
+  const year = (s: Source) => String(s.year ?? missingYear) + (suffixes.has(s.id) ? (s.year ? '' : '-') + suffixes.get(s.id) : '')
+  const people = (names: string[], last: string) => names.length < 2 ? names[0] ?? '' :
+    names.slice(0, -1).join(', ') + (names.length > 2 ? ', ' : ' ') + last + ' ' + names.at(-1)
+  function shortAuthor(s: Source, narrative: boolean) {
+    const names = s.authors.map((a) => a.family)
+    if (!names.length) return s.title
+    if (names.length >= (chicago ? 4 : 3)) return names[0] + ' ' + etc
+    return people(names, apa && !narrative && !indonesian ? '&' : and)
+  }
+  function inlineParts(cite: Citation) {
+    const parts = cite.sources.map(({ id, page }) => {
+      const s = byId.get(id)
+      if (!s) return '[Missing source]'
+      const locator = page && (apa || numeric ? (/[-–,]/.test(page) ? 'pp. ' : 'p. ') + page : page)
+      const label = numeric ? String(cited.get(id)) : mla ? '' : year(s)
+      const author = shortAuthor(s, !!cite.narrative)
+      const open = style === 'IEEE' ? '[' : '(',
+        close = style === 'IEEE' ? ']' : ')'
+      if (cite.narrative) {
+        const details = join([label, locator], mla ? ' ' : ', ')
+        return author + (details ? ' ' + open + details + close : '')
+      }
+      if (numeric) return style === 'IEEE' ? open + join([label, locator]) + close : join([label, locator], ':')
+      return mla ? join([author, locator], ' ') : join([join([author, label], chicago ? ' ' : ', '), locator])
+    })
+    const framed = !cite.narrative && style !== 'IEEE'
+    const separator = cite.narrative || !numeric ? '; ' : ', '
+    return parts.map((text, i) => ({
+      id: cite.sources[i].id,
+      text: (i ? separator : framed ? '(' : '') + text + (framed && i === parts.length - 1 ? ')' : ''),
+    }))
+  }
+  const inline = (cite: Citation) => inlineParts(cite).map((part) => part.text).join('')
+  function entry(s: Source) {
+    const names = s.authors,
+      periodical = s.kind === 'article',
+      inCollection = s.kind === 'chapter' || s.kind === 'conference',
+      locator = s.doi ? 'https://doi.org/' + s.doi : s.url,
+      publisher = join([s.place, s.publisher], ': '),
+      series = join([s.volume && s.volume + (s.issue ? '(' + s.issue + ')' : ''), s.pages]),
+      editors = people((s.editors ?? []).map(full), and),
+      collection = join([s.container, lead('edited by ', editors)], ', '),
+      pageRange = lead('pp. ', s.pages),
+      title = s.title || '[Untitled source]'
+    const name = names[0] ? join([names[0].family, names[0].given]) : ''
+    let entry: (string | undefined)[]
+    switch (style) {
+      case 'APA 7': {
+        const author = names.length > 20 ? names.slice(0, 19).map(initialsLast).join(', ') + ', … ' + initialsLast(names.at(-1)!) :
+          people(names.map(initialsLast), indonesian ? and : '&')
+        const detail = periodical ? join([s.container, series]) :
+          inCollection ? join([join(['In', editors, s.container], ' '), s.pages && '(' + pageRange + ')'], ' ') :
+          join([s.edition && '(' + s.edition + ' ed.)', s.number], ' ')
+        entry = [stop(author), '(' + year(s) + ').', stop(title), stop(detail), !periodical ? stop(s.publisher ?? '') : '', locator]
+        if (!author) [entry[0], entry[2]] = [entry[2], entry[0]]
+        break
+      }
+      case 'IEEE': {
+        const author = names.length > 6 ? join([initial(names[0].given), names[0].family, etc], ' ') :
+          people(names.map((a) => join([initial(a.given), a.family], ' ')), and)
+        entry = ['[' + cited.get(s.id) + ']', stop(join([author, periodical || inCollection ? '“' + title + '”' : title,
+          inCollection ? lead('in ', s.container) : s.container, lead('vol. ', s.volume), lead('no. ', s.issue), pageRange,
+          !periodical ? publisher : '', year(s)])), locator]
+        break
+      }
+      case 'Vancouver': {
+        const author = join(names.slice(0, 6).map((a) => join([a.family, initial(a.given, '')], ' '))) + (names.length > 6 ? ', ' + etc : '')
+        entry = [cited.get(s.id) + '.', stop(author), stop(title),
+          periodical ? stop(join([s.container, year(s) + lead(';', join([s.volume, s.issue && '(' + s.issue + ')'], '')) + lead(':', s.pages)], ' ')) :
+          stop(join([inCollection ? lead('In: ', collection) : '', publisher, year(s)], '; ')),
+          locator]
+        break
+      }
+      case 'MLA 9': {
+        const author = names.length > 2 ? join([name, etc]) : people([name, ...names.slice(1).map(full)].filter(Boolean), and)
+        entry = [stop(author), periodical || inCollection || s.kind === 'web page' ? '“' + stop(title) + '”' : stop(title),
+          stop(join([collection, lead('vol. ', s.volume), lead('no. ', s.issue), s.publisher, s.date ?? s.year?.toString(), pageRange, locator])),
+          s.accessed ? stop('Accessed ' + s.accessed) : '']
+        break
+      }
+      case 'Chicago author-date': {
+        const author = names.length > 6 ? join([name, ...names.slice(1, 6).map(full), etc]) :
+          people([name, ...names.slice(1).map(full)].filter(Boolean), and)
+        entry = [stop(author), stop(year(s)), periodical || inCollection ? '“' + stop(title) + '”' : stop(title),
+          stop(periodical ? join([s.container, s.volume, s.issue && '(' + s.issue + ')'], ' ') + lead(': ', s.pages) :
+            join([inCollection ? lead('In ', collection) : '', publisher])), locator]
+        break
+      }
+      case 'Harvard':
+        entry = [people(names.map(initialsLast), and), '(' + year(s) + ')',
+          stop(periodical || inCollection ? '‘' + title + '’' : title), stop(join([s.container, lead('vol. ', s.volume), lead('no. ', s.issue), pageRange, publisher])),
+          locator ? 'Available at: ' + locator : '', s.accessed ? '(Accessed: ' + s.accessed + ').' : '']
+        break
+    }
+    return join(entry, ' ')
+  }
+  const entries = (numeric ? [...cited.keys()].map((id) => byId.get(id)!) : alphabetical.filter((s) => cited.has(s.id)))
+    .map((source) => ({ source, text: entry(source) }))
+  return { cited, inline, inlineParts, entries }
+}

@@ -1,0 +1,68 @@
+{
+  "id": "cd4017-dip16",
+  "name": "CD4017 Decade Counter (DIP-16)",
+  "short": "CD4017 counter",
+  "ref": "U",
+  "group": "Chips",
+  "words": "cd4017 cd4017be decade counter johnson divider dip16 pencacah",
+  "about": "5-stage Johnson decade counter with 10 decoded outputs (Q0–Q9) running from 3 to 18 V. Tie CE (pin 13) and MR (pin 15) low to count rising edges on CLK (pin 14); outputs are not in numerical pin order.",
+  "plugs": true,
+  "pins": {
+    "Q5": {
+      "wants": "in"
+    },
+    "Q1": {
+      "wants": "in"
+    },
+    "Q0": {
+      "wants": "in"
+    },
+    "Q2": {
+      "wants": "in"
+    },
+    "Q6": {
+      "wants": "in"
+    },
+    "Q7": {
+      "wants": "in"
+    },
+    "Q3": {
+      "wants": "in"
+    },
+    "VSS": {
+      "ground": true
+    },
+    "Q8": {
+      "wants": "in"
+    },
+    "Q4": {
+      "wants": "in"
+    },
+    "Q9": {
+      "wants": "in"
+    },
+    "CO": {
+      "wants": "in"
+    },
+    "CE": {
+      "wants": "out"
+    },
+    "CLK": {
+      "wants": "out"
+    },
+    "MR": {
+      "wants": "out"
+    },
+    "VDD": {
+      "needs": [
+        3.0,
+        18.0
+      ]
+    }
+  },
+  "look": "Black plastic DIP-16 package about 19.3 x 6.4 mm seen from above with a semicircle notch on the left short edge. Pin 1 is at the bottom left when the notch is at the left; pins 1 to 8 run left to right along the bottom, and pins 9 to 16 run right to left along the top, on a 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/cd4017b.pdf",
+    "https://pinoutdb.org/chips/cd4017"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "a4988-module",
+  "name": "A4988 Stepper Driver Module StepStick",
+  "short": "A4988 driver",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "a4988 stepper driver stepstick microstep driver langkah",
+  "about": "Logic side takes 3.3 V or 5 V (VDD) and STEP/DIR pulses; motor side VMOT needs 8 V to 35 V with a 100 uF cap across VMOT/GND at the board. Bridge RST to SLP or the driver stays in reset, and set the current limit (VREF) before running a NEMA 17.",
+  "plugs": true,
+  "pins": {
+    "ENABLE": {
+      "wants": "out"
+    },
+    "MS1": {
+      "wants": "out"
+    },
+    "MS2": {
+      "wants": "out"
+    },
+    "MS3": {
+      "wants": "out"
+    },
+    "RESET": {
+      "wants": "out"
+    },
+    "SLEEP": {
+      "wants": "out"
+    },
+    "STEP": {
+      "wants": "out"
+    },
+    "DIR": {
+      "wants": "out"
+    },
+    "VMOT": {
+      "needs": [
+        8.0,
+        35.0
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "2B": {},
+    "2A": {},
+    "1A": {},
+    "1B": {},
+    "VDD": {
+      "needs": [
+        3.3,
+        5.5
+      ]
+    },
+    "GND.2": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2"
+    ]
+  ],
+  "look": "Small red board about 20 x 18 mm seen from above with the A4988 chip at the centre and a brass trimpot at one end. Sixteen pins stand in two rows of eight along the long edges; logic row top to bottom ENABLE, MS1, MS2, MS3, RESET, SLEEP, STEP, DIR and motor row top to bottom VMOT, GND, 2B, 2A, 1A, 1B, VDD, GND.2, on a 2.54 mm pitch with rows 15.24 mm apart.",
+  "sources": [
+    "https://voltdocs.dev/components/driver.stepper.a4988/",
+    "https://flashready.in/components/a4988-stepper",
+    "https://www.pololu.com/product/1182"
+  ]
+}

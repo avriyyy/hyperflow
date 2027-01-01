@@ -1,0 +1,32 @@
+{
+  "id": "bms-3s",
+  "name": "3S Li-ion BMS Protection Board",
+  "short": "BMS 3S",
+  "ref": "U",
+  "group": "Power",
+  "words": "bms 3s 18650 protection pack balance pelindung baterai",
+  "about": "Protection board for a 3S lithium pack (11.1 V nominal, 12.6 V charged) - it is not a charger: wire the cells in order B- (pack -), B1 (cell 1+ to cell 2-), B2 (cell 2+ to cell 3-) and B+ (pack +), and connect load and a 12.6 V CC/CV charger to P+ and P-. Wrong order or reversed cells can destroy the board, most cheap versions have no balancing, and B+ is joined to P+ inside.",
+  "pins": {
+    "B-": {},
+    "B1": {},
+    "B2": {},
+    "B+": {},
+    "P-": {
+      "ground": true
+    },
+    "P+": {
+      "gives": 11.1
+    }
+  },
+  "joins": [
+    [
+      "B+",
+      "P+"
+    ]
+  ],
+  "look": "Blue or black board about 55 x 45 mm seen from above with a row of small chips and MOSFETs along one edge. Solder pads stand along the edges: B-, B1, B2, B+ in that order along one long edge, and P+ and P- together at the opposite edge, a few millimetres apart.",
+  "sources": [
+    "https://www.informaticait.it/en/809-12v-10a-bms-cell-protection-and-charging-circuit-for-3s-18650-battery-packs.html",
+    "https://ifuturetech.org/product/3s-12v-25a-18650-lithium-battery-protection-board/"
+  ]
+}

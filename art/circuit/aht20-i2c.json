@@ -1,0 +1,54 @@
+{
+  "id": "aht20-i2c",
+  "name": "AHT20",
+  "short": "Humidity sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "aht20 humidity sensor temperature kelembapan suhu",
+  "about": "The four pads and side sockets share the same I²C bus. Match VIN to the controller logic.",
+  "plugs": true,
+  "draws": 0.98,
+  "library": "Adafruit AHTX0",
+  "address": [
+    "0x38"
+  ],
+  "pins": {
+    "VIN": {
+      "needs": [
+        2.7,
+        5.5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    }
+  },
+  "feels": {
+    "temperature": {
+      "kind": "number",
+      "label": "Temperature",
+      "unit": "°C",
+      "start": 25,
+      "min": -40,
+      "max": 85
+    },
+    "humidity": {
+      "kind": "number",
+      "label": "Relative humidity",
+      "unit": "%",
+      "start": 55,
+      "min": 0,
+      "max": 100
+    }
+  },
+  "sources": [
+    "https://learn.adafruit.com/adafruit-aht20/pinouts",
+    "https://files.energiazero.org/cartelle/arduino/arduino_applicazioni/Adafruit%20AHT20%20Temperature%20%26%20Humidity%20Sensor.pdf#page=4"
+  ]
+}

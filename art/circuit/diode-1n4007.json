@@ -1,0 +1,18 @@
+{
+  "id": "diode-1n4007",
+  "name": "1N4007 Rectifier Diode (DO-41)",
+  "short": "Diode 1N4007",
+  "ref": "D",
+  "group": "Basics",
+  "words": "1n4007 diode rectifier do-41 dioda penyearah",
+  "about": "General-purpose 1 A, 1000 V silicon rectifier diode with about 0.7 to 1.1 V forward drop. Current flows from A (anode) to K (cathode, marked by the silver band).",
+  "pins": {
+    "A": {},
+    "K": {}
+  },
+  "look": "Black cylindrical DO-41 plastic body about 5.0 mm long and 2.5 mm diameter with a silver band near the right (K, cathode) end. One axial tinned lead extends from each end (A on the left, K on the right).",
+  "sources": [
+    "https://www.vishay.com/docs/88503/1n4001.pdf",
+    "https://www.mouser.com/datasheet/2/149/1N4007-888322.pdf"
+  ]
+}

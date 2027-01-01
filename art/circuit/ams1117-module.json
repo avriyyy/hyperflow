@@ -1,0 +1,38 @@
+{
+  "id": "ams1117-module",
+  "name": "AMS1117-3.3 Module",
+  "short": "AMS1117 3.3 V",
+  "ref": "U",
+  "group": "Power",
+  "words": "ams1117 module 3.3v regulator ldo linier",
+  "about": "Small linear regulator board making 3.3 V from a higher input on VOUT: VIN needs at least about 4.8 V (15 V absolute maximum) and gives 3.3 V to OUT loads of around 1 A at most, with a heatsink because it turns the difference into heat. A 5.0 V variant is also sold, so read the voltage printed on the board before wiring.",
+  "unsure": "Both AMS1117-3.3 and AMS1117-5.0 modules are sold under this name and header order varies by seller; sheet uses the common blue AMS1117-3.3 board with VIN, GND, VOUT and a second GND.",
+  "pins": {
+    "VIN": {
+      "needs": [
+        4.8,
+        15.0
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "VOUT": {
+      "gives": 3.3
+    },
+    "GND.2": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2"
+    ]
+  ],
+  "look": "Red or blue board about 25 x 12 mm seen from above with a black SOT-223 chip at the centre and two electrolytic capacitors. Header pins stand along the edges, VIN and GND at the input end and VOUT and GND.2 at the output end, on a 2.54 mm pitch.",
+  "sources": [
+    "https://openmakerstudio.com/wiki/parts/power_regulator_ams1117_5v",
+    "https://www.moussasoft.com/en/ams1117-regulateur-tension-module-alimentation/"
+  ]
+}

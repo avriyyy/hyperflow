@@ -1,0 +1,32 @@
+{
+  "id": "ws2812-ring-16",
+  "name": "WS2812B LED Ring 16",
+  "short": "LED ring",
+  "ref": "D",
+  "group": "Outputs",
+  "words": "ws2812 ring 16 led neopixel addressable cincin led",
+  "about": "Sixteen addressable LEDs on one data line: feed DIN from a digital output through about 330 ohms and power at 5 V, sharing ground with the board. At full white each LED can draw about 60 mA, so use a separate 5 V supply for bright use; DOUT only feeds the next ring.",
+  "library": "Adafruit NeoPixel",
+  "pins": {
+    "VCC": {
+      "needs": [
+        3.5,
+        5.3
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "DIN": {
+      "wants": "out"
+    },
+    "DOUT": {
+      "wants": "in"
+    }
+  },
+  "look": "Black ring board about 37 x 37 mm across seen from above with sixteen square LEDs spaced around the circle. Four solder pads sit at the bottom gap of the ring, left to right VCC, GND, DIN, DOUT, about 2.54 mm apart. Editor diameter 39 mm for package clearance.",
+  "sources": [
+    "https://docs.cirkitdesigner.com/component/d955d0fb-b540-4769-9ee5-4f2260c684a0/16-led-ring",
+    "https://www.tinkered.ai/components/neopixel-ring-16"
+  ]
+}

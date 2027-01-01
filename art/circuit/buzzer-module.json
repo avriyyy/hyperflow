@@ -1,0 +1,21 @@
+{
+  "id": "buzzer-module",
+  "name": "Buzzer Module Transistor 3-Pin",
+  "short": "Buzzer module",
+  "ref": "LS",
+  "group": "Outputs",
+  "words": "buzzer module passive transistor ky-006 bel modul bunyi",
+  "about": "Blue three-pin buzzer module with a transistor driver: VCC at 3.3 V or 5 V, I/O from a digital output. Active modules only need a steady level, passive KY-006 types need a square-wave tone() signal; the trigger level (high or low) varies by board, so check which you hold.",
+  "plugs": true,
+  "unsure": "Trigger polarity and exact pin order (VCC, I/O, GND vs GND, I/O, VCC) vary between high-level and low-level boards; sheet uses VCC, I/O, GND left to right.",
+  "pins": {
+    "VCC": { "needs": [3.3, 5.0] },
+    "I/O": { "wants": "out" },
+    "GND": { "ground": true }
+  },
+  "look": "Blue board about 32 x 13 mm seen from above with a round black buzzer can at one end and a small transistor beside it. Three header pins stand in one row along the long bottom edge, left to right VCC, I/O, GND, on a 2.54 mm pitch.",
+  "sources": [
+    "https://docs.sunfounder.com/projects/summary-of-fun-projects/en/latest/arduino/passive_buzzer_module.html",
+    "https://flashready.in/components/active-buzzer-module"
+  ]
+}

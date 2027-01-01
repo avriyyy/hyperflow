@@ -1,0 +1,84 @@
+{
+  "id": "lora-ra02-sx1278",
+  "name": "Ai-Thinker Ra-02 SX1278 LoRa Module",
+  "short": "LoRa Ra-02",
+  "ref": "U",
+  "group": "Radio",
+  "words": "lora ra-02 ra02 sx1278 433mhz spi radio long range nirkabel",
+  "about": "433 MHz LoRa SPI transceiver with an IPEX antenna socket; always attach a 433 MHz antenna before transmitting. Runs strictly on 2.5 to 3.7 V and is not 5 V tolerant.",
+  "library": "LoRa",
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "3.3V": {
+      "needs": [
+        2.5,
+        3.7
+      ]
+    },
+    "RESET": {
+      "wants": "out"
+    },
+    "DIO0": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "DIO1": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "DIO2": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "DIO3": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "GND.3": {
+      "ground": true
+    },
+    "DIO4": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "DIO5": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "SCK": {
+      "wants": "sck"
+    },
+    "MISO": {
+      "wants": "miso",
+      "high": 3.3
+    },
+    "MOSI": {
+      "wants": "mosi"
+    },
+    "NSS": {
+      "wants": "cs"
+    },
+    "GND.4": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2",
+      "GND.3",
+      "GND.4"
+    ]
+  ],
+  "look": "Silver metal shield on a small green PCB about 17 x 16 mm seen from above with a gold IPEX (U.FL) antenna connector at one corner. Eight castellated SMD pads sit along each of the left and right sides on a 2.0 mm pitch, numbered 1 to 16 counter-clockwise: left side top to bottom GND, GND, 3.3V, RESET, DIO0, DIO1, DIO2, DIO3; right side bottom to top GND, DIO4, DIO5, SCK, MISO, MOSI, NSS, GND.",
+  "sources": [
+    "https://tinkered.ai/components/ra-02-sx1278/",
+    "https://www.hestore.hu/prod_getfile.php?id=11748",
+    "https://docs.ai-thinker.com/_media/lora/docs/ra-02_product_specification_zh_v1.0_.pdf"
+  ]
+}

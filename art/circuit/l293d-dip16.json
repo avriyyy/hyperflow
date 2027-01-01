@@ -1,0 +1,34 @@
+{
+  "id": "l293d-dip16",
+  "name": "L293D Quadruple Half-H Driver DIP16",
+  "short": "L293D driver",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "l293d dip16 motor driver ic chip driver motor",
+  "about": "Bare DIP16 dual H-bridge (600 mA per channel): VCC1 logic at 5 V, VCC2 motor power 4.5 V to 36 V, EN1/EN2 enable pairs (PWM for speed), IN1/IN2 and IN3/IN4 set direction to OUT1/OUT2 and OUT3/OUT4. The four GND pins are also the heatsink; solder them to copper pour and fit 0.1 uF caps on both supplies.",
+  "plugs": true,
+  "pins": {
+    "EN1": { "wants": "pwm" },
+    "IN1": { "wants": "out" },
+    "OUT1": {},
+    "GND": { "ground": true },
+    "GND.2": { "ground": true },
+    "OUT2": {},
+    "IN2": { "wants": "out" },
+    "VCC2": { "needs": [4.5, 36.0] },
+    "EN2": { "wants": "pwm" },
+    "IN3": { "wants": "out" },
+    "OUT3": {},
+    "GND.3": { "ground": true },
+    "GND.4": { "ground": true },
+    "OUT4": {},
+    "IN4": { "wants": "out" },
+    "VCC1": { "needs": [4.5, 7.0] }
+  },
+  "joins": [["GND", "GND.2"], ["GND", "GND.3"], ["GND", "GND.4"]],
+  "look": "Black DIP body about 19 x 6.4 mm seen from above with a notch at the top end and white print. Sixteen pins stand in two rows of eight along the long sides, left row top to bottom EN1, IN1, OUT1, GND, GND.2, OUT2, IN2, VCC2 and right row bottom to top EN2, IN3, OUT3, GND.3, GND.4, OUT4, IN4, VCC1 by pin number, on a 2.54 mm pitch with rows 7.62 mm apart.",
+  "sources": [
+    "https://bildr.org/part/l293d",
+    "https://akizukidenshi.com/goodsaffix/L293D.pdf"
+  ]
+}

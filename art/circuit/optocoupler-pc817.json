@@ -1,0 +1,21 @@
+{
+  "id": "optocoupler-pc817",
+  "name": "PC817 Optocoupler (DIP-4)",
+  "short": "PC817 opto",
+  "ref": "U",
+  "group": "Basics",
+  "words": "pc817 optocoupler photocoupler isolator dip4 isolasi opto",
+  "about": "Single-channel optical isolator with an IR LED on pins 1–2 and an NPN phototransistor on pins 3–4. Always put a current-limiting resistor in series with the LED (pins 1 and 2).",
+  "plugs": true,
+  "pins": {
+    "A": {},
+    "K": {},
+    "E": {},
+    "C": {}
+  },
+  "look": "Black plastic DIP-4 package about 6.5 x 4.6 mm seen from above with a dot marking pin 1 at the bottom left. Pins 1 and 2 (A, K) run left to right along the bottom edge; pins 3 and 4 (E, C) run right to left along the top edge, on a 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://global.sharp/products/device/lineup/data/pdf/datasheet/pc817x_e.pdf",
+    "https://www.farnell.com/datasheets/73758.pdf"
+  ]
+}

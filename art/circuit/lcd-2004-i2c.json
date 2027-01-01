@@ -1,0 +1,22 @@
+{
+  "id": "lcd-2004-i2c",
+  "name": "LCD 2004 20x4 with I2C Backpack",
+  "short": "LCD 20x4 I2C",
+  "ref": "U",
+  "group": "Displays",
+  "words": "lcd 2004 20x4 i2c pcf8574 display layar lcd",
+  "about": "20x4 character LCD on a PCF8574 backpack needing 5 V for the glass and backlight. Address is usually 0x27 with a PCF8574 backpack, or 0x3F with a PCF8574A backpack; scan the bus if unsure.",
+  "library": "LiquidCrystal I2C",
+  "address": ["0x27", "0x3F"],
+  "pins": {
+    "GND": { "ground": true },
+    "VCC": { "needs": [4.5, 5.5] },
+    "SDA": { "wants": "sda" },
+    "SCL": { "wants": "scl" }
+  },
+  "look": "Blue board about 99 x 60 mm seen from above with a blue or green 20x4 character window and a small blue backpack board on the back edge. Four header pins stand in one row at the top edge of the backpack, left to right GND, VCC, SDA, SCL, on a 2.54 mm pitch.",
+  "sources": [
+    "https://solderhub.com/en/displays/lcd2004-i2c",
+    "https://i2c.net/blog/i2c-lcd-arduino/"
+  ]
+}

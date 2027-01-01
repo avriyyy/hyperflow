@@ -1,0 +1,62 @@
+{
+  "id": "74hc04-dip14",
+  "name": "74HC04 Hex Inverter (DIP-14)",
+  "short": "74HC04 NOT",
+  "ref": "U",
+  "group": "Chips",
+  "words": "74hc04 sn74hc04 hex inverter not gate logic cmos dip14 gerbang logika",
+  "about": "Six independent CMOS inverters (NOT gates) running from 2 to 6 V. Tie any unused inputs to GND or VCC so they never float.",
+  "plugs": true,
+  "pins": {
+    "1A": {
+      "wants": "out"
+    },
+    "1Y": {
+      "wants": "in"
+    },
+    "2A": {
+      "wants": "out"
+    },
+    "2Y": {
+      "wants": "in"
+    },
+    "3A": {
+      "wants": "out"
+    },
+    "3Y": {
+      "wants": "in"
+    },
+    "GND": {
+      "ground": true
+    },
+    "4Y": {
+      "wants": "in"
+    },
+    "4A": {
+      "wants": "out"
+    },
+    "5Y": {
+      "wants": "in"
+    },
+    "5A": {
+      "wants": "out"
+    },
+    "6Y": {
+      "wants": "in"
+    },
+    "6A": {
+      "wants": "out"
+    },
+    "VCC": {
+      "needs": [
+        2.0,
+        6.0
+      ]
+    }
+  },
+  "look": "Black plastic DIP-14 package about 19.3 x 6.4 mm seen from above with a semicircle notch on the left short edge. Pin 1 is at the bottom left when the notch is at the left; pins 1 to 7 run left to right along the bottom, and pins 8 to 14 run right to left along the top, on a 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/sn74hc04.pdf",
+    "https://www.mouser.com/datasheet/2/405/sn74hc04-441824.pdf"
+  ]
+}

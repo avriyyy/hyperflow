@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 732 577" width="732" height="577" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>Solar Panel 20 W 12 V</title>
+<defs>
+<linearGradient id="solar-panel-20w-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="solar-panel-20w-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="solar-panel-20w-pv"><path d="M6 0H70.0l6 6V104.5l-6 6H6l-6-6V6Z" fill="#183964"/><path d="M5 5.113636363636363h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 10.227272727272727h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 15.340909090909092h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 20.454545454545453h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 25.568181818181817h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 30.681818181818183h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 35.79545454545455h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 40.90909090909091h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 46.02272727272727h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 51.13636363636363h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 56.25h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 61.36363636363637h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 66.47727272727273h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 71.5909090909091h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 76.70454545454545h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 81.81818181818181h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 86.93181818181819h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 92.04545454545455h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 97.1590909090909h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 102.27272727272727h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M5 107.38636363636364h66.0" fill="none" stroke="#456891" stroke-width="0.9"/><path d="M22.619999999999997 0v110.5M53.81999999999999 0v110.5" fill="none" stroke="#a1b6ce" stroke-width="1.5"/></g>
+</defs>
+<rect x="337.6" y="541" width="6" height="35" rx="1" fill="url(#solar-panel-20w-metal)" stroke="#737f85" stroke-width="1"/><path d="M327.9 472C327.9 510 340.6 505 340.6 545" fill="none" stroke="#cd3834" stroke-width="11"/><path d="M325.9 472C325.9 510 338.6 505 338.6 544" fill="none" stroke="#fcfdfa" stroke-width="1.4" opacity=".38"/>
+<rect x="388.4" y="541" width="6" height="35" rx="1" fill="url(#solar-panel-20w-metal)" stroke="#737f85" stroke-width="1"/><path d="M404.1 472C404.1 510 391.4 505 391.4 545" fill="none" stroke="#252b2f" stroke-width="11"/><path d="M402.1 472C402.1 510 389.4 505 389.4 544" fill="none" stroke="#fcfdfa" stroke-width="1.4" opacity=".38"/>
+<rect x="2" y="2" width="728" height="476" rx="6" fill="url(#solar-panel-20w-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(2 2)"><path d="M3 469V7Q3 3 7 3H721" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="12" y="12" width="708" height="456" rx="3" fill="#bac7d5" stroke="#11171a" stroke-width="1.6"/><g transform="translate(12 12)"><path d="M3 452V4Q3 3 4 3H704" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<use xlink:href="#solar-panel-20w-pv" x="15" y="15"/>
+<use xlink:href="#solar-panel-20w-pv" x="15" y="127.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="15" y="240"/>
+<use xlink:href="#solar-panel-20w-pv" x="15" y="352.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="93" y="15"/>
+<use xlink:href="#solar-panel-20w-pv" x="93" y="127.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="93" y="240"/>
+<use xlink:href="#solar-panel-20w-pv" x="93" y="352.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="171" y="15"/>
+<use xlink:href="#solar-panel-20w-pv" x="171" y="127.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="171" y="240"/>
+<use xlink:href="#solar-panel-20w-pv" x="171" y="352.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="249" y="15"/>
+<use xlink:href="#solar-panel-20w-pv" x="249" y="127.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="249" y="240"/>
+<use xlink:href="#solar-panel-20w-pv" x="249" y="352.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="327" y="15"/>
+<use xlink:href="#solar-panel-20w-pv" x="327" y="127.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="327" y="240"/>
+<use xlink:href="#solar-panel-20w-pv" x="327" y="352.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="405" y="15"/>
+<use xlink:href="#solar-panel-20w-pv" x="405" y="127.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="405" y="240"/>
+<use xlink:href="#solar-panel-20w-pv" x="405" y="352.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="483" y="15"/>
+<use xlink:href="#solar-panel-20w-pv" x="483" y="127.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="483" y="240"/>
+<use xlink:href="#solar-panel-20w-pv" x="483" y="352.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="561" y="15"/>
+<use xlink:href="#solar-panel-20w-pv" x="561" y="127.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="561" y="240"/>
+<use xlink:href="#solar-panel-20w-pv" x="561" y="352.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="639" y="15"/>
+<use xlink:href="#solar-panel-20w-pv" x="639" y="127.5"/>
+<use xlink:href="#solar-panel-20w-pv" x="639" y="240"/>
+<use xlink:href="#solar-panel-20w-pv" x="639" y="352.5"/>
+<rect x="306" y="458" width="120" height="28" rx="4" fill="url(#solar-panel-20w-plastic)" stroke="#11171a" stroke-width="1.6"/><g transform="translate(306 458)"><path d="M3 23V5Q3 3 5 3H115" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<text x="328" y="478.08" font-size="20" text-anchor="middle" font-weight="700" fill="#cd3834">+</text>
+<text x="404" y="478.08" font-size="20" text-anchor="middle" font-weight="700" fill="#fcfdfa">−</text>
+<g id="pins">
+<circle data-pin="+" cx="340.6" cy="573" r="3.5" fill="none"/>
+<circle data-pin="-" cx="391.4" cy="573" r="3.5" fill="none"/>
+</g>
+</svg>

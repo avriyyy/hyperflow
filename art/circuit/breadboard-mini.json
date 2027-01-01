@@ -1,0 +1,14 @@
+{
+  "id": "breadboard-mini",
+  "name": "Mini breadboard · 170",
+  "short": "Breadboard",
+  "ref": "J",
+  "group": "Breadboards",
+  "words": "breadboard mini   breadboard papan percobaan",
+  "about": "Each column has two independent strips of five. There are no power rails.",
+  "plugs": false,
+  "sources": [
+    "https://www.sparkfun.com/breadboard-mini-modular-white.html",
+    "https://www.adafruit.com/product/65"
+  ]
+}

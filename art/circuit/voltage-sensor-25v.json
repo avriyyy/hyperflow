@@ -1,0 +1,35 @@
+{
+  "id": "voltage-sensor-25v",
+  "name": "Voltage Sensor Module 0-25 V",
+  "short": "Volt sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "voltage sensor 0-25v divider module pengukur tegangan",
+  "about": "Resistor divider board for measuring DC up to 25 V with an adc input: the screw marked VCC takes the + of the voltage being measured and the GND screw its -, two resistors (30K and 7.5K) divide it by five, and S gives that divided voltage to an analog pin so board voltage equals adc voltage times five. The middle + header pin is not connected - leave it floating - and the measured source must stay under 25 V because the divider has no isolation. At a 3.3 V ADC limit the measured voltage to 16.5 V.",
+  "pins": {
+    "VCC": {},
+    "GND": {
+      "ground": true
+    },
+    "S": {
+      "wants": "adc"
+    },
+    "+": {
+      "free": true
+    },
+    "-": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "GND",
+      "-"
+    ]
+  ],
+  "look": "Small blue board about 25 x 11 mm seen from above with a blue two-screw terminal at the left end and two resistors marked 3002 and 7501 in the centre. Screw terminals stand left end top to bottom VCC then GND, and three header pins stand at the right end top to bottom S, +, - on a 2.54 mm pitch.",
+  "sources": [
+    "https://bildr.org/learn/voltage-sensor/",
+    "https://www.nznelectronics.co.nz/blogs/guides/measure-dc-voltage-arduino-0-25v-sensor-module"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "ssr-module-g3mb",
+  "name": "SSR Module G3MB-202P 1 Channel",
+  "short": "SSR module",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "ssr module g3mb solid state relay 5v modul relai",
+  "about": "Mains voltage is present on the AC terminals - it is dangerous and the drawing is no replacement for an electrician. This one-channel board switches an AC load on AC1 and AC2 from a low-voltage side: DC+ takes 5 V (about 4 V to 6 V), DC- is ground, and CH1 is active-low, so pulling CH1 low with an output pin turns the relay on. The G3MB-202P relay itself is rated about 2 A resistive, so treat higher clone ratings with a heatsink and airflow in mind, and never switch DC or a motor load directly.",
+  "unsure": "Output screw labels vary by clone (AC1/AC2 or NO1/NO2); sheet uses AC1 and AC2. Current rating of clones is often overstated - the G3MB-202P chip is a 2 A relay.",
+  "pins": {
+    "CH1": {
+      "wants": "out"
+    },
+    "DC-": {
+      "ground": true
+    },
+    "DC+": {
+      "needs": [
+        4.0,
+        6.0
+      ]
+    },
+    "AC1": {},
+    "AC2": {}
+  },
+  "look": "Blue board about 43 x 28 mm seen from above with a white G3MB relay block in the centre and a small red LED near the input. Three input pins stand along one short edge, left to right CH1, DC-, DC+, on a 2.54 mm pitch, and a two-screw terminal along the opposite edge stands AC1 then AC2, about 5 mm apart.",
+  "sources": [
+    "https://www.tinkered.ai/components/ssr-g3mb-202p",
+    "https://artofcircuits.com/product/1-channel-omron-g3mb-202p-solid-state-relay-ssr-module"
+  ]
+}

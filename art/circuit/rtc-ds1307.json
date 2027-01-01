@@ -1,0 +1,42 @@
+{
+  "id": "rtc-ds1307",
+  "name": "DS1307 Tiny RTC Module",
+  "short": "RTC DS1307",
+  "ref": "U",
+  "group": "Radio",
+  "words": "ds1307 tiny rtc real time clock i2c waktu jam",
+  "about": "I2C real-time clock (0x68) with an onboard AT24C32 EEPROM (0x50) and 3 V coin cell backup. Designed for 5 V supply and 5 V I2C logic. DS is the optional 1-Wire sensor connection. Check the charging circuit before fitting a coin cell.",
+  "plugs": true,
+  "library": "RTClib",
+  "address": [
+    "0x68",
+    "0x50"
+  ],
+  "pins": {
+    "SQ": {
+      "wants": "in"
+    },
+    "DS": {},
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    },
+    "VCC": {
+      "needs": [
+        4.5,
+        5.5
+      ]
+    },
+    "GND": {
+      "ground": true
+    }
+  },
+  "look": "Coin-cell side of a blue Tiny RTC board with the six exposed connections SQ, DS, SCL, SDA, VCC and GND down the left edge. The clock chip and crystal are on the reverse.",
+  "unsure": "Tiny RTC boards come in 5-pin and 7-pin header variants with slightly different silkscreen orders.",
+  "sources": [
+    "https://www.rhydolabz.com/documents/29/Tiny_RTC_DS1307_Module.pdf",
+    "https://www.sparkfun.com/datasheets/Components/DS1307.pdf"
+  ]
+}

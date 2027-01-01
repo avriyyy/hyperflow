@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 471" width="400" height="471" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>Arcade Button 30 mm</title>
+<defs>
+<linearGradient id="button-arcade-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="button-arcade-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<linearGradient id="button-arcade-red" x2="85%" y2="100%"><stop offset="0" stop-color="#f65446"/><stop offset="0.5" stop-color="#cf2c28"/><stop offset="1" stop-color="#991b20"/></linearGradient>
+</defs>
+<rect x="92" y="355" width="216" height="86" rx="4" fill="url(#button-arcade-plastic)" stroke="#11171a" stroke-width="1.6"/><g transform="translate(92 355)"><path d="M3 81V5Q3 3 5 3H211" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="127.95" y="439" width="22.1" height="30" rx="0.6" fill="url(#button-arcade-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M129.0 439V468" fill="none" stroke="#fcfdfa" stroke-width="0.85"/>
+<text x="139" y="422.956" font-size="14" text-anchor="middle" font-weight="700" fill="#f3f6ed">COM</text>
+<rect x="188.95" y="439" width="22.1" height="30" rx="0.6" fill="url(#button-arcade-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M190.0 439V468" fill="none" stroke="#fcfdfa" stroke-width="0.85"/>
+<text x="200" y="422.956" font-size="14" text-anchor="middle" font-weight="700" fill="#f3f6ed">NO</text>
+<rect x="249.95" y="439" width="22.1" height="30" rx="0.6" fill="url(#button-arcade-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M251.0 439V468" fill="none" stroke="#fcfdfa" stroke-width="0.85"/>
+<text x="261" y="422.956" font-size="14" text-anchor="middle" font-weight="700" fill="#f3f6ed">NC</text>
+<circle cx="200" cy="200" r="195" fill="url(#button-arcade-plastic)" stroke="#11171a" stroke-width="1.7"/><g transform="translate(200 200)"><path d="M-192 0A192 192 0 0 1 0 -192" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="200" cy="200" r="181" fill="url(#button-arcade-red)" stroke="#11171a" stroke-width="1.7"/><g transform="translate(200 200)"><path d="M-178 0A178 178 0 0 1 0 -178" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="200" cy="200" r="161" fill="#11171a" stroke="#11171a" stroke-width="1.7"/><g transform="translate(200 200)"><path d="M-158 0A158 158 0 0 1 0 -158" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<g id="button-arcade-cap" data-live="press" data-name="cap" data-at="200.0 200"><circle cx="200" cy="200" r="156" fill="url(#button-arcade-red)" stroke="#8d191f" stroke-width="2"/><g transform="translate(200 200)"><path d="M-147 0A147 147 0 0 1 0 -147" fill="none" stroke="#ff9682" stroke-width="4"/></g><circle cx="200" cy="200" r="140" fill="none" stroke="#a82522" stroke-width="1.6"/></g>
+<g id="pins">
+<circle data-pin="COM" cx="139" cy="467" r="3.5" fill="none"/>
+<circle data-pin="NO" cx="200" cy="467" r="3.5" fill="none"/>
+<circle data-pin="NC" cx="261" cy="467" r="3.5" fill="none"/>
+</g>
+</svg>

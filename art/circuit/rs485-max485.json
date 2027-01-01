@@ -1,0 +1,52 @@
+{
+  "id": "rs485-max485",
+  "name": "MAX485 RS-485 Transceiver Module",
+  "short": "RS-485 MAX485",
+  "ref": "U",
+  "group": "Radio",
+  "words": "max485 rs485 rs-485 modbus uart differential serial komunikasi",
+  "about": "Half-duplex TTL-to-RS-485 converter powered at 5 V. Tie DE and RE together to a single digital output pin: HIGH to transmit, LOW to receive. Keep A and B matched to the rest of the bus.",
+  "pins": {
+    "RO": {
+      "wants": "rx",
+      "high": 5
+    },
+    "RE": {
+      "wants": "out"
+    },
+    "DE": {
+      "wants": "out"
+    },
+    "DI": {
+      "wants": "tx"
+    },
+    "VCC": {
+      "needs": [
+        4.75,
+        5.25
+      ]
+    },
+    "B": {},
+    "A": {},
+    "GND": {
+      "ground": true
+    },
+    "B.2": {},
+    "A.2": {}
+  },
+  "look": "Blue rectangular PCB about 44 x 14 mm seen from above with a MAX485 SOIC-8 chip in the center and a 2-pin blue screw terminal block (A, B) at one end. A 4-pin header stands along the left edge (RO, RE, DE, DI) and a 4-pin row at the right (VCC, B, A, GND) on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.circuitstate.com/pinouts/max485-ttl-to-rs485-module-pinout-datasheet-and-features/",
+    "https://www.chinalctech.com/cpzx/32.html"
+  ],
+  "joins": [
+    [
+      "A",
+      "A.2"
+    ],
+    [
+      "B",
+      "B.2"
+    ]
+  ]
+}

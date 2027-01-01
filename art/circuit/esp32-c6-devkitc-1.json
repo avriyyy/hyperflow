@@ -1,0 +1,309 @@
+{
+  "id": "esp32-c6-devkitc-1",
+  "name": "ESP32-C6-DevKitC-1",
+  "short": "Microcontroller",
+  "ref": "U",
+  "group": "Boards",
+  "words": "esp32 c6 devkitc 1 esp32-c6 wifi bluetooth board papan mikrokontroler",
+  "about": "V1.2 with two USB-C ports and RGB on GPIO8. Use 3.3 V logic and only one power source.",
+  "plugs": true,
+  "chip": {
+    "name": "ESP32-C6",
+    "fqbn": "esp32:esp32:esp32c6"
+  },
+  "pins": {
+    "3V3": {
+      "gives": 3.3
+    },
+    "RST": {},
+    "4": {
+      "io": "4",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "5": {
+      "io": "5",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "6": {
+      "io": "6",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "7": {
+      "io": "7",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "0": {
+      "io": "0",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "1": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "8": {
+      "io": "8",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "10": {
+      "io": "10",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "11": {
+      "io": "11",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "2": {
+      "io": "2",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "3": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "5V": {
+      "gives": 5
+    },
+    "GND": {
+      "ground": true
+    },
+    "NC": {
+      "free": true
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "TX": {
+      "io": "16",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "tx"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Shared with the USB serial bridge."
+    },
+    "RX": {
+      "io": "17",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "rx"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Shared with the USB serial bridge."
+    },
+    "15": {
+      "io": "15",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "23": {
+      "io": "23",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "sda"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "22": {
+      "io": "22",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "scl"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "21": {
+      "io": "21",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "sck"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "20": {
+      "io": "20",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "miso"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "19": {
+      "io": "19",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "mosi"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "18": {
+      "io": "18",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "cs"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "9": {
+      "io": "9",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "GND.3": {
+      "ground": true
+    },
+    "13": {
+      "io": "13",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Used by native USB."
+    },
+    "12": {
+      "io": "12",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Used by native USB."
+    },
+    "GND.4": {
+      "ground": true
+    },
+    "NC.2": {
+      "free": true
+    }
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2",
+      "GND.3",
+      "GND.4"
+    ]
+  ],
+  "sources": [
+    "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html",
+    "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-schematics_v1.2.pdf",
+    "https://dl.espressif.com/dl/schematics/esp32-c6-devkitc-1-dimensions_v1.2.pdf",
+    "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32c6/pins_arduino.h"
+  ]
+}

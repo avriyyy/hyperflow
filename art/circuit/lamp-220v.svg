@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 398 608" width="398" height="608" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>Lamp 220 V</title>
+<defs>
+<linearGradient id="lamp-220v-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="lamp-220v-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+</defs>
+<circle cx="199" cy="583" r="23" fill="url(#lamp-220v-metal)" stroke="#11171a" stroke-width="1.7"/><g transform="translate(199 583)"><path d="M-20 0A20 20 0 0 1 0 -20" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<rect x="107" y="404" width="184" height="179" rx="35" fill="url(#lamp-220v-plastic)" stroke="#11171a" stroke-width="1.6"/><g transform="translate(107 404)"><path d="M3 143V36Q3 3 36 3H148" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<g transform="translate(199 445) rotate(-6)"><rect x="-96" y="-13" width="192" height="28" rx="12" fill="url(#lamp-220v-metal)" stroke="#737f85" stroke-width="2"/></g>
+<g transform="translate(199 471) rotate(-6)"><rect x="-96" y="-13" width="192" height="28" rx="12" fill="url(#lamp-220v-metal)" stroke="#737f85" stroke-width="2"/></g>
+<g transform="translate(199 497) rotate(-6)"><rect x="-96" y="-13" width="192" height="28" rx="12" fill="url(#lamp-220v-metal)" stroke="#737f85" stroke-width="2"/></g>
+<g transform="translate(199 523) rotate(-6)"><rect x="-96" y="-13" width="192" height="28" rx="12" fill="url(#lamp-220v-metal)" stroke="#737f85" stroke-width="2"/></g>
+<g transform="translate(199 549) rotate(-6)"><rect x="-96" y="-13" width="192" height="28" rx="12" fill="url(#lamp-220v-metal)" stroke="#737f85" stroke-width="2"/></g>
+<g id="lamp-220v-light-bulb" data-live="light" data-at="199 200" data-name="bulb" data-r="163" color="#ece7d1"><path d="M109 435C109 346 2 337 2 198A197 196 0 0 1 396 198C396 337 289 346 289 435Z" fill="currentColor" stroke="#737f85" stroke-width="2" fill-opacity=".68"/><path d="M33 197A166 166 0 0 1 148 40" fill="none" stroke="#fcfdfa" stroke-width="12" stroke-linecap="round" opacity=".77"/></g>
+<path d="M164 427L131 198M234 427L267 198" fill="none" stroke="#737f85" stroke-width="6"/><path d="M131 198l22 38 23-38 23 38 23-38 23 38 22-38" fill="none" stroke="#b27839" stroke-width="7"/>
+<g id="pins">
+<circle data-pin="L" cx="199" cy="595" r="3.5" fill="none"/>
+<circle data-pin="N" cx="276" cy="514" r="3.5" fill="none"/>
+</g>
+</svg>

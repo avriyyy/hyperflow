@@ -1,0 +1,68 @@
+{
+  "id": "74hc165-dip16",
+  "name": "74HC165 8-Bit Shift Register (DIP-16)",
+  "short": "74HC165",
+  "ref": "U",
+  "group": "Chips",
+  "words": "74hc165 sn74hc165 shift register piso 8 bit dip16 ekspander input",
+  "about": "Parallel-in, serial-out 8-bit shift register running from 2 to 6 V for reading 8 digital inputs with 3 pins. Pulse SH/LD low to latch D0–D7, then clock bits out on QH (pin 9, inverted on pin 7); tie CLK INH low to enable shifting.",
+  "plugs": true,
+  "pins": {
+    "SH/LD": {
+      "wants": "out"
+    },
+    "CLK": {
+      "wants": "out"
+    },
+    "D4": {
+      "wants": "out"
+    },
+    "D5": {
+      "wants": "out"
+    },
+    "D6": {
+      "wants": "out"
+    },
+    "D7": {
+      "wants": "out"
+    },
+    "QH_N": {
+      "wants": "in"
+    },
+    "GND": {
+      "ground": true
+    },
+    "QH": {
+      "wants": "in"
+    },
+    "SER": {
+      "wants": "out"
+    },
+    "D0": {
+      "wants": "out"
+    },
+    "D1": {
+      "wants": "out"
+    },
+    "D2": {
+      "wants": "out"
+    },
+    "D3": {
+      "wants": "out"
+    },
+    "CLK_INH": {
+      "wants": "out"
+    },
+    "VCC": {
+      "needs": [
+        2.0,
+        6.0
+      ]
+    }
+  },
+  "look": "Black plastic DIP-16 package about 19.3 x 6.4 mm seen from above with a semicircle notch on the left short edge. Pin 1 is at the bottom left when the notch is at the left; pins 1 to 8 run left to right along the bottom, and pins 9 to 16 run right to left along the top, on a 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/sn74hc165.pdf",
+    "https://pinoutdb.org/chips/74hc165"
+  ]
+}

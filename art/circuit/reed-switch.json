@@ -1,0 +1,29 @@
+{
+  "id": "reed-switch",
+  "name": "FLEX-14 reed switch",
+  "short": "Reed switch",
+  "ref": "S",
+  "group": "Sensors",
+  "words": "flex-14 reed switch reed switch sakelar magnet magnetic contact",
+  "about": "Normally open, closes near a magnet. Connect between ground and a pulled-up input.",
+  "plugs": false,
+  "draws": 0,
+  "pins": {
+    "1": {},
+    "2": {}
+  },
+  "feels": {
+    "magnet": {
+      "kind": "number",
+      "label": "Magnet proximity",
+      "unit": "%",
+      "start": 0,
+      "min": 0,
+      "max": 100
+    }
+  },
+  "sources": [
+    "https://www.littelfuse.com/assetdocs/littelfuse-reed-switches-flex-14-datasheet?assetguid=FEAA6313-92DE-4888-B25F-C3FDCF69C043#page=1",
+    "https://datasheet.lcsc.com/datasheet/pdf/193659aca2c105767be435a0622b63de.pdf?productCode=C3715845#page=1"
+  ]
+}

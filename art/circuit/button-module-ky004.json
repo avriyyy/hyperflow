@@ -1,0 +1,20 @@
+{
+  "id": "button-module-ky004",
+  "name": "KY-004 Button Module",
+  "short": "Button",
+  "ref": "S",
+  "group": "Input",
+  "words": "ky-004 button module key switch tombol modul sakelar",
+  "about": "Feed the middle + pin with 3.3 V to 5 V and read S as a digital input; the resting level depends on the board pull resistor fitted. Many clones print +, - instead of VCC and GND.",
+  "plugs": true,
+  "pins": {
+    "S": { "wants": "in" },
+    "+": { "needs": [3.3, 5.0] },
+    "-": { "ground": true }
+  },
+  "look": "Board about 19 x 15 mm seen from above, black board with a small square tactile button near the centre. Three header pins stand in one row along the bottom edge, left to right S, +, -, on a 2.54 mm pitch.",
+  "sources": [
+    "https://arduinomodules.info/ky-004-key-switch-module/",
+    "https://www.schematik.io/parts/ky-004-button-module"
+  ]
+}

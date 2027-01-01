@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 132 160" width="132" height="160" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>4-Channel Bi-Directional Logic Level Shifter</title>
+<defs>
+<linearGradient id="level-shifter-4ch-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="level-shifter-4ch-res"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#level-shifter-4ch-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.8" fill="#22282c"/><path d="M-5 3V-3.6H5" fill="none" stroke="#454d51" stroke-width="1"/></g>
+<g id="level-shifter-4ch-sot"><rect x="-3" y="-16" width="6" height="10" rx="1" fill="url(#level-shifter-4ch-metal)"/><rect x="-12" y="6" width="6" height="10" rx="1" fill="url(#level-shifter-4ch-metal)"/><rect x="6" y="6" width="6" height="10" rx="1" fill="url(#level-shifter-4ch-metal)"/><rect x="-15" y="-8" width="30" height="16" rx="1.5" fill="#22282c" stroke="#11171a" stroke-width="1"/><path d="M-14 7V-7H14" fill="none" stroke="#535b5d" stroke-width="1"/></g>
+<g id="level-shifter-4ch-pad"><circle cx="0" cy="0" r="9.3" fill="#d5ab5d" stroke="#916832" stroke-width="0.8"/><circle cx="0" cy="0" r="7.5" fill="url(#level-shifter-4ch-metal)" stroke="#7f8380" stroke-width="0.7"/><rect x="-4" y="-4" width="8" height="8" rx="0.7" fill="#746d62"/><rect x="-3.3" y="-3.3" width="6.1" height="6.1" rx="0.5" fill="#f4deac"/></g>
+</defs>
+<path d="M7 1H125q6 0 6 6V153q0 6 -6 6H7q-6 0 -6 -6V7q0 -6 6 -6Z" fill="#ad3737" stroke="#722428" stroke-width="1.6" fill-rule="evenodd"/>
+<path d="M3 153V7q0 -4 4 -4H125" fill="none" stroke="#da6660" stroke-width="1.3"/>
+<path d="M36.0 25.0V60.0l21 21H101.0V134.0" fill="none" stroke="#fcfdfa" stroke-width="3" opacity=".09"/>
+<path d="M46.0 25.0V70.0l21 21H111.0V134.0" fill="none" stroke="#fcfdfa" stroke-width="3" opacity=".09"/>
+<path d="M56.0 25.0V80.0l21 21H121.0V134.0" fill="none" stroke="#fcfdfa" stroke-width="3" opacity=".09"/>
+<use xlink:href="#level-shifter-4ch-pad" x="15.2" y="16.5"/>
+<g transform="translate(39.2 16.5) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">HV1</text></g>
+<use xlink:href="#level-shifter-4ch-pad" x="15.2" y="41.9"/>
+<g transform="translate(39.2 41.9) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">HV2</text></g>
+<use xlink:href="#level-shifter-4ch-pad" x="15.2" y="67.3"/>
+<g transform="translate(39.2 67.3) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">HV</text></g>
+<use xlink:href="#level-shifter-4ch-pad" x="15.2" y="92.7"/>
+<g transform="translate(39.2 92.7) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">GND</text></g>
+<use xlink:href="#level-shifter-4ch-pad" x="15.2" y="118.1"/>
+<g transform="translate(39.2 118.1) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">HV3</text></g>
+<use xlink:href="#level-shifter-4ch-pad" x="15.2" y="143.5"/>
+<g transform="translate(39.2 143.5) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">HV4</text></g>
+<use xlink:href="#level-shifter-4ch-pad" x="116.8" y="16.5"/>
+<g transform="translate(92.8 16.5) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">LV1</text></g>
+<use xlink:href="#level-shifter-4ch-pad" x="116.8" y="41.9"/>
+<g transform="translate(92.8 41.9) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">LV2</text></g>
+<use xlink:href="#level-shifter-4ch-pad" x="116.8" y="67.3"/>
+<g transform="translate(92.8 67.3) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">LV</text></g>
+<use xlink:href="#level-shifter-4ch-pad" x="116.8" y="92.7"/>
+<g transform="translate(92.8 92.7) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">GND</text></g>
+<use xlink:href="#level-shifter-4ch-pad" x="116.8" y="118.1"/>
+<g transform="translate(92.8 118.1) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">LV3</text></g>
+<use xlink:href="#level-shifter-4ch-pad" x="116.8" y="143.5"/>
+<g transform="translate(92.8 143.5) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">LV4</text></g>
+<use xlink:href="#level-shifter-4ch-sot" transform="translate(66 15) scale(.72)"/>
+<use xlink:href="#level-shifter-4ch-sot" transform="translate(66 55) scale(.72)"/>
+<use xlink:href="#level-shifter-4ch-sot" transform="translate(66 105) scale(.72)"/>
+<use xlink:href="#level-shifter-4ch-sot" transform="translate(66 145) scale(.72)"/>
+<use xlink:href="#level-shifter-4ch-res" transform="translate(58 31) scale(.62)"/>
+<use xlink:href="#level-shifter-4ch-res" transform="translate(74 31) scale(.62)"/>
+<use xlink:href="#level-shifter-4ch-res" transform="translate(58 39) scale(.62)"/>
+<use xlink:href="#level-shifter-4ch-res" transform="translate(74 39) scale(.62)"/>
+<use xlink:href="#level-shifter-4ch-res" transform="translate(58 121) scale(.62)"/>
+<use xlink:href="#level-shifter-4ch-res" transform="translate(74 121) scale(.62)"/>
+<use xlink:href="#level-shifter-4ch-res" transform="translate(58 129) scale(.62)"/>
+<use xlink:href="#level-shifter-4ch-res" transform="translate(74 129) scale(.62)"/>
+<g id="pins">
+<circle data-pin="HV1" cx="15.2" cy="16.5" r="3.5" fill="none"/>
+<circle data-pin="HV2" cx="15.2" cy="41.9" r="3.5" fill="none"/>
+<circle data-pin="HV" cx="15.2" cy="67.3" r="3.5" fill="none"/>
+<circle data-pin="GND" cx="15.2" cy="92.7" r="3.5" fill="none"/>
+<circle data-pin="HV3" cx="15.2" cy="118.1" r="3.5" fill="none"/>
+<circle data-pin="HV4" cx="15.2" cy="143.5" r="3.5" fill="none"/>
+<circle data-pin="LV1" cx="116.8" cy="16.5" r="3.5" fill="none"/>
+<circle data-pin="LV2" cx="116.8" cy="41.9" r="3.5" fill="none"/>
+<circle data-pin="LV" cx="116.8" cy="67.3" r="3.5" fill="none"/>
+<circle data-pin="GND.2" cx="116.8" cy="92.7" r="3.5" fill="none"/>
+<circle data-pin="LV3" cx="116.8" cy="118.1" r="3.5" fill="none"/>
+<circle data-pin="LV4" cx="116.8" cy="143.5" r="3.5" fill="none"/>
+</g>
+</svg>

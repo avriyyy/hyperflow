@@ -1,0 +1,19 @@
+{
+  "id": "lamp-220v",
+  "name": "Lamp 220 V",
+  "short": "Lamp 220 V",
+  "ref": "D",
+  "group": "Outputs",
+  "words": "lamp bulb 220v incandescent e27 light bulb lampu pijar",
+  "about": "Mains voltage - it is dangerous and the drawing is no replacement for an electrician: this lamp runs on 220 V AC, so switch it with a rated relay or SSR after the fuse, put the switch in the live lead, and wire the centre bottom contact of the screw base to L and the screw shell to N, never the other way round. Keep every mains joint insulated and enclosed, and never wire it from a GPIO pin.",
+  "unsure": "Base type and bulb size vary (E27 with a 60 mm bulb is the common sheet version; E14 small screw also common); the centre contact is L and the shell is N on both.",
+  "pins": {
+    "L": {},
+    "N": {}
+  },
+  "look": "Round clear or frosted bulb about 60 mm across seen from above with a visible filament inside. Underneath is a metal Edison screw base 27 mm across for E27, whose centre bottom contact is L and whose screw shell is N.",
+  "sources": [
+    "https://engineerfix.com/what-is-an-e27-light-fitting-and-how-does-it-work/",
+    "https://ae-pic-a1.aliexpress-media.com/kf/Sfa25b179333543d6ba063f68efdc6038q.pdf"
+  ]
+}

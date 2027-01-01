@@ -1,0 +1,21 @@
+{
+  "id": "traffic-light-module",
+  "name": "Traffic Light LED Module 3-Colour",
+  "short": "Traffic light",
+  "ref": "D",
+  "group": "Outputs",
+  "words": "traffic light module led red yellow green lampu lalu lintas",
+  "about": "Three LEDs with built-in resistors and a common ground; drive R, Y, G high one at a time from digital outputs. The most common module has no VCC pin, so current is limited only by the on-board resistors and the driving pins.",
+  "plugs": true,
+  "pins": {
+    "R": { "wants": "out" },
+    "Y": { "wants": "out" },
+    "G": { "wants": "out" },
+    "GND": { "ground": true }
+  },
+  "look": "Black vertical board about 15 x 43 mm seen from above (lying flat) with red, yellow and green 8 mm LEDs in a column on the board body. Four header pins stand in one row along the bottom end, left to right R, Y, G, GND, on a 2.54 mm pitch.",
+  "sources": [
+    "https://mokxi.com/parts/trafficlight",
+    "https://www.auscomtech.com.au/product/mini-5mm-led-5v-traffic-light-led-display-module-arduino/"
+  ]
+}

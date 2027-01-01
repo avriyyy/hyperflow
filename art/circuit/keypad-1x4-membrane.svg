@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 590 326" width="590" height="326" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>1x4 Membrane Keypad</title>
+<defs>
+<linearGradient id="keypad-1x4-membrane-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="keypad-1x4-membrane-blue" x2="85%" y2="100%"><stop offset="0" stop-color="#418bc5"/><stop offset="0.5" stop-color="#2d76b6"/><stop offset="1" stop-color="#2364a4"/></linearGradient>
+<linearGradient id="keypad-1x4-membrane-red" x2="85%" y2="100%"><stop offset="0" stop-color="#f65446"/><stop offset="0.5" stop-color="#cf2c28"/><stop offset="1" stop-color="#991b20"/></linearGradient>
+<g id="keypad-1x4-membrane-socket"><rect x="-12.7" y="-12.7" width="25.4" height="25.4" rx="1" fill="url(#keypad-1x4-membrane-plastic)" stroke="#11171a" stroke-width="1"/><rect x="-8" y="-8" width="16" height="16" rx="1" fill="#5c666c"/><rect x="-5.6" y="-5.6" width="11.2" height="11.2" fill="#0e1214"/><rect x="-4" y="3" width="8" height="2" fill="#d5ab5d"/></g>
+</defs>
+<rect x="225" y="177" width="140" height="118" rx="2" fill="#e5dfcd" stroke="#737f85" stroke-width="1.6"/><g transform="translate(225 177)"><path d="M3 115V3Q3 3 3 3H137" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="239.2" y="175" width="10" height="118" fill="#d5ab5d"/>
+<rect x="264.6" y="175" width="10" height="118" fill="#d5ab5d"/>
+<rect x="290" y="175" width="10" height="118" fill="#d5ab5d"/>
+<rect x="315.4" y="175" width="10" height="118" fill="#d5ab5d"/>
+<rect x="340.8" y="175" width="10" height="118" fill="#d5ab5d"/>
+<use xlink:href="#keypad-1x4-membrane-socket" x="244.2" y="308"/>
+<use xlink:href="#keypad-1x4-membrane-socket" x="269.6" y="308"/>
+<use xlink:href="#keypad-1x4-membrane-socket" x="295" y="308"/>
+<use xlink:href="#keypad-1x4-membrane-socket" x="320.4" y="308"/>
+<use xlink:href="#keypad-1x4-membrane-socket" x="345.8" y="308"/>
+<rect x="2" y="2" width="586" height="202" rx="16" fill="url(#keypad-1x4-membrane-plastic)" stroke="#11171a" stroke-width="1.6"/><g transform="translate(2 2)"><path d="M3 185V17Q3 3 17 3H569" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="12" y="12" width="566" height="182" rx="12" fill="none" stroke="#c1c8c9" stroke-width="2"/>
+<g id="keypad-1x4-membrane-key-1" data-live="press" data-name="key-1" data-at="91 103"><rect x="33" y="39" width="116" height="128" rx="17" fill="url(#keypad-1x4-membrane-blue)" stroke="#11171a" stroke-width="2"/><rect x="40" y="46" width="102" height="114" rx="12" fill="none" stroke="#fcfdfa" stroke-width="2"/><text x="91" y="119.992" font-size="48" text-anchor="middle" font-weight="700" fill="#fcfdfa">1</text></g>
+<g id="keypad-1x4-membrane-key-2" data-live="press" data-name="key-2" data-at="227 103"><rect x="169" y="39" width="116" height="128" rx="17" fill="url(#keypad-1x4-membrane-blue)" stroke="#11171a" stroke-width="2"/><rect x="176" y="46" width="102" height="114" rx="12" fill="none" stroke="#fcfdfa" stroke-width="2"/><text x="227" y="119.992" font-size="48" text-anchor="middle" font-weight="700" fill="#fcfdfa">2</text></g>
+<g id="keypad-1x4-membrane-key-3" data-live="press" data-name="key-3" data-at="363 103"><rect x="305" y="39" width="116" height="128" rx="17" fill="url(#keypad-1x4-membrane-blue)" stroke="#11171a" stroke-width="2"/><rect x="312" y="46" width="102" height="114" rx="12" fill="none" stroke="#fcfdfa" stroke-width="2"/><text x="363" y="119.992" font-size="48" text-anchor="middle" font-weight="700" fill="#fcfdfa">3</text></g>
+<g id="keypad-1x4-membrane-key-4" data-live="press" data-name="key-4" data-at="499 103"><rect x="441" y="39" width="116" height="128" rx="17" fill="url(#keypad-1x4-membrane-red)" stroke="#11171a" stroke-width="2"/><rect x="448" y="46" width="102" height="114" rx="12" fill="none" stroke="#fcfdfa" stroke-width="2"/><text x="499" y="119.992" font-size="48" text-anchor="middle" font-weight="700" fill="#fcfdfa">4</text></g>
+<g id="pins">
+<circle data-pin="R1" cx="244.2" cy="308" r="3.5" fill="none"/>
+<circle data-pin="C1" cx="269.6" cy="308" r="3.5" fill="none"/>
+<circle data-pin="C2" cx="295" cy="308" r="3.5" fill="none"/>
+<circle data-pin="C3" cx="320.4" cy="308" r="3.5" fill="none"/>
+<circle data-pin="C4" cx="345.8" cy="308" r="3.5" fill="none"/>
+</g>
+</svg>

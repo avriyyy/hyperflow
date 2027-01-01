@@ -1,0 +1,33 @@
+{
+  "id": "varistor",
+  "name": "Metal Oxide Varistor (MOV-14D)",
+  "short": "Varistor MOV",
+  "ref": "RV",
+  "group": "Basics",
+  "words": "varistor mov 14d surge protection overvoltage proteksi lonjakan",
+  "about": "Non-polarized voltage-dependent resistor placed across a power input (after a fuse) to clamp high-voltage surges. Select a voltage rating above the normal peak line voltage.",
+  "pins": {
+    "1": {},
+    "2": {}
+  },
+  "set": {
+    "volts": {
+      "kind": "number",
+      "label": "Varistor voltage",
+      "unit": "V",
+      "start": 275,
+      "min": 18,
+      "max": 680,
+      "common": [
+        150,
+        275,
+        430
+      ]
+    }
+  },
+  "look": "Blue epoxy-coated round disc about 14 mm diameter and 4.5 mm thick with part markings printed on one face. Two tinned radial leads drop from the bottom on a 7.5 mm pitch.",
+  "sources": [
+    "https://www.farnell.com/datasheets/2635602.pdf",
+    "https://www.oneyac.com/en/product/mov-14d.html"
+  ]
+}

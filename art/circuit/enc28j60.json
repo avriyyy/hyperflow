@@ -1,0 +1,56 @@
+{
+  "id": "enc28j60",
+  "name": "ENC28J60 Ethernet Module",
+  "short": "ENC28J60 LAN",
+  "ref": "U",
+  "group": "Radio",
+  "words": "enc28j60 ethernet lan rj45 spi jaringan",
+  "about": "SPI Ethernet controller module with HR911105A RJ45 jack. Power strictly at 3.3 V; SPI input pins are 5 V tolerant and SO outputs 3.3 V.",
+  "draws": 180,
+  "library": "UIPEthernet",
+  "pins": {
+    "CLKOUT": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "INT": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "WOL": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "SO": {
+      "wants": "miso",
+      "high": 3.3
+    },
+    "SI": {
+      "wants": "mosi"
+    },
+    "SCK": {
+      "wants": "sck"
+    },
+    "CS": {
+      "wants": "cs"
+    },
+    "RESET": {
+      "wants": "out"
+    },
+    "VCC": {
+      "needs": [
+        3.1,
+        3.6
+      ]
+    },
+    "GND": {
+      "ground": true
+    }
+  },
+  "look": "Blue rectangular PCB about 50 x 19 mm (compact versions 30 x 24 mm) seen from above with a black HR911105A RJ45 port at one end, a 25 MHz crystal, and the ENC28J60 chip. A 2x5 (or 1x10) header stands at the opposite end on a 2.54 mm pitch with pins CLKOUT, INT, WOL, SO, SI, SCK, CS, RESET, VCC, GND.",
+  "unsure": "Common modules exist as both 2x5 dual-row headers and 1x10 inline headers with different pin numbering orders.",
+  "sources": [
+    "https://hobbycomponents.com/wired-network/438-enc28j60-ethernet-module",
+    "https://www.berrybase.de/en/enc28j60-ethernet-lan-network-module"
+  ]
+}

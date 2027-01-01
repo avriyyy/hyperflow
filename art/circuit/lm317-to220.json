@@ -1,0 +1,25 @@
+{
+  "id": "lm317-to220",
+  "name": "LM317 Adjustable Regulator TO-220",
+  "short": "LM317",
+  "ref": "U",
+  "group": "Power",
+  "words": "lm317 regulator adjustable to220 voltage bisa diatur",
+  "about": "Adjustable linear regulator from 1.25 V to 37 V at up to about 1.5 A with a heatsink: IN must stay at least about 3 V above the voltage you set (the voltage difference must not exceed 40 V), and the two-resistor divider between OUT and ADJ sets the output - about 1.25 V is held between OUT and ADJ. The metal tab is OUT, so insulate the heatsink from ground.",
+  "plugs": true,
+  "pins": {
+    "ADJUST": {},
+    "OUTPUT": {},
+    "INPUT": {
+      "needs": [
+        4.25,
+        40.0
+      ]
+    }
+  },
+  "look": "Black TO-220 body about 10 x 15 mm seen from above with the printed face up and a mounting hole in the metal tab at the top centre. Three legs stand in one row along the bottom edge, left to right ADJUST, OUTPUT, INPUT, on a 2.54 mm pitch; the tab is OUTPUT inside.",
+  "sources": [
+    "https://www.tinkered.ai/components/lm317",
+    "https://www.ti.com/lit/ds/symlink/lm317-n-mil.pdf"
+  ]
+}

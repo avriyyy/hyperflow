@@ -1,0 +1,34 @@
+{
+  "id": "hc-06",
+  "name": "HC-06 Bluetooth Module",
+  "short": "Bluetooth HC-06",
+  "ref": "U",
+  "group": "Radio",
+  "words": "hc-06 hc06 bluetooth uart serial slave nirkabel",
+  "about": "Classic Bluetooth serial (SPP) slave-only module on a 4-pin carrier. Power VCC at 3.6 to 6 V (usually 5 V); UART logic is 3.3 V, so add a voltage divider between a 5 V board TX and RXD.",
+  "plugs": true,
+  "pins": {
+    "RXD": {
+      "wants": "tx"
+    },
+    "TXD": {
+      "wants": "rx",
+      "high": 3.3
+    },
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        3.6,
+        6.0
+      ]
+    }
+  },
+  "look": "Blue breakout board about 43 x 16 mm seen from above holding a smaller green Bluetooth core module with a zigzag PCB antenna at one end. Four header pins stand in one row along the bottom edge, left to right RXD, TXD, GND, VCC (some boards print VCC, GND, TXD, RXD) on a 2.54 mm pitch.",
+  "unsure": "Pin order is commonly VCC, GND, TXD, RXD on some breakouts and RXD, TXD, GND, VCC on others.",
+  "sources": [
+    "https://electropeak.com/learn/interfacing-hc-06-bluetooth-module-with-arduino/",
+    "https://www.martyncurrey.com/arduino-and-hc-06-zs-040/"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "lcd-1602-parallel",
+  "name": "LCD 1602 Parallel 16x2",
+  "short": "LCD 16x2",
+  "ref": "U",
+  "group": "Displays",
+  "words": "lcd 1602 16x2 parallel hd44780 display layar lcd",
+  "about": "5 V HD44780 display with no I2C: tie RW to GND for write-only use and set VO contrast with a 10 k trimmer between 5 V and GND. In 4-bit wiring only D4 to D7 are connected; D0 to D3 stay unconnected.",
+  "pins": {
+    "VSS": { "ground": true },
+    "VDD": { "needs": [4.5, 5.5] },
+    "VO": {},
+    "RS": { "wants": "out" },
+    "RW": { "wants": "out" },
+    "E": { "wants": "out" },
+    "D0": { "wants": "out" },
+    "D1": { "wants": "out" },
+    "D2": { "wants": "out" },
+    "D3": { "wants": "out" },
+    "D4": { "wants": "out" },
+    "D5": { "wants": "out" },
+    "D6": { "wants": "out" },
+    "D7": { "wants": "out" },
+    "A": { "needs": [4.5, 5.5] },
+    "K": { "ground": true }
+  },
+  "look": "Blue board about 80 x 36 mm seen from above with a long blue character window across the centre. Sixteen header pins stand in one row along the top edge, left to right VSS, VDD, VO, RS, RW, E, D0 to D7, A, K, on a 2.54 mm pitch.",
+  "sources": [
+    "https://shillehtek.com/blogs/shillehtek-product-manuals/shillehtek-lcd1602-16x2-character-display-module-manual",
+    "https://www.tinkered.ai/components/lcd-1602-parallel"
+  ]
+}

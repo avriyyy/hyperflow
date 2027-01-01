@@ -1,0 +1,40 @@
+{
+  "id": "potentiometer-digital-x9c",
+  "name": "X9C103S Digital Potentiometer Module (10 kΩ)",
+  "short": "X9C103S digipot",
+  "ref": "U",
+  "group": "Basics",
+  "words": "x9c103s digital potentiometer 10k spi inc ud potensiometer digital",
+  "about": "100-tap 10 kΩ digitally controlled potentiometer with non-volatile wiper memory. Logic runs at 4.5 to 5.5 V; pull CS low, set U/D, and pulse INC to step the wiper (VW) between VH and VL (each within ±5 V).",
+  "plugs": true,
+  "pins": {
+    "INC": {
+      "wants": "out"
+    },
+    "U/D": {
+      "wants": "out"
+    },
+    "CS": {
+      "wants": "out"
+    },
+    "VCC": {
+      "needs": [
+        4.5,
+        5.5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "VH": {},
+    "VW": {},
+    "VL": {}
+  },
+  "look": "Blue rectangular PCB about 27 x 13 mm seen from above with an X9C103S SOIC-8 chip in the center. Five logic pins stand along the left edge (INC, U/D, CS, VCC, GND) and three resistor pins stand along the right edge (VH, VW, VL) on a 2.54 mm pitch.",
+  "unsure": "Pin order along the 5-pin control header varies slightly across clone X9C103S boards.",
+  "sources": [
+    "https://electropeak.com/learn/interfacing-x9c103s-digital-potentiometer-module-with-arduino/",
+    "https://www.robotics.org.za/X9C103S",
+    "https://www.renesas.com/en/document/dst/x9c102-x9c103-x9c104-x9c503-datasheet"
+  ]
+}

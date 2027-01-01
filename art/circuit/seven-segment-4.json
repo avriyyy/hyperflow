@@ -1,0 +1,67 @@
+{
+  "id": "seven-segment-4",
+  "name": "7-Segment Display 4 Digit 0.36 inch Common Anode",
+  "short": "4-digit display",
+  "ref": "D",
+  "group": "Displays",
+  "words": "seven segment 4 digit 0.36 common anode tampilan empat digit",
+  "about": "Bare multiplexed 4-digit display with no driver: segments are shared across digits and DIG1 to DIG4 commons are selected one at a time. This sheet is the common-anode type (commons to +5 V, segments sink current); common-cathode clones use the same body with commons to GND.",
+  "plugs": true,
+  "unsure": "Anode vs cathode type is not marked on the body; sheet is common-anode 3461BS layout, check with a multimeter diode test before powering.",
+  "pins": {
+    "E": {
+      "wants": "out"
+    },
+    "D": {
+      "wants": "out"
+    },
+    "DP": {
+      "wants": "out"
+    },
+    "C": {
+      "wants": "out"
+    },
+    "G": {
+      "wants": "out"
+    },
+    "DIG4": {
+      "needs": [
+        4.5,
+        5.5
+      ]
+    },
+    "B": {
+      "wants": "out"
+    },
+    "DIG3": {
+      "needs": [
+        4.5,
+        5.5
+      ]
+    },
+    "DIG2": {
+      "needs": [
+        4.5,
+        5.5
+      ]
+    },
+    "A": {
+      "wants": "out"
+    },
+    "F": {
+      "wants": "out"
+    },
+    "DIG1": {
+      "needs": [
+        4.5,
+        5.5
+      ]
+    }
+  },
+  "look": "Red rectangular body about 30 x 14 mm seen from above with four small digit windows in a row. Twelve pins stand underneath in two rows of six, lower row left to right E, D, DP, C, G, DIG4 and upper row left to right DIG1, F, A, DIG2, DIG3, B by function, on a 2.54 mm pitch with rows 10.16 mm apart.",
+  "sources": [
+    "https://kitsguru.com/products/0-36-inch-4-digit-common-anode-red-7-segment-display",
+    "https://www.schematik.io/parts/3461bs-0-36-inch-4-digit-red-common-anode-7-segment-led-display",
+    "https://www.xlitx.com/datasheet/3461BS.pdf#page=2"
+  ]
+}

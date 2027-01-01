@@ -1,0 +1,65 @@
+#!/usr/bin/env node
+const { createInterface } = require('node:readline')
+const { basename } = require('node:path')
+const { execFileSync } = require('node:child_process')
+const { appendFileSync } = require('node:fs')
+const agent = basename(process.argv[1])
+if (process.argv.includes('--version')) {
+  console.log('ACP 1.5.5')
+  process.exit(0)
+}
+const model = { category: 'model', id: 'engine', currentValue: 'muse-ember-9.9', options: [
+  { value: 'spark', name: 'Sample Spark' }, { value: 'muse-ember-9.9', name: 'muse-ember-9.9' },
+] }
+const config = {
+  muse: { configOptions: [model] },
+  agy: { configOptions: [
+    { ...model, currentValue: 'air', options: [{ group: 'group', options: [{ value: 'air', name: 'Air' }, { value: 'cloud', name: 'Cloud' }] }] },
+    { category: 'thought_level', id: 'depth', currentValue: 'low', options: [{ value: 'low' }, { value: 'high' }] },
+  ] },
+  auggie: { models: { availableModels: [{ modelId: 'legacy', name: 'Legacy model' }] } },
+}
+createInterface({ input: process.stdin }).on('line', line => {
+  const { id, method, params } = JSON.parse(line)
+  appendFileSync(process.argv[1] + '.log', method + (method === 'session/set_config_option' ? ' ' + params.configId + '=' + params.value : '') + '\n')
+  let result = {}
+  if (method === 'initialize') result = { agentCapabilities: { mcpCapabilities: { http: true }, sessionCapabilities: { close: true, resume: true } } }
+  if (method === 'session/new') {
+    if (params.cwd !== process.cwd()) process.exit(1)
+    if (params.mcpServers.length) appendFileSync(process.argv[1] + '.log', 'tools\n')
+    result = { sessionId: 'test', ...config[agent] }
+  }
+  if (method === 'session/resume') result = config[agent]
+  if (method === 'session/prompt') {
+    const file = params.prompt[0].text.match(/fileId ([\w-]+)/)[1]
+    const tool = (name, args) => {
+      const input = JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }) + '\n'
+      return JSON.parse(execFileSync(process.execPath, [process.env.HF_UI_TEST_MCP, 'mcp'], { input, encoding: 'utf8' })).result
+    }
+    const prompt = params.prompt[0].text
+    const retarget = prompt.includes('Retarget regression')
+    const response = tool('read_file', retarget ? {} : { fileId: file })
+    if (!response || response.isError) process.exit(1)
+    if (retarget) {
+      const opened = JSON.parse(response.content[0].text)
+      if (new URL(opened.url).pathname.split('/').at(-1) !== file) process.exit(2)
+      if (prompt.includes('Circuit retarget')) {
+        const duplicate = tool('create_file', { name: 'Circuit retarget', kind: 'circuit' })
+        if (!duplicate.isError || !duplicate.content[0].text.includes(file)) process.exit(3)
+        const edited = tool('edit_file', { label: 'Place test Uno', edits: [{ id: 'testUno', data: { type: 'part', part: 'arduino-uno-r3', x: 0, y: 0 } }] })
+        if (!edited || edited.isError) process.exit(4)
+      }
+    }
+    if (prompt.includes('Question regression')) {
+      const question = tool('ask_user', { question: 'Which mode should I use?', options: prompt.includes('with choices') ? ['Practice mode', 'Demo mode'] : undefined })
+      if (!question || question.isError) process.exit(5)
+      console.log(JSON.stringify({ jsonrpc: '2.0', id, result: { stopReason: 'end_turn' } }))
+      return
+    }
+    const update = { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'Sample reply from ACP' } }
+    console.log(JSON.stringify({ jsonrpc: '2.0', method: 'session/update', params: { sessionId: 'test', update } }))
+    // Keep the task active long enough to check the avatar while the MCP activity is visible.
+    return setTimeout(() => console.log(JSON.stringify({ jsonrpc: '2.0', id, result: { stopReason: 'end_turn' } })), 1500)
+  }
+  console.log(JSON.stringify({ jsonrpc: '2.0', id, result }))
+})

@@ -1,0 +1,74 @@
+{
+  "id": "nfc-pn532",
+  "name": "PN532 NFC Module V3",
+  "short": "NFC PN532",
+  "ref": "U",
+  "group": "Radio",
+  "words": "nfc pn532 13.56mhz rfid i2c spi uart kartu pembaca",
+  "about": "Reads and writes NFC/MIFARE tags via I2C, HSU UART, or SPI selected by two onboard DIP switches. Onboard level shifter lets VCC run at 3.3 to 5 V; main 4-pin header carries GND, VCC, SDA/TXD, SCL/RXD.",
+  "library": "Adafruit PN532",
+  "address": [
+    "0x24"
+  ],
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        3.3,
+        5.0
+      ]
+    },
+    "SDA": {
+      "wants": "sda"
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SCK": {
+      "wants": "sck"
+    },
+    "MISO": {
+      "wants": "miso"
+    },
+    "MOSI": {
+      "wants": "mosi"
+    },
+    "SS": {
+      "wants": "cs"
+    },
+    "VCC.2": {
+      "needs": [
+        3.3,
+        5.0
+      ]
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "IRQ": {
+      "wants": "in"
+    },
+    "RSTO": {
+      "wants": "in"
+    }
+  },
+  "look": "Red rectangular PCB about 42.7 x 40.4 mm seen from above with a square loop antenna around the edge, a two-position DIP switch near the center, and the PN532 IC. A 4-pin header sits along the left edge, top to bottom GND, VCC, SDA, SCL (also labeled TXD, RXD on the back), plus an 8-pin SPI/control header along the top edge with SCK, MISO, MOSI, SS, VCC, GND, IRQ, RSTO on a 2.54 mm pitch.",
+  "unsure": "Side SPI header pin ordering varies between Elechouse V3 and third-party red clones.",
+  "sources": [
+    "https://www.elechouse.com/elechouse/images/product/PN532_module_V3/PN532_%20Manual_V3.pdf",
+    "https://tinkered.ai/components/pn532-nfc-module/",
+    "https://www.nxp.com/docs/en/nxp/data-sheets/PN532_C1.pdf"
+  ],
+  "joins": [
+    [
+      "GND",
+      "GND.2"
+    ],
+    [
+      "VCC",
+      "VCC.2"
+    ]
+  ]
+}

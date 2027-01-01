@@ -1,0 +1,20 @@
+{
+  "id": "trimmer-3296",
+  "name": "3296 Trimmer Potentiometer",
+  "short": "Trimmer",
+  "ref": "RV",
+  "group": "Input",
+  "words": "3296 trimmer potentiometer multitur potensiometer trim",
+  "about": "Three-pin multiturn trimmer: pins 1 and 3 are the ends of the track, pin 2 in the middle is the wiper. As a divider put one end at GND, the other at 3.3 V or 5 V, and the wiper to an adc input.",
+  "plugs": true,
+  "pins": {
+    "1": {},
+    "2": { "wants": "adc" },
+    "3": {}
+  },
+  "look": "Blue rectangular body about 10 x 5 mm seen from above, standing tall with a brass screw slot at one top end. Three round pins stand in one row along the bottom front edge, left to right 1, 2, 3, on a 2.54 mm pitch.",
+  "sources": [
+    "https://pcbkit.io/parts/bourns_3296w",
+    "https://www.roboplux.com/product/3296w-500-ohm-501-trimpot-trimmer/"
+  ]
+}

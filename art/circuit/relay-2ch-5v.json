@@ -1,0 +1,26 @@
+{
+  "id": "relay-2ch-5v",
+  "name": "Relay Module 2 Channel 5 V Songle",
+  "short": "Relay 2ch",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "relay module 2 channel 5v songle relai dua saluran",
+  "about": "Two Songle relays (10 A 250 VAC contacts) triggered active-low by IN1/IN2: VCC/GND at 5 V, about 70 mA per energised coil so feed coils from a separate 5 V supply on big boards. Each channel is a plain COM/NO/NC contact set for the load; keep mains in an enclosure.",
+  "pins": {
+    "GND": { "ground": true },
+    "IN1": { "wants": "out" },
+    "IN2": { "wants": "out" },
+    "VCC": { "needs": [4.75, 5.25] },
+    "NC": {},
+    "COM": {},
+    "NO": {},
+    "NC.2": {},
+    "COM.2": {},
+    "NO.2": {}
+  },
+  "look": "Blue board about 50 x 38 mm seen from above with two blue Songle relays side by side across the top and green screw terminals along the bottom edge. Signal header pins stand along the top edge, left to right GND, IN1, IN2, VCC, on a 2.54 mm pitch; each relay terminal group is left to right NC, COM, NO.",
+  "sources": [
+    "https://media.s-bol.com/zQ8Z6gOMGkGr/original.pdf",
+    "https://boardpilot.agentflowbind.com/parts/relay-2ch/"
+  ]
+}

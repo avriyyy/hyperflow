@@ -1,0 +1,41 @@
+{
+  "id": "water-level-sensor",
+  "name": "Water level",
+  "short": "Water sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "water level water sensor level tinggi air analog",
+  "about": "Read S with an ADC at the same supply voltage. Keep the electronics dry and switch power off between readings.",
+  "plugs": true,
+  "draws": 10,
+  "pins": {
+    "S": {
+      "wants": "adc",
+      "high": 5.0
+    },
+    "VCC": {
+      "needs": [
+        3.3,
+        5
+      ]
+    },
+    "GND": {
+      "ground": true
+    }
+  },
+  "look": "Sensing tracks shortened for the editor.",
+  "feels": {
+    "level": {
+      "kind": "number",
+      "label": "Water depth",
+      "unit": "mm",
+      "start": 12,
+      "min": 0,
+      "max": 40
+    }
+  },
+  "sources": [
+    "https://uomus.edu.iq/img/lectures21/MUCLecture_2024_4555827.pdf#page=3",
+    "https://www.nznelectronics.co.nz/apps/nzn/doc/water-level-sensor-module/46482121490528#page=1"
+  ]
+}

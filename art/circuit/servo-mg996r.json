@@ -1,0 +1,19 @@
+{
+  "id": "servo-mg996r",
+  "name": "MG996R Metal Gear Servo",
+  "short": "Servo",
+  "ref": "M",
+  "group": "Outputs",
+  "words": "mg996r servo motor metal gear pwm servo logam",
+  "about": "Needs a separate 4.8 V to 7.2 V supply sharing ground with the board; do not power it from the board 5 V pin (stall current can exceed 1 A). Orange SIG takes a 50 Hz pulse, about 1 ms to 2 ms for the ends, 1.5 ms centre.",
+  "pins": {
+    "SIG": { "wants": "pwm" },
+    "VCC": { "needs": [4.8, 7.2] },
+    "GND": { "ground": true }
+  },
+  "look": "Black and aluminium body about 41 x 20 mm seen from above with a splined output shaft and horn screw at the top centre. Three wires leave the bottom end, top to bottom orange SIG, red VCC, brown GND, in a 2.54 mm pitch connector.",
+  "sources": [
+    "https://hobidevre.com/en/library/mg996r-metal-gear-servo-motor-11-kgf-cm/",
+    "https://docs.cirkitdesigner.com/component/aded4dc6-c3fe-44bd-aa51-84c36c07f3f6/servo-mg996r"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "heater-pad",
+  "name": "Silicone Heater Pad 12 V",
+  "short": "Heater pad",
+  "ref": "R",
+  "group": "Outputs",
+  "words": "heater pad silicone 12v heating element pemanas",
+  "about": "Flexible resistive heating pad that turns its rated voltage into heat - the sheet version is the common 12 V DC pad (for example a 100 x 100 mm 20 W pad drawing about 1.7 A), so check the voltage and wattage printed on the pad you hold before wiring. Connect red + to the switched supply and black - to the return through a MOSFET or relay, always with a thermostat or thermal fuse in the circuit, and never leave it heating unattended or folded over itself.",
+  "unsure": "The same pads are sold at 5 V, 12 V, 24 V and 220 V in many sizes and wattages; sheet is a 12 V pad - a 220 V version would be a mains part and needs an electrician.",
+  "pins": {
+    "+": {},
+    "-": {}
+  },
+  "look": "Flat flexible grey-black silicone mat about 100 x 100 mm seen from above with a plain smooth surface and a printed rating label. Two lead wires, red + then black -, leave one edge about 20 mm apart and running about 300 mm.",
+  "sources": [
+    "https://bluegrays.com/en/blog/heating-pad-arduino",
+    "https://www.heaterfactory.com/flexible-heater/silicone-rubber-heater/12v-24v-110v-220v-silicone-heater-pad.html"
+  ]
+}

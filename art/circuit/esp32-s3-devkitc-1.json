@@ -1,0 +1,451 @@
+{
+  "id": "esp32-s3-devkitc-1",
+  "name": "ESP32-S3-DevKitC-1",
+  "short": "Microcontroller",
+  "ref": "U",
+  "group": "Boards",
+  "words": "esp32 s3 devkitc 1 esp32-s3 wifi bluetooth board papan mikrokontroler",
+  "about": "V1.1 N16R8 version with RGB on GPIO38 and octal PSRAM on 35–37. Use 3.3 V logic and only one power source.",
+  "plugs": true,
+  "chip": {
+    "name": "ESP32-S3",
+    "fqbn": "esp32:esp32:esp32s3"
+  },
+  "pins": {
+    "3V3": {
+      "gives": 3.3
+    },
+    "3V3.2": {
+      "gives": 3.3
+    },
+    "RST": {},
+    "4": {
+      "io": "4",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "5": {
+      "io": "5",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "6": {
+      "io": "6",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "7": {
+      "io": "7",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "15": {
+      "io": "15",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "16": {
+      "io": "16",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "17": {
+      "io": "17",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "18": {
+      "io": "18",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "8": {
+      "io": "8",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch",
+        "sda"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "3": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "46": {
+      "io": "46",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "9": {
+      "io": "9",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch",
+        "scl"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "10": {
+      "io": "10",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch",
+        "cs"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "11": {
+      "io": "11",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch",
+        "mosi"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "12": {
+      "io": "12",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch",
+        "sck"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "13": {
+      "io": "13",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch",
+        "miso"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "14": {
+      "io": "14",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "5V": {
+      "gives": 5
+    },
+    "GND": {
+      "ground": true
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "TX": {
+      "io": "43",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "tx"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Shared with the USB serial bridge."
+    },
+    "RX": {
+      "io": "44",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "rx"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Shared with the USB serial bridge."
+    },
+    "1": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "2": {
+      "io": "2",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "42": {
+      "io": "42",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "41": {
+      "io": "41",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "40": {
+      "io": "40",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "39": {
+      "io": "39",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "38": {
+      "io": "38",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "37": {
+      "io": "37",
+      "can": [],
+      "care": "Reserved for octal PSRAM on N16R8."
+    },
+    "36": {
+      "io": "36",
+      "can": [],
+      "care": "Reserved for octal PSRAM on N16R8."
+    },
+    "35": {
+      "io": "35",
+      "can": [],
+      "care": "Reserved for octal PSRAM on N16R8."
+    },
+    "0": {
+      "io": "0",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "45": {
+      "io": "45",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "48": {
+      "io": "48",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "47": {
+      "io": "47",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "21": {
+      "io": "21",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "20": {
+      "io": "20",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Used by native USB."
+    },
+    "19": {
+      "io": "19",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Used by native USB."
+    },
+    "GND.3": {
+      "ground": true
+    },
+    "GND.4": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "3V3",
+      "3V3.2"
+    ],
+    [
+      "GND",
+      "GND.2",
+      "GND.3",
+      "GND.4"
+    ]
+  ],
+  "sources": [
+    "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html",
+    "https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf",
+    "https://dl.espressif.com/dl/schematics/esp_idf/DXF_ESP32-S3-DevKitC-1_V1.1_20220429.pdf",
+    "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32s3/pins_arduino.h"
+  ]
+}

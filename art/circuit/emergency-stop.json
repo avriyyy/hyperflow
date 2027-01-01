@@ -1,0 +1,22 @@
+{
+  "id": "emergency-stop",
+  "name": "Emergency Stop Button LA38",
+  "short": "E-stop",
+  "ref": "S",
+  "group": "Input",
+  "words": "emergency stop estop mushroom la38 tombol darurat",
+  "about": "Latching mushroom stop switch: the normally closed pair 11-12 is closed at rest and opens when the red mushroom is pressed in, staying open until it is twisted or pulled back out, so wire 11-12 in series with the power or enable line - a broken wire then stops the machine too. The 23-24 pair is a normally open auxiliary contact for signalling only and must not replace the NC safety path.",
+  "unsure": "Simple single-contact e-stops are also sold with terminals marked COM, NC and NO instead of the LA38 numbers 11, 12, 23, 24; sheet uses the common LA38 two-contact block, and illuminated versions add lamp terminals.",
+  "pins": {
+    "11": {},
+    "12": {},
+    "23": {},
+    "24": {}
+  },
+  "look": "Red mushroom cap about 40 mm across seen from above on a yellow legend collar about 60 mm across, with a black contact block below the panel. Four screw terminals stand on the block, two at each end: 11 and 12 for the NC pair at opposite ends and 23 and 24 for the NO pair.",
+  "sources": [
+    "https://makerhub.my/tutorials/emergency-stop-button-la38-wiring-nc-no/",
+    "https://www.nznelectronics.co.nz/products/16mm-emergency-stop-switch-latching-mushroom",
+    "https://cdn.stevenengineering.com/wordpressprd/wp-content/uploads/2019/02/45SENSOR_LS-9007.pdf#page=58"
+  ]
+}

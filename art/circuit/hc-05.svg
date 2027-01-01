@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 166 370" width="166" height="370" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>HC-05 Bluetooth Module</title>
+<defs>
+<linearGradient id="hc-05-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="hc-05-cap"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#hc-05-metal)" stroke="#828c91" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.7" fill="#b79469"/><path d="M-5 3V-3.6H5" fill="none" stroke="#d8ba8e" stroke-width="1"/></g>
+<g id="hc-05-res"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#hc-05-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.8" fill="#22282c"/><path d="M-5 3V-3.6H5" fill="none" stroke="#454d51" stroke-width="1"/></g>
+<g id="hc-05-sot"><rect x="-3" y="-16" width="6" height="10" rx="1" fill="url(#hc-05-metal)"/><rect x="-12" y="6" width="6" height="10" rx="1" fill="url(#hc-05-metal)"/><rect x="6" y="6" width="6" height="10" rx="1" fill="url(#hc-05-metal)"/><rect x="-15" y="-8" width="30" height="16" rx="1.5" fill="#22282c" stroke="#11171a" stroke-width="1"/><path d="M-14 7V-7H14" fill="none" stroke="#535b5d" stroke-width="1"/></g>
+<g id="hc-05-pad"><circle cx="0" cy="0" r="9.3" fill="#d5ab5d" stroke="#916832" stroke-width="0.8"/><circle cx="0" cy="0" r="7.5" fill="url(#hc-05-metal)" stroke="#7f8380" stroke-width="0.7"/><rect x="-4" y="-4" width="8" height="8" rx="0.7" fill="#746d62"/><rect x="-3.3" y="-3.3" width="6.1" height="6.1" rx="0.5" fill="#f4deac"/></g>
+</defs>
+<path d="M7 1H159q6 0 6 6V363q0 6 -6 6H7q-6 0 -6 -6V7q0 -6 6 -6Z" fill="#235481" stroke="#123955" stroke-width="1.6" fill-rule="evenodd"/>
+<path d="M3 363V7q0 -4 4 -4H159" fill="none" stroke="#467498" stroke-width="1.3"/>
+<path d="M53.0 130.0V165.0l21 21H118.0V239.0" fill="none" stroke="#fcfdfa" stroke-width="3" opacity=".09"/>
+<path d="M63.0 130.0V175.0l21 21H128.0V239.0" fill="none" stroke="#fcfdfa" stroke-width="3" opacity=".09"/>
+<path d="M73.0 130.0V185.0l21 21H138.0V239.0" fill="none" stroke="#fcfdfa" stroke-width="3" opacity=".09"/>
+<use xlink:href="#hc-05-pad" x="19.5" y="355"/>
+<g transform="translate(19.5 334) scale(0.62 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">STATE</text></g>
+<use xlink:href="#hc-05-pad" x="44.9" y="355"/>
+<g transform="translate(44.9 334) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">RXD</text></g>
+<use xlink:href="#hc-05-pad" x="70.3" y="355"/>
+<g transform="translate(70.3 334) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">TXD</text></g>
+<use xlink:href="#hc-05-pad" x="95.7" y="355"/>
+<g transform="translate(95.7 334) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">GND</text></g>
+<use xlink:href="#hc-05-pad" x="121.1" y="355"/>
+<g transform="translate(121.1 334) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">VCC</text></g>
+<use xlink:href="#hc-05-pad" x="146.5" y="355"/>
+<g transform="translate(146.5 334) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">EN</text></g>
+<path d="M22 5H144q6 0 6 6V251q0 6 -6 6H22q-6 0 -6 -6V11q0 -6 6 -6Z" fill="#186451" stroke="#0e4036" stroke-width="1.6" fill-rule="evenodd"/>
+<path d="M18 251V11q0 -4 4 -4H144" fill="none" stroke="#458370" stroke-width="1.3"/>
+<g transform="translate(32 20)"><path d="M0 0v40h12.625v-40h12.625v40h12.625v-40h12.625v40h12.625v-40h12.625v40h12.625v-40h12.625v50" fill="none" stroke="#d5ab5d" stroke-width="5"/></g>
+<circle cx="82.5" cy="40" r="15" fill="none" id="hc-05-air" data-live="air" data-at="82.5 40" data-r="15"/>
+<rect x="14" y="81" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="141" y="81" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="14" y="95" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="141" y="95" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="14" y="109" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="141" y="109" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="14" y="123" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="141" y="123" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="14" y="137" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="141" y="137" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="14" y="151" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="141" y="151" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="14" y="165" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="141" y="165" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="14" y="179" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="141" y="179" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="14" y="193" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="141" y="193" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="14" y="207" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="141" y="207" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="14" y="221" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="141" y="221" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="14" y="235" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<rect x="141" y="235" width="11" height="7" rx="1" fill="url(#hc-05-metal)" stroke="#916832" stroke-width="1"/>
+<g transform="translate(83 130) rotate(0)"><rect x="-26.7" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-21.1" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-15.5" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-9.9" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-4.3" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="1.3" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="6.9" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="12.5" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="18.1" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="23.7" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/></g>
+<g transform="translate(83 130) rotate(90)"><rect x="-26.7" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-21.1" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-15.5" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-9.9" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-4.3" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="1.3" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="6.9" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="12.5" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="18.1" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="23.7" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/></g>
+<g transform="translate(83 130) rotate(180)"><rect x="-26.7" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-21.1" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-15.5" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-9.9" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-4.3" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="1.3" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="6.9" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="12.5" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="18.1" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="23.7" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/></g>
+<g transform="translate(83 130) rotate(270)"><rect x="-26.7" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-21.1" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-15.5" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-9.9" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="-4.3" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="1.3" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="6.9" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="12.5" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="18.1" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/><rect x="23.7" y="-36.2" width="3" height="7" rx="0.7" fill="url(#hc-05-metal)"/></g>
+<rect x="51" y="98" width="64" height="64" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.3"/><path d="M52.0 160.0v-61h61" fill="none" stroke="#51595d" stroke-width="1.2"/><circle cx="57" cy="104" r="2.3" fill="#61686a"/><text x="83" y="132.832" font-size="8" text-anchor="middle" font-weight="600" fill="#bac3c1">BC417</text>
+<rect x="55" y="182" width="52" height="24" rx="12" fill="url(#hc-05-metal)" stroke="#737f85" stroke-width="1"/><rect x="58" y="185" width="46" height="18" rx="9" fill="url(#hc-05-metal)" stroke="#5c666c" stroke-width="1"/>
+<text x="81" y="197.54" font-size="10" text-anchor="middle" font-weight="700" fill="#5c666c">26.000</text>
+<use xlink:href="#hc-05-cap" x="46" y="226"/>
+<use xlink:href="#hc-05-res" x="69" y="226"/>
+<use xlink:href="#hc-05-res" x="92" y="226"/>
+<use xlink:href="#hc-05-cap" x="115" y="226"/>
+<text x="83" y="248.956" font-size="14" text-anchor="middle" font-weight="700" fill="#f3f6ed">HC-05</text>
+<g transform="translate(38 289)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#hc-05-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<use xlink:href="#hc-05-sot" x="80" y="290"/>
+<g transform="translate(131 289)"><rect x="-23" y="-21" width="46" height="42" rx="5" fill="#22282c" stroke="#11171a" stroke-width="1"/><rect x="-21" y="-19" width="42" height="38" rx="3" fill="url(#hc-05-metal)" stroke="#5c666c" stroke-width="1"/><circle cx="-16" cy="-14" r="2.5" fill="#22282c"/><circle cx="-16" cy="14" r="2.5" fill="#22282c"/><circle cx="16" cy="-14" r="2.5" fill="#22282c"/><circle cx="16" cy="14" r="2.5" fill="#22282c"/><circle cx="0" cy="0" r="13" fill="#5c666c" stroke="#11171a" stroke-width="1"/></g>
+<g id="hc-05-led" data-live="light" data-at="38 289" data-name="led" data-r="5.4" color="#882e2a"><rect x="32.3" y="284" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(38 289)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="hc-05-press-KEY" data-live="press" data-at="131 289" data-name="KEY"><circle cx="131" cy="289" r="11.5" fill="#22282c"/><g transform="translate(131 289)"><path d="M-9 1A9 9 0 0 1 4-8" fill="none" stroke="#5c666c" stroke-width="1.6"/></g></g>
+<g id="pins">
+<circle data-pin="STATE" cx="19.5" cy="355" r="3.5" fill="none"/>
+<circle data-pin="RXD" cx="44.9" cy="355" r="3.5" fill="none"/>
+<circle data-pin="TXD" cx="70.3" cy="355" r="3.5" fill="none"/>
+<circle data-pin="GND" cx="95.7" cy="355" r="3.5" fill="none"/>
+<circle data-pin="VCC" cx="121.1" cy="355" r="3.5" fill="none"/>
+<circle data-pin="EN" cx="146.5" cy="355" r="3.5" fill="none"/>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 206 230" width="206" height="230" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>CR2032 Coin Cell 3 V</title>
+<defs>
+<linearGradient id="battery-coin-cr2032-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="battery-coin-cr2032-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+</defs>
+<circle cx="103" cy="103" r="101" fill="url(#battery-coin-cr2032-metal)" stroke="#737f85" stroke-width="1.7"/><g transform="translate(103 103)"><path d="M-98 0A98 98 0 0 1 0 -98" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="103" cy="103" r="91" fill="url(#battery-coin-cr2032-metal)" stroke="#737f85" stroke-width="1.7"/><g transform="translate(103 103)"><path d="M-88 0A88 88 0 0 1 0 -88" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<text x="103" y="70.222" font-size="43" text-anchor="middle" font-weight="700" fill="#475356">+</text>
+<text x="103" y="109.558" font-size="27" text-anchor="middle" font-weight="700" fill="#475356">CR2032</text>
+<text x="103" y="137.956" font-size="14" text-anchor="middle" font-weight="700" fill="#475356">LITHIUM  3V</text>
+<rect x="86" y="186" width="34" height="42" rx="5" fill="url(#battery-coin-cr2032-plastic)" stroke="#11171a" stroke-width="1.6"/><g transform="translate(86 186)"><path d="M3 36V6Q3 3 6 3H28" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<text x="103" y="218.204" font-size="26" text-anchor="middle" font-weight="700" fill="#f3f6ed">−</text>
+<g id="pins">
+<circle data-pin="+" cx="103" cy="55" r="3.5" fill="none"/>
+<circle data-pin="-" cx="103" cy="210" r="3.5" fill="none"/>
+</g>
+</svg>

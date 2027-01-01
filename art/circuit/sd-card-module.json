@@ -1,0 +1,39 @@
+{
+  "id": "sd-card-module",
+  "name": "Micro SD Card SPI Module",
+  "short": "Micro SD",
+  "ref": "U",
+  "group": "Radio",
+  "words": "micro sd card spi storage memory kartu memori penyimpanan",
+  "about": "Micro SD card reader with an onboard 3.3 V regulator and 74LVC125A level shifter. Power VCC at 4.5 to 5.5 V so the regulator stays in regulation; SPI logic works cleanly with 5 V boards.",
+  "plugs": true,
+  "library": "SD",
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        4.5,
+        5.5
+      ]
+    },
+    "MISO": {
+      "wants": "miso"
+    },
+    "MOSI": {
+      "wants": "mosi"
+    },
+    "SCK": {
+      "wants": "sck"
+    },
+    "CS": {
+      "wants": "cs"
+    }
+  },
+  "look": "Blue rectangular PCB about 42 x 24 mm seen from above with a silver metal micro-SD push-push socket at one end, an AMS1117-3.3 regulator, and a 74LVC125A buffer chip. Six header pins stand along the opposite edge, top to bottom GND, VCC, MISO, MOSI, SCK, CS on a 2.54 mm pitch.",
+  "sources": [
+    "https://tinkered.ai/components/micro-sd-card-module/",
+    "https://www.op-tronic.com/en/micro-sd-card-module-spi/"
+  ]
+}

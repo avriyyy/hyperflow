@@ -1,0 +1,65 @@
+{
+  "id": "bh1750-i2c",
+  "name": "GY-302 BH1750",
+  "short": "Light sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "gy-302 bh1750 light sensor lux cahaya intensitas illuminance",
+  "about": "Use 3.3 V bus pull-ups on this regulated board. Leave ADDR open for 0x23 or tie it to 3.3 V for 0x5C.",
+  "plugs": true,
+  "draws": 0.2,
+  "library": "BH1750",
+  "address": [
+    "0x23",
+    "0x5C"
+  ],
+  "set": {
+    "address": {
+      "kind": "choice",
+      "label": "Address",
+      "start": "0x23",
+      "choices": [
+        [
+          "0x23",
+          "0x23"
+        ],
+        [
+          "0x5C",
+          "0x5C"
+        ]
+      ]
+    }
+  },
+  "pins": {
+    "VCC": {
+      "needs": [
+        3.3,
+        5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    },
+    "ADDR": {}
+  },
+  "feels": {
+    "light": {
+      "kind": "number",
+      "label": "Illuminance",
+      "unit": "lx",
+      "start": 400,
+      "min": 0,
+      "max": 65535
+    }
+  },
+  "sources": [
+    "https://rajguruelectronics.com/Product/11970/240625154425.pdf#page=2",
+    "https://www.nznelectronics.co.nz/apps/nzn/doc/bh1750-gy-302-light-sensor-module-digital-lux-i2c-3v-to-5v/46239850070112#page=3"
+  ]
+}

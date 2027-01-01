@@ -1,0 +1,133 @@
+.w-templates {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.w-template-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  & .w-main { margin-left: auto }
+}
+.w-template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 208px), 1fr));
+  gap: 22px 18px;
+  & button {
+    display: grid;
+    align-content: start;
+    min-width: 0;
+    text-align: left;
+  }
+  & img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 9px;
+    padding: 12px;
+    border-radius: 12px;
+    object-fit: contain;
+    background: var(--w-soft);
+    transition: background 0.14s;
+  }
+  & b,
+  & small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & b { font-size: 13px; font-weight: 550 }
+  & small { color: var(--w-muted); font-size: 12px }
+  & button:hover img { background: var(--w-press) }
+}
+.work .w-dialog:has(.w-template-page) { width: min(94vw, 1100px) }
+.w-template-page {
+  width: 100%;
+  height: min(56dvh, 60vw);
+  object-fit: contain;
+  background: var(--w-soft);
+}
+/* A logo is looked at in the size it is used in, not as large as a page */
+.work .w-dialog:has(.w-template-page[data-own]) { width: min(94vw, 560px) }
+.w-template-page[data-own] { height: min(44dvh, 300px); padding: 28px; border-radius: 10px }
+.w-templates .w-dialog > div { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere }
+@container lib (max-width: 520px) {
+  .w-template-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px }
+  .w-template-grid img { padding: 8px }
+}
+.w-templates > section {
+  display: grid;
+  gap: 12px;
+  & + section { margin-top: 14px }
+  & > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px }
+  & h3 { font-size: 13.5px; font-weight: 580 }
+  & > header small { color: var(--w-muted); font-size: 12.5px }
+}
+.w-template-grid[data-of='pictures'] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr));
+  /* Logos are made for paper. */
+  & img { aspect-ratio: 1; padding: 20px; background: #f4f4f6 }
+  & button:hover img { background: #e9e9ee }
+}
+.w-template-grid[data-of='sounds'] { gap: 8px 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)) }
+.work .w-own-sound {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px;
+  border-radius: 12px;
+  background: var(--w-soft);
+  & > button:last-child {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 90px;
+    align-items: center;
+    column-gap: 10px;
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    & svg { grid-area: 1 / 2 / 3 / 3; width: 90px; height: 28px; stroke: var(--w-muted); stroke-width: 1.6; fill: none }
+  }
+}
+.w-yours {
+  border-radius: 14px;
+  &[data-over] { outline: 2px dashed var(--w-text); outline-offset: 10px }
+}
+.w-yours-top {
+  display: flex;
+  gap: 8px;
+  & .lib-find { flex: 1; min-width: 0 }
+  & .w-main { height: 40px; border-radius: 11px; flex: none }
+}
+.w-nothing {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  max-width: 54ch;
+  padding: 8px 0 20px;
+  & h3 { font-size: 17px; font-weight: 620; letter-spacing: -0.01em }
+  & p { color: var(--w-muted); line-height: 1.55 }
+  & button { margin-top: 4px }
+}
+.w-keep-what {
+  display: grid;
+  gap: 6px;
+  & > button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 9px 12px;
+    border: 1px solid var(--w-line);
+    border-radius: 10px;
+    text-align: left;
+    &:hover { background: var(--w-soft) }
+    &[aria-checked='true'] { border-color: var(--w-text); background: var(--w-soft) }
+    & svg { width: 17px; flex: none; color: var(--w-muted) }
+    & > span { display: grid; min-width: 0 }
+    & b { font-weight: 550 }
+    & small { overflow: hidden; color: var(--w-muted); text-overflow: ellipsis; white-space: nowrap }
+  }
+}
+.w-kept { display: grid; gap: 14px; container: lib / inline-size }
+.slides-yours { display: grid; justify-items: start; gap: 12px; padding: 12px 14px; & > .w-kept, & > .w-nothing { width: 100% } }

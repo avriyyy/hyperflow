@@ -1,0 +1,36 @@
+{
+  "id": "lm358-dip8",
+  "name": "LM358 Dual Op-Amp (DIP-8)",
+  "short": "LM358 op-amp",
+  "ref": "U",
+  "group": "Chips",
+  "words": "lm358 op-amp opamp dual amplifier dip8 penguat operasional",
+  "about": "Dual single-supply op-amp running from 3 to 30 V (or ±1.5 to ±15 V). Inputs work all the way down to ground, though outputs only swing up to about VCC − 1.5 V.",
+  "plugs": true,
+  "pins": {
+    "1OUT": {
+      "wants": "adc"
+    },
+    "1IN-": {},
+    "1IN+": {},
+    "GND": {
+      "ground": true
+    },
+    "2IN+": {},
+    "2IN-": {},
+    "2OUT": {
+      "wants": "adc"
+    },
+    "VCC": {
+      "needs": [
+        3.0,
+        30
+      ]
+    }
+  },
+  "look": "Black plastic DIP-8 package about 9.8 x 6.4 mm seen from above with a semicircle notch on the left short edge. Pin 1 is at the bottom left when the notch is at the left; pins 1 to 4 run left to right along the bottom, and pins 5 to 8 run right to left along the top, on a 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/lm358.pdf",
+    "https://www.utmel.com/components/lm358-dual-op-amp-pinout-circuit-datasheet?id=25"
+  ]
+}

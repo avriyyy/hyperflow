@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>Wire joint</title>
+<circle cx="12" cy="12" r="10.6" fill="#c9d0d2" stroke="#4d585d" stroke-width="1.8"/>
+<path d="M5.4 11A6.8 6.8 0 0 1 12 5.2" fill="none" stroke="#fcfdfa" stroke-width="2" stroke-linecap="round"/>
+<g id="pins">
+<circle data-pin="1" cx="12" cy="12" r="3.5" fill="none"/>
+</g>
+</svg>

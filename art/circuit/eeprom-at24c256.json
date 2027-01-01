@@ -1,0 +1,43 @@
+{
+  "id": "eeprom-at24c256",
+  "name": "AT24C256 I2C EEPROM Module",
+  "short": "EEPROM 256K",
+  "ref": "U",
+  "group": "Radio",
+  "words": "at24c256 eeprom i2c memory storage memori penyimpanan",
+  "about": "32 KB (256 kbit) non-volatile I2C memory running from 1.7 to 5.5 V. Default address is 0x50; jumpers select A0/A1/A2 and pull WP low to allow writes.",
+  "plugs": true,
+  "address": [
+    "0x50",
+    "0x51",
+    "0x52",
+    "0x53",
+    "0x54",
+    "0x55",
+    "0x56",
+    "0x57"
+  ],
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    },
+    "VCC": {
+      "needs": [
+        1.7,
+        5.5
+      ]
+    }
+  },
+  "look": "Small blue rectangular PCB about 36.5 x 12 mm seen from above holding an 8-pin AT24C256 IC in a socket or SOIC-8 footprint, four address/WP jumpers, and a power LED. Four header pins stand along one short edge, top to bottom GND, SCL, SDA, VCC on a 2.54 mm pitch.",
+  "unsure": "Some AT24C256 modules print VCC, GND, SCL, SDA or GND, SCL, SDA, VCC in reverse order.",
+  "sources": [
+    "https://www.mouser.com/datasheet/2/268/AT24C256C_I2C_Compatible_Two_Wire_Serial_EEPROM_25-1388005.pdf",
+    "https://www.hotmcu.com/at24c256-i2c-eeprom-module-p-245.html"
+  ]
+}

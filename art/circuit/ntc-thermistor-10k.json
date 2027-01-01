@@ -1,0 +1,29 @@
+{
+  "id": "ntc-thermistor-10k",
+  "name": "NTC 10K B3950",
+  "short": "Thermistor",
+  "ref": "R",
+  "group": "Sensors",
+  "words": "ntc 10k b3950 thermistor temperature suhu resistor termistor",
+  "about": "Nonpolar 10 kΩ at 25 °C. Pair with a fixed resistor and read the divider midpoint.",
+  "plugs": true,
+  "draws": 0,
+  "pins": {
+    "1": {},
+    "2": {}
+  },
+  "feels": {
+    "temperature": {
+      "kind": "number",
+      "label": "Temperature",
+      "unit": "°C",
+      "start": 25,
+      "min": -40,
+      "max": 100
+    }
+  },
+  "sources": [
+    "https://www.adafruit.com/product/372",
+    "https://arduinogetstarted.com/tutorials/arduino-ntc-thermistor-temperature-sensor"
+  ]
+}

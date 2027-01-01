@@ -1,0 +1,18 @@
+{
+  "id": "motor-dc-130",
+  "name": "DC Motor 130 FA-130 3-6 V",
+  "short": "DC motor",
+  "ref": "M",
+  "group": "Outputs",
+  "words": "dc motor 130 toy hobby motor cc kecil",
+  "about": "Two-terminal brushed motor rated 3 V to 6 V; swap + and - to reverse. Drive it from a transistor or motor driver with a flyback diode, never from a GPIO pin, and expect up to about 1 A at stall.",
+  "pins": {
+    "+": {},
+    "-": {}
+  },
+  "look": "Silver cylindrical can about 25 x 20 mm seen from above with a 2 mm shaft sticking out the front centre. Two flat solder tabs stand at the back end, left and right + then -, about 6 mm apart.",
+  "sources": [
+    "https://www.adafruit.com/product/711",
+    "https://www.moussasoft.com/en/produit/moteur-dc-130-3-6v-0-4a-10000-rpm/"
+  ]
+}

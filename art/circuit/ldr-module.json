@@ -1,0 +1,44 @@
+{
+  "id": "ldr-module",
+  "name": "LM393 LDR",
+  "short": "Light sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "lm393 ldr light sensor cahaya fotoresistor photodiode",
+  "about": "AO follows light and DO switches at the trimmer setting. Power at logic voltage and check the header order.",
+  "plugs": true,
+  "draws": 5,
+  "pins": {
+    "AO": {
+      "wants": "adc",
+      "high": 5.0
+    },
+    "DO": {
+      "wants": "in",
+      "high": 5.0
+    },
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        3.3,
+        5
+      ]
+    }
+  },
+  "feels": {
+    "light": {
+      "kind": "number",
+      "label": "Illuminance",
+      "unit": "lx",
+      "start": 400,
+      "min": 0,
+      "max": 65535
+    }
+  },
+  "sources": [
+    "https://5.imimg.com/data5/XP/IG/AR/SELLER-1225448/ldr-sensor-module.pdf#page=3",
+    "https://adiy.in/wp-content/uploads/2022/04/ADIY-LM393-Comparator_Datasheet.pdf#page=2"
+  ]
+}

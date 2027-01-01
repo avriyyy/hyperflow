@@ -1,0 +1,47 @@
+{
+  "id": "nrf24l01",
+  "name": "NRF24L01+ 2.4 GHz Transceiver",
+  "short": "NRF24L01+",
+  "ref": "U",
+  "group": "Radio",
+  "words": "nrf24l01 nrf24l01+ 2.4ghz radio wireless spi transceiver nirkabel",
+  "about": "2.4 GHz wireless SPI radio. VCC must be strictly 1.9 to 3.6 V (never 5 V); logic pins are 5 V tolerant. The 2x4 pin header does not fit across a breadboard gap without an adapter.",
+  "draws": 12,
+  "library": "RF24",
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        1.9,
+        3.6
+      ]
+    },
+    "CE": {
+      "wants": "out"
+    },
+    "CSN": {
+      "wants": "cs"
+    },
+    "SCK": {
+      "wants": "sck"
+    },
+    "MOSI": {
+      "wants": "mosi"
+    },
+    "MISO": {
+      "wants": "miso",
+      "high": 3.3
+    },
+    "IRQ": {
+      "wants": "in",
+      "high": 3.3
+    }
+  },
+  "look": "Black rectangular PCB about 29 x 15 mm seen from above with a meandered PCB trace antenna at one end, a 16 MHz crystal, and the nRF24L01+ chip. A dual-row 2x4 header stands near the opposite edge on a 2.54 mm pitch: row 1 GND, CE, SCK, MISO; row 2 VCC, CSN, MOSI, IRQ.",
+  "sources": [
+    "https://tinkered.ai/components/nrf24l01/",
+    "https://howtomechatronics.com/tutorials/arduino/arduino-wireless-communication-nrf24l01-tutorial/"
+  ]
+}

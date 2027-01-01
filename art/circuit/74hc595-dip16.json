@@ -1,0 +1,68 @@
+{
+  "id": "74hc595-dip16",
+  "name": "74HC595 8-Bit Shift Register (DIP-16)",
+  "short": "74HC595",
+  "ref": "U",
+  "group": "Chips",
+  "words": "74hc595 sn74hc595 shift register sipo 8 bit dip16 ekspander output",
+  "about": "Serial-in, parallel-out 8-bit shift register running from 2 to 6 V. Tie OE (pin 13) to GND to enable outputs and SRCLR (pin 10) to VCC unless you need hardware clear.",
+  "plugs": true,
+  "pins": {
+    "QB": {
+      "wants": "in"
+    },
+    "QC": {
+      "wants": "in"
+    },
+    "QD": {
+      "wants": "in"
+    },
+    "QE": {
+      "wants": "in"
+    },
+    "QF": {
+      "wants": "in"
+    },
+    "QG": {
+      "wants": "in"
+    },
+    "QH": {
+      "wants": "in"
+    },
+    "GND": {
+      "ground": true
+    },
+    "QH'": {
+      "wants": "in"
+    },
+    "SRCLR": {
+      "wants": "out"
+    },
+    "SRCLK": {
+      "wants": "out"
+    },
+    "RCLK": {
+      "wants": "out"
+    },
+    "OE": {
+      "wants": "out"
+    },
+    "SER": {
+      "wants": "out"
+    },
+    "QA": {
+      "wants": "in"
+    },
+    "VCC": {
+      "needs": [
+        2.0,
+        6.0
+      ]
+    }
+  },
+  "look": "Black plastic DIP-16 package about 19.3 x 6.4 mm seen from above with a semicircle notch on the left short edge. Pin 1 is at the bottom left when the notch is at the left; pins 1 to 8 run left to right along the bottom, and pins 9 to 16 run right to left along the top, on a 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/sn74hc595.pdf",
+    "https://www.sparkfun.com/datasheets/IC/SN74HC595.pdf"
+  ]
+}

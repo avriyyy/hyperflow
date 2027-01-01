@@ -1,0 +1,80 @@
+{
+  "id": "bme280-i2c",
+  "name": "BME280 I²C",
+  "short": "Weather sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "bme280 i²c weather sensor pressure humidity temperature suhu kelembapan tekanan udara",
+  "about": "Use 3.3 V for this four-pin board without a regulator. Check the address before use.",
+  "plugs": true,
+  "draws": 0.7,
+  "library": "Adafruit BME280 Library",
+  "address": [
+    "0x76",
+    "0x77"
+  ],
+  "set": {
+    "address": {
+      "kind": "choice",
+      "label": "Address",
+      "start": "0x76",
+      "choices": [
+        [
+          "0x76",
+          "0x76"
+        ],
+        [
+          "0x77",
+          "0x77"
+        ]
+      ]
+    }
+  },
+  "pins": {
+    "VCC": {
+      "needs": [
+        3.3,
+        3.3
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    }
+  },
+  "feels": {
+    "temperature": {
+      "kind": "number",
+      "label": "Temperature",
+      "unit": "°C",
+      "start": 25,
+      "min": -40,
+      "max": 85
+    },
+    "humidity": {
+      "kind": "number",
+      "label": "Relative humidity",
+      "unit": "%",
+      "start": 55,
+      "min": 0,
+      "max": 100
+    },
+    "pressure": {
+      "kind": "number",
+      "label": "Air pressure",
+      "unit": "hPa",
+      "start": 1013,
+      "min": 300,
+      "max": 1100
+    }
+  },
+  "sources": [
+    "https://randomnerdtutorials.com/solved-could-not-find-a-valid-bme280-sensor/",
+    "https://electropeak.com/gy-bme280-5v-temperature-and-humidity-and-atmospheric-pressure-sensor-module"
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "74hc74-dip14",
+  "name": "74HC74 Dual D Flip-Flop (DIP-14)",
+  "short": "74HC74 FF",
+  "ref": "U",
+  "group": "Chips",
+  "words": "74hc74 sn74hc74 d flip flop latch logic cmos dip14",
+  "about": "Two independent positive-edge-triggered D flip-flops running from 2 to 6 V. CLR and PRE are active-low, so tie both to VCC during normal clocked operation.",
+  "plugs": true,
+  "pins": {
+    "1CLR": {
+      "wants": "out"
+    },
+    "1D": {
+      "wants": "out"
+    },
+    "1CLK": {
+      "wants": "out"
+    },
+    "1PRE": {
+      "wants": "out"
+    },
+    "1Q": {
+      "wants": "in"
+    },
+    "1Q_N": {
+      "wants": "in"
+    },
+    "GND": {
+      "ground": true
+    },
+    "2Q_N": {
+      "wants": "in"
+    },
+    "2Q": {
+      "wants": "in"
+    },
+    "2PRE": {
+      "wants": "out"
+    },
+    "2CLK": {
+      "wants": "out"
+    },
+    "2D": {
+      "wants": "out"
+    },
+    "2CLR": {
+      "wants": "out"
+    },
+    "VCC": {
+      "needs": [
+        2.0,
+        6.0
+      ]
+    }
+  },
+  "look": "Black plastic DIP-14 package about 19.3 x 6.4 mm seen from above with a semicircle notch on the left short edge. Pin 1 is at the bottom left when the notch is at the left; pins 1 to 7 run left to right along the bottom, and pins 8 to 14 run right to left along the top, on a 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/sn74hc74.pdf",
+    "https://www.mouser.com/datasheet/2/405/sn74hc74-441840.pdf"
+  ]
+}

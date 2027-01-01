@@ -1,0 +1,107 @@
+import { book } from '../book'
+
+export default book(
+  "quote-sheet",
+  "Quotation",
+  "Business",
+  "penawaran harga estimasi biaya",
+  "Calculate line prices after quantity discounts.",
+  "#623b27",
+  "bar",
+  "Product|Net USD|Quantity|Unit USD|Discount % pts",
+  "=C?*D?*(1-E?/100)",
+  [
+    [
+      "Oak shelf",
+      4.0,
+      140.0,
+      5.0
+    ],
+    [
+      "Desk",
+      2.0,
+      340.0,
+      0.0
+    ],
+    [
+      "Bench",
+      6.0,
+      95.0,
+      10.0
+    ],
+    [
+      "Stool",
+      10.0,
+      42.0,
+      12.0
+    ],
+    [
+      "Shelves",
+      1,
+      18,
+      5
+    ],
+    [
+      "Hooks",
+      2,
+      19,
+      5
+    ],
+    [
+      "Footrests",
+      3,
+      20,
+      5
+    ],
+    [
+      "Stools",
+      4,
+      21,
+      5
+    ],
+    [
+      "Clocks",
+      5,
+      22,
+      5
+    ],
+    [
+      "Rugs",
+      6,
+      23,
+      5
+    ],
+    [
+      "Bins",
+      7,
+      24,
+      5
+    ],
+    [
+      "Trays",
+      8,
+      25,
+      5
+    ],
+    [
+      "Screens",
+      9,
+      26,
+      5
+    ],
+    [
+      "Easels",
+      10,
+      27,
+      5
+    ],
+    [
+      "Lamps",
+      11,
+      28,
+      5
+    ]
+  ],
+  "Quoted total|SUM",
+  "Net USD / Product"
+)

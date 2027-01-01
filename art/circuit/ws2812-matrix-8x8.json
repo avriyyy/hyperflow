@@ -1,0 +1,21 @@
+{
+  "id": "ws2812-matrix-8x8",
+  "name": "WS2812B LED Matrix 8x8 64",
+  "short": "RGB matrix",
+  "ref": "D",
+  "group": "Outputs",
+  "words": "ws2812 matrix 8x8 64 led addressable matriks led",
+  "about": "64 addressable LEDs in one serpentine chain: enter data only at DIN through about 330 ohms, power at 5 V with ground shared to the board. Full white can draw several amps, so use a separate 5 V supply and cap brightness on USB power.",
+  "library": "Adafruit NeoPixel",
+  "pins": {
+    "VCC": { "needs": [4.0, 5.3] },
+    "GND": { "ground": true },
+    "DIN": { "wants": "out" },
+    "DOUT": { "wants": "in" }
+  },
+  "look": "Black square panel about 65 x 65 mm seen from above with an 8 by 8 grid of square LEDs covering the face. Input pads sit at one corner, left to right VCC, GND, DIN, with DOUT at the opposite corner for chaining, about 2.54 mm apart.",
+  "sources": [
+    "https://www.tinkered.ai/components/ws2812b-matrix-8x8",
+    "https://shillehtek.com/blogs/shillehtek-product-manuals/ws2812-8x8-led-matrix-arduino-esp32-raspberry-pi-manual"
+  ]
+}

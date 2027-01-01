@@ -1,0 +1,40 @@
+{
+  "id": "hm-10",
+  "name": "HM-10 BLE 4.0 Bluetooth Module",
+  "short": "BLE HM-10",
+  "ref": "U",
+  "group": "Radio",
+  "words": "hm-10 hm10 ble bluetooth 4.0 cc2541 uart serial nirkabel",
+  "about": "Bluetooth Low Energy 4.0 serial bridge based on CC2541. Power VCC at 3.6 to 6 V on the breakout board (bare chip is 2.5 to 3.3 V); UART logic is 3.3 V, so use a divider on RXD from a 5 V board.",
+  "plugs": true,
+  "pins": {
+    "STATE": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "RXD": {
+      "wants": "tx"
+    },
+    "TXD": {
+      "wants": "rx",
+      "high": 3.3
+    },
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        3.6,
+        6.0
+      ]
+    },
+    "BRK": {
+      "wants": "out"
+    }
+  },
+  "look": "Blue breakout board about 37 x 16 mm seen from above holding the green CC2541 HM-10 sub-module with a meander PCB antenna at one end. Six header pins stand in one row along the bottom edge, left to right STATE, RXD, TXD, GND, VCC, BRK on a 2.54 mm pitch.",
+  "sources": [
+    "https://tinkered.ai/components/hm-10-ble-module/",
+    "https://ifuturetech.org/product/hm-10-ble-bluetooth-4-0-module/"
+  ]
+}

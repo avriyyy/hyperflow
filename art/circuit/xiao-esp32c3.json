@@ -1,0 +1,155 @@
+{
+  "id": "xiao-esp32c3",
+  "name": "XIAO ESP32C3",
+  "short": "Microcontroller",
+  "ref": "U",
+  "group": "Boards",
+  "words": "xiao esp32c3 esp32-c3 seeed wifi bluetooth board papan mikrokontroler",
+  "about": "Use 3.3 V logic and attach an external antenna. D9 is also the boot button.",
+  "plugs": true,
+  "chip": {
+    "name": "ESP32-C3",
+    "fqbn": "esp32:esp32:XIAO_ESP32C3"
+  },
+  "pins": {
+    "D0": {
+      "io": "2",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "D1": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D2": {
+      "io": "4",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D3": {
+      "io": "5",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D4": {
+      "io": "6",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "sda"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D5": {
+      "io": "7",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "scl"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D6": {
+      "io": "21",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "tx"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "5V": {
+      "gives": 5
+    },
+    "GND": {
+      "ground": true
+    },
+    "3V3": {
+      "gives": 3.3
+    },
+    "D10": {
+      "io": "10",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "mosi"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D9": {
+      "io": "9",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "miso"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "D8": {
+      "io": "8",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "sck"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "D7": {
+      "io": "20",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "rx",
+        "cs"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    }
+  },
+  "sources": [
+    "https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/",
+    "https://pcbkit.io/parts/seeed_xiao_esp32c3",
+    "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/XIAO_ESP32C3/pins_arduino.h"
+  ]
+}

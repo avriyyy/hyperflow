@@ -1,0 +1,18 @@
+{
+  "id": "speaker-8ohm",
+  "name": "Speaker 8 Ohm 0.5 W 40 mm",
+  "short": "Speaker",
+  "ref": "LS",
+  "group": "Outputs",
+  "words": "speaker 8 ohm 0.5w loudspeaker pengerasa suara speaker",
+  "about": "Bare 8 ohm moving-coil speaker: connect its two leads across an amplifier output (DFPlayer SPK or MAX98357 OUT), never straight to a GPIO pin. Polarity only flips the cone direction, the two wires are interchangeable for sound.",
+  "pins": {
+    "+": {},
+    "-": {}
+  },
+  "look": "Round speaker about 40 x 40 mm across seen from above with a paper cone in the centre and a magnet bulge on the back. Two solder tabs with wires stand side by side at the rim, left to right + then -, about 10 mm apart.",
+  "sources": [
+    "https://atta.szlcsc.com/upload/public/pdf/source/20240329/C0B1AAC111FFA7B3E5528D602F29B459.pdf",
+    "https://www.mouser.at/datasheet/2/813/5W_speaker_data_sheet-1594790.pdf"
+  ]
+}

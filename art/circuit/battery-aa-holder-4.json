@@ -1,0 +1,22 @@
+{
+  "id": "battery-aa-holder-4",
+  "name": "4xAA Battery Holder",
+  "short": "AA holder 4",
+  "ref": "BT",
+  "group": "Power",
+  "words": "aa battery holder 4 cells 6v baterai tempat baterai",
+  "about": "Four AA cells in series give about 6 V with alkaline cells (about 4.8 V with NiMH). The red lead is + and the black lead is the pack -, and the voltage is the series sum, so a reversed cell reduces the voltage and can be damaged.",
+  "pins": {
+    "+": {
+      "gives": 6
+    },
+    "-": {
+      "ground": true
+    }
+  },
+  "look": "Black open plastic tray about 62 x 58 mm seen from above holding four AA cells side by side in alternating directions with moulded + and - marks at the ends. A red + lead and a black - lead about 150 mm long leave together from one end.",
+  "sources": [
+    "https://www.nznelectronics.co.nz/products/aa-battery-holder-wire-leads",
+    "https://mikroelectron.com/product/me-15394"
+  ]
+}

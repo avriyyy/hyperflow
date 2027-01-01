@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 150 430" width="150" height="430" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>Traffic Light LED Module 3-Colour</title>
+<defs>
+<linearGradient id="traffic-light-module-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="traffic-light-module-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+
+<g id="traffic-light-module-res"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#traffic-light-module-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.8" fill="#22282c"/><path d="M-5 3V-3.6H5" fill="none" stroke="#454d51" stroke-width="1"/></g>
+
+
+<g id="traffic-light-module-post"><path d="M-8-12.7H8L12.7-8V8L8 12.7H-8L-12.7 8V-8Z" fill="#11171a"/><path d="M-8-11H8L11-8V8L8 11H-8L-11 8V-8Z" fill="#30363a"/><path d="M-11 7V-8L-8-11H8" fill="none" stroke="#525b60" stroke-width="1.3"/><rect x="-5" y="-5" width="10" height="10" rx="1" fill="#916832" stroke="#11171a" stroke-width="1"/><rect x="-4" y="-4" width="8" height="8" rx="0.6" fill="#d5ab5d"/><rect x="-3.4" y="-3.4" width="5.7" height="5.7" rx="0.4" fill="#ffdf94"/></g>
+
+
+</defs>
+<path d="M8 1H142q7 0 7 7V422q0 7 -7 7H8q-7 0 -7 -7V8q0 -7 7 -7ZM62 25a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z" fill="#252d31" stroke="#11171a" stroke-width="1.6" fill-rule="evenodd"/>
+<circle cx="75" cy="25" r="16" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="75" cy="25" r="13.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="75" cy="25" r="18.9" fill="none" stroke="#11171a" stroke-width="0.9"/>
+<path d="M3 422V8q0 -5 5 -5H142" fill="none" stroke="#4e5759" stroke-width="1.3"/>
+<use xlink:href="#traffic-light-module-post" x="36.9" y="416"/>
+<g transform="translate(36.9 395) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">R</text></g>
+<use xlink:href="#traffic-light-module-post" x="62.3" y="416"/>
+<g transform="translate(62.3 395) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">Y</text></g>
+<use xlink:href="#traffic-light-module-post" x="87.7" y="416"/>
+<g transform="translate(87.7 395) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">G</text></g>
+<use xlink:href="#traffic-light-module-post" x="113.1" y="416"/>
+<g transform="translate(113.1 395) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">GND</text></g>
+<circle cx="75" cy="95" r="44" fill="url(#traffic-light-module-plastic)" stroke="#11171a" stroke-width="1.7"/><g transform="translate(75 95)"><path d="M-41 0A41 41 0 0 1 0 -41" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".4"/></g>
+<g id="traffic-light-module-led-1" data-live="light" data-at="75 95" data-name="led-1" data-r="40" color="#c93632"><circle cx="75" cy="95" r="40" fill="currentColor" stroke="#11171a" stroke-width="1.3"/><g transform="translate(75 95)"><path d="M-31.200000000000003 0A31.200000000000003 31.200000000000003 0 0 1 0 -31.200000000000003" fill="none" stroke="#fcfdfa" stroke-width="4.4" opacity=".62" stroke-linecap="round"/><circle cx="-12.8" cy="-14.4" r="4.8" fill="#fcfdfa" opacity=".32"/></g></g>
+<use xlink:href="#traffic-light-module-res" transform="translate(132 95) rotate(90)"/><text x="16" y="99.602" font-size="13" text-anchor="middle" font-weight="600" fill="#f3f6ed">R</text>
+<circle cx="75" cy="208" r="44" fill="url(#traffic-light-module-plastic)" stroke="#11171a" stroke-width="1.7"/><g transform="translate(75 208)"><path d="M-41 0A41 41 0 0 1 0 -41" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".4"/></g>
+<g id="traffic-light-module-led-2" data-live="light" data-at="75 208" data-name="led-2" data-r="40" color="#e6a82c"><circle cx="75" cy="208" r="40" fill="currentColor" stroke="#11171a" stroke-width="1.3"/><g transform="translate(75 208)"><path d="M-31.200000000000003 0A31.200000000000003 31.200000000000003 0 0 1 0 -31.200000000000003" fill="none" stroke="#fcfdfa" stroke-width="4.4" opacity=".62" stroke-linecap="round"/><circle cx="-12.8" cy="-14.4" r="4.8" fill="#fcfdfa" opacity=".32"/></g></g>
+<use xlink:href="#traffic-light-module-res" transform="translate(132 208) rotate(90)"/><text x="16" y="212.602" font-size="13" text-anchor="middle" font-weight="600" fill="#f3f6ed">Y</text>
+<circle cx="75" cy="321" r="44" fill="url(#traffic-light-module-plastic)" stroke="#11171a" stroke-width="1.7"/><g transform="translate(75 321)"><path d="M-41 0A41 41 0 0 1 0 -41" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".4"/></g>
+<g id="traffic-light-module-led-3" data-live="light" data-at="75 321" data-name="led-3" data-r="40" color="#3a9957"><circle cx="75" cy="321" r="40" fill="currentColor" stroke="#11171a" stroke-width="1.3"/><g transform="translate(75 321)"><path d="M-31.200000000000003 0A31.200000000000003 31.200000000000003 0 0 1 0 -31.200000000000003" fill="none" stroke="#fcfdfa" stroke-width="4.4" opacity=".62" stroke-linecap="round"/><circle cx="-12.8" cy="-14.4" r="4.8" fill="#fcfdfa" opacity=".32"/></g></g>
+<use xlink:href="#traffic-light-module-res" transform="translate(132 321) rotate(90)"/><text x="16" y="325.602" font-size="13" text-anchor="middle" font-weight="600" fill="#f3f6ed">G</text>
+<g id="pins">
+<circle data-pin="R" cx="36.9" cy="416" r="3.5" fill="none"/>
+<circle data-pin="Y" cx="62.3" cy="416" r="3.5" fill="none"/>
+<circle data-pin="G" cx="87.7" cy="416" r="3.5" fill="none"/>
+<circle data-pin="GND" cx="113.1" cy="416" r="3.5" fill="none"/>
+</g>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 430 430" width="430" height="430" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>L298N Dual Motor Driver Module</title>
+<defs>
+<linearGradient id="l298n-module-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="l298n-module-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="l298n-module-capacitor"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#l298n-module-metal)" stroke="#828c91" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.7" fill="#b79469"/><path d="M-5 3V-3.6H5" fill="none" stroke="#d8ba8e" stroke-width="1"/></g>
+<g id="l298n-module-res"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#l298n-module-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.8" fill="#22282c"/><path d="M-5 3V-3.6H5" fill="none" stroke="#454d51" stroke-width="1"/></g>
+
+
+<g id="l298n-module-post"><path d="M-8-12.7H8L12.7-8V8L8 12.7H-8L-12.7 8V-8Z" fill="#11171a"/><path d="M-8-11H8L11-8V8L8 11H-8L-11 8V-8Z" fill="#30363a"/><path d="M-11 7V-8L-8-11H8" fill="none" stroke="#525b60" stroke-width="1.3"/><rect x="-5" y="-5" width="10" height="10" rx="1" fill="#916832" stroke="#11171a" stroke-width="1"/><rect x="-4" y="-4" width="8" height="8" rx="0.6" fill="#d5ab5d"/><rect x="-3.4" y="-3.4" width="5.7" height="5.7" rx="0.4" fill="#ffdf94"/></g>
+
+
+<g id="l298n-module-terminal"><g transform="scale(1)"><rect x="-25" y="-36" width="50" height="72" rx="3" fill="#257861" stroke="#104637" stroke-width="1.7"/><rect x="-23" y="-34" width="46" height="48" rx="2" fill="#419873"/><rect x="-18" y="19" width="36" height="12" rx="2" fill="#11171a"/><rect x="-14" y="25" width="28" height="4" fill="#d5ab5d"/><circle cx="0" cy="-10" r="20" fill="#22282c"/><circle cx="0" cy="-10" r="16" fill="url(#l298n-module-metal)" stroke="#737f85" stroke-width="1"/><path d="M-10 0L10-20" fill="none" stroke="#5c666c" stroke-width="4"/><path d="M-8 2L12-18" fill="none" stroke="#fcfdfa" stroke-width="1"/></g></g>
+</defs>
+<path d="M14 1H416q13 0 13 13V416q0 13 -13 13H14q-13 0 -13 -13V14q0 -13 13 -13ZM11 25a14 14 0 1 0 28 0a14 14 0 1 0 -28 0ZM11 405a14 14 0 1 0 28 0a14 14 0 1 0 -28 0ZM391 25a14 14 0 1 0 28 0a14 14 0 1 0 -28 0ZM391 405a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z" fill="#ac3636" stroke="#752224" stroke-width="1.6" fill-rule="evenodd"/>
+<circle cx="25" cy="25" r="17" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="25" cy="25" r="14.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="25" cy="25" r="19.9" fill="none" stroke="#752224" stroke-width="0.9"/>
+<circle cx="25" cy="405" r="17" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="25" cy="405" r="14.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="25" cy="405" r="19.9" fill="none" stroke="#752224" stroke-width="0.9"/>
+<circle cx="405" cy="25" r="17" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="405" cy="25" r="14.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="405" cy="25" r="19.9" fill="none" stroke="#752224" stroke-width="0.9"/>
+<circle cx="405" cy="405" r="17" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="405" cy="405" r="14.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="405" cy="405" r="19.9" fill="none" stroke="#752224" stroke-width="0.9"/>
+<path d="M3 416V14q0 -11 11 -11H416" fill="none" stroke="#da6861" stroke-width="1.3"/>
+<use xlink:href="#l298n-module-post" x="151.5" y="14"/>
+<g transform="translate(151.5 35) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">ENA</text></g>
+<use xlink:href="#l298n-module-post" x="176.9" y="14"/>
+<g transform="translate(176.9 35) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">IN1</text></g>
+<use xlink:href="#l298n-module-post" x="202.3" y="14"/>
+<g transform="translate(202.3 35) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">IN2</text></g>
+<use xlink:href="#l298n-module-post" x="227.7" y="14"/>
+<g transform="translate(227.7 35) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">IN3</text></g>
+<use xlink:href="#l298n-module-post" x="253.1" y="14"/>
+<g transform="translate(253.1 35) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">IN4</text></g>
+<use xlink:href="#l298n-module-post" x="278.5" y="14"/>
+<g transform="translate(278.5 35) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">ENB</text></g>
+<use xlink:href="#l298n-module-terminal" x="49.2" y="346"/><text x="49.2" y="304.248" font-size="12" text-anchor="middle" font-weight="600" fill="#f3f6ed">12V</text>
+<use xlink:href="#l298n-module-terminal" x="100" y="346"/><text x="100" y="304.248" font-size="12" text-anchor="middle" font-weight="600" fill="#f3f6ed">GND</text>
+<use xlink:href="#l298n-module-terminal" x="150.8" y="346"/><text x="150.8" y="304.248" font-size="12" text-anchor="middle" font-weight="600" fill="#f3f6ed">5V</text>
+<use xlink:href="#l298n-module-terminal" x="214.6" y="346"/><text x="214.6" y="304.248" font-size="12" text-anchor="middle" font-weight="600" fill="#f3f6ed">OUT1</text>
+<use xlink:href="#l298n-module-terminal" x="265.4" y="346"/><text x="265.4" y="304.248" font-size="12" text-anchor="middle" font-weight="600" fill="#f3f6ed">OUT2</text>
+<use xlink:href="#l298n-module-terminal" x="324.6" y="346"/><text x="324.6" y="304.248" font-size="12" text-anchor="middle" font-weight="600" fill="#f3f6ed">OUT3</text>
+<use xlink:href="#l298n-module-terminal" x="375.4" y="346"/><text x="375.4" y="304.248" font-size="12" text-anchor="middle" font-weight="600" fill="#f3f6ed">OUT4</text>
+<rect x="98" y="113" width="234" height="138" rx="4" fill="url(#l298n-module-plastic)" stroke="#11171a" stroke-width="1.7"/><path d="M101 247V117Q101 116 102 116H328" fill="none" stroke="#fcfdfa" stroke-width="1.4" opacity=".28"/>
+<rect x="100" y="116" width="8" height="132" rx="1" fill="#444c50" stroke="#11171a" stroke-width="1"/><path d="M102.0 119v126" fill="none" stroke="#737f85" stroke-width="1.4"/>
+<rect x="115.857" y="116" width="8" height="132" rx="1" fill="#444c50" stroke="#11171a" stroke-width="1"/><path d="M117.85714285714286 119v126" fill="none" stroke="#737f85" stroke-width="1.4"/>
+<rect x="131.714" y="116" width="8" height="132" rx="1" fill="#444c50" stroke="#11171a" stroke-width="1"/><path d="M133.71428571428572 119v126" fill="none" stroke="#737f85" stroke-width="1.4"/>
+<rect x="147.571" y="116" width="8" height="132" rx="1" fill="#444c50" stroke="#11171a" stroke-width="1"/><path d="M149.57142857142856 119v126" fill="none" stroke="#737f85" stroke-width="1.4"/>
+<rect x="163.429" y="116" width="8" height="132" rx="1" fill="#444c50" stroke="#11171a" stroke-width="1"/><path d="M165.42857142857144 119v126" fill="none" stroke="#737f85" stroke-width="1.4"/>
+<rect x="179.286" y="116" width="8" height="132" rx="1" fill="#444c50" stroke="#11171a" stroke-width="1"/><path d="M181.28571428571428 119v126" fill="none" stroke="#737f85" stroke-width="1.4"/>
+<rect x="195.143" y="116" width="8" height="132" rx="1" fill="#444c50" stroke="#11171a" stroke-width="1"/><path d="M197.14285714285714 119v126" fill="none" stroke="#737f85" stroke-width="1.4"/>
+<rect x="211" y="116" width="8" height="132" rx="1" fill="#444c50" stroke="#11171a" stroke-width="1"/><path d="M213.0 119v126" fill="none" stroke="#737f85" stroke-width="1.4"/>
+<rect x="226.857" y="116" width="8" height="132" rx="1" fill="#444c50" stroke="#11171a" stroke-width="1"/><path d="M228.85714285714286 119v126" fill="none" stroke="#737f85" stroke-width="1.4"/>
+<rect x="242.714" y="116" width="8" height="132" rx="1" fill="#444c50" stroke="#11171a" stroke-width="1"/><path d="M244.71428571428572 119v126" fill="none" stroke="#737f85" stroke-width="1.4"/>
+<rect x="258.571" y="116" width="8" height="132" rx="1" fill="#444c50" stroke="#11171a" stroke-width="1"/><path d="M260.57142857142856 119v126" fill="none" stroke="#737f85" stroke-width="1.4"/>
+<rect x="274.429" y="116" width="8" height="132" rx="1" fill="#444c50" stroke="#11171a" stroke-width="1"/><path d="M276.42857142857144 119v126" fill="none" stroke="#737f85" stroke-width="1.4"/>
+<rect x="290.286" y="116" width="8" height="132" rx="1" fill="#444c50" stroke="#11171a" stroke-width="1"/><path d="M292.2857142857143 119v126" fill="none" stroke="#737f85" stroke-width="1.4"/>
+<rect x="306.143" y="116" width="8" height="132" rx="1" fill="#444c50" stroke="#11171a" stroke-width="1"/><path d="M308.1428571428571 119v126" fill="none" stroke="#737f85" stroke-width="1.4"/>
+<rect x="322" y="116" width="8" height="132" rx="1" fill="#444c50" stroke="#11171a" stroke-width="1"/><path d="M324.0 119v126" fill="none" stroke="#737f85" stroke-width="1.4"/>
+<rect x="143" y="94" width="144" height="38" rx="4" fill="url(#l298n-module-plastic)" stroke="#11171a" stroke-width="1.7"/><path d="M146 128V98Q146 97 147 97H283" fill="none" stroke="#fcfdfa" stroke-width="1.4" opacity=".28"/>
+<text x="215" y="118.018" font-size="17" text-anchor="middle" font-weight="600" fill="#c1c8c9">L298N</text>
+<circle cx="52" cy="118" r="33" fill="url(#l298n-module-plastic)" stroke="#11171a" stroke-width="1.7"/><g transform="translate(52 118)"><path d="M-30 0A30 30 0 0 1 0 -30" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".4"/></g>
+<circle cx="52" cy="118" r="29" fill="url(#l298n-module-metal)" stroke="#737f85" stroke-width="1.7"/><g transform="translate(52 118)"><path d="M-26 0A26 26 0 0 1 0 -26" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".4"/></g>
+<g transform="translate(52 118)"><path d="M-18-12L18 12M-18 12L18-12" fill="none" stroke="#737f85" stroke-width="2"/></g>
+<rect x="24" y="177" width="56" height="10" fill="url(#l298n-module-metal)"/><rect x="35" y="173" width="34" height="18" rx="2" fill="url(#l298n-module-plastic)" stroke="#11171a" stroke-width="1"/><rect x="59" y="173" width="5" height="18" fill="#c1c8c9"/>
+<rect x="24" y="201" width="56" height="10" fill="url(#l298n-module-metal)"/><rect x="35" y="197" width="34" height="18" rx="2" fill="url(#l298n-module-plastic)" stroke="#11171a" stroke-width="1"/><rect x="59" y="197" width="5" height="18" fill="#c1c8c9"/>
+<rect x="24" y="225" width="56" height="10" fill="url(#l298n-module-metal)"/><rect x="35" y="221" width="34" height="18" rx="2" fill="url(#l298n-module-plastic)" stroke="#11171a" stroke-width="1"/><rect x="59" y="221" width="5" height="18" fill="#c1c8c9"/>
+<rect x="24" y="249" width="56" height="10" fill="url(#l298n-module-metal)"/><rect x="35" y="245" width="34" height="18" rx="2" fill="url(#l298n-module-plastic)" stroke="#11171a" stroke-width="1"/><rect x="59" y="245" width="5" height="18" fill="#c1c8c9"/>
+<circle cx="378" cy="118" r="33" fill="url(#l298n-module-plastic)" stroke="#11171a" stroke-width="1.7"/><g transform="translate(378 118)"><path d="M-30 0A30 30 0 0 1 0 -30" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".4"/></g>
+<circle cx="378" cy="118" r="29" fill="url(#l298n-module-metal)" stroke="#737f85" stroke-width="1.7"/><g transform="translate(378 118)"><path d="M-26 0A26 26 0 0 1 0 -26" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".4"/></g>
+<g transform="translate(378 118)"><path d="M-18-12L18 12M-18 12L18-12" fill="none" stroke="#737f85" stroke-width="2"/></g>
+<rect x="350" y="177" width="56" height="10" fill="url(#l298n-module-metal)"/><rect x="361" y="173" width="34" height="18" rx="2" fill="url(#l298n-module-plastic)" stroke="#11171a" stroke-width="1"/><rect x="385" y="173" width="5" height="18" fill="#c1c8c9"/>
+<rect x="350" y="201" width="56" height="10" fill="url(#l298n-module-metal)"/><rect x="361" y="197" width="34" height="18" rx="2" fill="url(#l298n-module-plastic)" stroke="#11171a" stroke-width="1"/><rect x="385" y="197" width="5" height="18" fill="#c1c8c9"/>
+<rect x="350" y="225" width="56" height="10" fill="url(#l298n-module-metal)"/><rect x="361" y="221" width="34" height="18" rx="2" fill="url(#l298n-module-plastic)" stroke="#11171a" stroke-width="1"/><rect x="385" y="221" width="5" height="18" fill="#c1c8c9"/>
+<rect x="350" y="249" width="56" height="10" fill="url(#l298n-module-metal)"/><rect x="361" y="245" width="34" height="18" rx="2" fill="url(#l298n-module-plastic)" stroke="#11171a" stroke-width="1"/><rect x="385" y="245" width="5" height="18" fill="#c1c8c9"/>
+<g transform="translate(107 55) rotate(90)"><rect x="-17" y="-37" width="34" height="23" rx="2" fill="url(#l298n-module-metal)" stroke="#5c666c" stroke-width="1"/><rect x="-26.75" y="-1" width="7.5" height="33" rx="1" fill="url(#l298n-module-metal)" stroke="#5c666c" stroke-width="0.7"/><rect x="-3.75" y="-1" width="7.5" height="33" rx="1" fill="url(#l298n-module-metal)" stroke="#5c666c" stroke-width="0.7"/><rect x="19.25" y="-1" width="7.5" height="33" rx="1" fill="url(#l298n-module-metal)" stroke="#5c666c" stroke-width="0.7"/><rect x="-32" y="-18" width="64" height="36" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.2"/><path d="M-31 16V-17H31" fill="none" stroke="#50595c" stroke-width="1.4"/><text x="0" y="4.248" font-size="12" text-anchor="middle" font-weight="600" fill="#a9b1b1">1117</text></g>
+<g transform="translate(315 65)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#l298n-module-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<use xlink:href="#l298n-module-capacitor" x="116" y="272"/>
+<use xlink:href="#l298n-module-res" x="143" y="272"/>
+<use xlink:href="#l298n-module-res" x="170" y="272"/>
+<use xlink:href="#l298n-module-capacitor" x="197" y="272"/>
+<use xlink:href="#l298n-module-res" x="224" y="272"/>
+<use xlink:href="#l298n-module-res" x="251" y="272"/>
+<use xlink:href="#l298n-module-capacitor" x="278" y="272"/>
+<use xlink:href="#l298n-module-res" x="305" y="272"/>
+<g id="l298n-module-light-power" data-live="light" data-at="315 65" data-name="power" data-r="5.4" color="#882e2a"><rect x="309.3" y="60" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(315 65)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="pins">
+<circle data-pin="ENA" cx="151.5" cy="14" r="3.5" fill="none"/>
+<circle data-pin="IN1" cx="176.9" cy="14" r="3.5" fill="none"/>
+<circle data-pin="IN2" cx="202.3" cy="14" r="3.5" fill="none"/>
+<circle data-pin="IN3" cx="227.7" cy="14" r="3.5" fill="none"/>
+<circle data-pin="IN4" cx="253.1" cy="14" r="3.5" fill="none"/>
+<circle data-pin="ENB" cx="278.5" cy="14" r="3.5" fill="none"/>
+<circle data-pin="12V" cx="49.2" cy="336" r="3.5" fill="none"/>
+<circle data-pin="GND" cx="100" cy="336" r="3.5" fill="none"/>
+<circle data-pin="5V" cx="150.8" cy="336" r="3.5" fill="none"/>
+<circle data-pin="OUT1" cx="214.6" cy="336" r="3.5" fill="none"/>
+<circle data-pin="OUT2" cx="265.4" cy="336" r="3.5" fill="none"/>
+<circle data-pin="OUT3" cx="324.6" cy="336" r="3.5" fill="none"/>
+<circle data-pin="OUT4" cx="375.4" cy="336" r="3.5" fill="none"/>
+</g>
+</svg>

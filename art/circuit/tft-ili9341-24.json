@@ -1,0 +1,51 @@
+{
+  "id": "tft-ili9341-24",
+  "name": "ILI9341 TFT Module 2.4 inch SPI",
+  "short": "TFT 2.4 inch",
+  "ref": "U",
+  "group": "Displays",
+  "words": "ili9341 tft 2.4 inch spi display layar sentuh",
+  "about": "3.3 V logic display over SPI: SDI is MOSI, SCK is the clock, SDO is MISO for readback, DC selects data vs command, and LED is the backlight supply. Power VCC at 5 V only on boards with the regulator jumper open, otherwise 3.3 V.",
+  "library": "Adafruit ILI9341",
+  "unsure": "Touch and SD-card variants add T_CLK, T_CS, T_DIN, T_DO, T_IRQ and card pins; sheet covers the common 9-pin display header and its labels.",
+  "pins": {
+    "VCC": {
+      "needs": [
+        3.3,
+        5.0
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "CS": {
+      "wants": "cs"
+    },
+    "RESET": {
+      "wants": "out"
+    },
+    "DC": {
+      "wants": "out"
+    },
+    "SDI": {
+      "wants": "mosi"
+    },
+    "SCK": {
+      "wants": "sck"
+    },
+    "LED": {
+      "needs": [
+        3.3,
+        5.0
+      ]
+    },
+    "SDO": {
+      "wants": "miso"
+    }
+  },
+  "look": "Blue board about 60 x 45 mm seen from above with a 2.4 inch colour window filling most of the top face. Nine header pins stand in one row along the bottom edge, left to right VCC, GND, CS, RESET, DC, SDI, SCK, LED, SDO, on a 2.54 mm pitch.",
+  "sources": [
+    "https://bildr.org/part/ili9341",
+    "https://www.schematik.io/parts/lcdwiki-msp2402-2-4-inch-ili9341-240x320-spi-tft-touch-display"
+  ]
+}

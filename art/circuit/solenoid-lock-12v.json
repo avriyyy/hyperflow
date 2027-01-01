@@ -1,0 +1,18 @@
+{
+  "id": "solenoid-lock-12v",
+  "name": "Electric Solenoid Lock 12 V Cabinet",
+  "short": "Solenoid lock",
+  "ref": "M",
+  "group": "Outputs",
+  "words": "solenoid lock 12v electric cabinet door kunci solenoid lemari",
+  "about": "12 V cabinet solenoid lock drawing about 0.6 A to 1.2 A while pulled in: energise briefly through a MOSFET or relay (with flyback diode), never a GPIO, and do not hold it powered continuously unless the model is rated for it. Red wire is +12 V, black is ground.",
+  "pins": {
+    "+": {},
+    "-": {}
+  },
+  "look": "Steel-frame body about 55 x 40 mm seen from above with a bolt tongue sticking out one short end and mounting holes at the corners. Two wires (red + then black -) leave the back end about 150 mm long.",
+  "sources": [
+    "https://www.adafruit.com/product/1512",
+    "https://docs.cirkitdesigner.com/component/f41fcf78-f397-47b0-96c1-8be4744a480f/electric-lock"
+  ]
+}

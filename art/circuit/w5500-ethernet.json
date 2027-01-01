@@ -1,0 +1,74 @@
+{
+  "id": "w5500-ethernet",
+  "name": "W5500 Ethernet Module (USR-ES1)",
+  "short": "W5500 Ethernet",
+  "ref": "U",
+  "group": "Radio",
+  "words": "w5500 usr-es1 ethernet lan rj45 spi jaringan",
+  "about": "Hardwired TCP/IP Ethernet controller over SPI. Supply VCC strictly with 3.3 V capable of at least 200 mA; SPI logic pins are 5 V tolerant.",
+  "draws": 200,
+  "library": "Ethernet",
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "MOSI": {
+      "wants": "mosi"
+    },
+    "SCLK": {
+      "wants": "sck"
+    },
+    "SCSn": {
+      "wants": "cs"
+    },
+    "INTn": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "GND.3": {
+      "ground": true
+    },
+    "3V3": {
+      "needs": [
+        3.0,
+        3.6
+      ]
+    },
+    "3V3.2": {
+      "needs": [
+        3.0,
+        3.6
+      ]
+    },
+    "NC": {
+      "free": true
+    },
+    "RSTn": {
+      "wants": "out"
+    },
+    "MISO": {
+      "wants": "miso",
+      "high": 3.3
+    }
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2",
+      "GND.3"
+    ],
+    [
+      "3V3",
+      "3V3.2"
+    ]
+  ],
+  "look": "Blue rectangular PCB about 23 x 25 mm seen from above dominated by a silver/black RJ45 jack with link LEDs. Two parallel 6-pin headers sit along the left and right edges on a 2.54 mm pitch: left side top to bottom GND, GND, MOSI, SCLK, SCSn, INTn; right side top to bottom GND, 3V3, 3V3, NC, RSTn, MISO.",
+  "sources": [
+    "https://www.pusr.com/products/usr-es1-w5500-chip-new-spi-to-lan-ethernet-converter-tcp-ip-module.html",
+    "https://components101.com/modules/w5500-ethernet-module",
+    "https://www.pusr.com/download/ES1/USR-ES1-EN%20V1.3.pdf"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "rfid-rc522",
+  "name": "RC522 13.56 MHz RFID Module",
+  "short": "RFID RC522",
+  "ref": "U",
+  "group": "Radio",
+  "words": "rfid rc522 mfrc522 13.56mhz mifare nfc spi kartu pembaca",
+  "about": "Reads and writes MIFARE/NTAG cards over SPI at 3.3 V; supply must never exceed 3.6 V. Logic pins are not 5 V tolerant, so use level shifting on a 5 V board. SDA is the SPI chip select (SS).",
+  "draws": 26,
+  "library": "MFRC522",
+  "pins": {
+    "SDA": {
+      "wants": "cs"
+    },
+    "SCK": {
+      "wants": "sck"
+    },
+    "MOSI": {
+      "wants": "mosi"
+    },
+    "MISO": {
+      "wants": "miso",
+      "high": 3.3
+    },
+    "IRQ": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "GND": {
+      "ground": true
+    },
+    "RST": {
+      "wants": "out"
+    },
+    "3.3V": {
+      "needs": [
+        2.5,
+        3.6
+      ]
+    }
+  },
+  "look": "Blue rectangular PCB about 40 x 60 mm seen from above with a large etched loop antenna across the lower half and the MFRC522 QFN chip plus 27.12 MHz crystal near the top. Eight header pins stand in one row along the top edge, left to right SDA, SCK, MOSI, MISO, IRQ, GND, RST, 3.3V on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.nxp.com/docs/en/data-sheet/MFRC522.pdf",
+    "https://www.handsontec.com/dataspecs/RC522.pdf"
+  ]
+}

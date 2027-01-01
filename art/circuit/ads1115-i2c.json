@@ -1,0 +1,47 @@
+{
+  "id": "ads1115-i2c",
+  "name": "ADS1115 16-Bit 4-Channel I2C ADC Module",
+  "short": "ADS1115 ADC",
+  "ref": "U",
+  "group": "Radio",
+  "words": "ads1115 adc 16 bit i2c analog digital konverter",
+  "about": "Four-channel 16-bit ADC (or two differential pairs) over I2C powered at 2.0 to 5.5 V. Analog inputs must never exceed VDD + 0.3 V; tie ADDR to GND (0x48), VDD (0x49), SDA (0x4A), or SCL (0x4B).",
+  "plugs": true,
+  "library": "Adafruit ADS1X15",
+  "address": [
+    "0x48",
+    "0x49",
+    "0x4A",
+    "0x4B"
+  ],
+  "pins": {
+    "VDD": {
+      "needs": [
+        2.0,
+        5.5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    },
+    "ADDR": {},
+    "ALRT": {
+      "wants": "in"
+    },
+    "A0": {},
+    "A1": {},
+    "A2": {},
+    "A3": {}
+  },
+  "look": "Blue rectangular PCB about 28 x 18 mm seen from above with a tiny VSSOP-10 ADS1115 chip in the center and two mounting holes. Ten header pins stand in one row along the bottom edge, left to right VDD, GND, SCL, SDA, ADDR, ALRT, A0, A1, A2, A3 on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/ads1115.pdf",
+    "https://ifuturetech.org/product/ads1115-16-bit-i2c-adc-module/"
+  ]
+}

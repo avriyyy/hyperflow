@@ -1,0 +1,19 @@
+{
+  "id": "mosfet-p-irf9540",
+  "name": "IRF9540 P-Channel MOSFET (TO-220)",
+  "short": "IRF9540 MOSFET",
+  "ref": "Q",
+  "group": "Basics",
+  "words": "irf9540 mosfet p-channel to-220 high side switch",
+  "about": "High-side P-channel power MOSFET rated −100 V, −19 A (0.20 Ω at VGS = −10 V). Pull Gate low relative to Source to turn it on; metal tab is tied to Drain.",
+  "pins": {
+    "G": {},
+    "D": {},
+    "S": {}
+  },
+  "look": "Black plastic TO-220AB body about 10.3 x 4.5 mm seen from above (15 mm tall plus a silver metal mounting tab with a 3.6 mm hole). Facing the printed front side with leads pointing down, pins run left to right G, D, S on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.vishay.com/docs/91078/91078.pdf",
+    "https://components101.com/mosfets/irf9540-p-channel-power-mosfet"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "solar-panel-6v",
+  "name": "Solar Panel 6 V 100 mA",
+  "short": "Solar 6 V",
+  "ref": "BT",
+  "group": "Power",
+  "words": "solar panel 6v 100ma mini epoxy panel surya kecil",
+  "about": "About 6 V and 100 mA in full sun, with voltage and current falling as the light falls, so it feeds a battery only through a suitable charge controller. The + lead or pad goes to the charger input + and the - lead to ground; open-circuit voltage can be a little above 6 V in bright sun.",
+  "unsure": "Panel size (commonly 90 x 60 mm, also 110 x 60 mm and 120 x 38 mm) and whether it has solder pads or flying leads vary by seller; sheet uses the common 90 x 60 mm epoxy panel.",
+  "pins": {
+    "+": {
+      "gives": 6
+    },
+    "-": {
+      "ground": true
+    }
+  },
+  "look": "Dark blue epoxy-resin panel about 90 x 60 mm seen from above with a polycrystalline cell grid under a clear front. The + and - connections are solder pads or short leads on the back edge, marked + and -.",
+  "sources": [
+    "https://ifuturetech.org/product/6v-100ma-mini-solar-panel-for-diy/",
+    "https://docs.cirkitdesigner.com/component/7256d8fe-e10a-4845-b019-ab487ee80f9c/solar-panel-6v-100ma"
+  ]
+}

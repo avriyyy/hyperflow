@@ -1,0 +1,35 @@
+{
+  "id": "buck-lm2596",
+  "name": "LM2596 Buck Module",
+  "short": "LM2596 buck",
+  "ref": "U",
+  "group": "Power",
+  "words": "lm2596 buck step down converter module penurun tegangan",
+  "about": "Adjustable step-down converter: IN+ takes about 4.5 V to 40 V DC and OUT+ gives the lower voltage set with the trimmer (about 1.25 V to 37 V, under 3 A with cooling), so measure OUT+ with a meter before connecting a load. IN- and OUT- are joined as the common ground inside the board, and there is no reverse-polarity protection.",
+  "pins": {
+    "IN+": {
+      "needs": [
+        4.5,
+        40.0
+      ]
+    },
+    "IN-": {
+      "ground": true
+    },
+    "OUT+": {},
+    "OUT-": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "IN-",
+      "OUT-"
+    ]
+  ],
+  "look": "Green or black board about 43 x 21 mm seen from above with a large inductor, a TO-263 regulator chip and a small blue trimmer. Blue screw terminals stand along the top edge IN+ then IN-, and along the bottom edge OUT+ then OUT-, about 5 mm apart.",
+  "sources": [
+    "https://sciencetinker.com/electronic-components-atlas/lm2596-buck-converter/",
+    "https://www.phippselectronics.com/support/lm2596-dc-dc-adjustable-buck-converter-module-support-documentation/"
+  ]
+}

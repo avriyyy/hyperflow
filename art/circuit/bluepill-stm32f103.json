@@ -1,0 +1,387 @@
+{
+  "id": "bluepill-stm32f103",
+  "name": "Blue Pill STM32F103",
+  "short": "Microcontroller",
+  "ref": "U",
+  "group": "Boards",
+  "words": "bluepill stm32f103 stm32f103c8t6 stm32 arm board papan mikrokontroler",
+  "about": "Use 3.3 V logic. PA11 and PA12 carry USB, and the lower four pins are for SWD.",
+  "plugs": true,
+  "chip": {
+    "name": "STM32F103C8T6",
+    "fqbn": "STMicroelectronics:stm32:GenF1:pnum=BLUEPILL_F103C8"
+  },
+  "pins": {
+    "PB12": {
+      "io": "PB12",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PB13": {
+      "io": "PB13",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PB14": {
+      "io": "PB14",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PB15": {
+      "io": "PB15",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PA8": {
+      "io": "PA8",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PA9": {
+      "io": "PA9",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "tx"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PA10": {
+      "io": "PA10",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "rx"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PA11": {
+      "io": "PA11",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 3.3,
+      "care": "Used by native USB."
+    },
+    "PA12": {
+      "io": "PA12",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 3.3,
+      "care": "Used by native USB."
+    },
+    "PA15": {
+      "io": "PA15",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PB3": {
+      "io": "PB3",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PB4": {
+      "io": "PB4",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PB5": {
+      "io": "PB5",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PB6": {
+      "io": "PB6",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "scl"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PB7": {
+      "io": "PB7",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "sda"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PB8": {
+      "io": "PB8",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PB9": {
+      "io": "PB9",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "5V": {
+      "gives": 5
+    },
+    "GND": {
+      "ground": true
+    },
+    "3V3": {
+      "gives": 3.3
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "GND.3": {
+      "ground": true
+    },
+    "3V3.2": {
+      "gives": 3.3
+    },
+    "RST": {},
+    "PB11": {
+      "io": "PB11",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PB10": {
+      "io": "PB10",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 3.3
+    },
+    "PB1": {
+      "io": "PB1",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "PB0": {
+      "io": "PB0",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "PA7": {
+      "io": "PA7",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "mosi"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "PA6": {
+      "io": "PA6",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "miso"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "PA5": {
+      "io": "PA5",
+      "can": [
+        "in",
+        "out",
+        "adc",
+        "sck"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "PA4": {
+      "io": "PA4",
+      "can": [
+        "in",
+        "out",
+        "adc",
+        "cs"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "PA3": {
+      "io": "PA3",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "PA2": {
+      "io": "PA2",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "PA1": {
+      "io": "PA1",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "PA0": {
+      "io": "PA0",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "PC15": {
+      "io": "PC15",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "PC14": {
+      "io": "PC14",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "PC13": {
+      "io": "PC13",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "VBAT": {}
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2",
+      "GND.3"
+    ],
+    [
+      "3V3",
+      "3V3.2"
+    ]
+  ],
+  "sources": [
+    "https://stm32-base.org/boards/STM32F103C8T6-Blue-Pill.html",
+    "https://eeshop.unl.edu/pdf/STM32bluepillarduinoguide%281%29.pdf",
+    "https://raw.githubusercontent.com/stm32duino/Arduino_Core_STM32/main/variants/STM32F1xx/F103C8T_F103CB(T-U)/variant_PILL_F103Cx.h",
+    "https://www.st.com/resource/en/datasheet/stm32f103c8.pdf",
+    "https://raw.githubusercontent.com/martonmiklos/EAGLE-libraries/master/BluePill.lbr"
+  ]
+}

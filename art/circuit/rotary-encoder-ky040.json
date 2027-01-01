@@ -1,0 +1,22 @@
+{
+  "id": "rotary-encoder-ky040",
+  "name": "KY-040 Rotary Encoder Module",
+  "short": "Encoder",
+  "ref": "S",
+  "group": "Input",
+  "words": "ky-040 rotary encoder knob enkoder putar tombol",
+  "about": "CLK and DT are quadrature contacts pulled up by the + pin supply, so feed + at the board logic voltage (5 V on Uno, 3.3 V on ESP32). SW is a push switch to GND with often no pull-up fitted, so enable the input pull-up.",
+  "plugs": true,
+  "pins": {
+    "GND": { "ground": true },
+    "+": { "needs": [3.3, 5.0] },
+    "SW": { "wants": "in" },
+    "DT": { "wants": "in" },
+    "CLK": { "wants": "in" }
+  },
+  "look": "Blue board about 25 x 20 mm seen from above with a silver encoder shaft and knurled nut on the left centre. Five header pins stand in one row along the right edge, top to bottom GND, +, SW, DT, CLK, on a 2.54 mm pitch.",
+  "sources": [
+    "https://docs.cirkitdesigner.com/component/e616f25a-c981-4b26-b261-9baec8bea15a/ky-040",
+    "https://solderhub.com/en/sensors/ky-040"
+  ]
+}

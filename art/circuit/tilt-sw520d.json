@@ -1,0 +1,19 @@
+{
+  "id": "tilt-sw520d",
+  "name": "SW-520D Tilt Switch",
+  "short": "Tilt switch",
+  "ref": "S",
+  "group": "Sensors",
+  "words": "sw-520d tilt switch ball sensor kemiringan",
+  "about": "Plain ball tilt switch with two leads and no polarity: the internal contacts close when the capsule stands upright and open when it tips past roughly 10 to 15 degrees, so wire one lead to a digital input with its pull-up enabled and the other lead to GND. The contact bounces like a push button, so debounce it in code.",
+  "unsure": "The same name is also sold as a three-pin comparator module (VCC, GND, DO) with an LM393 board; sheet is the bare two-lead SW-520D switch itself.",
+  "pins": {
+    "1": {},
+    "2": {}
+  },
+  "look": "Small silver metal capsule about 5 mm across and 12 mm long lying on its side seen from above, sealed at the top end. Two wire leads leave the bottom end about 2 mm apart, plain contacts 1 and 2 with no polarity marks.",
+  "sources": [
+    "https://www.tinkered.ai/components/sw-520d",
+    "https://newbiely.com/tutorials/esp32-uno/esp32-uno-sw520d-tilt-sensor"
+  ]
+}

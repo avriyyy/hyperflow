@@ -1,0 +1,44 @@
+{
+  "id": "tcrt5000-line",
+  "name": "TCRT5000",
+  "short": "Line sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "tcrt5000 line sensor garis inframerah reflectance pantulan",
+  "about": "Aim the optical pair at the track. Use AO for reflectance or DO for the adjustable threshold at the controller supply voltage.",
+  "plugs": true,
+  "draws": 20,
+  "pins": {
+    "AO": {
+      "wants": "adc",
+      "high": 5.0
+    },
+    "DO": {
+      "wants": "in",
+      "high": 5.0
+    },
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        3.3,
+        5
+      ]
+    }
+  },
+  "feels": {
+    "reflectance": {
+      "kind": "number",
+      "label": "Reflectance",
+      "unit": "%",
+      "start": 60,
+      "min": 0,
+      "max": 100
+    }
+  },
+  "sources": [
+    "https://cms.katranji.com/web/content/1158175#page=1",
+    "https://www.100y.com.tw/pdf_file/54-TCRT5000-Module.pdf#page=1"
+  ]
+}

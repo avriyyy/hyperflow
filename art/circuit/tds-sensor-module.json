@@ -1,0 +1,40 @@
+{
+  "id": "tds-sensor-module",
+  "name": "Gravity TDS V1.0",
+  "short": "TDS meter",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "gravity tds v1.0 tds meter kualitas air dissolved solids water ppm",
+  "about": "Connect the two-wire probe to the left socket and read A on the right. Output is 0–2.3 V and the probe limit is 55 °C.",
+  "plugs": false,
+  "draws": 6,
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        3.3,
+        5.5
+      ]
+    },
+    "A": {
+      "wants": "adc",
+      "high": 2.3
+    }
+  },
+  "feels": {
+    "tds": {
+      "kind": "number",
+      "label": "Dissolved solids",
+      "unit": "ppm",
+      "start": 250,
+      "min": 0,
+      "max": 1000
+    }
+  },
+  "sources": [
+    "https://wiki.dfrobot.com/sen0244/",
+    "https://www.plexylab.com/shop/sensor-de-calidad-del-agua-tds-v1-solidos-disueltos-totales-3040/document/82#page=4"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "bridge-rectifier",
+  "name": "KBP210 Bridge Rectifier",
+  "short": "Bridge rectifier",
+  "ref": "D",
+  "group": "Basics",
+  "words": "bridge rectifier kbp210 ac dc penyearah jembatan",
+  "about": "Four diodes in one package converting AC input (~, ~) into pulsating DC output (+, −); add a smoothing capacitor across + and −. Check the printed + and ~ symbols before wiring.",
+  "pins": {
+    "+": {},
+    "AC1": {},
+    "AC2": {},
+    "-": {}
+  },
+  "look": "Black rectangular inline KBP210 body about 18.2 x 3.8 mm seen from above (10.4 mm tall) with +, ~, ~, − printed on the front face. Four flat leads drop from the bottom edge, left to right +, AC1 (~), AC2 (~), − on a 5.08 mm pitch.",
+  "sources": [
+    "https://cdn-reichelt.de/documents/datenblatt/A400/KBP2005-210.pdf",
+    "https://www.ifuturetech.org/product/w04m-bridge-rectifier/"
+  ]
+}

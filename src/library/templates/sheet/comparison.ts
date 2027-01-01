@@ -1,0 +1,107 @@
+import { book } from '../book'
+
+export default book(
+  "comparison",
+  "Vendor comparison",
+  "Operations",
+  "perbandingan pemasok pilihan",
+  "Score bids on cost, reliability and support out of ten.",
+  "#214655",
+  "bar",
+  "Bidder|Weighted score|Value 40%|Reliability 40%|Support 20%",
+  "=0.4*C?+0.4*D?+0.2*E?",
+  [
+    [
+      "Willow",
+      8.0,
+      7.0,
+      6.0
+    ],
+    [
+      "Marsh",
+      6.0,
+      9.0,
+      9.0
+    ],
+    [
+      "Slate",
+      9.0,
+      8.0,
+      8.0
+    ],
+    [
+      "Birch",
+      7.0,
+      8.0,
+      7.0
+    ],
+    [
+      "Ledger",
+      7,
+      6,
+      9
+    ],
+    [
+      "Arch",
+      7,
+      7,
+      8
+    ],
+    [
+      "Anchor",
+      7,
+      8,
+      7
+    ],
+    [
+      "Elm",
+      7,
+      9,
+      6
+    ],
+    [
+      "Wire",
+      7,
+      6,
+      9
+    ],
+    [
+      "Stitch",
+      7,
+      7,
+      8
+    ],
+    [
+      "Pine",
+      7,
+      8,
+      7
+    ],
+    [
+      "Kite",
+      7,
+      9,
+      6
+    ],
+    [
+      "Hearth",
+      7,
+      6,
+      9
+    ],
+    [
+      "Pebble",
+      7,
+      7,
+      8
+    ],
+    [
+      "Fir",
+      7,
+      8,
+      7
+    ]
+  ],
+  "Best score|MAX",
+  "Weighted score / Bidder"
+)

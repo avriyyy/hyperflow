@@ -1,0 +1,103 @@
+{
+  "id": "digispark-attiny85",
+  "name": "Digispark ATtiny85",
+  "short": "Microcontroller",
+  "ref": "U",
+  "group": "Boards",
+  "words": "digispark attiny85 attiny85  board papan mikrokontroler",
+  "about": "5 V USB version with the LED on P1. P3 and P4 share USB and P5 may be configured for reset.",
+  "plugs": false,
+  "chip": {
+    "name": "ATtiny85",
+    "fqbn": "digistump:avr:digispark-tiny"
+  },
+  "pins": {
+    "P5": {
+      "io": "5",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5,
+      "care": "Reset pin unless the reset fuse is disabled."
+    },
+    "P4": {
+      "io": "4",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5,
+      "care": "Used by native USB."
+    },
+    "P3": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5,
+      "care": "Used by native USB."
+    },
+    "P2": {
+      "io": "2",
+      "can": [
+        "in",
+        "out",
+        "adc",
+        "scl",
+        "sck"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "P1": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "mosi"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "P0": {
+      "io": "0",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "sda",
+        "miso"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "5V": {
+      "gives": 5
+    },
+    "GND": {
+      "ground": true
+    },
+    "VIN": {
+      "needs": [
+        7,
+        12
+      ]
+    }
+  },
+  "sources": [
+    "https://s3.amazonaws.com/digistump-resources/files/59a5cd99_DigisparkSchematicFinal.pdf",
+    "https://olerast.com/en/tools/pinout/digispark-attiny85",
+    "https://dratek.cz/docs/produkty/0/316/1420496785.pdf",
+    "https://cdn.sparkfun.com/datasheets/Kits/attiny85_datasheet.pdf"
+  ]
+}

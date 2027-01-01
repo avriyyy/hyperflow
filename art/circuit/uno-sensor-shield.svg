@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 690 532" width="690" height="532" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>Sensor Shield Uno V5</title>
+<defs>
+<linearGradient id="uno-sensor-shield-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="uno-sensor-shield-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="uno-sensor-shield-post"><path d="M-8-12.7H8L12.7-8V8L8 12.7H-8L-12.7 8V-8Z" fill="#11171a"/><path d="M-8-11H8L11-8V8L8 11H-8L-11 8V-8Z" fill="#30363a"/><path d="M-11 7V-8L-8-11H8" fill="none" stroke="#525b60" stroke-width="1.3"/><rect x="-5" y="-5" width="10" height="10" rx="1" fill="#916832" stroke="#11171a" stroke-width="1"/><rect x="-4" y="-4" width="8" height="8" rx="0.6" fill="#d5ab5d"/><rect x="-3.4" y="-3.4" width="5.7" height="5.7" rx="0.4" fill="#ffdf94"/></g>
+<linearGradient id="uno-sensor-shield-blue" x2="85%" y2="100%"><stop offset="0" stop-color="#418bc5"/><stop offset="0.5" stop-color="#2d76b6"/><stop offset="1" stop-color="#2364a4"/></linearGradient>
+<g id="uno-sensor-shield-socket"><rect x="-12.7" y="-12.7" width="25.4" height="25.4" rx="1" fill="url(#uno-sensor-shield-plastic)" stroke="#11171a" stroke-width="1"/><rect x="-8" y="-8" width="16" height="16" rx="1" fill="#5c666c"/><rect x="-5.6" y="-5.6" width="11.2" height="11.2" fill="#0e1214"/><rect x="-4" y="3" width="8" height="2" fill="#d5ab5d"/></g>
+<g id="uno-sensor-shield-clamp"><rect x="-25" y="-36" width="50" height="72" rx="2" fill="url(#uno-sensor-shield-blue)" stroke="#13385b" stroke-width="1.5"/><path d="M-22 34V-33H23" fill="none" stroke="#70a7d4" stroke-width="1.3"/><rect x="-19" y="-26" width="38" height="42" rx="5" fill="#184976"/><circle cx="0" cy="-6" r="16" fill="url(#uno-sensor-shield-metal)" stroke="#5c666c" stroke-width="1.5"/><path d="M-10 4L10-16" fill="none" stroke="#5c666c" stroke-width="5"/><path d="M-8 6L12-14" fill="none" stroke="#fcfdfa" stroke-width="1"/><rect x="-15" y="23" width="30" height="10" rx="2" fill="#22282c"/><path d="M-10 29H10" fill="none" stroke="#d5ab5d" stroke-width="2"/></g>
+<g id="uno-sensor-shield-bank0"><rect x="-12.6" y="-12.6" width="25.2" height="25.2" rx="3" fill="#2f3538" stroke="#11171a" stroke-width="1"/><rect x="-6" y="-6" width="12" height="12" rx="2" fill="#11171a"/><rect x="-4" y="-4" width="8" height="8" rx="0.8" fill="#d5ab5d" stroke="#916832" stroke-width="1"/><rect x="-3" y="-3" width="5" height="5" fill="#ffe8a5"/></g>
+<g id="uno-sensor-shield-bank1"><rect x="-12.6" y="-12.6" width="25.2" height="25.2" rx="3" fill="#b03832" stroke="#11171a" stroke-width="1"/><rect x="-6" y="-6" width="12" height="12" rx="2" fill="#11171a"/><rect x="-4" y="-4" width="8" height="8" rx="0.8" fill="#d5ab5d" stroke="#916832" stroke-width="1"/><rect x="-3" y="-3" width="5" height="5" fill="#ffe8a5"/></g>
+<g id="uno-sensor-shield-bank2"><rect x="-12.6" y="-12.6" width="25.2" height="25.2" rx="3" fill="#d0993b" stroke="#11171a" stroke-width="1"/><rect x="-6" y="-6" width="12" height="12" rx="2" fill="#11171a"/><rect x="-4" y="-4" width="8" height="8" rx="0.8" fill="#d5ab5d" stroke="#916832" stroke-width="1"/><rect x="-3" y="-3" width="5" height="5" fill="#ffe8a5"/></g>
+</defs>
+<path d="M14 1H676q13 0 13 13V518q0 13 -13 13H14q-13 0 -13 -13V14q0 -13 13 -13ZM11 25a14 14 0 1 0 28 0a14 14 0 1 0 -28 0ZM11 507a14 14 0 1 0 28 0a14 14 0 1 0 -28 0ZM651 25a14 14 0 1 0 28 0a14 14 0 1 0 -28 0ZM651 507a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z" fill="#235481" stroke="#123955" stroke-width="1.6" fill-rule="evenodd"/>
+<circle cx="25" cy="25" r="17" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="25" cy="25" r="14.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="25" cy="25" r="19.9" fill="none" stroke="#123955" stroke-width="0.9"/>
+<circle cx="25" cy="507" r="17" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="25" cy="507" r="14.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="25" cy="507" r="19.9" fill="none" stroke="#123955" stroke-width="0.9"/>
+<circle cx="665" cy="25" r="17" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="665" cy="25" r="14.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="665" cy="25" r="19.9" fill="none" stroke="#123955" stroke-width="0.9"/>
+<circle cx="665" cy="507" r="17" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="665" cy="507" r="14.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="665" cy="507" r="19.9" fill="none" stroke="#123955" stroke-width="0.9"/>
+<path d="M3 518V14q0 -11 11 -11H676" fill="none" stroke="#467498" stroke-width="1.3"/>
+<text x="65" y="30.248" font-size="12" text-anchor="middle" font-weight="700" fill="#f3f6ed">G</text>
+<use xlink:href="#uno-sensor-shield-bank0" x="91" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="116.4" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="141.8" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="167.2" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="192.6" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="218" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="243.4" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="268.8" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="294.2" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="319.6" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="345" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="370.4" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="395.8" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="421.2" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="446.6" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="472" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="497.4" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="522.8" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="548.2" y="26"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="573.6" y="26"/>
+<text x="65" y="55.648" font-size="12" text-anchor="middle" font-weight="700" fill="#f3f6ed">V</text>
+<use xlink:href="#uno-sensor-shield-bank1" x="91" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="116.4" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="141.8" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="167.2" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="192.6" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="218" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="243.4" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="268.8" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="294.2" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="319.6" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="345" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="370.4" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="395.8" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="421.2" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="446.6" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="472" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="497.4" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="522.8" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="548.2" y="51.4"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="573.6" y="51.4"/>
+<text x="65" y="81.048" font-size="12" text-anchor="middle" font-weight="700" fill="#f3f6ed">S</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="91" y="76.8"/>
+<text x="91" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">SCL</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="116.4" y="76.8"/>
+<text x="116.4" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">SDA</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="141.8" y="76.8"/>
+<text x="141.8" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">GND</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="167.2" y="76.8"/>
+<text x="167.2" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">D13</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="192.6" y="76.8"/>
+<text x="192.6" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">D12</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="218" y="76.8"/>
+<text x="218" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">D11</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="243.4" y="76.8"/>
+<text x="243.4" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">D10</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="268.8" y="76.8"/>
+<text x="268.8" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">D9</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="294.2" y="76.8"/>
+<text x="294.2" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">D8</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="319.6" y="76.8"/>
+<text x="319.6" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">D7</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="345" y="76.8"/>
+<text x="345" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">D6</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="370.4" y="76.8"/>
+<text x="370.4" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">D5</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="395.8" y="76.8"/>
+<text x="395.8" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">D4</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="421.2" y="76.8"/>
+<text x="421.2" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">D3</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="446.6" y="76.8"/>
+<text x="446.6" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">D2</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="472" y="76.8"/>
+<text x="472" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">D1</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="497.4" y="76.8"/>
+<text x="497.4" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">D0</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="522.8" y="76.8"/>
+<text x="522.8" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">RST</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="548.2" y="76.8"/>
+<text x="548.2" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">5V</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="573.6" y="76.8"/>
+<text x="573.6" y="104.34" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">GND</text>
+<g transform="translate(91 80)"><path d="M-36 38V19L-21 4V-21M-10 38V25L6 9V-23M30 38V22L17 9V-20" fill="none" stroke="#ffffff" stroke-width="3.2" opacity=".10"/></g>
+<g transform="translate(167.2 80)"><path d="M-36 38V19L-21 4V-21M-10 38V25L6 9V-23M30 38V22L17 9V-20" fill="none" stroke="#ffffff" stroke-width="3.2" opacity=".10"/></g>
+<g transform="translate(243.4 80)"><path d="M-36 38V19L-21 4V-21M-10 38V25L6 9V-23M30 38V22L17 9V-20" fill="none" stroke="#ffffff" stroke-width="3.2" opacity=".10"/></g>
+<g transform="translate(319.6 80)"><path d="M-36 38V19L-21 4V-21M-10 38V25L6 9V-23M30 38V22L17 9V-20" fill="none" stroke="#ffffff" stroke-width="3.2" opacity=".10"/></g>
+<g transform="translate(395.8 80)"><path d="M-36 38V19L-21 4V-21M-10 38V25L6 9V-23M30 38V22L17 9V-20" fill="none" stroke="#ffffff" stroke-width="3.2" opacity=".10"/></g>
+<g transform="translate(472 80)"><path d="M-36 38V19L-21 4V-21M-10 38V25L6 9V-23M30 38V22L17 9V-20" fill="none" stroke="#ffffff" stroke-width="3.2" opacity=".10"/></g>
+<g transform="translate(548.2 80)"><path d="M-36 38V19L-21 4V-21M-10 38V25L6 9V-23M30 38V22L17 9V-20" fill="none" stroke="#ffffff" stroke-width="3.2" opacity=".10"/></g>
+<text x="65" y="510.248" font-size="12" text-anchor="middle" font-weight="700" fill="#f3f6ed">G</text>
+<use xlink:href="#uno-sensor-shield-bank0" x="91" y="506"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="116.4" y="506"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="141.8" y="506"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="167.2" y="506"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="192.6" y="506"/>
+<use xlink:href="#uno-sensor-shield-bank0" x="218" y="506"/>
+<text x="65" y="484.848" font-size="12" text-anchor="middle" font-weight="700" fill="#f3f6ed">V</text>
+<use xlink:href="#uno-sensor-shield-bank1" x="91" y="480.6"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="116.4" y="480.6"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="141.8" y="480.6"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="167.2" y="480.6"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="192.6" y="480.6"/>
+<use xlink:href="#uno-sensor-shield-bank1" x="218" y="480.6"/>
+<text x="65" y="459.448" font-size="12" text-anchor="middle" font-weight="700" fill="#f3f6ed">S</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="91" y="455.2"/>
+<text x="91" y="434.74" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">A0</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="116.4" y="455.2"/>
+<text x="116.4" y="434.74" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">A1</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="141.8" y="455.2"/>
+<text x="141.8" y="434.74" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">A2</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="167.2" y="455.2"/>
+<text x="167.2" y="434.74" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">A3</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="192.6" y="455.2"/>
+<text x="192.6" y="434.74" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">A4</text>
+<use xlink:href="#uno-sensor-shield-bank2" x="218" y="455.2"/>
+<text x="218" y="434.74" font-size="10" text-anchor="middle" font-weight="700" fill="#f3f6ed">A5</text>
+<g transform="translate(91 452)"><path d="M-36 38V19L-21 4V-21M-10 38V25L6 9V-23M30 38V22L17 9V-20" fill="none" stroke="#ffffff" stroke-width="3.2" opacity=".10"/></g>
+<g transform="translate(167.2 452)"><path d="M-36 38V19L-21 4V-21M-10 38V25L6 9V-23M30 38V22L17 9V-20" fill="none" stroke="#ffffff" stroke-width="3.2" opacity=".10"/></g>
+<use xlink:href="#uno-sensor-shield-socket" x="116.4" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="141.8" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="167.2" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="192.6" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="218" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="243.4" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="268.8" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="294.2" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="319.6" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="345" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="370.4" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="395.8" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="421.2" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="446.6" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="472" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="497.4" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="522.8" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="548.2" y="164.4"/>
+<use xlink:href="#uno-sensor-shield-socket" x="116.4" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="141.8" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="167.2" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="192.6" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="218" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="243.4" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="268.8" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="294.2" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="319.6" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="345" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="370.4" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="395.8" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="421.2" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="446.6" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="472" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="497.4" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="522.8" y="367.6"/>
+<use xlink:href="#uno-sensor-shield-socket" x="548.2" y="367.6"/>
+<text x="300" y="274.85" font-size="25" text-anchor="middle" font-weight="700" fill="#f3f6ed">SENSOR SHIELD   V5.0</text>
+<rect x="95" y="140.4" width="473.2" height="251.2" rx="6" fill="none" stroke="#f3f6ed" stroke-width="1.4"/>
+<g transform="translate(637 266)"><rect x="-23" y="-21" width="46" height="42" rx="5" fill="#22282c" stroke="#11171a" stroke-width="1"/><rect x="-21" y="-19" width="42" height="38" rx="3" fill="url(#uno-sensor-shield-metal)" stroke="#5c666c" stroke-width="1"/><circle cx="-16" cy="-14" r="2.5" fill="#22282c"/><circle cx="-16" cy="14" r="2.5" fill="#22282c"/><circle cx="16" cy="-14" r="2.5" fill="#22282c"/><circle cx="16" cy="14" r="2.5" fill="#22282c"/><circle cx="0" cy="0" r="13" fill="#5c666c" stroke="#11171a" stroke-width="1"/></g>
+<text x="637" y="305.248" font-size="12" text-anchor="middle" font-weight="700" fill="#f3f6ed">RST</text>
+<g transform="translate(38 266)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#uno-sensor-shield-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<use xlink:href="#uno-sensor-shield-clamp" x="470" y="481"/>
+<use xlink:href="#uno-sensor-shield-clamp" x="520.8" y="481"/>
+<text x="496" y="436.31" font-size="15" text-anchor="middle" font-weight="700" fill="#f3f6ed">PWR</text>
+<use xlink:href="#uno-sensor-shield-post" x="341" y="466"/>
+<use xlink:href="#uno-sensor-shield-post" x="341" y="491.4"/>
+<use xlink:href="#uno-sensor-shield-post" x="366.4" y="466"/>
+<use xlink:href="#uno-sensor-shield-post" x="366.4" y="491.4"/>
+<use xlink:href="#uno-sensor-shield-post" x="391.8" y="466"/>
+<use xlink:href="#uno-sensor-shield-post" x="391.8" y="491.4"/>
+<use xlink:href="#uno-sensor-shield-post" x="417.2" y="466"/>
+<use xlink:href="#uno-sensor-shield-post" x="417.2" y="491.4"/>
+<text x="378" y="440.956" font-size="14" text-anchor="middle" font-weight="700" fill="#f3f6ed">I²C</text>
+<g id="uno-sensor-shield-press-RESET" data-live="press" data-at="637 266" data-name="RESET"><circle cx="637" cy="266" r="11.5" fill="#cd3834"/><g transform="translate(637 266)"><path d="M-9 1A9 9 0 0 1 4-8" fill="none" stroke="#ff9482" stroke-width="1.6"/></g></g>
+<g id="uno-sensor-shield-light-power" data-live="light" data-at="38 266" data-name="power" data-r="5.4" color="#882e2a"><rect x="32.3" y="261" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(38 266)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="pins">
+<circle data-pin="SCL" cx="91" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="SDA" cx="116.4" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="GND" cx="141.8" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="D13" cx="167.2" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="D12" cx="192.6" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="D11" cx="218" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="D10" cx="243.4" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="D9" cx="268.8" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="D8" cx="294.2" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="D7" cx="319.6" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="D6" cx="345" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="D5" cx="370.4" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="D4" cx="395.8" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="D3" cx="421.2" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="D2" cx="446.6" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="D1" cx="472" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="D0" cx="497.4" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="RESET" cx="522.8" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="5V" cx="548.2" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="GND.2" cx="573.6" cy="76.8" r="3.5" fill="none"/>
+<circle data-pin="A0" cx="91" cy="455.2" r="3.5" fill="none"/>
+<circle data-pin="A1" cx="116.4" cy="455.2" r="3.5" fill="none"/>
+<circle data-pin="A2" cx="141.8" cy="455.2" r="3.5" fill="none"/>
+<circle data-pin="A3" cx="167.2" cy="455.2" r="3.5" fill="none"/>
+<circle data-pin="A4" cx="192.6" cy="455.2" r="3.5" fill="none"/>
+<circle data-pin="A5" cx="218" cy="455.2" r="3.5" fill="none"/>
+</g>
+</svg>

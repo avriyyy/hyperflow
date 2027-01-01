@@ -1,0 +1,22 @@
+{
+  "id": "power-adapter-12v",
+  "name": "Power Adapter 12 V",
+  "short": "Adapter 12 V",
+  "ref": "U",
+  "group": "Power",
+  "words": "power adapter 12v wall brick barrel adaptor",
+  "about": "Mains voltage is present inside this adapter and in its wall cord - it is dangerous and the drawing is no replacement for an electrician. On the output side it gives a steady 12 V DC: the centre pin of the barrel plug is + and the outer sleeve is -, centre-positive like most such adapters, so check the polarity symbol before plugging it in.",
+  "pins": {
+    "+": {
+      "gives": 12
+    },
+    "-": {
+      "ground": true
+    }
+  },
+  "look": "Black brick about 70 x 45 mm seen from above with a mains cord at one end and a DC cable about 1 m long at the other. The cable ends in a round barrel plug about 14 mm long whose centre contact is + and outer sleeve is -.",
+  "sources": [
+    "https://docs.cirkitdesigner.com/component/e36632af-bcea-47a2-b0da-d17672af9a9f/12v-adapter",
+    "https://www.nznelectronics.co.nz/products/dc-power-pigtail-cable-5-5x2-1mm"
+  ]
+}

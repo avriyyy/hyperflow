@@ -1,0 +1,21 @@
+{
+  "id": "button-12mm-cap",
+  "name": "12 mm Tactile Button with Cap",
+  "short": "Push button",
+  "ref": "S",
+  "group": "Input",
+  "words": "tactile push button 12mm cap tombol tekan sakelar sentuh",
+  "about": "Momentary normally-open button: the two pins on each side are joined inside, and pressing joins the two sides. Use one pin from each side with a pull-up or pull-down input.",
+  "pins": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {}
+  },
+  "joins": [["1", "2"], ["3", "4"]],
+  "look": "Square black body 12 x 12 mm seen from above with a coloured square cap on top centre. Four legs stand at the corners underneath, paired on the left and right sides, about 6 mm apart across the body and 9.5 mm front to back.",
+  "sources": [
+    "https://www.adafruit.com/product/1119",
+    "https://www.adafruit.com/product/1010"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "gy-us42",
+  "name": "GY-US42 Ultrasonic Sensor I2C",
+  "short": "Ultrasonic I2C",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "gy-us42 ultrasonic distance i2c sonar jarak ultrasonik",
+  "about": "Ultrasonic distance module for drone autopilots, used here in its default I2C mode at address 0x70: VCC takes 3 to 5 V, CR is the SCL clock line and DT is the SDA data line in I2C mode, and INT is an optional status output. A PS pin selects UART mode instead, where CR becomes RX and DT becomes TX - for I2C wiring leave PS unconnected as delivered and do not tie it to VCC.",
+  "address": [
+    "0x70"
+  ],
+  "plugs": true,
+  "pins": {
+    "VCC": {
+      "needs": [
+        3,
+        5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "CR": {
+      "wants": "scl"
+    },
+    "DT": {
+      "wants": "sda"
+    },
+    "INT": {
+      "wants": "in"
+    },
+    "PS": {}
+  },
+  "look": "35 × 23 mm purple board with one black transducer. VCC, GND, CR, DT, INT, PS from left to right.",
+  "sources": [
+    "https://ardupilot.org/copter/docs/common-rangefinder-gy-us42.html",
+    "https://www.tindie.com/products/icstation/gy-us42-apm-ultrasonic-distance-measuring-sensor/",
+    "https://qqtrading.com.my/sensors/ultrasonic-distance-measuring-gy-us42",
+    "https://ijarcce.com/wp-content/uploads/2019/12/IJARCCE.2019.81120.pdf#page=4"
+  ]
+}

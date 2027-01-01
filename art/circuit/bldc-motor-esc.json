@@ -1,0 +1,44 @@
+{
+  "id": "bldc-motor-esc",
+  "name": "Brushless ESC 30 A",
+  "short": "ESC 30 A",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "bldc esc brushless 30a speed controller pengatur motor",
+  "about": "Electronic speed controller for a three-phase brushless motor: BAT+ and BAT- take a 2S to 4S LiPo battery (about 7.4 V to 16.8 V), the three motor wires A, B and C go to the motor phases in any order (swap two to reverse), and the thin servo lead carries the PWM SIGNAL from the board with its GND joined to BAT- inside. The red servo wire VCC is the built-in 5 V BEC output for a receiver or small board - leave it off when the board has its own supply, and arm and calibrate the throttle range before spinning a prop.",
+  "unsure": "Battery range and BEC current vary by ESC model (the common 30 A type is 2S-4S with a 5 V 2 A linear BEC); wire colours for SIGNAL are usually white, yellow or orange.",
+  "pins": {
+    "BAT+": {
+      "needs": [
+        7.4,
+        16.8
+      ]
+    },
+    "BAT-": {
+      "ground": true
+    },
+    "A": {},
+    "B": {},
+    "C": {},
+    "SIGNAL": {
+      "wants": "pwm"
+    },
+    "VCC": {
+      "gives": 5
+    },
+    "GND": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "BAT-",
+      "GND"
+    ]
+  ],
+  "look": "Black board about 45 x 25 mm seen from above with an aluminium heatsink fin block on top. Thick red BAT+ and black BAT- battery wires leave one end, three thick motor wires A, B, C leave the other end, and a thin three-wire servo lead SIGNAL, VCC, GND leaves the side, about 2.54 mm apart.",
+  "sources": [
+    "https://www.microscale.net/products/30a-esc",
+    "https://solderhub.com/en/actuators/bldc-esc"
+  ]
+}

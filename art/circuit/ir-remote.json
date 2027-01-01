@@ -1,0 +1,16 @@
+{
+  "id": "ir-remote",
+  "name": "IR Remote Control",
+  "short": "IR remote",
+  "ref": "U",
+  "group": "Input",
+  "words": "ir remote control infrared 38khz nec remote inframerah",
+  "about": "No electrical pins at all: this is a battery handheld transmitter that sends NEC code bursts modulated on a 38 kHz carrier to a separate IR receiver module. It needs line of sight to the receiver, and each button sends a different address and command code with no acknowledgement back.",
+  "unsure": "Button count, layout and the codes each button sends vary by remote; sheet is the common NEC type with about 21 buttons.",
+  "pins": {},
+  "look": "Black handheld fob about 45 x 115 mm seen from above with a small dark IR window at the top end and a grid of about 21 buttons below it. There are no pins or wires; a coin cell cover sits at the back end.",
+  "sources": [
+    "https://www.adafruit.com/product/389",
+    "https://protosupplies.com/product/ir-remote-control-kit/"
+  ]
+}

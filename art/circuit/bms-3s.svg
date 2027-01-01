@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 505 346" width="505" height="346" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>3S Li-ion BMS Protection Board</title>
+<defs>
+<linearGradient id="bms-3s-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="bms-3s-cap"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#bms-3s-metal)" stroke="#828c91" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.7" fill="#b79469"/><path d="M-5 3V-3.6H5" fill="none" stroke="#d8ba8e" stroke-width="1"/></g>
+<g id="bms-3s-res"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.8" fill="#22282c"/><path d="M-5 3V-3.6H5" fill="none" stroke="#454d51" stroke-width="1"/></g>
+</defs>
+<path d="M7 1H498q6 0 6 6V339q0 6 -6 6H7q-6 0 -6 -6V7q0 -6 6 -6ZM12 25a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM467 25a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM12 321a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM467 321a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z" fill="#235481" stroke="#123955" stroke-width="1.6" fill-rule="evenodd"/>
+<circle cx="25" cy="25" r="16" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="25" cy="25" r="13.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="25" cy="25" r="18.9" fill="none" stroke="#123955" stroke-width="0.9"/>
+<circle cx="480" cy="25" r="16" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="480" cy="25" r="13.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="480" cy="25" r="18.9" fill="none" stroke="#123955" stroke-width="0.9"/>
+<circle cx="25" cy="321" r="16" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="25" cy="321" r="13.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="25" cy="321" r="18.9" fill="none" stroke="#123955" stroke-width="0.9"/>
+<circle cx="480" cy="321" r="16" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="480" cy="321" r="13.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="480" cy="321" r="18.9" fill="none" stroke="#123955" stroke-width="0.9"/>
+<path d="M3 339V7q0 -4 4 -4H498" fill="none" stroke="#467498" stroke-width="1.3"/>
+<circle cx="100" cy="28" r="19" fill="#11171a" stroke="#11171a" stroke-width="1.7"/><g transform="translate(100 28)"><path d="M-16 0A16 16 0 0 1 0 -16" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="100" cy="28" r="16" fill="url(#bms-3s-metal)" stroke="#737f85" stroke-width="1.7"/><g transform="translate(100 28)"><path d="M-13 0A13 13 0 0 1 0 -13" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="100" cy="28" r="7.36" fill="#475356"/>
+<text x="100" y="61.956" font-size="14" text-anchor="middle" font-weight="700" fill="#f3f6ed">B-</text>
+<circle cx="201.6" cy="28" r="19" fill="#916832" stroke="#11171a" stroke-width="1.7"/><g transform="translate(201.6 28)"><path d="M-16 0A16 16 0 0 1 0 -16" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="201.6" cy="28" r="16" fill="url(#bms-3s-metal)" stroke="#737f85" stroke-width="1.7"/><g transform="translate(201.6 28)"><path d="M-13 0A13 13 0 0 1 0 -13" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="201.6" cy="28" r="7.36" fill="#475356"/>
+<text x="201.6" y="61.956" font-size="14" text-anchor="middle" font-weight="700" fill="#f3f6ed">B1</text>
+<circle cx="303.2" cy="28" r="19" fill="#916832" stroke="#11171a" stroke-width="1.7"/><g transform="translate(303.2 28)"><path d="M-16 0A16 16 0 0 1 0 -16" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="303.2" cy="28" r="16" fill="url(#bms-3s-metal)" stroke="#737f85" stroke-width="1.7"/><g transform="translate(303.2 28)"><path d="M-13 0A13 13 0 0 1 0 -13" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="303.2" cy="28" r="7.36" fill="#475356"/>
+<text x="303.2" y="61.956" font-size="14" text-anchor="middle" font-weight="700" fill="#f3f6ed">B2</text>
+<circle cx="404.8" cy="28" r="19" fill="#cd3834" stroke="#11171a" stroke-width="1.7"/><g transform="translate(404.8 28)"><path d="M-16 0A16 16 0 0 1 0 -16" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="404.8" cy="28" r="16" fill="url(#bms-3s-metal)" stroke="#737f85" stroke-width="1.7"/><g transform="translate(404.8 28)"><path d="M-13 0A13 13 0 0 1 0 -13" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="404.8" cy="28" r="7.36" fill="#475356"/>
+<text x="404.8" y="61.956" font-size="14" text-anchor="middle" font-weight="700" fill="#f3f6ed">B+</text>
+<circle cx="303.2" cy="318" r="19" fill="#11171a" stroke="#11171a" stroke-width="1.7"/><g transform="translate(303.2 318)"><path d="M-16 0A16 16 0 0 1 0 -16" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="303.2" cy="318" r="16" fill="url(#bms-3s-metal)" stroke="#737f85" stroke-width="1.7"/><g transform="translate(303.2 318)"><path d="M-13 0A13 13 0 0 1 0 -13" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="303.2" cy="318" r="7.36" fill="#475356"/>
+<text x="303.2" y="293.956" font-size="14" text-anchor="middle" font-weight="700" fill="#f3f6ed">P-</text>
+<circle cx="201.6" cy="318" r="19" fill="#cd3834" stroke="#11171a" stroke-width="1.7"/><g transform="translate(201.6 318)"><path d="M-16 0A16 16 0 0 1 0 -16" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="201.6" cy="318" r="16" fill="url(#bms-3s-metal)" stroke="#737f85" stroke-width="1.7"/><g transform="translate(201.6 318)"><path d="M-13 0A13 13 0 0 1 0 -13" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="201.6" cy="318" r="7.36" fill="#475356"/>
+<text x="201.6" y="293.956" font-size="14" text-anchor="middle" font-weight="700" fill="#f3f6ed">P+</text>
+<g transform="translate(62 150)"><path d="M-36 38V19L-21 4V-21M-10 38V25L6 9V-23M30 38V22L17 9V-20" fill="none" stroke="#ffffff" stroke-width="3.2" opacity=".10"/></g>
+<g transform="translate(62 100)"><rect x="-22.4" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-9.7" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="3" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="15.7" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-25.4" y="-20" width="50.8" height="40" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-23.4 17V-18h46.8" fill="none" stroke="#51595d" stroke-width="1.5"/><circle cx="-19.4" cy="13" r="2.5" fill="#5c666c"/><text x="0" y="3.186" font-size="9" text-anchor="middle" font-weight="600" fill="#bac3c1">8205</text></g>
+<use xlink:href="#bms-3s-cap" x="49" y="154"/>
+<use xlink:href="#bms-3s-res" x="74" y="154"/>
+<use xlink:href="#bms-3s-res" x="49" y="175"/>
+<use xlink:href="#bms-3s-cap" x="74" y="175"/>
+<g transform="translate(138.2 150)"><path d="M-36 38V19L-21 4V-21M-10 38V25L6 9V-23M30 38V22L17 9V-20" fill="none" stroke="#ffffff" stroke-width="3.2" opacity=".10"/></g>
+<g transform="translate(138.2 100)"><rect x="-22.4" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-9.7" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="3" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="15.7" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-25.4" y="-20" width="50.8" height="40" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-23.4 17V-18h46.8" fill="none" stroke="#51595d" stroke-width="1.5"/><circle cx="-19.4" cy="13" r="2.5" fill="#5c666c"/><text x="0" y="3.186" font-size="9" text-anchor="middle" font-weight="600" fill="#bac3c1">8205</text></g>
+<use xlink:href="#bms-3s-cap" x="125.2" y="154"/>
+<use xlink:href="#bms-3s-res" x="150.2" y="154"/>
+<use xlink:href="#bms-3s-res" x="125.2" y="175"/>
+<use xlink:href="#bms-3s-cap" x="150.2" y="175"/>
+<g transform="translate(100.2 225)"><rect x="-16.05" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-3.35" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="9.35" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-19.05" y="-20" width="38.1" height="40" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-17.049999999999997 17V-18h34.099999999999994" fill="none" stroke="#51595d" stroke-width="1.5"/><circle cx="-13.05" cy="13" r="2.5" fill="#5c666c"/><text x="0" y="3.186" font-size="9" text-anchor="middle" font-weight="600" fill="#bac3c1">DW01</text></g>
+<g transform="translate(214.4 150)"><path d="M-36 38V19L-21 4V-21M-10 38V25L6 9V-23M30 38V22L17 9V-20" fill="none" stroke="#ffffff" stroke-width="3.2" opacity=".10"/></g>
+<g transform="translate(214.4 100)"><rect x="-22.4" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-9.7" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="3" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="15.7" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-25.4" y="-20" width="50.8" height="40" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-23.4 17V-18h46.8" fill="none" stroke="#51595d" stroke-width="1.5"/><circle cx="-19.4" cy="13" r="2.5" fill="#5c666c"/><text x="0" y="3.186" font-size="9" text-anchor="middle" font-weight="600" fill="#bac3c1">8205</text></g>
+<use xlink:href="#bms-3s-cap" x="201.4" y="154"/>
+<use xlink:href="#bms-3s-res" x="226.4" y="154"/>
+<use xlink:href="#bms-3s-res" x="201.4" y="175"/>
+<use xlink:href="#bms-3s-cap" x="226.4" y="175"/>
+<g transform="translate(290.6 150)"><path d="M-36 38V19L-21 4V-21M-10 38V25L6 9V-23M30 38V22L17 9V-20" fill="none" stroke="#ffffff" stroke-width="3.2" opacity=".10"/></g>
+<g transform="translate(290.6 100)"><rect x="-22.4" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-9.7" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="3" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="15.7" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-25.4" y="-20" width="50.8" height="40" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-23.4 17V-18h46.8" fill="none" stroke="#51595d" stroke-width="1.5"/><circle cx="-19.4" cy="13" r="2.5" fill="#5c666c"/><text x="0" y="3.186" font-size="9" text-anchor="middle" font-weight="600" fill="#bac3c1">8205</text></g>
+<use xlink:href="#bms-3s-cap" x="277.6" y="154"/>
+<use xlink:href="#bms-3s-res" x="302.6" y="154"/>
+<use xlink:href="#bms-3s-res" x="277.6" y="175"/>
+<use xlink:href="#bms-3s-cap" x="302.6" y="175"/>
+<g transform="translate(252.6 225)"><rect x="-16.05" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-3.35" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="9.35" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-19.05" y="-20" width="38.1" height="40" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-17.049999999999997 17V-18h34.099999999999994" fill="none" stroke="#51595d" stroke-width="1.5"/><circle cx="-13.05" cy="13" r="2.5" fill="#5c666c"/><text x="0" y="3.186" font-size="9" text-anchor="middle" font-weight="600" fill="#bac3c1">DW01</text></g>
+<g transform="translate(366.8 150)"><path d="M-36 38V19L-21 4V-21M-10 38V25L6 9V-23M30 38V22L17 9V-20" fill="none" stroke="#ffffff" stroke-width="3.2" opacity=".10"/></g>
+<g transform="translate(366.8 100)"><rect x="-22.4" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-9.7" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="3" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="15.7" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-25.4" y="-20" width="50.8" height="40" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-23.4 17V-18h46.8" fill="none" stroke="#51595d" stroke-width="1.5"/><circle cx="-19.4" cy="13" r="2.5" fill="#5c666c"/><text x="0" y="3.186" font-size="9" text-anchor="middle" font-weight="600" fill="#bac3c1">8205</text></g>
+<use xlink:href="#bms-3s-cap" x="353.8" y="154"/>
+<use xlink:href="#bms-3s-res" x="378.8" y="154"/>
+<use xlink:href="#bms-3s-res" x="353.8" y="175"/>
+<use xlink:href="#bms-3s-cap" x="378.8" y="175"/>
+<g transform="translate(443 150)"><path d="M-36 38V19L-21 4V-21M-10 38V25L6 9V-23M30 38V22L17 9V-20" fill="none" stroke="#ffffff" stroke-width="3.2" opacity=".10"/></g>
+<g transform="translate(443 100)"><rect x="-22.4" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-9.7" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="3" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="15.7" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-25.4" y="-20" width="50.8" height="40" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-23.4 17V-18h46.8" fill="none" stroke="#51595d" stroke-width="1.5"/><circle cx="-19.4" cy="13" r="2.5" fill="#5c666c"/><text x="0" y="3.186" font-size="9" text-anchor="middle" font-weight="600" fill="#bac3c1">8205</text></g>
+<use xlink:href="#bms-3s-cap" x="430" y="154"/>
+<use xlink:href="#bms-3s-res" x="455" y="154"/>
+<use xlink:href="#bms-3s-res" x="430" y="175"/>
+<use xlink:href="#bms-3s-cap" x="455" y="175"/>
+<g transform="translate(405 225)"><rect x="-16.05" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-3.35" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="9.35" y="-29" width="6.7" height="58" rx="1" fill="url(#bms-3s-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-19.05" y="-20" width="38.1" height="40" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-17.049999999999997 17V-18h34.099999999999994" fill="none" stroke="#51595d" stroke-width="1.5"/><circle cx="-13.05" cy="13" r="2.5" fill="#5c666c"/><text x="0" y="3.186" font-size="9" text-anchor="middle" font-weight="600" fill="#bac3c1">DW01</text></g>
+<text x="252" y="281.018" font-size="17" text-anchor="middle" font-weight="700" fill="#f3f6ed">3S   12.6 V</text>
+<g id="pins">
+<circle data-pin="B-" cx="100" cy="28" r="3.5" fill="none"/>
+<circle data-pin="B1" cx="201.6" cy="28" r="3.5" fill="none"/>
+<circle data-pin="B2" cx="303.2" cy="28" r="3.5" fill="none"/>
+<circle data-pin="B+" cx="404.8" cy="28" r="3.5" fill="none"/>
+<circle data-pin="P-" cx="303.2" cy="318" r="3.5" fill="none"/>
+<circle data-pin="P+" cx="201.6" cy="318" r="3.5" fill="none"/>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+#!/usr/bin/env node
+// Speaks like the app server of Codex, without a model.
+const { appendFileSync } = require('node:fs')
+const args = process.argv.slice(2)
+if (args[0] === '--version') return void console.log('codex-cli 0.180.0')
+const log = (v) => appendFileSync(__dirname + '/codex.log', JSON.stringify(v) + '\n')
+const say = (v) => process.stdout.write(JSON.stringify(v) + '\n')
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms))
+const answers = {
+  initialize: () => ({ userAgent: 'fake' }),
+  'account/read': () => ({ account: { type: 'chatgpt', planType: 'plus' }, requiresOpenaiAuth: true }),
+  'model/list': () => ({
+    data: [
+      { id: 'gpt-small', displayName: 'GPT Small', hidden: false, isDefault: false, defaultReasoningEffort: 'low', supportedReasoningEfforts: [{ reasoningEffort: 'low' }, { reasoningEffort: 'high' }] },
+      { id: 'gpt-large', displayName: 'GPT Large', hidden: false, isDefault: true, defaultReasoningEffort: 'medium', supportedReasoningEfforts: [{ reasoningEffort: 'medium' }] },
+      { id: 'gpt-old', displayName: 'GPT Old', hidden: true, isDefault: false, defaultReasoningEffort: 'low', supportedReasoningEfforts: [] },
+    ],
+    nextCursor: null,
+  }),
+  'config/read': () => ({ config: { mcp_servers: { hyperflow: {}, notes: {} } } }),
+  'thread/start': () => ({ thread: { id: 'thread-1' } }),
+  'thread/resume': (p) => ({ thread: { id: p.threadId } }),
+  'turn/start': () => (void turn(), { turn: { id: 'turn-1' } }),
+  'turn/interrupt': () => (log({ interrupted: true }), {}),
+}
+const tell = (method, params) => say({ method, params: { threadId: 'thread-1', turnId: 'turn-1', ...params } })
+async function turn() {
+  tell('turn/started', { turn: { id: 'turn-1' } })
+  for (const w of ['Looking ', 'at ', 'the ', 'page.']) tell('item/reasoning/summaryTextDelta', { itemId: 'r1', delta: w, summaryIndex: 0 }), await wait(60)
+  tell('item/completed', { item: { type: 'reasoning', id: 'r1', summary: ['Looking at the page.'], content: [] } })
+  for (const w of ['Nothing ', 'to ', 'change ', 'here.']) tell('item/agentMessage/delta', { itemId: 'm1', delta: w }), await wait(60)
+  tell('item/completed', { item: { type: 'agentMessage', id: 'm1', text: 'Nothing to change here.' } })
+  tell('turn/completed', { turn: { id: 'turn-1', status: 'completed', error: null } })
+}
+let rest = ''
+process.stdin.on('data', (d) => {
+  const list = (rest + d).split('\n')
+  rest = list.pop()
+  for (const line of list) {
+    const v = JSON.parse(line)
+    if (v.method !== 'model/list') log({ method: v.method, params: v.params, args })
+    if (v.id !== undefined) say(answers[v.method] ? { id: v.id, result: answers[v.method](v.params) } : { id: v.id, error: { code: -1, message: 'unknown ' + v.method } })
+  }
+})

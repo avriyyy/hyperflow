@@ -1,0 +1,18 @@
+{
+  "id": "vibration-motor",
+  "name": "Coin Vibration Motor 3 V 10 mm",
+  "short": "Vibration motor",
+  "ref": "M",
+  "group": "Outputs",
+  "words": "vibration motor coin 10mm haptic getar motor",
+  "about": "Flat ERM disc rated about 2.5 V to 3.7 V (about 90 mA at 3 V): drive it through a small transistor or MOSFET with a flyback diode, never straight from a GPIO. Either wire order vibrates the same; red is conventionally +.",
+  "pins": {
+    "+": {},
+    "-": {}
+  },
+  "look": "Silver coin disc about 10 x 10 mm across seen from above, 2.7 mm thick, with two hair-thin wires (red + then blue or black -) soldered at one edge. Wires leave the rim about 30 mm long.",
+  "sources": [
+    "https://www.adafruit.com/product/1201",
+    "https://docs.cirkitdesigner.com/component/4b235a41-1711-49d1-89ae-6b1b3ecfb23b/coin-vibration-motor"
+  ]
+}

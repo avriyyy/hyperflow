@@ -1,0 +1,32 @@
+{
+  "id": "tmc2209-module",
+  "name": "TMC2209 Stepper Driver Module SilentStepStick",
+  "short": "TMC2209 driver",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "tmc2209 stepper driver silent trinamic driver langkah senyap",
+  "about": "Silent driver for 4.75 V to 29 V motors with VIO logic at 3.3 V or 5 V (switch VIO on after VM): STEP pulses, DIR sets direction (sense is reversed vs A4988), EN low enables. DIAG is a stall/error output; UART/PDN carriers need a serial pin and a library for stealthChop tuning.",
+  "unsure": "Carrier pin order differs between Watterott SilentStepStick and FYSETC TMC2209 boards; sheet follows the common FYSETC/Watterott layout (EN, DIAG, STEP, DIR, VM, GND, VIO, OA1, OA2, OB1, OB2). Always read the silkscreen pin by pin.",
+  "pins": {
+    "EN": { "wants": "out" },
+    "DIAG": { "wants": "in", "high": 5 },
+    "STEP": { "wants": "out" },
+    "DIR": { "wants": "out" },
+    "PDN": { "wants": "tx" },
+    "UART": { "wants": "rx", "high": 5 },
+    "VM": { "needs": [4.75, 29.0] },
+    "GND": { "ground": true },
+    "VIO": { "needs": [2.5, 5.5] },
+    "OA1": {},
+    "OA2": {},
+    "OB1": {},
+    "OB2": {},
+    "GND.2": { "ground": true }
+  },
+  "joins": [["GND", "GND.2"]],
+  "look": "Small black board about 20 x 15 mm seen from above with the TMC2209 chip at the centre and a current-set resistor bank at one end. Pins stand in two rows along the long edges; logic side top to bottom EN, DIAG, STEP, DIR, PDN, UART and power side VM, GND, VIO with motor outputs OA1, OA2, OB1, OB2 and GND.2, on a 2.54 mm pitch with rows 15.24 mm apart.",
+  "sources": [
+    "https://github.com/FYSETC/FYSETC-TMC2209",
+    "https://learn.watterott.com/silentstepstick/pinconfig/tmc2209/"
+  ]
+}

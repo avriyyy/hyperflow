@@ -1,0 +1,22 @@
+{
+  "id": "tm1637-4digit",
+  "name": "TM1637 4-Digit 7-Segment Module",
+  "short": "TM1637 display",
+  "ref": "U",
+  "group": "Displays",
+  "words": "tm1637 4 digit seven segment display tampilan modul",
+  "about": "Driver handles multiplexing, so only CLK and DIO are needed besides power; DIO is bidirectional because the chip acknowledges each byte. Run VCC at 5 V on Uno or 3.3 V on 3.3 V boards and keep CLK, DIO on that logic level.",
+  "plugs": true,
+  "library": "TM1637",
+  "pins": {
+    "CLK": { "wants": "out" },
+    "DIO": { "wants": "out" },
+    "VCC": { "needs": [3.3, 5.5] },
+    "GND": { "ground": true }
+  },
+  "look": "Red board about 42 x 13 mm seen from above with four red digit windows in a row and a TM1637 chip at the back. Four header pins stand in one row along the bottom edge, left to right CLK, DIO, VCC, GND on a 2.54 mm pitch.",
+  "sources": [
+    "https://voltdocs.dev/components/display.led.tm1637/",
+    "https://solderhub.com/en/displays/tm1637"
+  ]
+}

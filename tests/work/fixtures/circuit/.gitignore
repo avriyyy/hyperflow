@@ -1,0 +1,7 @@
+# Pictures of the tests, made anew each time.
+*
+!.gitignore
+!run/
+!run/**
+!avr/
+!avr/**

@@ -1,0 +1,69 @@
+{
+  "id": "dfplayer-mini",
+  "name": "DFPlayer Mini MP3 Module",
+  "short": "MP3 player",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "dfplayer mini mp3 sd card player pemutar mp3",
+  "about": "Plays MP3/WAV from a microSD card over 9600 baud serial: RX takes the board TX through a 1 kohm resistor, TX replies to the board RX. Connect the speaker only across SPK1 and SPK2 (built-in amp, do not ground either speaker lead).",
+  "library": "DFRobotDFPlayerMini",
+  "pins": {
+    "VCC": {
+      "needs": [
+        3.2,
+        5.0
+      ]
+    },
+    "RX": {
+      "wants": "tx"
+    },
+    "TX": {
+      "wants": "rx",
+      "high": 3.3
+    },
+    "DAC_R": {},
+    "DAC_L": {},
+    "SPK1": {},
+    "GND": {
+      "ground": true
+    },
+    "SPK2": {},
+    "USB-": {
+      "free": true
+    },
+    "USB+": {
+      "free": true
+    },
+    "ADKEY2": {
+      "free": true
+    },
+    "ADKEY1": {
+      "free": true
+    },
+    "IO2": {
+      "free": true
+    },
+    "IO1": {
+      "free": true
+    },
+    "BUSY": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "GND.2": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2"
+    ]
+  ],
+  "look": "Black board about 22 x 20 mm seen from above with a microSD slot along one short edge and its main chip shown above the slot. Sixteen pins stand in two rows of eight along the long edges, pin-number order VCC, RX, TX, DAC_R, DAC_L, SPK1, GND, SPK2 down one side and BUSY, USB-, USB+, ADKEY2, ADKEY1, IO2, GND.2, IO1 down the other, on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.tinkered.ai/components/dfplayer-mini",
+    "https://www.informaticait.it/en/2011-dfplayer-mini-mp3-player-module-micro-sd-audio-decoder-for-arduino.html",
+    "https://dfimg.dfrobot.com/enshop/image/data/DFR0299/DFPlayer%20Mini%20Manul.pdf#page=10"
+  ]
+}

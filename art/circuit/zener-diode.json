@@ -1,0 +1,33 @@
+{
+  "id": "zener-diode",
+  "name": "Zener Diode (DO-41)",
+  "short": "Zener diode",
+  "ref": "D",
+  "group": "Basics",
+  "words": "zener diode 1n4733a 5.1v voltage reference clamp dioda zener",
+  "about": "Used reverse-biased (K more positive than A) with a series resistor to clamp or regulate voltage at its Zener rating (e.g. 5.1 V for 1N4733A, 1 W). The dark band marks K (cathode).",
+  "pins": {
+    "A": {},
+    "K": {}
+  },
+  "set": {
+    "volts": {
+      "kind": "number",
+      "label": "Zener voltage",
+      "unit": "V",
+      "start": 5.1,
+      "min": 2.4,
+      "max": 30,
+      "common": [
+        3.3,
+        5.1,
+        12
+      ]
+    }
+  },
+  "look": "Orange-glass DO-41 cylinder about 4.8 mm long and 2.5 mm diameter with a black band near the right (K, cathode) end. One axial lead extends from each end (A on the left, K on the right).",
+  "sources": [
+    "https://www.mouser.co.id/datasheet/2/115/ds18004-2890198.pdf",
+    "https://www.onsemi.com/pdf/datasheet/1n4728a-d.pdf"
+  ]
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 182 152" width="182" height="152" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>KBP210 Bridge Rectifier</title>
+<defs>
+<linearGradient id="bridge-rectifier-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="bridge-rectifier-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+</defs>
+<rect x="12.6" y="88" width="4.4" height="62" rx="0.5" fill="url(#bridge-rectifier-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M13.600000000000012 88v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="63.4" y="88" width="4.4" height="62" rx="0.5" fill="url(#bridge-rectifier-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M64.39999999999999 88v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="114.2" y="88" width="4.4" height="62" rx="0.5" fill="url(#bridge-rectifier-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M115.2 88v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="165" y="88" width="4.4" height="62" rx="0.5" fill="url(#bridge-rectifier-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M166.0 88v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<path d="M1 16L16 1H181V103H1Z" fill="url(#bridge-rectifier-plastic)" stroke="#11171a" stroke-width="1.8"/><path d="M4 99V17L17 4H178" fill="none" stroke="#535e62" stroke-width="2"/>
+<text x="91" y="47.788" font-size="22" text-anchor="middle" font-weight="700" fill="#f3f6ed">KBP210</text>
+<text x="14.8" y="90.08" font-size="20" text-anchor="middle" font-weight="700" fill="#f3f6ed">+</text>
+<text x="65.6" y="90.08" font-size="20" text-anchor="middle" font-weight="700" fill="#f3f6ed">~</text>
+<text x="116.4" y="90.08" font-size="20" text-anchor="middle" font-weight="700" fill="#f3f6ed">~</text>
+<text x="167.2" y="90.08" font-size="20" text-anchor="middle" font-weight="700" fill="#f3f6ed">−</text>
+<g id="pins">
+<circle data-pin="+" cx="14.8" cy="148" r="3.5" fill="none"/>
+<circle data-pin="AC1" cx="65.6" cy="148" r="3.5" fill="none"/>
+<circle data-pin="AC2" cx="116.4" cy="148" r="3.5" fill="none"/>
+<circle data-pin="-" cx="167.2" cy="148" r="3.5" fill="none"/>
+</g>
+</svg>

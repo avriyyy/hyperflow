@@ -1,0 +1,44 @@
+{
+  "id": "charger-tp4056",
+  "name": "TP4056 Li-ion Charger Module",
+  "short": "TP4056 charger",
+  "ref": "U",
+  "group": "Power",
+  "words": "tp4056 charger li-ion lipo 5v pengisi baterai",
+  "about": "Charges one lithium cell (3.7 V nominal, 4.2 V charged) from 5 V: feed 5 V to IN+ and IN- from USB or the IN pads, connect the cell to B+ and B-, and power the load from OUT+ and OUT-. On protected boards OUT- passes through protection MOSFETs that cut the load off at empty or short circuit, and B+ is joined to OUT+ while IN- is joined to OUT- inside the board.",
+  "pins": {
+    "IN+": {
+      "needs": [
+        4.5,
+        5.5
+      ]
+    },
+    "IN-": {
+      "ground": true
+    },
+    "B+": {},
+    "B-": {},
+    "OUT+": {
+      "gives": 3.7
+    },
+    "OUT-": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "B+",
+      "OUT+"
+    ],
+    [
+      "IN-",
+      "OUT-"
+    ]
+  ],
+  "look": "Small board about 28 x 23 mm seen from above with a micro-USB or USB-C socket at the top edge and red and blue indicators. IN+ and IN- flank USB. OUT+, B+, B-, OUT- run across the bottom.",
+  "sources": [
+    "https://solderhub.com/en/power/tp4056",
+    "https://druidteam.com/modules/tp4056.html",
+    "https://www.ecbazis.hu/pdf/kittp4056.pdf"
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "id": "esp32-s3-supermini",
+  "name": "ESP32-S3 SuperMini",
+  "short": "Microcontroller",
+  "ref": "U",
+  "group": "Boards",
+  "words": "esp32 s3 supermini esp32-s3fh4r2 wifi bluetooth board papan mikrokontroler",
+  "about": "18-pin variant with GPIO43 and 44 at the USB end. Use 3.3 V logic.",
+  "plugs": true,
+  "chip": {
+    "name": "ESP32-S3FH4R2",
+    "fqbn": "esp32:esp32:esp32s3"
+  },
+  "pins": {
+    "TX": {
+      "io": "43",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "tx"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "RX": {
+      "io": "44",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "rx"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "1": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "2": {
+      "io": "2",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "3": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "4": {
+      "io": "4",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "5": {
+      "io": "5",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "6": {
+      "io": "6",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "7": {
+      "io": "7",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "5V": {
+      "gives": 5
+    },
+    "GND": {
+      "ground": true
+    },
+    "3V3": {
+      "gives": 3.3
+    },
+    "13": {
+      "io": "13",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch",
+        "miso"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "12": {
+      "io": "12",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch",
+        "sck"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "11": {
+      "io": "11",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch",
+        "mosi"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "10": {
+      "io": "10",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch",
+        "cs"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "9": {
+      "io": "9",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch",
+        "scl"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "8": {
+      "io": "8",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch",
+        "sda"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    }
+  },
+  "sources": [
+    "https://chiptron.eu/pinouts/esp32-s3-super-mini-pinout/",
+    "https://www.espboards.dev/esp32/esp32-s3-super-mini/",
+    "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32s3/pins_arduino.h"
+  ]
+}

@@ -1,0 +1,308 @@
+{
+  "id": "arduino-pro-mini",
+  "name": "Arduino Pro Mini 3.3 V",
+  "short": "Microcontroller",
+  "ref": "U",
+  "group": "Boards",
+  "words": "arduino pro mini atmega328p  board papan mikrokontroler",
+  "about": "SparkFun 8 MHz version. Use a 3.3 V serial adapter and feed regulated 3.3 V to VCC.",
+  "plugs": false,
+  "chip": {
+    "name": "ATmega328P",
+    "fqbn": "arduino:avr:pro:cpu=8MHzatmega328"
+  },
+  "pins": {
+    "D1": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "tx"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "D0": {
+      "io": "0",
+      "can": [
+        "in",
+        "out",
+        "rx"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "RST": {},
+    "GND": {
+      "ground": true
+    },
+    "D2": {
+      "io": "2",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "D3": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "D4": {
+      "io": "4",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "D5": {
+      "io": "5",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "D6": {
+      "io": "6",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "D7": {
+      "io": "7",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "D8": {
+      "io": "8",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "D9": {
+      "io": "9",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "RAW": {
+      "needs": [
+        3.4,
+        12
+      ]
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "RST.2": {},
+    "VCC": {
+      "gives": 3.3
+    },
+    "A3": {
+      "io": "A3",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "A2": {
+      "io": "A2",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "A1": {
+      "io": "A1",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "A0": {
+      "io": "A0",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "D13": {
+      "io": "13",
+      "can": [
+        "in",
+        "out",
+        "sck"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "D12": {
+      "io": "12",
+      "can": [
+        "in",
+        "out",
+        "miso"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "D11": {
+      "io": "11",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "mosi"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "D10": {
+      "io": "10",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "cs"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "GND.3": {
+      "ground": true
+    },
+    "GND.4": {
+      "ground": true
+    },
+    "VCC.2": {
+      "gives": 3.3
+    },
+    "D0.2": {
+      "io": "0",
+      "can": [
+        "in",
+        "out",
+        "rx"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "D1.2": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "tx"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "DTR": {},
+    "A5": {
+      "io": "A5",
+      "can": [
+        "in",
+        "out",
+        "adc",
+        "scl"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "A4": {
+      "io": "A4",
+      "can": [
+        "in",
+        "out",
+        "adc",
+        "sda"
+      ],
+      "most": 3.8,
+      "high": 3.3
+    },
+    "A7": {
+      "io": "A7",
+      "can": [
+        "adc"
+      ],
+      "most": 3.8,
+      "care": "Analog input only."
+    },
+    "A6": {
+      "io": "A6",
+      "can": [
+        "adc"
+      ],
+      "most": 3.8,
+      "care": "Analog input only."
+    }
+  },
+  "joins": [
+    [
+      "D1",
+      "D1.2"
+    ],
+    [
+      "D0",
+      "D0.2"
+    ],
+    [
+      "RST",
+      "RST.2"
+    ],
+    [
+      "GND",
+      "GND.2",
+      "GND.3",
+      "GND.4"
+    ],
+    [
+      "VCC",
+      "VCC.2"
+    ]
+  ],
+  "sources": [
+    "https://cdn.sparkfun.com/assets/c/6/2/2/1/ProMini8MHzv2.pdf",
+    "https://learn.sparkfun.com/tutorials/using-the-arduino-pro-mini-33v/what-it-is-and-isnt",
+    "https://raw.githubusercontent.com/sparkfun/Arduino_Pro_Mini_328/master/Hardware/Arduino-Pro-Mini.brd"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "uln2003-module",
+  "name": "ULN2003 Driver Board for 28BYJ-48",
+  "short": "Stepper driver",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "uln2003 driver board 28byj-48 stepper driver papan",
+  "about": "Driver board for the 5 V 28BYJ-48: IN1 to IN4 from four digital outputs, VCC/GND at 5 V with the power jumper fitted. The classic Stepper library order winds smoothly as IN1, IN3, IN2, IN4.",
+  "pins": {
+    "IN1": { "wants": "out" },
+    "IN2": { "wants": "out" },
+    "IN3": { "wants": "out" },
+    "IN4": { "wants": "out" },
+    "VCC": { "needs": [5.0, 5.0] },
+    "GND": { "ground": true },
+    "A": {},
+    "B": {},
+    "C": {},
+    "D": {},
+    "+": {}
+  },
+  "joins": [["VCC", "+"]],
+  "look": "Blue board about 35 x 32 mm seen from above with a white 5-pin motor socket on the top edge and a ULN2003 chip in the centre. Six header pins stand along the bottom edge, left to right IN1, IN2, IN3, IN4, VCC, GND, on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.tinkered.ai/components/uln2003-stepper-driver",
+    "https://www.microscale.net/products/uln2003-stepper-motor-driver-board"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "battery-9v",
+  "name": "9 V Battery PP3",
+  "short": "9 V battery",
+  "ref": "BT",
+  "group": "Power",
+  "words": "9v battery pp3 nine volt block baterai kotak 9 volt",
+  "about": "Nominal 9 V from six cells in series. The smaller round stud is + and the larger hexagonal socket is -, and pp3 snap leads give red + and black -. Capacity is small, so it suits low-current loads only, and it must not be recharged unless it is a rechargeable type.",
+  "pins": {
+    "+": {
+      "gives": 9
+    },
+    "-": {
+      "ground": true
+    }
+  },
+  "look": "Black rectangular block about 26 x 17 mm seen from above on its top face, about 48 mm tall, with a printed label on the front. Two snap terminals sit on the top face: the small round stud + and the larger hexagonal socket - beside it, about 13 mm apart.",
+  "sources": [
+    "https://www.tinkered.ai/components/battery-9v",
+    "https://en.wikipedia.org/wiki/Nine-volt_battery"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "cd4051-dip16",
+  "name": "CD4051 8-Channel Analog Multiplexer (DIP-16)",
+  "short": "CD4051 mux",
+  "ref": "U",
+  "group": "Chips",
+  "words": "cd4051 cd4051be analog multiplexer demux 8 channel dip16 multiplekser",
+  "about": "Single 8-channel analog mux/demux running from 3 to 20 V (or dual supply with VEE negative). For single-supply use, tie VEE (pin 7), VSS (pin 8), and INH (pin 6) to GND, then select CH0–CH7 with A, B, C.",
+  "plugs": true,
+  "pins": {
+    "CH4": {},
+    "CH6": {},
+    "COM": {},
+    "CH7": {},
+    "CH5": {},
+    "INH": {
+      "wants": "out"
+    },
+    "VEE": {},
+    "VSS": {
+      "ground": true
+    },
+    "C": {
+      "wants": "out"
+    },
+    "B": {
+      "wants": "out"
+    },
+    "A": {
+      "wants": "out"
+    },
+    "CH3": {},
+    "CH0": {},
+    "CH1": {},
+    "CH2": {},
+    "VDD": {
+      "needs": [
+        3.0,
+        20.0
+      ]
+    }
+  },
+  "look": "Black plastic DIP-16 package about 19.3 x 6.4 mm seen from above with a semicircle notch on the left short edge. Pin 1 is at the bottom left when the notch is at the left; pins 1 to 8 run left to right along the bottom, and pins 9 to 16 run right to left along the top, on a 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/cd4051b.pdf",
+    "https://tinkered.ai/components/cd4051-analog-multiplexer/"
+  ]
+}

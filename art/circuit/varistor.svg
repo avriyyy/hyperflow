@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 144 192" width="144" height="192" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>Metal Oxide Varistor (MOV-14D)</title>
+<defs>
+<linearGradient id="varistor-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<linearGradient id="varistor-disc" x2="85%" y2="100%"><stop offset="0" stop-color="#418bc5"/><stop offset="0.5" stop-color="#2d76b6"/><stop offset="1" stop-color="#2364a4"/></linearGradient>
+</defs>
+<rect x="31.7" y="128" width="4.4" height="62" rx="0.5" fill="url(#varistor-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M32.7 128v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="107.9" y="128" width="4.4" height="62" rx="0.5" fill="url(#varistor-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M108.89999999999999 128v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="29.9" y="73" width="8" height="71" rx="4" fill="url(#varistor-disc)" stroke="#2364a4" stroke-width="1"/>
+<rect x="106.1" y="73" width="8" height="71" rx="4" fill="url(#varistor-disc)" stroke="#2364a4" stroke-width="1"/>
+<circle cx="72" cy="72" r="70" fill="url(#varistor-disc)" stroke="#2364a4" stroke-width="1.8"/><g transform="translate(72 72)"><path d="M-58.8 -11.200000000000001A60.199999999999996 60.199999999999996 0 0 1 0 -60.199999999999996" fill="none" stroke="#fcfdfa" stroke-width="3.5" opacity=".5" stroke-linecap="round"/></g>
+<text x="72" y="67.664" font-size="16" text-anchor="middle" font-weight="700" fill="#f3f6ed">MOV</text>
+<text x="72" y="92.08" font-size="20" text-anchor="middle" font-weight="700" fill="#f3f6ed">14D</text>
+<g id="pins">
+<circle data-pin="1" cx="33.9" cy="188" r="3.5" fill="none"/>
+<circle data-pin="2" cx="110.1" cy="188" r="3.5" fill="none"/>
+</g>
+</svg>

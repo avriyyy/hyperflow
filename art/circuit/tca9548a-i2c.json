@@ -1,0 +1,65 @@
+{
+  "id": "tca9548a-i2c",
+  "name": "TCA9548A 8-Channel I2C Multiplexer",
+  "short": "TCA9548A mux",
+  "ref": "U",
+  "group": "Radio",
+  "words": "tca9548a i2c multiplexer 8 channel switch ekspander",
+  "about": "Switches one upstream I2C bus to up to 8 downstream buses (SD0/SC0 to SD7/SC7) so identical-address devices can share a board. Runs on 1.65 to 5.5 V; default address is 0x70 (0x70–0x77 via A0–A2).",
+  "plugs": true,
+  "address": [
+    "0x70",
+    "0x71",
+    "0x72",
+    "0x73",
+    "0x74",
+    "0x75",
+    "0x76",
+    "0x77"
+  ],
+  "pins": {
+    "VIN": {
+      "needs": [
+        1.65,
+        5.5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "SDA": {
+      "wants": "sda"
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "RST": {
+      "wants": "out"
+    },
+    "A0": {},
+    "A1": {},
+    "A2": {},
+    "SD0": {},
+    "SC0": {},
+    "SD1": {},
+    "SC1": {},
+    "SD2": {},
+    "SC2": {},
+    "SD3": {},
+    "SC3": {},
+    "SD4": {},
+    "SC4": {},
+    "SD5": {},
+    "SC5": {},
+    "SD6": {},
+    "SC6": {},
+    "SD7": {},
+    "SC7": {}
+  },
+  "look": "Blue rectangular PCB about 21.4 x 31.5 mm seen from above with a TSSOP-24 TCA9548A chip in the center. Two 12-pin rows sit along the left and right edges on a 2.54 mm pitch: left side holds VIN, GND, SDA, SCL, RST, A0, A1, A2, SD0, SC0, SD1, SC1; right side holds SD2, SC2 through SD7, SC7.",
+  "unsure": "Exact pin ordering along the two 12-pin rows varies between Adafruit and generic blue/purple TCA9548A breakouts.",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/tca9548a.pdf",
+    "https://learn.adafruit.com/adafruit-tca9548a-1-to-8-i2c-multiplexer-breakout/pinouts"
+  ]
+}

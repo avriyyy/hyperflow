@@ -1,0 +1,36 @@
+{
+  "id": "pzem-004t",
+  "name": "PZEM-004T AC Power Monitor",
+  "short": "Power monitor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "pzem-004t ac power energy meter monitor daya listrik",
+  "about": "Mains voltage is present on the L, N and CT terminals - it is dangerous and the drawing is no replacement for an electrician. The module measures AC voltage, current, power and energy: feed the live and neutral to L and N, clamp the CT around the live wire only to CT1 and CT2, and talk to it over UART from the serial pins (TX of the module to RX of the board, RX of the module to TX of the board, with VCC at 5 V powering the optocouplers). Never connect its serial ground to AC neutral.",
+  "unsure": "Serial header pin order (RX and TX positions) and printed supply label (VCC or 5V) differ between v3.0 boards and clones, and 10 A shunt versions have different AC terminals; sheet is the 100 A CT version with VCC, GND, RX, TX left to right.",
+  "pins": {
+    "L": {},
+    "N": {},
+    "CT1": {},
+    "CT2": {},
+    "VCC": {
+      "needs": [
+        5.0,
+        5.0
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "RX": {
+      "wants": "tx"
+    },
+    "TX": {
+      "wants": "rx"
+    }
+  },
+  "look": "White and black board about 70 x 32 mm seen from above with two blue screw-terminal blocks at one end for L, N and the CT pair. Four header pins stand in a row at the opposite end, left to right VCC, GND, RX, TX, on a 2.54 mm pitch.",
+  "sources": [
+    "https://voltdocs.dev/components/sensor.power.pzem-004t/",
+    "https://flashready.in/components/pzem-004t"
+  ]
+}

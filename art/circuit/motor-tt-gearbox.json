@@ -1,0 +1,18 @@
+{
+  "id": "motor-tt-gearbox",
+  "name": "TT Gear Motor 1:48 Yellow",
+  "short": "Gear motor",
+  "ref": "M",
+  "group": "Outputs",
+  "words": "tt gear motor 1:48 yellow gearbox motor roda gigi",
+  "about": "130-size motor with a 1:48 plastic gearbox rated 3 V to 6 V, about 200 rpm at 6 V on the output shafts. Drive it from a motor driver (L298N, TB6612), swap the leads to reverse; the two shafts are one piece.",
+  "pins": {
+    "+": {},
+    "-": {}
+  },
+  "look": "Yellow plastic body about 70 x 22 mm seen from above with a gearbox housing at one end and twin D-shafts out both sides. Two wires leave the back end, red + then black -, about 2.54 mm apart at the connector.",
+  "sources": [
+    "https://media.digikey.com/pdf/Data%20Sheets/Adafruit%20PDFs/3777_Web.pdf",
+    "https://littlebirdelectronics.com.au/products/tt-gearbox-motor"
+  ]
+}

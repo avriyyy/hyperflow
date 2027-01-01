@@ -1,0 +1,36 @@
+{
+  "id": "usb-ttl-ch340",
+  "name": "CH340G USB-to-TTL Serial Adapter",
+  "short": "USB-TTL CH340",
+  "ref": "U",
+  "group": "Radio",
+  "words": "ch340 ch340g usb ttl uart serial adapter konverter",
+  "about": "The jumper is shown at 5 V. Check the logic levels separately before wiring RXD to target TX and TXD to target RX. DTR pulses can reset a Pro Mini through its DTR input.",
+  "plugs": true,
+  "pins": {
+    "DTR": {
+      "wants": "in"
+    },
+    "RXD": {
+      "wants": "tx"
+    },
+    "TXD": {
+      "wants": "rx"
+    },
+    "VCC": {
+      "gives": 5
+    },
+    "CTS": {
+      "wants": "out"
+    },
+    "GND": {
+      "ground": true
+    }
+  },
+  "look": "Blue or green narrow PCB about 52 x 16 mm seen from above with a silver USB-A male plug at the left end, a CH340G SOIC-16 chip, a 12 MHz crystal, and a 3-pin 3.3V/5V voltage-select jumper. Six header pins stand in one row along the right end, top to bottom DTR, RXD, TXD, VCC, CTS, GND on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.handsontec.com/dataspecs/module/CH340G-USB-TTL.pdf",
+    "https://ifuturetech.org/product/ch340g-usb-to-ttl-serial-converter-module/",
+    "https://www.wch-ic.com/downloads/CH340DS1_PDF.html"
+  ]
+}

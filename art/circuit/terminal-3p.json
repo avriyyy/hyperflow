@@ -1,0 +1,20 @@
+{
+  "id": "terminal-3p",
+  "name": "Screw Terminal Block 3-Pin",
+  "short": "Terminal 3 pin",
+  "ref": "J",
+  "group": "Connectors",
+  "words": "terminal block 3p screw connector 5.08mm terminal sekrup",
+  "about": "Three-pole PCB screw terminal for wires up to about 2.5 mm2: strip about 7 mm of insulation, push each wire in from the front and tighten the screw on top. The three solder pins underneath go to the board at 1, 2 and 3, and the pitch versions in shops are most often 5.08 mm.",
+  "unsure": "Pitch also sold as 3.5 mm under the same name; sheet uses the common 5.08 mm KF301 type.",
+  "pins": {
+    "1": {},
+    "2": {},
+    "3": {}
+  },
+  "look": "Green or blue plastic block about 15 x 10 mm seen from above with three screw heads in a row on top and wire entry holes in the front face. Three solder pins stand underneath, left to right 1, 2, 3, on a 5.08 mm pitch.",
+  "sources": [
+    "https://www.mikroe.com/2pin-st-connector-508mm-pitch",
+    "https://tronic.lk/product/kf128v-5-08mm-pitch-2-pin-terminal-block-high-quality-p"
+  ]
+}

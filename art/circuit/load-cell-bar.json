@@ -1,0 +1,32 @@
+{
+  "id": "load-cell-bar",
+  "name": "TAL220B 5 kg",
+  "short": "Load cell",
+  "ref": "R",
+  "group": "Sensors",
+  "words": "tal220b 5 kg load cell berat timbangan beban strain gauge",
+  "about": "Use an HX711. Red and black are excitation, green and white are signal + and − on this bar.",
+  "plugs": false,
+  "draws": 0,
+  "pins": {
+    "E+": {},
+    "E-": {},
+    "A-": {},
+    "A+": {}
+  },
+  "look": "Bridge leads shortened for the editor.",
+  "feels": {
+    "mass": {
+      "kind": "number",
+      "label": "Mass",
+      "unit": "kg",
+      "start": 1,
+      "min": 0,
+      "max": 5
+    }
+  },
+  "sources": [
+    "https://www.sparkfun.com/load-cell-5kg-straight-bar-tal220b.html?___store=default",
+    "https://www.blue-pcb.com/products/aluminium-load-cell-sensor-weight-sensor-module-5kg-1"
+  ]
+}

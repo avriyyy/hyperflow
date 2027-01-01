@@ -1,0 +1,97 @@
+{
+  "id": "ina219-i2c",
+  "name": "INA219",
+  "short": "Current sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "ina219 current sensor arus tegangan listrik daya power voltage",
+  "about": "Connect VIN+ to the source and VIN− to the load, up to 26 V above ground. The screw terminals repeat the last two header contacts.",
+  "plugs": false,
+  "draws": 1,
+  "library": "Adafruit INA219",
+  "address": [
+    "0x40",
+    "0x41",
+    "0x44",
+    "0x45"
+  ],
+  "set": {
+    "address": {
+      "kind": "choice",
+      "label": "Address",
+      "start": "0x40",
+      "choices": [
+        [
+          "0x40",
+          "0x40"
+        ],
+        [
+          "0x41",
+          "0x41"
+        ],
+        [
+          "0x44",
+          "0x44"
+        ],
+        [
+          "0x45",
+          "0x45"
+        ]
+      ]
+    }
+  },
+  "pins": {
+    "VIN-": {},
+    "VIN+": {},
+    "VCC": {
+      "needs": [
+        3,
+        5.5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    },
+    "VIN-.2": {},
+    "VIN+.2": {}
+  },
+  "joins": [
+    [
+      "VIN-",
+      "VIN-.2"
+    ],
+    [
+      "VIN+",
+      "VIN+.2"
+    ]
+  ],
+  "feels": {
+    "current": {
+      "kind": "number",
+      "label": "Current",
+      "unit": "A",
+      "start": 0.4,
+      "min": -3.2,
+      "max": 3.2
+    },
+    "voltage": {
+      "kind": "number",
+      "label": "Bus voltage",
+      "unit": "V",
+      "start": 12,
+      "min": 0,
+      "max": 26
+    }
+  },
+  "sources": [
+    "https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout/pinouts",
+    "https://cdn-learn.adafruit.com/downloads/pdf/adafruit-ina219-current-sensor-breakout.pdf#page=6",
+    "https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout/wiring"
+  ]
+}

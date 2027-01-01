@@ -1,0 +1,42 @@
+{
+  "id": "rf433-rx",
+  "name": "XY-MK-5V 433 MHz RF Receiver",
+  "short": "RF 433 RX",
+  "ref": "U",
+  "group": "Radio",
+  "words": "xy-mk-5v 433mhz rf receiver ask ook penerima radio nirkabel",
+  "about": "Simple 433 MHz ASK/OOK super-regenerative receiver that strictly needs 5 V. The two middle DATA pins are wired together inside, so connect either one to a digital input.",
+  "plugs": true,
+  "draws": 4,
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "DATA": {
+      "wants": "in",
+      "high": 5
+    },
+    "DATA.2": {
+      "wants": "in",
+      "high": 5
+    },
+    "VCC": {
+      "needs": [
+        4.5,
+        5.5
+      ]
+    },
+    "ANT": {}
+  },
+  "joins": [
+    [
+      "DATA",
+      "DATA.2"
+    ]
+  ],
+  "look": "Green rectangular PCB about 30 x 14 mm seen from above with a black adjustable coil, an LM358 SOIC op-amp, and discrete SMD parts. Four header pins stand in one row along the bottom edge, left to right GND, DATA, DATA, VCC on a 2.54 mm pitch, with a small ANT pad at one end.",
+  "sources": [
+    "https://done.land/components/wireless/433mhz/xy-mk-5v/",
+    "https://www.berrybase.de/en/433mhz-rf-transmitter-and-receiver-link-kit"
+  ]
+}

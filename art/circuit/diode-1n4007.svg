@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 109.6 30" width="109.6" height="30" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>1N4007 Rectifier Diode (DO-41)</title>
+<defs>
+<linearGradient id="diode-1n4007-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="diode-1n4007-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+</defs>
+<rect x="1" y="12.4" width="107.6" height="5.2" rx="1" fill="url(#diode-1n4007-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M3 13.5H106" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="29.8" y="2" width="50" height="26" rx="4" fill="url(#diode-1n4007-plastic)" stroke="#11171a" stroke-width="1.4"/><rect x="68.8" y="2" width="6" height="26" fill="url(#diode-1n4007-metal)"/>
+<text x="50.8" y="19.186" font-size="9" text-anchor="middle" font-weight="700" fill="#c1c8c9">4007</text>
+<path d="M32.8 5H76.8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".48"/><path d="M32.8 25h44" fill="none" stroke="#11171a" stroke-width="2" opacity=".35"/>
+<g id="pins">
+<circle data-pin="A" cx="4" cy="15" r="3.5" fill="none"/>
+<circle data-pin="K" cx="105.6" cy="15" r="3.5" fill="none"/>
+</g>
+</svg>

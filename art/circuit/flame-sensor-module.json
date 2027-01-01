@@ -1,0 +1,44 @@
+{
+  "id": "flame-sensor-module",
+  "name": "IR flame LM393",
+  "short": "Flame sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "ir flame lm393 flame sensor api infrared fire",
+  "about": "With the detector up, check for AO at left as other versions reverse the header. Match VCC to logic voltage and set DO sensitivity with the trimmer.",
+  "plugs": true,
+  "draws": 5,
+  "pins": {
+    "AO": {
+      "wants": "adc",
+      "high": 5.0
+    },
+    "DO": {
+      "wants": "in",
+      "high": 5.0
+    },
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        3.3,
+        5
+      ]
+    }
+  },
+  "feels": {
+    "infrared": {
+      "kind": "number",
+      "label": "Infrared intensity",
+      "unit": "%",
+      "start": 0,
+      "min": 0,
+      "max": 100
+    }
+  },
+  "sources": [
+    "https://uomus.edu.iq/img/lectures21/MUCLecture_2024_458102.pdf#page=2",
+    "https://epartners.co.nz/collections/infrared-sensor/products/np1006"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "id": "resistor-network-8",
+  "name": "8-Resistor Bussed Network (SIP-9)",
+  "short": "Resistor array",
+  "ref": "RN",
+  "group": "Basics",
+  "words": "resistor network array sip-9 8 resistor bussed common jaringan resistor",
+  "about": "Eight equal resistors sharing Pin 1 as a common bus, handy for pull-ups or LED banks. Wire Pin 1 (marked with a dot) to VCC, GND, or common, and pins 2–9 to the individual lines.",
+  "plugs": true,
+  "pins": {
+    "COM": {},
+    "R1": {},
+    "R2": {},
+    "R3": {},
+    "R4": {},
+    "R5": {},
+    "R6": {},
+    "R7": {},
+    "R8": {}
+  },
+  "set": {
+    "ohms": {
+      "kind": "number",
+      "label": "Resistance",
+      "unit": "Ω",
+      "start": 10000,
+      "min": 10,
+      "max": 1000000,
+      "common": [
+        220,
+        1000,
+        4700,
+        10000
+      ]
+    }
+  },
+  "look": "Yellow or black rectangular SIP-9 plastic body about 22.9 x 2.5 mm seen from above (5.1 mm tall) with a dot marking pin 1 on the left end. Nine straight leads drop in one row along the bottom, left to right COM, R1 to R8 on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.digikey.com/en/products/detail/bourns-inc/4609X-101-103LF/1089135",
+    "https://www.theengineeringprojects.com/2021/07/introduction-to-resistor-networks.html"
+  ]
+}

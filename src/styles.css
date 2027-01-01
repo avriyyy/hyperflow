@@ -1,0 +1,98 @@
+@import 'tailwindcss' source(none);
+@import './flow/flow.css';
+@source './landing';
+@source './routes';
+@font-face {
+  font-family: Inter;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2')
+    format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --bg: #fff;
+  --surface: #ffffffa8;
+  --raised: #f4f4f7;
+  --border: #1617291a;
+  --muted: #63636f;
+  --pink: #f52d86;
+  --rose: #b61a61;
+  --line: 1px solid var(--border);
+  color-scheme: light;
+  font-family: Inter, sans-serif;
+  color: #17171c;
+  background: var(--bg);
+  letter-spacing: -0.019em;
+  font-size: 15px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+button,
+a {
+  cursor: pointer;
+  transition:
+    color 0.16s,
+    background-color 0.16s,
+    transform 0.14s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.2s;
+}
+button:active {
+  transform: scale(0.97);
+}
+:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 4px;
+}
+/* The blinking cursor already shows where the words go. A coloured frame around it shouts, so the
+   edge a field has only gets a little darker. */
+:is(input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']), textarea, [contenteditable='true']):is(:focus, :focus-visible) {
+  outline: 0 !important;
+  &:not([aria-invalid='true']) {
+    border-color: color-mix(in srgb, currentColor 45%, transparent) !important;
+  }
+}
+h1,
+h2 {
+  font-weight: 600;
+  letter-spacing: -0.058em;
+  line-height: 1.08;
+}
+dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 96vw;
+  max-width: 1600px;
+  height: 94dvh;
+  max-height: 94dvh;
+  border: var(--line);
+  border-radius: 16px;
+  background: white;
+  color: #17171c;
+  text-align: left;
+  font-weight: 400;
+}
+dialog::backdrop {
+  background: #000a;
+}
+iframe {
+  width: 100%;
+  height: calc(100% - 44px);
+  border: 0;
+}
+@media (hover: hover) {
+  button:hover {
+    color: var(--rose);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-property: opacity, color, background-color, border-color, box-shadow !important;
+  }
+}

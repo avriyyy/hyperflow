@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Hyperflow",
+  "identifier": "ink.hyperflow.local",
+  "build": {
+    "frontendDist": "../window"
+  },
+  "app": {
+    "windows": [],
+    "security": {
+      "csp": "default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "deb",
+      "rpm",
+      "appimage"
+    ],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.png",
+      "icons/icon.ico",
+      "icons/icon.icns"
+    ],
+    "category": "Productivity",
+    "shortDescription": "Workspace for you and your agents",
+    "longDescription": "Designs, slides, documents, sheets, diagrams and motion in one place. Your agent works beside you, and everything stays on this computer.",
+    "resources": {
+      "../engine/": "engine/"
+    }
+  }
+}

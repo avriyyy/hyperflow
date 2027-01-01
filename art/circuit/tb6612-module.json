@@ -1,0 +1,33 @@
+{
+  "id": "tb6612-module",
+  "name": "TB6612FNG Dual Motor Driver Module",
+  "short": "TB6612 driver",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "tb6612fng motor driver dual penggerak motor ganda",
+  "about": "Compact dual driver (1.2 A continuous per channel): VCC logic 2.7 V to 5.5 V, VM motor power 2.5 V to 13.5 V with no regulator headroom, STBY must be high or the outputs stay off. AIN1/AIN2 and BIN1/BIN2 set direction, PWMA/PWMB set speed, AO1/AO2 and BO1/BO2 go to the motors.",
+  "unsure": "Header order varies by seller carrier; sheet uses the common generic-module grouping VCC, GND, AIN1, AIN2, PWMA, BIN1, BIN2, PWMB, STBY on the logic edge. Read the silkscreen before wiring.",
+  "pins": {
+    "VCC": { "needs": [2.7, 5.5] },
+    "GND": { "ground": true },
+    "AIN1": { "wants": "out" },
+    "AIN2": { "wants": "out" },
+    "PWMA": { "wants": "pwm" },
+    "BIN1": { "wants": "out" },
+    "BIN2": { "wants": "out" },
+    "PWMB": { "wants": "pwm" },
+    "STBY": { "wants": "out" },
+    "VM": { "needs": [2.5, 13.5] },
+    "GND.2": { "ground": true },
+    "AO1": {},
+    "AO2": {},
+    "BO1": {},
+    "BO2": {}
+  },
+  "joins": [["GND", "GND.2"]],
+  "look": "Blue board about 25 x 20 mm seen from above with the TB6612 chip at the centre and screw or pin motor terminals along one edge. Logic header pins stand along the top edge, left to right VCC, GND, AIN1, AIN2, PWMA, BIN1, BIN2, PWMB, STBY, on a 2.54 mm pitch; motor edge holds VM, GND.2, AO1, AO2, BO1, BO2.",
+  "sources": [
+    "https://www.roboticsprojecthub.com/components/tb6612fng-motor-driver/",
+    "https://bluegrays.com/en/blog/tb6612fng-arduino-motor-driver"
+  ]
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 650 475" width="650" height="475" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>Switching Power Supply 12 V</title>
+<defs>
+<linearGradient id="power-supply-12v-psu-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="power-supply-12v-psu-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<linearGradient id="power-supply-12v-psu-blue" x2="85%" y2="100%"><stop offset="0" stop-color="#418bc5"/><stop offset="0.5" stop-color="#2d76b6"/><stop offset="1" stop-color="#2364a4"/></linearGradient>
+<g id="power-supply-12v-psu-clamp"><rect x="-25" y="-36" width="50" height="72" rx="2" fill="url(#power-supply-12v-psu-blue)" stroke="#13385b" stroke-width="1.5"/><path d="M-22 34V-33H23" fill="none" stroke="#70a7d4" stroke-width="1.3"/><rect x="-19" y="-26" width="38" height="42" rx="5" fill="#184976"/><circle cx="0" cy="-6" r="16" fill="url(#power-supply-12v-psu-metal)" stroke="#5c666c" stroke-width="1.5"/><path d="M-10 4L10-16" fill="none" stroke="#5c666c" stroke-width="5"/><path d="M-8 6L12-14" fill="none" stroke="#fcfdfa" stroke-width="1"/><rect x="-15" y="23" width="30" height="10" rx="2" fill="#22282c"/><path d="M-10 29H10" fill="none" stroke="#d5ab5d" stroke-width="2"/></g>
+<g id="power-supply-12v-psu-vent"><path d="M-14 0L-7-12H7L14 0L7 12H-7Z" fill="#252b2f" stroke="#737f85" stroke-width="1.5"/><path d="M-12 1L-6-10H6" fill="none" stroke="#5c666c" stroke-width="2"/></g>
+<g id="power-supply-12v-psu-vents"><use xlink:href="#power-supply-12v-psu-vent" x="0" y="0"/><use xlink:href="#power-supply-12v-psu-vent" x="34" y="0"/><use xlink:href="#power-supply-12v-psu-vent" x="68" y="0"/><use xlink:href="#power-supply-12v-psu-vent" x="102" y="0"/><use xlink:href="#power-supply-12v-psu-vent" x="136" y="0"/><use xlink:href="#power-supply-12v-psu-vent" x="170" y="0"/><use xlink:href="#power-supply-12v-psu-vent" x="204" y="0"/><use xlink:href="#power-supply-12v-psu-vent" x="238" y="0"/><use xlink:href="#power-supply-12v-psu-vent" x="272" y="0"/><use xlink:href="#power-supply-12v-psu-vent" x="306" y="0"/><use xlink:href="#power-supply-12v-psu-vent" x="340" y="0"/><use xlink:href="#power-supply-12v-psu-vent" x="374" y="0"/><use xlink:href="#power-supply-12v-psu-vent" x="408" y="0"/><use xlink:href="#power-supply-12v-psu-vent" x="442" y="0"/><use xlink:href="#power-supply-12v-psu-vent" x="476" y="0"/><use xlink:href="#power-supply-12v-psu-vent" x="510" y="0"/></g>
+</defs>
+<rect x="2" y="2" width="646" height="448" rx="7" fill="url(#power-supply-12v-psu-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(2 2)"><path d="M3 440V8Q3 3 8 3H638" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="18" y="14" width="614" height="312" rx="5" fill="url(#power-supply-12v-psu-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(18 14)"><path d="M3 306V6Q3 3 6 3H608" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<use xlink:href="#power-supply-12v-psu-vents" x="61" y="35"/>
+<use xlink:href="#power-supply-12v-psu-vents" x="78" y="62"/>
+<use xlink:href="#power-supply-12v-psu-vents" x="61" y="89"/>
+<use xlink:href="#power-supply-12v-psu-vents" x="78" y="116"/>
+<use xlink:href="#power-supply-12v-psu-vents" x="61" y="143"/>
+<use xlink:href="#power-supply-12v-psu-vents" x="78" y="170"/>
+<use xlink:href="#power-supply-12v-psu-vents" x="61" y="197"/>
+<use xlink:href="#power-supply-12v-psu-vents" x="78" y="224"/>
+<use xlink:href="#power-supply-12v-psu-vents" x="61" y="251"/>
+<use xlink:href="#power-supply-12v-psu-vents" x="78" y="278"/>
+<use xlink:href="#power-supply-12v-psu-vents" x="61" y="305"/>
+<circle cx="32" cy="30" r="9" fill="url(#power-supply-12v-psu-metal)" stroke="#737f85" stroke-width="1.3"/><path d="M26 36l12-12m-12 0l12 12" fill="none" stroke="#5c666c" stroke-width="3.5"/>
+<circle cx="32" cy="305" r="9" fill="url(#power-supply-12v-psu-metal)" stroke="#737f85" stroke-width="1.3"/><path d="M26 311l12-12m-12 0l12 12" fill="none" stroke="#5c666c" stroke-width="3.5"/>
+<circle cx="618" cy="30" r="9" fill="url(#power-supply-12v-psu-metal)" stroke="#737f85" stroke-width="1.3"/><path d="M612 36l12-12m-12 0l12 12" fill="none" stroke="#5c666c" stroke-width="3.5"/>
+<circle cx="618" cy="305" r="9" fill="url(#power-supply-12v-psu-metal)" stroke="#737f85" stroke-width="1.3"/><path d="M612 311l12-12m-12 0l12 12" fill="none" stroke="#5c666c" stroke-width="3.5"/>
+<rect x="77" y="338" width="330" height="133" rx="4" fill="url(#power-supply-12v-psu-plastic)" stroke="#11171a" stroke-width="1.6"/><g transform="translate(77 338)"><path d="M3 128V5Q3 3 5 3H325" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<use xlink:href="#power-supply-12v-psu-clamp" x="140.4" y="428"/>
+<text x="140.4" y="384.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">L</text>
+<use xlink:href="#power-supply-12v-psu-clamp" x="191.2" y="428"/>
+<text x="191.2" y="384.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">N</text>
+<use xlink:href="#power-supply-12v-psu-clamp" x="242" y="428"/>
+<text x="242" y="384.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">GND</text>
+<use xlink:href="#power-supply-12v-psu-clamp" x="292.8" y="428"/>
+<text x="292.8" y="384.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">-V</text>
+<use xlink:href="#power-supply-12v-psu-clamp" x="343.6" y="428"/>
+<text x="343.6" y="384.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">+V</text>
+<rect x="279" y="391" width="27" height="6" rx="1" fill="#252b2f" stroke="#5c666c" stroke-width="1"/>
+<rect x="329.8" y="391" width="27" height="6" rx="1" fill="#cd3834" stroke="#5c666c" stroke-width="1"/>
+<text x="514" y="371.204" font-size="26" text-anchor="middle" font-weight="700" fill="#475356">12 V DC</text>
+<g transform="translate(462 413)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#power-supply-12v-psu-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<circle cx="516" cy="412" r="18" fill="url(#power-supply-12v-psu-metal)" stroke="#737f85" stroke-width="1.3"/><path d="M510 418l12-12m-12 0l12 12" fill="none" stroke="#5c666c" stroke-width="3.5"/>
+<text x="570" y="416.956" font-size="14" text-anchor="middle" font-weight="700" fill="#475356">ADJ</text>
+<g id="power-supply-12v-psu-light-power" data-live="light" data-at="462 413" data-name="power" data-r="5.4" color="#882e2a"><rect x="456.3" y="408" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(462 413)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="pins">
+<circle data-pin="L" cx="140.4" cy="422" r="3.5" fill="none"/>
+<circle data-pin="N" cx="191.2" cy="422" r="3.5" fill="none"/>
+<circle data-pin="GND" cx="242" cy="422" r="3.5" fill="none"/>
+<circle data-pin="-V" cx="292.8" cy="422" r="3.5" fill="none"/>
+<circle data-pin="+V" cx="343.6" cy="422" r="3.5" fill="none"/>
+</g>
+</svg>

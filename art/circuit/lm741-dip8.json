@@ -1,0 +1,34 @@
+{
+  "id": "lm741-dip8",
+  "name": "LM741 Op-Amp (DIP-8)",
+  "short": "LM741 op-amp",
+  "ref": "U",
+  "group": "Chips",
+  "words": "lm741 741 op-amp opamp amplifier dip8 penguat operasional",
+  "about": "Use a split supply, typically ±15 V. The LM741 accepts ±10 to ±22 V across the two rails (±18 V maximum on the LM741C). Pins 1 and 5 adjust offset and pin 8 is unused.",
+  "plugs": true,
+  "pins": {
+    "OFFSET_N1": {},
+    "IN-": {},
+    "IN+": {},
+    "V-": {},
+    "OFFSET_N2": {},
+    "OUT": {
+      "wants": "adc"
+    },
+    "V+": {
+      "needs": [
+        20,
+        44
+      ]
+    },
+    "NC": {
+      "free": true
+    }
+  },
+  "look": "Black plastic DIP-8 package about 9.8 x 6.4 mm seen from above with a semicircle notch on the left short edge. Pin 1 is at the bottom left when the notch is at the left; pins 1 to 4 run left to right along the bottom, and pins 5 to 8 run right to left along the top, on a 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/lm741.pdf",
+    "https://web.mit.edu/6.115/www/datasheets/lm741.pdf"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "solar-panel-20w",
+  "name": "Solar Panel 20 W 12 V",
+  "short": "Solar 20 W",
+  "ref": "BT",
+  "group": "Power",
+  "words": "solar panel 20w 12v mono polycrystalline panel surya 20 watt",
+  "about": "A panel sold as a nominal 12 V 20 W module: in full sun it works near 17 V to 18 V at about 1.1 A and reaches about 22 V open-circuit, so it connects only to a 12/24 V charge controller, never straight to a 12 V battery or load. The + lead goes to the controller PV+ terminal and the - lead to PV-.",
+  "unsure": "Frame size varies by maker (about 500 x 350 mm to 576 x 357 mm for rigid types) and flexible panels are smaller; sheet uses a typical rigid panel with Vmp about 18 V.",
+  "pins": {
+    "+": {
+      "gives": 18
+    },
+    "-": {
+      "ground": true
+    }
+  },
+  "look": "Large dark panel about 540 x 355 mm seen from above in a silver aluminium frame with a grid of solar cells under glass. Two cables leave a junction box on the back, red + and black -, or matching MC4 connectors.",
+  "sources": [
+    "https://www.open-electronics.org/product/polycrystalline-solar-panel-12-v-20-w/",
+    "https://www.solar-electric.com/lib/wind-sun/SLP020-12R_specifications.pdf"
+  ]
+}

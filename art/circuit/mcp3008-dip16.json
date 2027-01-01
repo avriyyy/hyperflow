@@ -1,0 +1,56 @@
+{
+  "id": "mcp3008-dip16",
+  "name": "MCP3008 8-Channel 10-Bit SPI ADC (DIP-16)",
+  "short": "MCP3008 ADC",
+  "ref": "U",
+  "group": "Radio",
+  "words": "mcp3008 dip16 adc 10 bit spi analog digital konverter",
+  "about": "Eight-channel 10-bit ADC over SPI in a DIP-16 package running from 2.7 to 5.5 V. Tie VREF to VDD (or a precision reference) and join both AGND and DGND to ground.",
+  "plugs": true,
+  "library": "Adafruit MCP3008",
+  "pins": {
+    "CH0": {},
+    "CH1": {},
+    "CH2": {},
+    "CH3": {},
+    "CH4": {},
+    "CH5": {},
+    "CH6": {},
+    "CH7": {},
+    "DGND": {
+      "ground": true
+    },
+    "CS/SHDN": {
+      "wants": "cs"
+    },
+    "DIN": {
+      "wants": "mosi"
+    },
+    "DOUT": {
+      "wants": "miso"
+    },
+    "CLK": {
+      "wants": "sck"
+    },
+    "AGND": {
+      "ground": true
+    },
+    "VREF": {
+      "needs": [
+        0.25,
+        5.5
+      ]
+    },
+    "VDD": {
+      "needs": [
+        2.7,
+        5.5
+      ]
+    }
+  },
+  "look": "Black plastic DIP-16 package about 19.3 x 6.4 mm seen from above with a semicircle notch on the left short edge. Pin 1 is at the bottom left when the notch is at the left; pins 1 to 8 run left to right along the bottom, and pins 9 to 16 run right to left along the top, with 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://ww1.microchip.com/downloads/en/DeviceDoc/21295d.pdf",
+    "https://www.utmel.com/components/mcp3008-pinout-datasheet-features-and-applications?id=1016"
+  ]
+}

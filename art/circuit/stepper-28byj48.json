@@ -1,0 +1,21 @@
+{
+  "id": "stepper-28byj48",
+  "name": "28BYJ-48 Stepper Motor 5 V with Gearbox",
+  "short": "Stepper motor",
+  "ref": "M",
+  "group": "Outputs",
+  "words": "28byj-48 stepper motor unipolar geared motor stepper",
+  "about": "5 V unipolar geared stepper sold with its ULN2003 driver board; plug its white 5-pin connector into that board only. RED is the common coil wire (+5 V through the board); the other four wires are the coil ends A to D in plug order BLUE, PINK, YELLOW, ORANGE.",
+  "pins": {
+    "BLUE": {},
+    "PINK": {},
+    "YELLOW": {},
+    "ORANGE": {},
+    "RED": {}
+  },
+  "look": "Round white and grey body about 28 x 28 mm across seen from above with a cross-shaped output shaft boss on top centre. Five wires leave the side into a white 5-pin plug, in plug order BLUE, PINK, YELLOW, ORANGE, RED, about 2 mm apart.",
+  "sources": [
+    "https://docs.cirkitdesigner.com/component/e1063469-546b-4dc6-8083-a7f9bf922aa6/28byj-48-stepper-motor",
+    "https://www.tinkered.ai/components/uln2003-stepper-driver"
+  ]
+}

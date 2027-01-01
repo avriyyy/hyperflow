@@ -1,0 +1,33 @@
+{
+  "id": "keypad-1x4-membrane",
+  "name": "1x4 Membrane Keypad",
+  "short": "Keypad 1x4",
+  "ref": "S",
+  "group": "Input",
+  "words": "keypad 1x4 membrane 4 keys matrix papan tombol",
+  "about": "Four-key membrane strip wired as a 1-row by 4-column matrix: R1 is the common row line (driven out) and C1 to C4 are the key columns (inputs with pull-ups), and pressing a key joins its column to the common line. There are no supply pins; the Keypad library can scan it as one row and four columns.",
+  "library": "Keypad",
+  "unsure": "Ribbon conductor order is printed differently on some strips (COM, K1 to K4); sheet uses R1 common first then C1 to C4 left to right - always read the labels beside the contacts.",
+  "pins": {
+    "R1": {
+      "wants": "out"
+    },
+    "C1": {
+      "wants": "in"
+    },
+    "C2": {
+      "wants": "in"
+    },
+    "C3": {
+      "wants": "in"
+    },
+    "C4": {
+      "wants": "in"
+    }
+  },
+  "look": "Thin flexible membrane strip about 75 x 30 mm seen from above with four printed keys 1, 2, 3, 4 in a row. A flat ribbon cable leaves the bottom edge with five contacts left to right R1, C1, C2, C3, C4, on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.phippselectronics.com/support/1x4-membrane-matrix-keypad-users-guide/",
+    "https://www.thingbits.net/products/1x4-membrane-matrix-keypad-4-keys"
+  ]
+}

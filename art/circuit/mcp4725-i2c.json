@@ -1,0 +1,42 @@
+{
+  "id": "mcp4725-i2c",
+  "name": "MCP4725 12-Bit I2C DAC Breakout",
+  "short": "MCP4725 DAC",
+  "ref": "U",
+  "group": "Radio",
+  "words": "mcp4725 dac 12 bit i2c analog output konverter",
+  "about": "This MCP4725A0 breakout runs on 2.7 to 5.5 V and uses 0x60 or 0x61 depending on A0. A1 variants use 0x62 or 0x63.",
+  "plugs": true,
+  "library": "Adafruit MCP4725",
+  "address": [
+    "0x60",
+    "0x61"
+  ],
+  "pins": {
+    "OUT": {
+      "wants": "adc"
+    },
+    "GND": {
+      "ground": true
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    },
+    "VCC": {
+      "needs": [
+        2.7,
+        5.5
+      ]
+    },
+    "A0": {}
+  },
+  "look": "Red or blue square PCB about 15.5 x 15.5 mm seen from above with a tiny SOT-23-6 MCP4725 chip in the center and two mounting holes. Six header pins stand in one row along the bottom edge, left to right OUT, GND, SCL, SDA, VCC, A0 on a 2.54 mm pitch.",
+  "unsure": "Pin order varies between Adafruit boards (OUT, GND, SCL, SDA, VCC, A0) and generic clones (GND, SCL, SDA, VOUT, VDD, ADDR).",
+  "sources": [
+    "https://learn.adafruit.com/mcp4725-12-bit-dac-tutorial/pinouts",
+    "https://ifuturetech.org/product/mcp4725-i2c-dac-breakout-module/"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "dht11-module",
+  "name": "DHT11",
+  "short": "Humidity sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "dht11 humidity sensor suhu kelembapan temperature",
+  "about": "This + OUT − board has a data pull-up to VCC. Match VCC to the controller logic and check the labels on other versions.",
+  "plugs": true,
+  "draws": 2.5,
+  "library": "DHT sensor library",
+  "pins": {
+    "VCC": {
+      "needs": [
+        3.3,
+        5
+      ]
+    },
+    "DATA": {
+      "wants": "in",
+      "high": 5.0
+    },
+    "GND": {
+      "ground": true
+    }
+  },
+  "feels": {
+    "temperature": {
+      "kind": "number",
+      "label": "Temperature",
+      "unit": "°C",
+      "start": 25,
+      "min": 0,
+      "max": 50
+    },
+    "humidity": {
+      "kind": "number",
+      "label": "Relative humidity",
+      "unit": "%",
+      "start": 55,
+      "min": 20,
+      "max": 90
+    }
+  },
+  "sources": [
+    "https://www.teachengineering.org/content/ind_/activities/ind-2962-arduino-air-quality/ind-2962-arduino-air-quality-presentation.pdf#page=6",
+    "https://davidpublisher.org/Public/uploads/Contribute/allfile/20221212/1670886753.pdf#page=5",
+    "https://docs.sunfounder.com/projects/umsk/en/latest/01_components_basic/19-component_dht11.html"
+  ]
+}

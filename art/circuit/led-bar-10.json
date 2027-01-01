@@ -1,0 +1,21 @@
+{
+  "id": "led-bar-10",
+  "name": "10 LED Bar Graph Module LM3914",
+  "short": "LED bar",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "led bar 10 graph lm3914 indicator bar led sepuluh",
+  "about": "Analog level meter: feed an analog voltage (or filtered PWM) to SIG and the bar lights up to that level, 3 V to 12 V supply on the common module. Turn the small trimmer to set full-scale.",
+  "plugs": true,
+  "unsure": "Printed pin names and order vary by seller (-, SIG, + on the common LM3914 module); sheet uses -, SIG, + left to right and the supply range of the common module, not the bare LM3914 chip range.",
+  "pins": {
+    "-": { "ground": true },
+    "SIG": { "wants": "out" },
+    "+": { "needs": [3.0, 12.0] }
+  },
+  "look": "Blue board about 40 x 15 mm seen from above with ten small LEDs in a green-yellow-red row across the top and a small blue trimmer at one end. Three header pins stand in one row along the bottom edge, left to right -, SIG, +, on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.watelectronics.com/lm3914-ic/",
+    "https://mokxi.com/projects/lm3914-bar-meter"
+  ]
+}

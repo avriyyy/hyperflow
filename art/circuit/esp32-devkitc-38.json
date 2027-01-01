@@ -1,0 +1,370 @@
+{
+  "id": "esp32-devkitc-38",
+  "name": "ESP32-DevKitC V4",
+  "short": "Microcontroller",
+  "ref": "U",
+  "group": "Boards",
+  "words": "esp32 devkitc 38 esp32 wifi bluetooth board papan mikrokontroler",
+  "about": "WROOM-32E version. Leave D0–D3, CMD and CLK for flash. Use 3.3 V logic and only one power source.",
+  "plugs": true,
+  "chip": {
+    "name": "ESP32",
+    "fqbn": "esp32:esp32:esp32"
+  },
+  "pins": {
+    "3V3": {
+      "gives": 3.3
+    },
+    "EN": {},
+    "VP": {
+      "io": "36",
+      "can": [
+        "in",
+        "adc"
+      ],
+      "most": 3.6,
+      "care": "Input only, without internal pull resistors."
+    },
+    "VN": {
+      "io": "39",
+      "can": [
+        "in",
+        "adc"
+      ],
+      "most": 3.6,
+      "care": "Input only, without internal pull resistors."
+    },
+    "34": {
+      "io": "34",
+      "can": [
+        "in",
+        "adc"
+      ],
+      "most": 3.6,
+      "care": "Input only, without internal pull resistors."
+    },
+    "35": {
+      "io": "35",
+      "can": [
+        "in",
+        "adc"
+      ],
+      "most": 3.6,
+      "care": "Input only, without internal pull resistors."
+    },
+    "32": {
+      "io": "32",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "33": {
+      "io": "33",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "25": {
+      "io": "25",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "dac"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "26": {
+      "io": "26",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "dac"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "27": {
+      "io": "27",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "14": {
+      "io": "14",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "12": {
+      "io": "12",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Keep low at reset for 3.3 V flash."
+    },
+    "GND": {
+      "ground": true
+    },
+    "13": {
+      "io": "13",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D2": {
+      "io": "9",
+      "can": [],
+      "care": "Reserved for flash memory."
+    },
+    "D3": {
+      "io": "10",
+      "can": [],
+      "care": "Reserved for flash memory."
+    },
+    "CMD": {
+      "io": "11",
+      "can": [],
+      "care": "Reserved for flash memory."
+    },
+    "5V": {
+      "gives": 5
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "23": {
+      "io": "23",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "mosi"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "22": {
+      "io": "22",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "scl"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "TX": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "tx"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Shared with the USB serial bridge."
+    },
+    "RX": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "rx"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Shared with the USB serial bridge."
+    },
+    "21": {
+      "io": "21",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "sda"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GND.3": {
+      "ground": true
+    },
+    "19": {
+      "io": "19",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "miso"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "18": {
+      "io": "18",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "sck"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "5": {
+      "io": "5",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "cs"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "17": {
+      "io": "17",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "16": {
+      "io": "16",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "4": {
+      "io": "4",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "0": {
+      "io": "0",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "2": {
+      "io": "2",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "15": {
+      "io": "15",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "D1": {
+      "io": "8",
+      "can": [],
+      "care": "Reserved for flash memory."
+    },
+    "D0": {
+      "io": "7",
+      "can": [],
+      "care": "Reserved for flash memory."
+    },
+    "CLK": {
+      "io": "6",
+      "can": [],
+      "care": "Reserved for flash memory."
+    }
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2",
+      "GND.3"
+    ]
+  ],
+  "sources": [
+    "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",
+    "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_sch.pdf",
+    "https://dl.espressif.com/dl/schematics/esp32_devkitc_v4_dimensions.pdf",
+    "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32/pins_arduino.h"
+  ]
+}

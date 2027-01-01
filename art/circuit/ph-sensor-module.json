@@ -1,0 +1,58 @@
+{
+  "id": "ph-sensor-module",
+  "name": "PH-4502C",
+  "short": "pH meter",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "ph-4502c ph meter acidity keasaman air elektroda bnc",
+  "about": "Calibrate PO with buffers and divide its voltage for 3.3 V ADCs. DO is the threshold output and TO depends on the fitted temperature circuit.",
+  "plugs": false,
+  "draws": 10,
+  "pins": {
+    "TO": {
+      "wants": "adc",
+      "high": 5.0
+    },
+    "DO": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "PO": {
+      "wants": "adc",
+      "high": 5.0
+    },
+    "GND": {
+      "ground": true
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        5,
+        5
+      ]
+    }
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2"
+    ]
+  ],
+  "feels": {
+    "ph": {
+      "kind": "number",
+      "label": "Acidity",
+      "unit": "pH",
+      "start": 7,
+      "min": 0,
+      "max": 14
+    }
+  },
+  "sources": [
+    "https://www.usinainfo.com.br/sensores-de-qualidade-da-agua/modulo-sensor-de-ph-bnc-ph4502c-sem-sonda-8023.html",
+    "https://codeandbuildit.com/wp-content/uploads/2021/01/datasheet_ph-4502c.pdf#page=1",
+    "https://elibrary.unikom.ac.id/id/eprint/4660/8/UNIKOM_ARFAN%20AMIN%20HARAHAP_Bab%20II.pdf#page=11"
+  ]
+}

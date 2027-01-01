@@ -1,0 +1,42 @@
+{
+  "id": "line-sensor-5ch",
+  "name": "5-Channel Line Sensor TCRT5000",
+  "short": "Line sensor 5ch",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "line sensor 5 channel tcrt5000 infrared tracking garis",
+  "about": "Five infrared reflective sensors (TCRT5000) in a row for line following: VCC takes 3.3 V or 5 V, and each OUT1 to OUT5 is a digital output that goes low over a black line and high over white (open-collector style outputs with pull-ups on the board). One trimmer per channel sets that channel threshold, and the sensors must sit a few millimetres above the floor.",
+  "plugs": true,
+  "unsure": "Header labels vary by seller (OUT1-OUT5 on many boards, S1-S5 on others, and VCC/GND order can swap); sheet uses VCC, GND, OUT1 to OUT5 left to right.",
+  "pins": {
+    "VCC": {
+      "needs": [
+        3.3,
+        5.0
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "OUT1": {
+      "wants": "in"
+    },
+    "OUT2": {
+      "wants": "in"
+    },
+    "OUT3": {
+      "wants": "in"
+    },
+    "OUT4": {
+      "wants": "in"
+    },
+    "OUT5": {
+      "wants": "in"
+    }
+  },
+  "look": "Long black board about 95 x 25 mm seen from above with five TCRT5000 sensor pairs along the front edge, each with a small blue trimmer and red LED behind it. Seven header pins stand in one row along the back edge, left to right VCC, GND, OUT1, OUT2, OUT3, OUT4, OUT5, on a 2.54 mm pitch.",
+  "sources": [
+    "https://sciencetinker.com/electronic-components-atlas/tcrt5000-5-channel-line-sensor-array/",
+    "https://ifuturetech.org/product/tcrt5000l-5-channel-infrared-tracking-sensor-module/"
+  ]
+}

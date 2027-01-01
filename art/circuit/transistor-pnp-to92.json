@@ -1,0 +1,19 @@
+{
+  "id": "transistor-pnp-to92",
+  "name": "PNP Transistor (2N3906, TO-92)",
+  "short": "PNP TO-92",
+  "ref": "Q",
+  "group": "Basics",
+  "words": "pnp transistor 2n3906 bc557 to-92 bjt sakelar",
+  "about": "General-purpose PNP BJT that conducts when the base is pulled below the emitter through a current-limiting resistor. 2N3906 is E-B-C from the flat face (note: BC557 is C-B-E).",
+  "pins": {
+    "E": {},
+    "B": {},
+    "C": {}
+  },
+  "look": "Black plastic D-shaped TO-92 body about 4.6 x 3.6 mm seen from above (4.6 mm tall) with its flat printed face toward the viewer. Three straight leads drop from the bottom, left to right E, B, C on a 1.27 mm pitch (spread to 2.54 mm to fit a breadboard).",
+  "sources": [
+    "https://www.onsemi.com/pdf/datasheet/2n3906-d.pdf",
+    "https://www.tme.eu/Document/203121e88557f0796281c59384a68e23/2N3906.pdf"
+  ]
+}

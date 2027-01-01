@@ -1,0 +1,128 @@
+.crew-tool {
+  position: absolute;
+  left: -16px;
+  top: -16px;
+  width: 41px;
+  height: 41px;
+  overflow: visible;
+  filter: drop-shadow(0 1px 2px #0003);
+  & > g {
+    fill: currentColor;
+    stroke: white;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    opacity: 0;
+    scale: 0.4;
+    rotate: -30deg;
+    transition: opacity 0.12s, scale 0.24s cubic-bezier(0.3, 1.5, 0.5, 1), rotate 0.24s ease-out;
+    &[data-is] {
+      opacity: 1;
+      scale: 1;
+      rotate: 0deg;
+    }
+  }
+  & .hole {
+    fill: white;
+    stroke: white;
+    stroke-width: 1.1;
+  }
+}
+/* As tall as the line it writes in */
+.crew-beam {
+  position: absolute;
+  left: -1px;
+  top: calc(var(--line, 22px) / -2);
+  width: 2px;
+  height: var(--line, 22px);
+  border-radius: 1px;
+  background: currentColor;
+  scale: 1 0;
+  transition: scale 0.14s ease-out;
+  &[data-is] {
+    scale: 1;
+  }
+}
+/* A bubble from the mouth of the cursor: how it feels and what it does */
+.crew-bubble {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: max-content;
+  height: 26px;
+  padding: 0 10px 0 4px;
+  border-radius: 4px 13px 13px;
+  background: var(--crew);
+  box-shadow: 0 2px 8px #0003;
+  color: white;
+  font: 450 11.5px/1 Inter, sans-serif;
+  white-space: nowrap;
+  & em {
+    display: flex;
+    align-items: baseline;
+    font-style: normal;
+    animation: crew-word 0.26s cubic-bezier(0.2, 0.8, 0.25, 1);
+  }
+  & i {
+    display: flex;
+    gap: 2px;
+    margin-left: 3px;
+  }
+  & s {
+    width: 2.5px;
+    height: 2.5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+@keyframes crew-word {
+  from {
+    opacity: 0;
+    translate: 0 5px;
+  }
+}
+@keyframes crew-blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes crew-dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 1;
+    translate: 0 -2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .crew-beam[data-rests] {
+    animation: crew-blink 1.06s step-end infinite;
+  }
+  .crew-bubble s {
+    animation: crew-dot 1.1s ease-in-out infinite;
+    &:nth-child(2) {
+      animation-delay: 0.14s;
+    }
+    &:nth-child(3) {
+      animation-delay: 0.28s;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crew-bubble em {
+    animation: none;
+  }
+  .crew-tool g,
+  .crew-beam {
+    transition: none;
+  }
+}

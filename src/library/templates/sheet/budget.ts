@@ -1,0 +1,97 @@
+import { book } from '../book'
+
+export default book(
+  "budget",
+  "Monthly budget",
+  "Planning",
+  "anggaran bulanan biaya",
+  "Compare planned and actual spending in dollars.",
+  "#185548",
+  "bar",
+  "Category|USD left|Planned|Spent",
+  "=C?-D?",
+  [
+    [
+      "Rent",
+      940.0,
+      940.0
+    ],
+    [
+      "Groceries",
+      480.0,
+      393.0
+    ],
+    [
+      "Transit",
+      120.0,
+      88.0
+    ],
+    [
+      "Phone",
+      55.0,
+      49.0
+    ],
+    [
+      "Leisure",
+      160.0,
+      142.0
+    ],
+    [
+      "Savings",
+      300.0,
+      300.0
+    ],
+    [
+      "Water",
+      40,
+      32
+    ],
+    [
+      "Internet",
+      45,
+      38
+    ],
+    [
+      "Lunch",
+      50,
+      44
+    ],
+    [
+      "Books",
+      55,
+      50
+    ],
+    [
+      "Cleaning",
+      60,
+      56
+    ],
+    [
+      "Health",
+      65,
+      62
+    ],
+    [
+      "Gifts",
+      70,
+      68
+    ],
+    [
+      "Repairs",
+      75,
+      74
+    ],
+    [
+      "Power",
+      80,
+      80
+    ],
+    [
+      "Pets",
+      85,
+      86
+    ]
+  ],
+  "Remaining|SUM",
+  "USD left / Category"
+)

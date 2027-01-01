@@ -1,0 +1,19 @@
+{
+  "id": "toggle-switch",
+  "name": "Toggle Switch SPDT 3-Pin",
+  "short": "Toggle switch",
+  "ref": "S",
+  "group": "Input",
+  "words": "toggle switch spdt sakelar jungkit tuas",
+  "about": "SPDT toggle with COM in the middle and one throw at each end; ON-ON and centre-off ON-OFF-ON versions both have three pins, so check which you hold. The centre pin is the common moving contact.",
+  "pins": {
+    "A": {},
+    "COM": {},
+    "B": {}
+  },
+  "look": "Metal panel body about 21 x 12 mm seen from above with a threaded bush and lever on top centre. Three spade terminals stand in one row underneath, left to right A, COM, B, about 6.5 mm apart.",
+  "sources": [
+    "https://arduino.lk/kb/article/toggle-switch-spst-spdt-dpdt-wiring",
+    "https://solderhub.com/en/learn/electronics-basics/switch-types-guide"
+  ]
+}

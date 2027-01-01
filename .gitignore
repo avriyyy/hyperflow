@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.output/
+.tanstack/
+.env*
+!.env.example
+__pycache__/
+*.log
+*.sqlite*
+login.json
+auth.key
+/data/
+/exports/
+/recordings/
+/desktop/engine/
+/desktop/src-tauri/target/
+/desktop/src-tauri/gen/

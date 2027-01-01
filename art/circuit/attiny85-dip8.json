@@ -1,0 +1,32 @@
+{
+  "id": "attiny85-dip8",
+  "name": "ATtiny85-20PU Microcontroller (DIP-8)",
+  "short": "ATtiny85",
+  "ref": "U",
+  "group": "Chips",
+  "words": "attiny85 attiny85-20pu avr microcontroller dip8 mikrokontroler",
+  "about": "Compact 8-pin AVR microcontroller running 2.7 to 5.5 V (up to 20 MHz at 4.5 to 5.5 V) with an internal 8 MHz RC oscillator. Program over SPI on PB0 (MOSI), PB1 (MISO), PB2 (SCK), and PB5 (RESET).",
+  "plugs": true,
+  "pins": {
+    "PB5": {},
+    "PB3": {},
+    "PB4": {},
+    "GND": {
+      "ground": true
+    },
+    "PB0": {},
+    "PB1": {},
+    "PB2": {},
+    "VCC": {
+      "needs": [
+        2.7,
+        5.5
+      ]
+    }
+  },
+  "look": "Black plastic DIP-8 package about 9.3 x 6.4 mm seen from above with a semicircle notch on the left short edge. Pin 1 is at the bottom left when the notch is at the left; pins 1 to 4 run left to right along the bottom, and pins 5 to 8 run right to left along the top, on a 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2586-AVR-8-bit-Microcontroller-ATtiny25-ATtiny45-ATtiny85_Datasheet.pdf",
+    "https://tinkered.ai/components/attiny85-microcontroller/"
+  ]
+}

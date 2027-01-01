@@ -1,0 +1,45 @@
+{
+  "id": "hall-ky024",
+  "name": "KY-024",
+  "short": "Hall sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "ky-024 hall sensor magnet magnetic field medan magnet",
+  "about": "This AO G + DO version measures both magnet polarities. Match supply to logic voltage and use the trimmer for DO.",
+  "plugs": true,
+  "draws": 5,
+  "pins": {
+    "AO": {
+      "wants": "adc",
+      "high": 5.0
+    },
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        3.3,
+        5
+      ]
+    },
+    "DO": {
+      "wants": "in",
+      "high": 5.0
+    }
+  },
+  "feels": {
+    "field": {
+      "kind": "number",
+      "label": "Magnetic field",
+      "unit": "mT",
+      "start": 0,
+      "min": -100,
+      "max": 100
+    }
+  },
+  "sources": [
+    "https://makerselectronics.com/wp-content/uploads/2018/09/KY-024.pdf#page=2",
+    "https://yagobotix.com/product/ky-024-linear-magnetic-hall-effect-sensor-module/",
+    "https://www.tomsonelectronics.com/products/analog-hall-magnetic-sensor-module"
+  ]
+}

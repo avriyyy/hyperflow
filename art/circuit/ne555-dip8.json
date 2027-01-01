@@ -1,0 +1,38 @@
+{
+  "id": "ne555-dip8",
+  "name": "NE555 Precision Timer (DIP-8)",
+  "short": "NE555 timer",
+  "ref": "U",
+  "group": "Chips",
+  "words": "ne555 555 timer oscillator pulse pwm dip8 pewaktu",
+  "about": "Classic timer IC running from 4.5 to 16 V that can source or sink up to 200 mA on OUT. Bypass CONT (pin 5) to ground with 10 nF for stable timing; tie RESET high when unused.",
+  "plugs": true,
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "TRIG": {
+      "wants": "out"
+    },
+    "OUT": {
+      "wants": "in"
+    },
+    "RESET": {
+      "wants": "out"
+    },
+    "CONT": {},
+    "THRES": {},
+    "DISCH": {},
+    "VCC": {
+      "needs": [
+        4.5,
+        16.0
+      ]
+    }
+  },
+  "look": "Black plastic DIP-8 package about 9.3 x 6.4 mm seen from above with a semicircle notch on the left short edge. Pin 1 is at the bottom left when the notch is at the left; pins 1 to 4 run left to right along the bottom, and pins 5 to 8 run right to left along the top, on a 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/ne555.pdf",
+    "https://tinkered.ai/components/ne555-timer-ic/"
+  ]
+}

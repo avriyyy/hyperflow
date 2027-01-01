@@ -1,0 +1,33 @@
+{
+  "id": "rcwl-0516",
+  "name": "RCWL-0516 Radar Motion Sensor",
+  "short": "Radar motion",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "rcwl-0516 radar microwave motion doppler gerak radar",
+  "about": "Microwave Doppler motion sensor: VIN takes 4 V to 28 V DC (a 3.3 V board pin is too low), OUT goes high at 3.3 V for about 2 seconds when motion is detected through walls and covers, and the onboard regulator gives 3.3 V on the 3V3 pin for small loads. CDS is a light-sensor input: below about 0.7 V on CDS (for example from an LDR divider) the output is disabled, so leave CDS unconnected to always detect.",
+  "pins": {
+    "3V3": {
+      "gives": 3.3
+    },
+    "GND": {
+      "ground": true
+    },
+    "OUT": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "VIN": {
+      "needs": [
+        4.0,
+        28.0
+      ]
+    },
+    "CDS": {}
+  },
+  "look": "Green board about 35 x 25 mm seen from above with a large copper patch-antenna area filling most of the left two thirds and the RCWL-0516 chip at the right. Five pins stand in one row along the top edge, left to right 3V3, GND, OUT, VIN, CDS, on a 2.54 mm pitch.",
+  "sources": [
+    "https://solderhub.com/en/sensors/rcwl-0516",
+    "https://voltdocs.dev/components/sensor.motion.rcwl0516/"
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "id": "uno-sensor-shield",
+  "name": "Sensor Shield Uno V5",
+  "short": "Sensor shield",
+  "ref": "U",
+  "group": "Boards",
+  "words": "sensor shield uno v5 expansion servo shield papan expansi",
+  "about": "Carrier shield that sockets onto an Uno-class board and repeats every Uno pin as a G-V-S triple (ground, supply, signal) for three-wire sensors and servos, so the signal pins here are the host pins passed through: D0/D1 are the USB serial pair, A4/A5 double as SDA/SCL (also broken out on the I2C header), and 5V gives the host 5 V. The SEL jumper chooses whether the digital V pins come from the host 5 V or from the external PWR terminal for servos, and servo current must come from that external supply, not through the Uno regulator.",
+  "pins": {
+    "SCL": {
+      "io": "A5",
+      "can": [
+        "in",
+        "out",
+        "adc",
+        "scl"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "SDA": {
+      "io": "A4",
+      "can": [
+        "in",
+        "out",
+        "adc",
+        "sda"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "GND": {
+      "ground": true
+    },
+    "D13": {
+      "io": "13",
+      "can": [
+        "in",
+        "out",
+        "sck"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D12": {
+      "io": "12",
+      "can": [
+        "in",
+        "out",
+        "miso"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D11": {
+      "io": "11",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "mosi"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D10": {
+      "io": "10",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "cs"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D9": {
+      "io": "9",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D8": {
+      "io": "8",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D7": {
+      "io": "7",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D6": {
+      "io": "6",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D5": {
+      "io": "5",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D4": {
+      "io": "4",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D3": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D2": {
+      "io": "2",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D1": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "tx"
+      ],
+      "most": 5.5,
+      "high": 5,
+      "care": "Shared with the USB serial bridge."
+    },
+    "D0": {
+      "io": "0",
+      "can": [
+        "in",
+        "out",
+        "rx"
+      ],
+      "most": 5.5,
+      "high": 5,
+      "care": "Shared with the USB serial bridge."
+    },
+    "RESET": {},
+    "5V": {
+      "gives": 5
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "A0": {
+      "io": "A0",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A1": {
+      "io": "A1",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A2": {
+      "io": "A2",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A3": {
+      "io": "A3",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A4": {
+      "io": "A4",
+      "can": [
+        "in",
+        "out",
+        "adc",
+        "sda"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A5": {
+      "io": "A5",
+      "can": [
+        "in",
+        "out",
+        "adc",
+        "scl"
+      ],
+      "most": 5.5,
+      "high": 5
+    }
+  },
+  "joins": [
+    [
+      "SCL",
+      "A5"
+    ],
+    [
+      "SDA",
+      "A4"
+    ],
+    [
+      "GND",
+      "GND.2"
+    ]
+  ],
+  "look": "Blue board about 69 x 53 mm seen from above (Uno footprint) with the Uno socket stack in the middle and a reset button at one corner. Host pins come out around the edges in Uno order - along one long edge SCL, SDA, GND, D13 to D0, RESET, 5V, GND.2 and along the other A0 to A5 - each repeated as a G-V-S triple header on a 2.54 mm pitch, with a four-pin I2C header and a two-screw PWR terminal at the ends.",
+  "sources": [
+    "https://epartners.co.nz/products/arduino-uno-sensor-shield",
+    "https://www.hadex.cz/spec/m377c.pdf"
+  ]
+}

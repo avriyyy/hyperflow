@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 302 140" width="302" height="140" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>7-Segment Display 4 Digit 0.36 inch Common Anode</title>
+<defs>
+
+<linearGradient id="seven-segment-4-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+
+
+
+
+
+
+<linearGradient id="seven-segment-4-abs" x2="85%" y2="100%"><stop offset="0" stop-color="#fdfdf9"/><stop offset="0.5" stop-color="#f5f5f2"/><stop offset="1" stop-color="#e9ebea"/></linearGradient>
+<g id="seven-segment-4-bar"><path d="M-21 0L-16-5H16L21 0L16 5H-16Z" fill="currentColor"/></g>
+<g id="seven-segment-4-point"><circle cx="0" cy="0" r="5" fill="currentColor"/></g>
+</defs>
+<rect x="1" y="1" width="300" height="138" rx="4" fill="url(#seven-segment-4-abs)" stroke="#737f85" stroke-width="1.7"/><path d="M4 135V5Q4 4 5 4H297" fill="none" stroke="#fcfdfa" stroke-width="1.4" opacity=".28"/>
+<rect x="4" y="4" width="294" height="132" rx="2" fill="#271f22" stroke="#11171a" stroke-width="1"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(44.024 32.2) rotate(0) scale(0.84)" id="seven-segment-4-1-a" data-live="light" data-name="1-a" data-at="44.024 32.2" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(60.958 51.52) rotate(94.6) scale(0.84)" id="seven-segment-4-1-b" data-live="light" data-name="1-b" data-at="60.958 51.52" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(58.002 88.48) rotate(94.6) scale(0.84)" id="seven-segment-4-1-c" data-live="light" data-name="1-c" data-at="58.002 88.48" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(37.976 107.8) rotate(0) scale(0.84)" id="seven-segment-4-1-d" data-live="light" data-name="1-d" data-at="37.976 107.8" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(21.042 88.48) rotate(94.6) scale(0.84)" id="seven-segment-4-1-e" data-live="light" data-name="1-e" data-at="21.042 88.48" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(23.998 51.52) rotate(94.6) scale(0.84)" id="seven-segment-4-1-f" data-live="light" data-name="1-f" data-at="23.998 51.52" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(41 70) rotate(0) scale(0.84)" id="seven-segment-4-1-g" data-live="light" data-name="1-g" data-at="41 70" color="#773231"/>
+<use xlink:href="#seven-segment-4-point" transform="translate(69.056 107.8) rotate(0) scale(0.84)" id="seven-segment-4-1-dp" data-live="light" data-name="1-dp" data-at="69.056 107.8" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(115.024 32.2) rotate(0) scale(0.84)" id="seven-segment-4-2-a" data-live="light" data-name="2-a" data-at="115.024 32.2" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(131.958 51.52) rotate(94.6) scale(0.84)" id="seven-segment-4-2-b" data-live="light" data-name="2-b" data-at="131.958 51.52" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(129.002 88.48) rotate(94.6) scale(0.84)" id="seven-segment-4-2-c" data-live="light" data-name="2-c" data-at="129.002 88.48" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(108.976 107.8) rotate(0) scale(0.84)" id="seven-segment-4-2-d" data-live="light" data-name="2-d" data-at="108.976 107.8" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(92.042 88.48) rotate(94.6) scale(0.84)" id="seven-segment-4-2-e" data-live="light" data-name="2-e" data-at="92.042 88.48" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(94.998 51.52) rotate(94.6) scale(0.84)" id="seven-segment-4-2-f" data-live="light" data-name="2-f" data-at="94.998 51.52" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(112 70) rotate(0) scale(0.84)" id="seven-segment-4-2-g" data-live="light" data-name="2-g" data-at="112 70" color="#773231"/>
+<use xlink:href="#seven-segment-4-point" transform="translate(140.056 107.8) rotate(0) scale(0.84)" id="seven-segment-4-2-dp" data-live="light" data-name="2-dp" data-at="140.056 107.8" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(186.024 32.2) rotate(0) scale(0.84)" id="seven-segment-4-3-a" data-live="light" data-name="3-a" data-at="186.024 32.2" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(202.958 51.52) rotate(94.6) scale(0.84)" id="seven-segment-4-3-b" data-live="light" data-name="3-b" data-at="202.958 51.52" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(200.002 88.48) rotate(94.6) scale(0.84)" id="seven-segment-4-3-c" data-live="light" data-name="3-c" data-at="200.002 88.48" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(179.976 107.8) rotate(0) scale(0.84)" id="seven-segment-4-3-d" data-live="light" data-name="3-d" data-at="179.976 107.8" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(163.042 88.48) rotate(94.6) scale(0.84)" id="seven-segment-4-3-e" data-live="light" data-name="3-e" data-at="163.042 88.48" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(165.998 51.52) rotate(94.6) scale(0.84)" id="seven-segment-4-3-f" data-live="light" data-name="3-f" data-at="165.998 51.52" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(183 70) rotate(0) scale(0.84)" id="seven-segment-4-3-g" data-live="light" data-name="3-g" data-at="183 70" color="#773231"/>
+<use xlink:href="#seven-segment-4-point" transform="translate(211.056 107.8) rotate(0) scale(0.84)" id="seven-segment-4-3-dp" data-live="light" data-name="3-dp" data-at="211.056 107.8" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(257.024 32.2) rotate(0) scale(0.84)" id="seven-segment-4-4-a" data-live="light" data-name="4-a" data-at="257.024 32.2" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(273.958 51.52) rotate(94.6) scale(0.84)" id="seven-segment-4-4-b" data-live="light" data-name="4-b" data-at="273.958 51.52" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(271.002 88.48) rotate(94.6) scale(0.84)" id="seven-segment-4-4-c" data-live="light" data-name="4-c" data-at="271.002 88.48" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(250.976 107.8) rotate(0) scale(0.84)" id="seven-segment-4-4-d" data-live="light" data-name="4-d" data-at="250.976 107.8" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(234.042 88.48) rotate(94.6) scale(0.84)" id="seven-segment-4-4-e" data-live="light" data-name="4-e" data-at="234.042 88.48" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(236.998 51.52) rotate(94.6) scale(0.84)" id="seven-segment-4-4-f" data-live="light" data-name="4-f" data-at="236.998 51.52" color="#773231"/>
+<use xlink:href="#seven-segment-4-bar" transform="translate(254 70) rotate(0) scale(0.84)" id="seven-segment-4-4-g" data-live="light" data-name="4-g" data-at="254 70" color="#773231"/>
+<use xlink:href="#seven-segment-4-point" transform="translate(282.056 107.8) rotate(0) scale(0.84)" id="seven-segment-4-4-dp" data-live="light" data-name="4-dp" data-at="282.056 107.8" color="#773231"/>
+<rect x="83.5" y="115.8" width="8" height="10" rx="1" fill="url(#seven-segment-4-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="108.9" y="115.8" width="8" height="10" rx="1" fill="url(#seven-segment-4-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="134.3" y="115.8" width="8" height="10" rx="1" fill="url(#seven-segment-4-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="159.7" y="115.8" width="8" height="10" rx="1" fill="url(#seven-segment-4-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="185.1" y="115.8" width="8" height="10" rx="1" fill="url(#seven-segment-4-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="210.5" y="115.8" width="8" height="10" rx="1" fill="url(#seven-segment-4-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="210.5" y="14.2" width="8" height="10" rx="1" fill="url(#seven-segment-4-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="185.1" y="14.2" width="8" height="10" rx="1" fill="url(#seven-segment-4-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="159.7" y="14.2" width="8" height="10" rx="1" fill="url(#seven-segment-4-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="134.3" y="14.2" width="8" height="10" rx="1" fill="url(#seven-segment-4-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="108.9" y="14.2" width="8" height="10" rx="1" fill="url(#seven-segment-4-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="83.5" y="14.2" width="8" height="10" rx="1" fill="url(#seven-segment-4-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="4" y="25" width="294" height="90" rx="1" fill="none" id="seven-segment-4-screen" data-live="screen" data-at="151 70"/>
+<g id="pins">
+<circle data-pin="E" cx="87.5" cy="120.8" r="3.5" fill="none"/>
+<circle data-pin="D" cx="112.9" cy="120.8" r="3.5" fill="none"/>
+<circle data-pin="DP" cx="138.3" cy="120.8" r="3.5" fill="none"/>
+<circle data-pin="C" cx="163.7" cy="120.8" r="3.5" fill="none"/>
+<circle data-pin="G" cx="189.1" cy="120.8" r="3.5" fill="none"/>
+<circle data-pin="DIG4" cx="214.5" cy="120.8" r="3.5" fill="none"/>
+<circle data-pin="B" cx="214.5" cy="19.2" r="3.5" fill="none"/>
+<circle data-pin="DIG3" cx="189.1" cy="19.2" r="3.5" fill="none"/>
+<circle data-pin="DIG2" cx="163.7" cy="19.2" r="3.5" fill="none"/>
+<circle data-pin="A" cx="138.3" cy="19.2" r="3.5" fill="none"/>
+<circle data-pin="F" cx="112.9" cy="19.2" r="3.5" fill="none"/>
+<circle data-pin="DIG1" cx="87.5" cy="19.2" r="3.5" fill="none"/>
+</g>
+</svg>

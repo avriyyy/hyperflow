@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 180 460" width="180" height="460" text-anchor="middle" font-weight="600" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>Nano ESP32 · NORA-W106</title>
+<defs>
+<linearGradient id="arduino-nano-esp32-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="arduino-nano-esp32-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="arduino-nano-esp32-cap"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#arduino-nano-esp32-metal)" stroke="#828c91" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.7" fill="#b79469"/><path d="M-5 3V-3.6H5" fill="none" stroke="#d8ba8e" stroke-width="1"/></g>
+<g id="arduino-nano-esp32-res"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#arduino-nano-esp32-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.8" fill="#22282c"/><path d="M-5 3V-3.6H5" fill="none" stroke="#454d51" stroke-width="1"/></g>
+<g id="arduino-nano-esp32-sot"><rect x="-3" y="-16" width="6" height="10" rx="1" fill="url(#arduino-nano-esp32-metal)"/><rect x="-12" y="6" width="6" height="10" rx="1" fill="url(#arduino-nano-esp32-metal)"/><rect x="6" y="6" width="6" height="10" rx="1" fill="url(#arduino-nano-esp32-metal)"/><rect x="-15" y="-8" width="30" height="16" rx="1.5" fill="#22282c" stroke="#11171a" stroke-width="1"/><path d="M-14 7V-7H14" fill="none" stroke="#535b5d" stroke-width="1"/></g>
+<g id="arduino-nano-esp32-post"><path d="M-8-12.7H8L12.7-8V8L8 12.7H-8L-12.7 8V-8Z" fill="#11171a"/><path d="M-8-11H8L11-8V8L8 11H-8L-11 8V-8Z" fill="#30363a"/><path d="M-11 7V-8L-8-11H8" fill="none" stroke="#525b60" stroke-width="1.3"/><rect x="-5" y="-5" width="10" height="10" rx="1" fill="#916832" stroke="#11171a" stroke-width="1"/><rect x="-4" y="-4" width="8" height="8" rx="0.6" fill="#d5ab5d"/><rect x="-3.4" y="-3.4" width="5.7" height="5.7" rx="0.4" fill="#ffdf94"/></g>
+<g id="arduino-nano-esp32-pad"><circle cx="0" cy="0" r="9.3" fill="#d5ab5d" stroke="#916832" stroke-width="0.8"/><circle cx="0" cy="0" r="7.5" fill="url(#arduino-nano-esp32-metal)" stroke="#7f8380" stroke-width="0.7"/><rect x="-4" y="-4" width="8" height="8" rx="0.7" fill="#746d62"/><rect x="-3.3" y="-3.3" width="6.1" height="6.1" rx="0.5" fill="#f4deac"/></g>
+<g id="arduino-nano-esp32-legs7"><rect x="-16.5" y="-27.5" width="3" height="8" rx="0.5" fill="url(#arduino-nano-esp32-metal)"/><rect x="-10.5" y="-27.5" width="3" height="8" rx="0.5" fill="url(#arduino-nano-esp32-metal)"/><rect x="-4.5" y="-27.5" width="3" height="8" rx="0.5" fill="url(#arduino-nano-esp32-metal)"/><rect x="1.5" y="-27.5" width="3" height="8" rx="0.5" fill="url(#arduino-nano-esp32-metal)"/><rect x="7.5" y="-27.5" width="3" height="8" rx="0.5" fill="url(#arduino-nano-esp32-metal)"/><rect x="13.5" y="-27.5" width="3" height="8" rx="0.5" fill="url(#arduino-nano-esp32-metal)"/></g>
+</defs>
+<path d="M7 11H173q6 0 6 6V453q0 6 -6 6H7q-6 0 -6 -6V17q0 -6 6 -6ZM7 24a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM7 445a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM159 24a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM159 445a7 7 0 1 0 14 0a7 7 0 1 0 -14 0Z" fill="#12728b" stroke="#094c64" stroke-width="1.6" fill-rule="evenodd"/>
+<circle cx="14" cy="24" r="10" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="14" cy="24" r="7.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="14" cy="24" r="12.9" fill="none" stroke="#094c64" stroke-width="0.9"/>
+<circle cx="14" cy="445" r="10" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="14" cy="445" r="7.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="14" cy="445" r="12.9" fill="none" stroke="#094c64" stroke-width="0.9"/>
+<circle cx="166" cy="24" r="10" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="166" cy="24" r="7.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="166" cy="24" r="12.9" fill="none" stroke="#094c64" stroke-width="0.9"/>
+<circle cx="166" cy="445" r="10" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="166" cy="445" r="7.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="166" cy="445" r="12.9" fill="none" stroke="#094c64" stroke-width="0.9"/>
+<path d="M3 453V17q0 -4 4 -4H173" fill="none" stroke="#428fa2" stroke-width="1.3"/>
+<path d="M168 188.6h-32.4l-24 24v64.4" fill="none" stroke="#428fa2" stroke-width="3" opacity=".38"/>
+<path d="M168 214h-36.4l-24 24v64.4" fill="none" stroke="#428fa2" stroke-width="3" opacity=".38"/>
+<path d="M168 239.4h-40.4l-24 24v64.4" fill="none" stroke="#428fa2" stroke-width="3" opacity=".38"/>
+<path d="M168 264.8h-44.4l-24 24v64.4" fill="none" stroke="#428fa2" stroke-width="3" opacity=".38"/>
+<path d="M12 188.6h32.4l24 24v64.4" fill="none" stroke="#428fa2" stroke-width="3" opacity=".38"/>
+<path d="M12 214h36.4l24 24v64.4" fill="none" stroke="#428fa2" stroke-width="3" opacity=".38"/>
+<path d="M12 239.4h40.4l24 24v64.4" fill="none" stroke="#428fa2" stroke-width="3" opacity=".38"/>
+<path d="M12 264.8h44.4l24 24v64.4" fill="none" stroke="#428fa2" stroke-width="3" opacity=".38"/>
+<use xlink:href="#arduino-nano-esp32-pad" x="13.8" y="57.2"/><g transform="translate(32.8 57.2) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">D13</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="13.8" y="82.6"/><g transform="translate(32.8 82.6) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">3V3</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="13.8" y="108"/><g transform="translate(32.8 108) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">B0</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="13.8" y="133.4"/><g transform="translate(32.8 133.4) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">A0</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="13.8" y="158.8"/><g transform="translate(32.8 158.8) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">A1</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="13.8" y="184.2"/><g transform="translate(32.8 184.2) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">A2</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="13.8" y="209.6"/><g transform="translate(32.8 209.6) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">A3</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="13.8" y="235"/><g transform="translate(32.8 235) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">A4</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="13.8" y="260.4"/><g transform="translate(32.8 260.4) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">A5</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="13.8" y="285.8"/><g transform="translate(32.8 285.8) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">A6</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="13.8" y="311.2"/><g transform="translate(32.8 311.2) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">A7</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="13.8" y="336.6"/><g transform="translate(32.8 336.6) scale(0.75 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">VBUS</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="13.8" y="362"/><g transform="translate(32.8 362) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">B1</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="13.8" y="387.4"/><g transform="translate(32.8 387.4) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">GND</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="13.8" y="412.8"/><g transform="translate(32.8 412.8) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">VIN</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="166.2" y="57.2"/><g transform="translate(147.2 57.2) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">D12</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="166.2" y="82.6"/><g transform="translate(147.2 82.6) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">D11</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="166.2" y="108"/><g transform="translate(147.2 108) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">D10</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="166.2" y="133.4"/><g transform="translate(147.2 133.4) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">D9</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="166.2" y="158.8"/><g transform="translate(147.2 158.8) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">D8</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="166.2" y="184.2"/><g transform="translate(147.2 184.2) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">D7</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="166.2" y="209.6"/><g transform="translate(147.2 209.6) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">D6</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="166.2" y="235"/><g transform="translate(147.2 235) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">D5</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="166.2" y="260.4"/><g transform="translate(147.2 260.4) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">D4</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="166.2" y="285.8"/><g transform="translate(147.2 285.8) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">D3</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="166.2" y="311.2"/><g transform="translate(147.2 311.2) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">D2</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="166.2" y="336.6"/><g transform="translate(147.2 336.6) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">GND</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="166.2" y="362"/><g transform="translate(147.2 362) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">RST</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="166.2" y="387.4"/><g transform="translate(147.2 387.4) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">D0</text></g>
+<use xlink:href="#arduino-nano-esp32-pad" x="166.2" y="412.8"/><g transform="translate(147.2 412.8) scale(0.86 1)"><text x="0" y="3.363" font-size="9.5" font-weight="650" fill="#f3f6ed">D1</text></g>
+<g transform="translate(90 0)"><rect x="-29.1" y="69" width="3.2" height="13" rx="0.6" fill="url(#arduino-nano-esp32-metal)"/><rect x="-24.1" y="69" width="3.2" height="13" rx="0.6" fill="url(#arduino-nano-esp32-metal)"/><rect x="-19.1" y="69" width="3.2" height="13" rx="0.6" fill="url(#arduino-nano-esp32-metal)"/><rect x="-14.1" y="69" width="3.2" height="13" rx="0.6" fill="url(#arduino-nano-esp32-metal)"/><rect x="-9.1" y="69" width="3.2" height="13" rx="0.6" fill="url(#arduino-nano-esp32-metal)"/><rect x="-4.1" y="69" width="3.2" height="13" rx="0.6" fill="url(#arduino-nano-esp32-metal)"/><rect x="0.9" y="69" width="3.2" height="13" rx="0.6" fill="url(#arduino-nano-esp32-metal)"/><rect x="5.9" y="69" width="3.2" height="13" rx="0.6" fill="url(#arduino-nano-esp32-metal)"/><rect x="10.9" y="69" width="3.2" height="13" rx="0.6" fill="url(#arduino-nano-esp32-metal)"/><rect x="15.9" y="69" width="3.2" height="13" rx="0.6" fill="url(#arduino-nano-esp32-metal)"/><rect x="20.9" y="69" width="3.2" height="13" rx="0.6" fill="url(#arduino-nano-esp32-metal)"/><rect x="25.9" y="69" width="3.2" height="13" rx="0.6" fill="url(#arduino-nano-esp32-metal)"/><rect x="-46" y="7" width="92" height="62" rx="3" fill="#22282c" stroke="#11171a" stroke-width="1"/><rect x="-44" y="4" width="88" height="68" rx="3" fill="url(#arduino-nano-esp32-metal)" stroke="#5c666c" stroke-width="1.5"/><path d="M-42.0 68V7H42.0" fill="none" stroke="#fcfdfa" stroke-width="1.4"/><rect x="-32" y="23" width="11" height="23" rx="1.6" fill="#5c666c"/><path d="M-31.0 45v-15l4-5h5v20Z" fill="url(#arduino-nano-esp32-metal)"/><path d="M-30.0 43V30" fill="none" stroke="#fcfdfa" stroke-width="1"/><rect x="21" y="23" width="11" height="23" rx="1.6" fill="#5c666c"/><path d="M22.0 45v-15l4-5h5v20Z" fill="url(#arduino-nano-esp32-metal)"/><path d="M23.0 43V30" fill="none" stroke="#fcfdfa" stroke-width="1"/><rect x="-48" y="1" width="96" height="12" rx="2" fill="url(#arduino-nano-esp32-metal)" stroke="#5c666c" stroke-width="1.4"/><path d="M-46.0 3H46.0" fill="none" stroke="#fcfdfa" stroke-width="1.4"/><path d="M-44.0 10H44.0" fill="none" stroke="#737f85" stroke-width="2"/></g>
+<g transform="translate(90 124) scale(0.76) translate(-90 -124)"><g transform="translate(90 124)"><rect x="-23" y="-21" width="46" height="42" rx="5" fill="#22282c" stroke="#11171a" stroke-width="1"/><rect x="-21" y="-19" width="42" height="38" rx="3" fill="url(#arduino-nano-esp32-metal)" stroke="#5c666c" stroke-width="1"/><circle cx="-16" cy="-14" r="2.5" fill="#22282c"/><circle cx="-16" cy="14" r="2.5" fill="#22282c"/><circle cx="16" cy="-14" r="2.5" fill="#22282c"/><circle cx="16" cy="14" r="2.5" fill="#22282c"/><circle cx="0" cy="0" r="13" fill="#5c666c" stroke="#11171a" stroke-width="1"/></g></g>
+<g transform="translate(60 89)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#arduino-nano-esp32-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<g transform="translate(121 89)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#arduino-nano-esp32-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<g transform="translate(124 124)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#arduino-nano-esp32-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<use xlink:href="#arduino-nano-esp32-cap" x="57" y="154"/>
+<use xlink:href="#arduino-nano-esp32-res" x="57" y="232"/>
+<use xlink:href="#arduino-nano-esp32-res" x="57" y="286"/>
+<use xlink:href="#arduino-nano-esp32-cap" x="81" y="154"/>
+<use xlink:href="#arduino-nano-esp32-res" x="81" y="232"/>
+<use xlink:href="#arduino-nano-esp32-res" x="81" y="286"/>
+<use xlink:href="#arduino-nano-esp32-cap" x="105" y="154"/>
+<use xlink:href="#arduino-nano-esp32-res" x="105" y="232"/>
+<use xlink:href="#arduino-nano-esp32-res" x="105" y="286"/>
+<use xlink:href="#arduino-nano-esp32-cap" x="129" y="154"/>
+<use xlink:href="#arduino-nano-esp32-res" x="129" y="232"/>
+<use xlink:href="#arduino-nano-esp32-res" x="129" y="286"/>
+<g transform="translate(110 193) rotate(0)"><use xlink:href="#arduino-nano-esp32-legs7" transform="translate(0 0) rotate(0)"/><use xlink:href="#arduino-nano-esp32-legs7" transform="translate(0 0) rotate(90)"/><use xlink:href="#arduino-nano-esp32-legs7" transform="translate(0 0) rotate(180)"/><use xlink:href="#arduino-nano-esp32-legs7" transform="translate(0 0) rotate(270)"/><rect x="-21.5" y="-21.5" width="43" height="43" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-20.5 19.5V-20.5H19.5" fill="none" stroke="#51595d" stroke-width="1.4"/><circle cx="-15.5" cy="-15.5" r="2.5" fill="#5c666c"/><text x="0" y="5.664" font-size="16" fill="#c1c8c9">MPM</text></g>
+<use xlink:href="#arduino-nano-esp32-sot" x="61" y="191"/><text x="90" y="268.788" font-size="22" fill="#f3f6ed">NANO</text>
+<rect x="44" y="300" width="92" height="157" rx="1" fill="#78a343"/><rect x="44" y="300" width="92" height="117" rx="4" fill="url(#arduino-nano-esp32-metal)" stroke="#737f85" stroke-width="1"/><rect x="48" y="304" width="84" height="109" rx="3" fill="none" stroke="#fcfdfa" stroke-width="1"/><text x="90" y="350.664" font-size="16" fill="#5c666c">ESP32-S3</text><text x="90" y="371.248" font-size="12" fill="#5c666c">NORA-W106</text>
+<rect x="53" y="433" width="6" height="5" fill="#d5ab5d"/>
+<rect x="87" y="433" width="6" height="5" fill="#d5ab5d"/>
+<rect x="121" y="433" width="6" height="5" fill="#d5ab5d"/>
+<circle cx="90" cy="437" r="18" fill="none" id="arduino-nano-esp32-air" data-live="air" data-at="90 437" data-r="18"/>
+<g id="arduino-nano-esp32-press-RST" data-live="press" data-at="90 124" data-name="RST"><circle cx="90" cy="124" r="8.74" fill="#22282c"/><g transform="translate(90 124) scale(0.76)"><path d="M-9 1A9 9 0 0 1 4-8" fill="none" stroke="#5c666c" stroke-width="1.6"/></g></g>
+<g id="arduino-nano-esp32-light-L" data-live="light" data-at="60 89" data-name="L" data-r="5.4" color="#91612a"><rect x="54.3" y="84" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(60 89)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="arduino-nano-esp32-light-ON" data-live="light" data-at="121 89" data-name="ON" data-r="5.4" color="#2c6844"><rect x="115.3" y="84" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(121 89)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="arduino-nano-esp32-light-RGB" data-live="light" data-at="124 124" data-name="RGB" data-r="5.4" color="#254d81"><rect x="118.3" y="119" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(124 124)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="pins">
+<circle data-pin="D13" cx="13.8" cy="57.2" r="3.5" fill="none"/>
+<circle data-pin="3V3" cx="13.8" cy="82.6" r="3.5" fill="none"/>
+<circle data-pin="B0" cx="13.8" cy="108" r="3.5" fill="none"/>
+<circle data-pin="A0" cx="13.8" cy="133.4" r="3.5" fill="none"/>
+<circle data-pin="A1" cx="13.8" cy="158.8" r="3.5" fill="none"/>
+<circle data-pin="A2" cx="13.8" cy="184.2" r="3.5" fill="none"/>
+<circle data-pin="A3" cx="13.8" cy="209.6" r="3.5" fill="none"/>
+<circle data-pin="A4" cx="13.8" cy="235" r="3.5" fill="none"/>
+<circle data-pin="A5" cx="13.8" cy="260.4" r="3.5" fill="none"/>
+<circle data-pin="A6" cx="13.8" cy="285.8" r="3.5" fill="none"/>
+<circle data-pin="A7" cx="13.8" cy="311.2" r="3.5" fill="none"/>
+<circle data-pin="VBUS" cx="13.8" cy="336.6" r="3.5" fill="none"/>
+<circle data-pin="B1" cx="13.8" cy="362" r="3.5" fill="none"/>
+<circle data-pin="GND" cx="13.8" cy="387.4" r="3.5" fill="none"/>
+<circle data-pin="VIN" cx="13.8" cy="412.8" r="3.5" fill="none"/>
+<circle data-pin="D12" cx="166.2" cy="57.2" r="3.5" fill="none"/>
+<circle data-pin="D11" cx="166.2" cy="82.6" r="3.5" fill="none"/>
+<circle data-pin="D10" cx="166.2" cy="108" r="3.5" fill="none"/>
+<circle data-pin="D9" cx="166.2" cy="133.4" r="3.5" fill="none"/>
+<circle data-pin="D8" cx="166.2" cy="158.8" r="3.5" fill="none"/>
+<circle data-pin="D7" cx="166.2" cy="184.2" r="3.5" fill="none"/>
+<circle data-pin="D6" cx="166.2" cy="209.6" r="3.5" fill="none"/>
+<circle data-pin="D5" cx="166.2" cy="235" r="3.5" fill="none"/>
+<circle data-pin="D4" cx="166.2" cy="260.4" r="3.5" fill="none"/>
+<circle data-pin="D3" cx="166.2" cy="285.8" r="3.5" fill="none"/>
+<circle data-pin="D2" cx="166.2" cy="311.2" r="3.5" fill="none"/>
+<circle data-pin="GND.2" cx="166.2" cy="336.6" r="3.5" fill="none"/>
+<circle data-pin="RST" cx="166.2" cy="362" r="3.5" fill="none"/>
+<circle data-pin="D0" cx="166.2" cy="387.4" r="3.5" fill="none"/>
+<circle data-pin="D1" cx="166.2" cy="412.8" r="3.5" fill="none"/>
+</g>
+</svg>

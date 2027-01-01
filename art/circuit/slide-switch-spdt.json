@@ -1,0 +1,19 @@
+{
+  "id": "slide-switch-spdt",
+  "name": "Slide Switch SPDT SS-12D00",
+  "short": "Slide switch",
+  "ref": "S",
+  "group": "Input",
+  "words": "slide switch spdt ss-12d00 sakelar geser changeover",
+  "about": "SPDT slide switch: the middle pin is COM and always connects to one outer pin. Wire COM to ground and an outer pin to a pull-up input, or use COM with both outers to select between two signals.",
+  "pins": {
+    "A": {},
+    "COM": {},
+    "B": {}
+  },
+  "look": "Small black body about 8.5 x 5 mm seen from above with a white sliding knob on top. Three solder pins stand in one row along the underside, left to right A, COM, B in the middle, on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.tinkered.ai/components/slide-switch",
+    "https://esp32io.com/tutorials/esp32-slide-switch"
+  ]
+}

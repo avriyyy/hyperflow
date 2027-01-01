@@ -1,0 +1,48 @@
+{
+  "id": "tft-st7735-18",
+  "name": "ST7735 TFT Module 1.8 inch SPI",
+  "short": "TFT 1.8 inch",
+  "ref": "U",
+  "group": "Displays",
+  "words": "st7735 tft 1.8 inch spi display layar warna",
+  "about": "Write-only SPI display: pins printed SCL and SDA are the SPI clock and MOSI, not I2C. Feed VCC at 3.3 V (5 V only with the onboard regulator fitted) and drive BLK high or at 3.3 V for the backlight.",
+  "library": "Adafruit ST7735 and ST7789 Library",
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        3.3,
+        5.0
+      ]
+    },
+    "SCL": {
+      "wants": "sck"
+    },
+    "SDA": {
+      "wants": "mosi"
+    },
+    "RES": {
+      "wants": "out"
+    },
+    "DC": {
+      "wants": "out"
+    },
+    "CS": {
+      "wants": "cs"
+    },
+    "BLK": {
+      "needs": [
+        3.3,
+        5.0
+      ]
+    }
+  },
+  "look": "Black board about 38 x 44 mm seen from above with a 128 x 160 pixel 1.8 inch colour window centred on top. Eight header pins stand in one row along the top edge, left to right GND, VCC, SCL, SDA, RES, DC, CS, BLK, on a 2.54 mm pitch.",
+  "sources": [
+    "https://voltdocs.dev/components/display.tft.st7735/",
+    "https://controllerstech.com/st7735-with-arduino-display-images-and-graphics/",
+    "https://www.chenghaolcd.com/doc/14488316/1-8-inch-small-tft-lcd-display-128-160-with-driver-ic-st7735s.pdf#page=3"
+  ]
+}

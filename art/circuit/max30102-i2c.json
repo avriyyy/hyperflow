@@ -1,0 +1,70 @@
+{
+  "id": "max30102-i2c",
+  "name": "MAX30102",
+  "short": "Pulse sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "max30102 pulse sensor heart rate oxygen spo2 detak jantung oksigen",
+  "about": "Black dual-regulator board with VIN at lower right. Check bus pull-ups on clones and leave the IRD and RD LED drivers open.",
+  "plugs": true,
+  "draws": 5,
+  "library": "SparkFun MAX3010x Pulse and Proximity Sensor Library",
+  "address": [
+    "0x57"
+  ],
+  "pins": {
+    "INT": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "IRD": {},
+    "RD": {},
+    "GND": {
+      "ground": true
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    },
+    "VIN": {
+      "needs": [
+        3.3,
+        5
+      ]
+    }
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2"
+    ]
+  ],
+  "feels": {
+    "pulse": {
+      "kind": "number",
+      "label": "Heart rate",
+      "unit": "bpm",
+      "start": 74,
+      "min": 30,
+      "max": 220
+    },
+    "oxygen": {
+      "kind": "number",
+      "label": "Oxygen saturation",
+      "unit": "%",
+      "start": 98,
+      "min": 0,
+      "max": 100
+    }
+  },
+  "sources": [
+    "https://5.imimg.com/data5/SELLER/Doc/2025/10/555288775/II/ZN/TU/1833510/max30102-heart-rate-and-pulse-oximeter-sensor-module-black.pdf#page=6",
+    "https://dspace.univ-guelma.dz/jspui/bitstream/123456789/16546/1/F1_7_LAHOUARECHE_YOUSSEF%20DJIHAD.pdf#page=35",
+    "https://shillehtek.com/blogs/shillehtek-product-manuals/max30102-heart-rate-pulse-oximeter-sensor-module-black-presoldered-manual"
+  ]
+}

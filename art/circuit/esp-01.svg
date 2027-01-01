@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 143 248" width="143" height="248" text-anchor="middle" font-weight="600" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>ESP-01 · ESP8266EX</title>
+<defs>
+<linearGradient id="esp-01-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="esp-01-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="esp-01-cap"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#esp-01-metal)" stroke="#828c91" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.7" fill="#b79469"/><path d="M-5 3V-3.6H5" fill="none" stroke="#d8ba8e" stroke-width="1"/></g>
+<g id="esp-01-res"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#esp-01-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.8" fill="#22282c"/><path d="M-5 3V-3.6H5" fill="none" stroke="#454d51" stroke-width="1"/></g>
+<g id="esp-01-sot"><rect x="-3" y="-16" width="6" height="10" rx="1" fill="url(#esp-01-metal)"/><rect x="-12" y="6" width="6" height="10" rx="1" fill="url(#esp-01-metal)"/><rect x="6" y="6" width="6" height="10" rx="1" fill="url(#esp-01-metal)"/><rect x="-15" y="-8" width="30" height="16" rx="1.5" fill="#22282c" stroke="#11171a" stroke-width="1"/><path d="M-14 7V-7H14" fill="none" stroke="#535b5d" stroke-width="1"/></g>
+<g id="esp-01-post"><path d="M-8-12.7H8L12.7-8V8L8 12.7H-8L-12.7 8V-8Z" fill="#11171a"/><path d="M-8-11H8L11-8V8L8 11H-8L-11 8V-8Z" fill="#30363a"/><path d="M-11 7V-8L-8-11H8" fill="none" stroke="#525b60" stroke-width="1.3"/><rect x="-5" y="-5" width="10" height="10" rx="1" fill="#916832" stroke="#11171a" stroke-width="1"/><rect x="-4" y="-4" width="8" height="8" rx="0.6" fill="#d5ab5d"/><rect x="-3.4" y="-3.4" width="5.7" height="5.7" rx="0.4" fill="#ffdf94"/></g>
+<g id="esp-01-legs6"><rect x="-19.438" y="-30" width="3" height="8" rx="0.5" fill="url(#esp-01-metal)"/><rect x="-14.312" y="-30" width="3" height="8" rx="0.5" fill="url(#esp-01-metal)"/><rect x="-9.188" y="-30" width="3" height="8" rx="0.5" fill="url(#esp-01-metal)"/><rect x="-4.062" y="-30" width="3" height="8" rx="0.5" fill="url(#esp-01-metal)"/><rect x="1.062" y="-30" width="3" height="8" rx="0.5" fill="url(#esp-01-metal)"/><rect x="6.188" y="-30" width="3" height="8" rx="0.5" fill="url(#esp-01-metal)"/><rect x="11.312" y="-30" width="3" height="8" rx="0.5" fill="url(#esp-01-metal)"/><rect x="16.438" y="-30" width="3" height="8" rx="0.5" fill="url(#esp-01-metal)"/></g>
+<g id="esp-01-legs7"><rect x="-9.75" y="-26" width="3" height="8" rx="0.5" fill="url(#esp-01-metal)"/><rect x="6.75" y="-26" width="3" height="8" rx="0.5" fill="url(#esp-01-metal)"/></g>
+<g id="esp-01-pad"><circle cx="0" cy="0" r="9.3" fill="#d5ab5d" stroke="#916832" stroke-width="0.8"/><circle cx="0" cy="0" r="7.5" fill="url(#esp-01-metal)" stroke="#7f8380" stroke-width="0.7"/><rect x="-4" y="-4" width="8" height="8" rx="0.7" fill="#746d62"/><rect x="-3.3" y="-3.3" width="6.1" height="6.1" rx="0.5" fill="#f4deac"/></g>
+</defs>
+<path d="M7 1H136q6 0 6 6V241q0 6 -6 6H7q-6 0 -6 -6V7q0 -6 6 -6Z" fill="#252d31" stroke="#11171a" stroke-width="1.6" fill-rule="evenodd"/>
+<path d="M3 241V7q0 -4 4 -4H136" fill="none" stroke="#4e5759" stroke-width="1.3"/>
+<path d="M11 54V9h10.799999999999999v33.75h10.799999999999999v-33.75h10.799999999999999v33.75h10.799999999999999v-33.75h10.799999999999999v33.75h10.799999999999999v-33.75h10.799999999999999v33.75h10.799999999999999v-33.75h33.6v45m-18.0 0V9" fill="none" stroke="#d5ab5d" stroke-width="4"/>
+<circle cx="71" cy="31.5" r="20" fill="none" id="esp-01-air" data-live="air" data-at="71 31.5" data-r="20"/>
+<g transform="translate(42 71)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#esp-01-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<g transform="translate(101 71)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#esp-01-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<g transform="translate(42 123) rotate(0)"><use xlink:href="#esp-01-legs6" transform="translate(0 0) rotate(0)"/><use xlink:href="#esp-01-legs6" transform="translate(0 0) rotate(90)"/><use xlink:href="#esp-01-legs6" transform="translate(0 0) rotate(180)"/><use xlink:href="#esp-01-legs6" transform="translate(0 0) rotate(270)"/><rect x="-24" y="-24" width="48" height="48" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-23.0 22.0V-23.0H22.0" fill="none" stroke="#51595d" stroke-width="1.4"/><circle cx="-18" cy="-18" r="2.5" fill="#5c666c"/><text x="0" y="3.682" font-size="10.4" fill="#c1c8c9">8266EX</text></g>
+<g transform="translate(108 124) rotate(0)"><use xlink:href="#esp-01-legs7" transform="translate(0 0) rotate(0)"/><use xlink:href="#esp-01-legs7" transform="translate(0 0) rotate(90)"/><use xlink:href="#esp-01-legs7" transform="translate(0 0) rotate(180)"/><use xlink:href="#esp-01-legs7" transform="translate(0 0) rotate(270)"/><rect x="-20" y="-20" width="40" height="40" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-19.0 18.0V-19.0H18.0" fill="none" stroke="#51595d" stroke-width="1.4"/><circle cx="-14" cy="-14" r="2.5" fill="#5c666c"/><text x="0" y="3.682" font-size="10.4" fill="#c1c8c9">25Q80</text></g>
+<use xlink:href="#esp-01-cap" x="31" y="162"/>
+<use xlink:href="#esp-01-res" x="56" y="162"/>
+<use xlink:href="#esp-01-res" x="81" y="162"/>
+<use xlink:href="#esp-01-cap" x="106" y="162"/>
+<use xlink:href="#esp-01-pad" x="33.4" y="196"/>
+<text x="33.4" y="183.186" font-size="9" fill="#f3f6ed">GND</text>
+<use xlink:href="#esp-01-pad" x="58.8" y="196"/>
+<text x="58.8" y="183.186" font-size="9" fill="#f3f6ed">2</text>
+<use xlink:href="#esp-01-pad" x="84.2" y="196"/>
+<text x="84.2" y="183.186" font-size="9" fill="#f3f6ed">0</text>
+<use xlink:href="#esp-01-pad" x="109.6" y="196"/>
+<text x="109.6" y="183.186" font-size="9" fill="#f3f6ed">RX</text>
+<use xlink:href="#esp-01-pad" x="33.4" y="221.4"/>
+<text x="33.4" y="240.586" font-size="9" fill="#f3f6ed">TX</text>
+<use xlink:href="#esp-01-pad" x="58.8" y="221.4"/>
+<text x="58.8" y="240.586" font-size="9" fill="#f3f6ed">EN</text>
+<use xlink:href="#esp-01-pad" x="84.2" y="221.4"/>
+<text x="84.2" y="240.586" font-size="9" fill="#f3f6ed">RST</text>
+<use xlink:href="#esp-01-pad" x="109.6" y="221.4"/>
+<text x="109.6" y="240.586" font-size="9" fill="#f3f6ed">VCC</text>
+<g id="esp-01-light-power" data-live="light" data-at="42 71" data-name="power" data-r="5.4" color="#882e2a"><rect x="36.3" y="66" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(42 71)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="esp-01-light-TX" data-live="light" data-at="101 71" data-name="TX" data-r="5.4" color="#254d81"><rect x="95.3" y="66" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(101 71)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="pins">
+<circle data-pin="GND" cx="33.4" cy="196" r="3.5" fill="none"/>
+<circle data-pin="2" cx="58.8" cy="196" r="3.5" fill="none"/>
+<circle data-pin="0" cx="84.2" cy="196" r="3.5" fill="none"/>
+<circle data-pin="RX" cx="109.6" cy="196" r="3.5" fill="none"/>
+<circle data-pin="TX" cx="33.4" cy="221.4" r="3.5" fill="none"/>
+<circle data-pin="EN" cx="58.8" cy="221.4" r="3.5" fill="none"/>
+<circle data-pin="RST" cx="84.2" cy="221.4" r="3.5" fill="none"/>
+<circle data-pin="VCC" cx="109.6" cy="221.4" r="3.5" fill="none"/>
+</g>
+</svg>

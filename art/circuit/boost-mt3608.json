@@ -1,0 +1,35 @@
+{
+  "id": "boost-mt3608",
+  "name": "MT3608 Boost Module",
+  "short": "MT3608 boost",
+  "ref": "U",
+  "group": "Power",
+  "words": "mt3608 boost step up converter module penaik tegangan",
+  "about": "Adjustable step-up converter: IN+ takes about 2 V to 24 V DC (for example a 3.7 V cell) and OUT+ gives the higher voltage set with the trimmer, up to about 28 V at low current, so measure OUT+ before connecting a load. IN- and OUT- are joined as the common ground inside the board, and on many boards OUT+ feeds straight back to IN+ through a diode when unpowered, so it cannot fully disconnect the output.",
+  "pins": {
+    "IN+": {
+      "needs": [
+        2.0,
+        24.0
+      ]
+    },
+    "IN-": {
+      "ground": true
+    },
+    "OUT+": {},
+    "OUT-": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "IN-",
+      "OUT-"
+    ]
+  ],
+  "look": "Small board about 36 x 17 mm seen from above with a black inductor, an SOT-23 chip and a blue trimmer. Blue screw terminals stand along one long edge IN+ then IN-, and along the opposite long edge OUT+ then OUT-, about 5 mm apart.",
+  "sources": [
+    "https://hobidevre.com/en/library/mt3608-adjustable-boost-converter-module-step-up/",
+    "https://protosupplies.com/product/mt3608-mini-adjustable-dc-dc-boost-module/"
+  ]
+}

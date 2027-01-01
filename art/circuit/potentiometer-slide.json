@@ -1,0 +1,22 @@
+{
+  "id": "potentiometer-slide",
+  "name": "Slide Potentiometer 10K",
+  "short": "Slide pot",
+  "ref": "RV",
+  "group": "Input",
+  "words": "slide potentiometer 10k linear fader slider geser",
+  "about": "Linear slide potentiometer, commonly 10K: pins 1 and 3 are the ends of the track and pin 2 in the middle is the wiper, so as a divider put one end at GND, the other at 3.3 V or 5 V, and the wiper to an adc input. Sliding the knob moves the wiper voltage smoothly between the two ends.",
+  "unsure": "Resistance (10K is the common value, also sold as 1K, 100K and others) and travel length (about 30 mm to 60 mm) vary; sheet uses a 10K part with about 60 mm travel.",
+  "pins": {
+    "1": {},
+    "2": {
+      "wants": "adc"
+    },
+    "3": {}
+  },
+  "look": "Long rectangular body about 75 x 10 mm seen from above with a slot along the top centre and a thumb knob that slides in it. Three solder legs stand along the underside in a row, left to right 1, 2, 3, the middle leg being the wiper travel centre.",
+  "sources": [
+    "https://seeeddoc.github.io/Grove-Slide_Potentiometer/",
+    "https://docs.cirkitdesigner.com/component/cf2f45ec-31d1-4d8b-bfc7-d01890ef7349"
+  ]
+}

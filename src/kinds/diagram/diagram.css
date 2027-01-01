@@ -1,0 +1,350 @@
+.diagram-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  touch-action: none;
+  user-select: none;
+  background-color: #fafbfc;
+  background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='1' cy='1' r='.85' fill='%23939bab' opacity='.38'/%3E%3C/svg%3E");
+  &:focus-visible {
+    outline: none;
+  }
+}
+:root[data-studio-theme='Dark'] .diagram-canvas {
+  background-color: #272a31;
+}
+.diagram-world {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  transform-origin: 0 0;
+  will-change: transform;
+  & > svg {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: visible;
+    /* Not on the box, or WebKit gives everything inside a new style each time the box moves. */
+    font-family: Inter, sans-serif;
+    letter-spacing: normal;
+  }
+}
+.diagram-handles,
+.diagram-helper {
+  stroke: var(--w-select);
+  fill: none;
+  pointer-events: none;
+  & circle {
+    fill: var(--w-panel);
+    cursor: move;
+    pointer-events: all;
+  }
+  & .diagram-port {
+    fill: var(--w-select);
+    stroke: var(--w-panel);
+    cursor: crosshair;
+  }
+  & [data-handle='size0'],
+  & [data-handle='size2'] {
+    cursor: nwse-resize;
+  }
+  & [data-handle='size1'],
+  & [data-handle='size3'] {
+    cursor: nesw-resize;
+  }
+  & [data-handle='rotate'] {
+    cursor: grab;
+  }
+  & circle:hover {
+    stroke-width: 4px;
+  }
+  /* The way to the next step, at each side of a shape. */
+  & .diagram-next {
+    cursor: pointer;
+    pointer-events: all;
+    & rect {
+      fill: transparent;
+      stroke: none;
+    }
+    & path {
+      fill: var(--w-select);
+      stroke: none;
+      opacity: 0.42;
+      transition: opacity 0.12s;
+    }
+    &:hover path {
+      opacity: 1;
+    }
+  }
+}
+.diagram-helper {
+  stroke-dasharray: 5 3;
+}
+.diagram-helper > g {
+  stroke: none;
+  stroke-dasharray: none;
+}
+.diagram-canvas .diagram-write {
+  position: absolute;
+  translate: -50% -50%;
+  resize: none;
+  box-shadow: var(--w-shadow);
+  border: 1px solid var(--w-accent);
+  border-radius: 6px;
+  text-align: center;
+  outline: none;
+  background: var(--w-panel);
+  color: var(--w-text);
+  padding: 8px;
+  line-height: 1.3;
+  user-select: text;
+  align-content: center;
+}
+.diagram-pages,
+.diagram-zoom,
+.diagram-samples {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  padding: 3px;
+  background: var(--w-panel);
+  box-shadow:
+    var(--w-shadow),
+    0 0 0 1px var(--w-line);
+  border-radius: 10px;
+  & .w-button {
+    font-size: 12px;
+  }
+}
+.diagram-pages {
+  position: absolute;
+  top: 12px;
+  left: calc(var(--w-left) + 12px);
+  & .w-button span {
+    max-width: 140px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+}
+.diagram-zoom {
+  position: absolute;
+  bottom: calc(20px + var(--w-lift));
+  left: calc(var(--w-left) + 14px);
+  font-variant-numeric: tabular-nums;
+}
+.diagram-start {
+  position: absolute;
+  inset: 0 var(--w-right) 44px var(--w-left);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.diagram-samples {
+  padding: 6px;
+  pointer-events: auto;
+  & .w-button {
+    height: 68px;
+    width: 92px;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--w-text) !important;
+  }
+  & svg.lucide {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.5;
+  }
+}
+/* The shapes, a card like the properties, when somebody asks for them. */
+.w-main-area[data-kind='diagram'] {
+  --w-left: 0px;
+  @media (min-width: 621px) {
+    &:has(.diagram-shelf) {
+      --w-left: 252px;
+    }
+  }
+}
+.diagram-shelf {
+  position: absolute;
+  inset: var(--w-gap) auto var(--w-gap) var(--w-gap);
+  width: 244px;
+  display: flex;
+  flex-direction: column;
+  z-index: 5;
+  overflow: clip;
+  & > header {
+    display: flex;
+    gap: 4px;
+    padding: 6px;
+    border-bottom: 1px solid var(--w-line);
+    & label {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 10px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--w-soft);
+      & svg {
+        width: 14px;
+        flex: none;
+        color: var(--w-muted);
+      }
+      &:focus-within {
+        box-shadow: inset 0 0 0 1px var(--w-text);
+      }
+    }
+    & input {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: none !important;
+      box-shadow: none !important;
+      background: none;
+      color: var(--w-text);
+      font: 13px/1.3 Inter, sans-serif;
+      &::-webkit-search-cancel-button {
+        display: none;
+      }
+    }
+  }
+}
+.diagram-shelves {
+  min-height: 0;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  & > p {
+    padding: 16px 12px;
+    color: var(--w-muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  & .w-section {
+    padding: 6px 8px 10px;
+    gap: 4px;
+  }
+  & .w-section[data-shut='true'] {
+    padding-bottom: 6px;
+  }
+  & .w-section > div > .w-button:last-child {
+    margin-top: 6px;
+    width: 100%;
+  }
+}
+.diagram-shapes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  & > * {
+    height: 42px;
+  }
+  & .w-button {
+    padding: 6px !important;
+    min-width: 0;
+    cursor: grab;
+    color: var(--w-text) !important;
+    touch-action: pan-y;
+  }
+  & span {
+    display: grid;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  & :is(svg, img) {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 30px;
+    object-fit: contain;
+    overflow: visible;
+    margin: auto;
+    pointer-events: none;
+  }
+}
+.diagram-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.8;
+  & > * {
+    position: absolute;
+    translate: -50% -50%;
+  }
+  & img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+  }
+  &[data-off='true'] {
+    opacity: 0.35;
+  }
+}
+.diagram-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.diagram-align {
+  display: flex;
+  justify-content: space-between;
+}
+.diagram-source {
+  padding: 12px;
+  width: 100%;
+  min-height: 280px;
+  resize: vertical;
+  border: 1px solid var(--w-line);
+  border-radius: 8px;
+  color: var(--w-text);
+  background: var(--w-soft);
+  font: 13px/1.65 monospace !important;
+}
+@media (max-width: 850px) {
+  .diagram-zoom {
+    top: 56px;
+    bottom: auto !important;
+    left: calc(var(--w-left) + 12px);
+  }
+  .diagram-samples {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .diagram-handles circle {
+    stroke-width: 3px;
+  }
+}
+
+.diagram-link {
+  display: grid;
+  gap: 12px;
+}
+.diagram-link span {
+  padding-left: 8px;
+}
+@media (max-width: 620px) {
+  .diagram-shelf {
+    inset: auto var(--w-gap) calc(var(--w-low) + 52px);
+    width: auto;
+    height: 58%;
+  }
+  .diagram-shapes {
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .diagram-pages {
+    top: var(--w-gap);
+    left: var(--w-gap);
+  }
+  .diagram-zoom {
+    top: var(--w-gap);
+    right: var(--w-gap);
+    left: auto;
+  }
+}

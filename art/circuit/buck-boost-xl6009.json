@@ -1,0 +1,37 @@
+{
+  "id": "buck-boost-xl6009",
+  "name": "XL6009 Boost Module",
+  "short": "XL6009 boost",
+  "ref": "U",
+  "group": "Power",
+  "words": "xl6009 boost buck converter step up module tegangan",
+  "about": "The common XL6009 module is boost-only despite the buck-boost name: IN+ takes about 5 V to 32 V DC and OUT+ gives the higher voltage set with the trimmer (about 5 V to 35 V, 4 A is the switch current limit), so measure OUT+ before connecting a load and keep the input below the set output. IN- and OUT- are joined as the common ground inside the board.",
+  "unsure": "True automatic buck-boost modules also use the XL6009 name; sheet is the common boost-only module that needs input below output.",
+  "pins": {
+    "IN+": {
+      "needs": [
+        5,
+        32
+      ]
+    },
+    "IN-": {
+      "ground": true
+    },
+    "OUT+": {},
+    "OUT-": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "IN-",
+      "OUT-"
+    ]
+  ],
+  "look": "Green board about 51 x 25 mm seen from above with a large finned heatsink, a big inductor and a small blue trimmer. Blue screw terminals stand along the top edge IN+ then IN-, and along the bottom edge OUT+ then OUT-, about 5 mm apart.",
+  "sources": [
+    "https://envistiamall.com/blogs/learn/xl6009-boost-buck-step-up-step-down-converter-user-guide",
+    "https://components101.com/modules/xl6009-dc-dc-step-down-voltage-regulator-module",
+    "https://www.ksmcu.com/pdf/XL6009%20datasheet.pdf"
+  ]
+}

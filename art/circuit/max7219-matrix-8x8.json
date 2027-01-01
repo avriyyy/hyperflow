@@ -1,0 +1,28 @@
+{
+  "id": "max7219-matrix-8x8",
+  "name": "MAX7219 LED Matrix Module 8x8",
+  "short": "LED matrix",
+  "ref": "U",
+  "group": "Displays",
+  "words": "max7219 led matrix 8x8 dot display matriks led",
+  "about": "Needs a steady 5 V supply (not 3.3 V) and shares one ground with the board; DIN is MOSI-style data, CS latches, CLK clocks. The far header is the cascade output for the next module.",
+  "library": "LedControl",
+  "pins": {
+    "VCC": { "needs": [4.0, 5.5] },
+    "GND": { "ground": true },
+    "DIN": { "wants": "mosi" },
+    "CS": { "wants": "cs" },
+    "CLK": { "wants": "sck" },
+    "VCC.2": { "needs": [4.0, 5.5] },
+    "GND.2": { "ground": true },
+    "DOUT": { "wants": "in" },
+    "CS.2": { "wants": "cs" },
+    "CLK.2": { "wants": "sck" }
+  },
+  "joins": [["VCC", "VCC.2"], ["GND", "GND.2"], ["CS", "CS.2"], ["CLK", "CLK.2"]],
+  "look": "Red square board about 60 x 60 mm seen from above with a red 8x8 LED matrix window in the centre and a MAX7219 chip below it. Two five-pin headers stand on opposite edges; input edge top to bottom VCC, GND, DIN, CS, CLK and output edge top to bottom VCC.2, GND.2, DOUT, CS.2, CLK.2, each on a 2.54 mm pitch.",
+  "sources": [
+    "https://solderhub.com/en/displays/max7219-matrix",
+    "https://shillehtek.com/blogs/shillehtek-product-manuals/max7219-dot-matrix-led-display-module-8x8-driver-for-arduino-manual"
+  ]
+}

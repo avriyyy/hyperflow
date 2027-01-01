@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 300 300" width="300" height="300" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>ST7789 TFT Module 1.3 inch SPI IPS</title>
+<defs>
+<linearGradient id="tft-st7789-13-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="tft-st7789-13-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+
+
+
+
+<g id="tft-st7789-13-post"><path d="M-8-12.7H8L12.7-8V8L8 12.7H-8L-12.7 8V-8Z" fill="#11171a"/><path d="M-8-11H8L11-8V8L8 11H-8L-11 8V-8Z" fill="#30363a"/><path d="M-11 7V-8L-8-11H8" fill="none" stroke="#525b60" stroke-width="1.3"/><rect x="-5" y="-5" width="10" height="10" rx="1" fill="#916832" stroke="#11171a" stroke-width="1"/><rect x="-4" y="-4" width="8" height="8" rx="0.6" fill="#d5ab5d"/><rect x="-3.4" y="-3.4" width="5.7" height="5.7" rx="0.4" fill="#ffdf94"/></g>
+
+
+</defs>
+<path d="M11 1H289q10 0 10 10V289q0 10 -10 10H11q-10 0 -10 -10V11q0 -10 10 -10Z" fill="#252d31" stroke="#11171a" stroke-width="1.6" fill-rule="evenodd"/>
+<path d="M3 289V11q0 -8 8 -8H289" fill="none" stroke="#4e5759" stroke-width="1.3"/>
+<use xlink:href="#tft-st7789-13-post" x="73.8" y="286"/>
+<g transform="translate(73.8 265) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">GND</text></g>
+<use xlink:href="#tft-st7789-13-post" x="99.2" y="286"/>
+<g transform="translate(99.2 265) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">VCC</text></g>
+<use xlink:href="#tft-st7789-13-post" x="124.6" y="286"/>
+<g transform="translate(124.6 265) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">SCL</text></g>
+<use xlink:href="#tft-st7789-13-post" x="150" y="286"/>
+<g transform="translate(150 265) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">SDA</text></g>
+<use xlink:href="#tft-st7789-13-post" x="175.4" y="286"/>
+<g transform="translate(175.4 265) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">RES</text></g>
+<use xlink:href="#tft-st7789-13-post" x="200.8" y="286"/>
+<g transform="translate(200.8 265) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">DC</text></g>
+<use xlink:href="#tft-st7789-13-post" x="226.2" y="286"/>
+<g transform="translate(226.2 265) scale(1 1)"><text x="0" y="3.54" font-size="10" text-anchor="middle" font-weight="600" fill="#f3f6ed">BLK</text></g>
+<rect x="94.5" y="244.5" width="111" height="17" rx="2" fill="#a75722" stroke="#7d3c18" stroke-width="1"/>
+<rect x="97.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="102.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="107.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="112.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="117.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="122.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="127.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="132.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="137.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="142.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="147.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="152.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="157.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="162.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="167.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="172.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="177.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="182.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="187.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="192.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="197.5" y="244.5" width="2" height="17" fill="#dd923b"/>
+<rect x="21" y="-1.5" width="258" height="258" rx="5" fill="url(#tft-st7789-13-plastic)" stroke="#11171a" stroke-width="1.7"/><path d="M24.0 251.5V3.5Q24.0 1.5 26.0 1.5H274.0" fill="none" stroke="#fcfdfa" stroke-width="1.4" opacity=".28"/>
+<rect x="27" y="4.5" width="246" height="246" rx="3" fill="#11171a" stroke="#5c666c" stroke-width="1"/>
+<rect x="33" y="10.5" width="234" height="234" rx="5" fill="#111b26" id="tft-st7789-13-screen" data-live="screen" data-at="150 127.5"/>
+<g id="pins">
+<circle data-pin="GND" cx="73.8" cy="286" r="3.5" fill="none"/>
+<circle data-pin="VCC" cx="99.2" cy="286" r="3.5" fill="none"/>
+<circle data-pin="SCL" cx="124.6" cy="286" r="3.5" fill="none"/>
+<circle data-pin="SDA" cx="150" cy="286" r="3.5" fill="none"/>
+<circle data-pin="RES" cx="175.4" cy="286" r="3.5" fill="none"/>
+<circle data-pin="DC" cx="200.8" cy="286" r="3.5" fill="none"/>
+<circle data-pin="BLK" cx="226.2" cy="286" r="3.5" fill="none"/>
+</g>
+</svg>

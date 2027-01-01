@@ -1,0 +1,40 @@
+{
+  "id": "lm35-to92",
+  "name": "LM35DZ",
+  "short": "Temperature sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "lm35dz temperature sensor suhu analog termometer",
+  "about": "Flat face forward, power is on the left. OUT rises by 10 mV per °C.",
+  "plugs": true,
+  "draws": 0.06,
+  "pins": {
+    "VCC": {
+      "needs": [
+        4,
+        30
+      ]
+    },
+    "OUT": {
+      "wants": "adc",
+      "high": 1.0
+    },
+    "GND": {
+      "ground": true
+    }
+  },
+  "feels": {
+    "temperature": {
+      "kind": "number",
+      "label": "Temperature",
+      "unit": "°C",
+      "start": 25,
+      "min": 2,
+      "max": 100
+    }
+  },
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/lm35.pdf",
+    "https://www.circuits-diy.com/uploads/2021/08/lm35cz.pdf#page=2"
+  ]
+}

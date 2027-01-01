@@ -1,0 +1,56 @@
+{
+  "id": "bmp180-i2c",
+  "name": "GY-68 BMP180",
+  "short": "Pressure sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "gy-68 bmp180 pressure sensor barometer suhu tekanan udara",
+  "about": "Check for a regulator before using 5 V on a four-pin GY-68. Use 3.3 V bus pull-ups even with 5 V at VIN.",
+  "plugs": true,
+  "draws": 0.65,
+  "library": "Adafruit BMP085 Library",
+  "address": [
+    "0x77"
+  ],
+  "pins": {
+    "VIN": {
+      "needs": [
+        3.3,
+        5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    }
+  },
+  "feels": {
+    "temperature": {
+      "kind": "number",
+      "label": "Temperature",
+      "unit": "°C",
+      "start": 25,
+      "min": -40,
+      "max": 85
+    },
+    "pressure": {
+      "kind": "number",
+      "label": "Air pressure",
+      "unit": "hPa",
+      "start": 1013,
+      "min": 300,
+      "max": 1100
+    }
+  },
+  "sources": [
+    "https://manuals.plus/m/e4495164b8f17e5fb024dcf266a72983d7fbe8611c67b8d0ee0d3169f8171637.pdf#page=2",
+    "https://manuals.plus/m/f2650b60c1029e4f61665c7873ed1482de7d471b83a7cb15598af2866aa43834.pdf#page=1",
+    "https://yagobotix.com/product/bmp180-barometric-pressure-sensor/",
+    "https://cdn.ozdisan.com/ETicaret_Dosya/603171_40242.PDF#page=1"
+  ]
+}

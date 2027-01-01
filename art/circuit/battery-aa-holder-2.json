@@ -1,0 +1,22 @@
+{
+  "id": "battery-aa-holder-2",
+  "name": "2xAA Battery Holder",
+  "short": "AA holder 2",
+  "ref": "BT",
+  "group": "Power",
+  "words": "aa battery holder 2 cells 3v baterai tempat baterai",
+  "about": "Two AA cells in series give about 3 V with alkaline cells (about 2.4 V with NiMH). The red lead is + and the black lead is the pack -, and a holder with a switch turns the output off without removing the cells.",
+  "pins": {
+    "+": {
+      "gives": 3
+    },
+    "-": {
+      "ground": true
+    }
+  },
+  "look": "Black open plastic tray about 56 x 25 mm seen from above holding two AA cells side by side with moulded + and - marks at the ends. A red + lead and a black - lead about 150 mm long leave together from one end.",
+  "sources": [
+    "https://www.krodetech.com/products/2cell-aa-pre-wired-battery-holder.html",
+    "https://www.phippselectronics.com/support/2-x-aa-battery-holder-box-support-documentation/"
+  ]
+}

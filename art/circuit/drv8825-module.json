@@ -1,0 +1,67 @@
+{
+  "id": "drv8825-module",
+  "name": "DRV8825 Stepper Driver Module StepStick",
+  "short": "DRV8825 driver",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "drv8825 stepper driver stepstick microstep driver langkah",
+  "about": "The DRV8825 takes motor power at VMOT and generates its own logic supply. FAULT is an active-low output. Pull RESET and SLEEP high to enable operation. Set the current limit before loading the motor.",
+  "plugs": true,
+  "pins": {
+    "ENABLE": {
+      "wants": "out"
+    },
+    "M0": {
+      "wants": "out"
+    },
+    "M1": {
+      "wants": "out"
+    },
+    "M2": {
+      "wants": "out"
+    },
+    "RESET": {
+      "wants": "out"
+    },
+    "SLEEP": {
+      "wants": "out"
+    },
+    "STEP": {
+      "wants": "out"
+    },
+    "DIR": {
+      "wants": "out"
+    },
+    "VMOT": {
+      "needs": [
+        8.2,
+        45.0
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "B2": {},
+    "B1": {},
+    "A1": {},
+    "A2": {},
+    "FAULT": {
+      "wants": "in"
+    },
+    "GND.2": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2"
+    ]
+  ],
+  "look": "Small purple board about 20 x 18 mm seen from above with the DRV8825 chip at the centre and a brass trimpot at one end. Sixteen pins stand in two rows of eight along the long edges; logic row top to bottom ENABLE, M0, M1, M2, RESET, SLEEP, STEP, DIR and motor row top to bottom VMOT, GND, B2, B1, A1, A2, FAULT, GND.2, on a 2.54 mm pitch with rows 15.24 mm apart.",
+  "sources": [
+    "https://voltdocs.dev/components/driver.stepper.drv8825/",
+    "https://bildr.org/part/drv8825",
+    "https://www.pololu.com/product/2133"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "usb-5v-supply",
+  "name": "USB 5 V Supply",
+  "short": "USB 5 V",
+  "ref": "U",
+  "group": "Power",
+  "words": "usb 5v supply charger cable catu daya usb",
+  "about": "A USB port or phone charger giving 5 V on VBUS with GND as return; the current available depends on the charger, from 500 mA for a computer port to a few amps for a wall charger. Use VBUS and GND for power and leave the D+ and D- data contacts unconnected unless data is needed.",
+  "pins": {
+    "VBUS": {
+      "gives": 5
+    },
+    "D-": {},
+    "D+": {},
+    "GND": {
+      "ground": true
+    }
+  },
+  "look": "USB-A plug about 12 x 5 mm at one end of a cable, with four flat contacts inside the metal shell in a row. Contacts stand left to right VBUS, D-, D+, GND, about 2.5 mm apart; the cut cable ends in red VBUS and black GND power leads.",
+  "sources": [
+    "https://www.aggsoft.com/usb-pinout-cable/usb2.htm",
+    "https://bildr.org/connectors/usb/"
+  ]
+}

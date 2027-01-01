@@ -1,0 +1,24 @@
+{
+  "id": "mosfet-module-irf520",
+  "name": "IRF520 MOSFET Driver Module",
+  "short": "MOSFET switch",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "irf520 mosfet module pwm switch sakelar mosfet",
+  "about": "Single N-channel MOSFET switch for DC loads up to 24 V: SIG high (or PWM) from the board turns the load on between V+ and V-, with the load supply + on VIN and all grounds common. The IRF520 gate needs about 10 V to switch fully, so on 3.3 V or 5 V logic expect large voltage drop and heating at high current; VCC on the header is only for the indicator LED on most boards.",
+  "unsure": "VCC header pin is unconnected on the common board and only feeds the LED on others; sheet lists it as a 3.3 V to 5 V input and full gate drive is not reached at logic levels.",
+  "pins": {
+    "SIG": { "wants": "pwm" },
+    "VCC": { "needs": [3.3, 5.0] },
+    "GND": { "ground": true },
+    "VIN": { "needs": [0.0, 24.0] },
+    "V+": {},
+    "V-": {}
+  },
+  "joins": [["VIN", "V+"]],
+  "look": "Red board about 33 x 25 mm seen from above with the IRF520 transistor on a small heatsink at the right end and green screw terminals along the right edge. Three header pins stand along the left edge, top to bottom SIG, VCC, GND, on a 2.54 mm pitch; screw terminals top to bottom are VIN, V+, V-.",
+  "sources": [
+    "https://shillehtek.com/blogs/shillehtek-product-manuals/irf520-mosfet-driver-module-arduino-raspberry-pi-esp32-manual",
+    "https://mokxi.com/parts/irf520module"
+  ]
+}

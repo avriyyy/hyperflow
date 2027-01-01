@@ -1,0 +1,23 @@
+{
+  "id": "oled-ssd1306-091",
+  "name": "SSD1306 OLED 0.91 inch I2C",
+  "short": "OLED 0.91 inch",
+  "ref": "U",
+  "group": "Displays",
+  "words": "ssd1306 oled 0.91 inch i2c display layar oled kecil",
+  "about": "Narrow 128x32 I2C OLED at address 0x3C; SCL is sometimes printed SCK on these boards but it is the I2C clock. Header order is GND, VCC, SCL, SDA left to right.",
+  "plugs": true,
+  "library": "Adafruit SSD1306",
+  "address": ["0x3C"],
+  "pins": {
+    "GND": { "ground": true },
+    "VCC": { "needs": [3.3, 5.0] },
+    "SCL": { "wants": "scl" },
+    "SDA": { "wants": "sda" }
+  },
+  "look": "Narrow black board about 36 x 12 mm seen from above with a thin blue or white OLED strip across the middle. Four header pins stand in one row at the right end, top to bottom GND, VCC, SCL, SDA when the strip lies horizontal, on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.adafruit.com/product/931",
+    "https://device.report/m/1f80acaab74b237f68858c50240e31273b58c6238e5fb38dcd86f6c44241525a.pdf"
+  ]
+}

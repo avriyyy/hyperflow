@@ -1,0 +1,262 @@
+{
+  "id": "pca9685-16ch",
+  "name": "PCA9685 16-Channel 12-Bit PWM Servo Driver",
+  "short": "PCA9685 PWM",
+  "ref": "U",
+  "group": "Radio",
+  "words": "pca9685 16 channel pwm servo driver i2c penggerak servo",
+  "about": "Drives 16 servos or PWM LEDs over I2C (default 0x40). Power VCC logic at 2.3 to 5.5 V; supply servo power (5 to 6 V) separately at the blue V+ terminal block. OE is active-low and pulled low by default.",
+  "library": "Adafruit PWM Servo Driver Library",
+  "address": [
+    "0x40",
+    "0x41",
+    "0x42",
+    "0x43",
+    "0x44",
+    "0x45",
+    "0x46",
+    "0x47"
+  ],
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "OE": {
+      "wants": "out"
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    },
+    "VCC": {
+      "needs": [
+        2.3,
+        5.5
+      ]
+    },
+    "V+": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "PWM0": {},
+    "PWM1": {},
+    "PWM2": {},
+    "PWM3": {},
+    "PWM4": {},
+    "PWM5": {},
+    "PWM6": {},
+    "PWM7": {},
+    "PWM8": {},
+    "PWM9": {},
+    "PWM10": {},
+    "PWM11": {},
+    "PWM12": {},
+    "PWM13": {},
+    "PWM14": {},
+    "PWM15": {},
+    "GND.2": {
+      "ground": true
+    },
+    "V+.2": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.3": {
+      "ground": true
+    },
+    "V+.3": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.4": {
+      "ground": true
+    },
+    "V+.4": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.5": {
+      "ground": true
+    },
+    "V+.5": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.6": {
+      "ground": true
+    },
+    "V+.6": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.7": {
+      "ground": true
+    },
+    "V+.7": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.8": {
+      "ground": true
+    },
+    "V+.8": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.9": {
+      "ground": true
+    },
+    "V+.9": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.10": {
+      "ground": true
+    },
+    "V+.10": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.11": {
+      "ground": true
+    },
+    "V+.11": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.12": {
+      "ground": true
+    },
+    "V+.12": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.13": {
+      "ground": true
+    },
+    "V+.13": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.14": {
+      "ground": true
+    },
+    "V+.14": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.15": {
+      "ground": true
+    },
+    "V+.15": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.16": {
+      "ground": true
+    },
+    "V+.16": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.17": {
+      "ground": true
+    },
+    "V+.17": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    },
+    "GND.18": {
+      "ground": true
+    },
+    "V+.18": {
+      "needs": [
+        5.0,
+        6.0
+      ]
+    }
+  },
+  "look": "Blue rectangular PCB about 62.5 x 25.4 mm seen from above with a PCA9685 TSSOP-28 chip in the center, a blue 2-pin screw terminal block (V+, GND) along the top edge, and 16 three-pin servo headers (PWM, V+, GND) arranged in four banks along the bottom edge. A 6-pin control header stands along the left edge, top to bottom GND, OE, SCL, SDA, VCC, V+ on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.adafruit.com/product/815",
+    "https://learn.adafruit.com/16-channel-pwm-servo-driver/pinouts"
+  ],
+  "joins": [
+    [
+      "GND",
+      "GND.2",
+      "GND.3",
+      "GND.4",
+      "GND.5",
+      "GND.6",
+      "GND.7",
+      "GND.8",
+      "GND.9",
+      "GND.10",
+      "GND.11",
+      "GND.12",
+      "GND.13",
+      "GND.14",
+      "GND.15",
+      "GND.16",
+      "GND.17",
+      "GND.18"
+    ],
+    [
+      "V+",
+      "V+.2",
+      "V+.3",
+      "V+.4",
+      "V+.5",
+      "V+.6",
+      "V+.7",
+      "V+.8",
+      "V+.9",
+      "V+.10",
+      "V+.11",
+      "V+.12",
+      "V+.13",
+      "V+.14",
+      "V+.15",
+      "V+.16",
+      "V+.17",
+      "V+.18"
+    ]
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "as5600-i2c",
+  "name": "AS5600 Magnetic Encoder I2C",
+  "short": "Encoder I2C",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "as5600 magnetic encoder i2c angle magnet rotary sensor sudut",
+  "about": "Contactless rotary encoder reading a diametrically magnetised magnet on the shaft end at I2C address 0x36: VCC takes 3.3 V or 5 V, DIR must be tied to GND or VCC and never left floating (it sets which way the angle counts up), and OUT optionally gives the angle as an analog voltage or PWM while PGO is left unconnected in normal use. Mount the magnet centred a few millimetres above the chip face, or the angle reading wobbles once per turn.",
+  "address": [
+    "0x36"
+  ],
+  "plugs": true,
+  "unsure": "Clones vary: some omit OUT or PGO or use a single six-pin row instead of the two header strips; sheet uses the common two-strip module with VCC, OUT, GND on one side and DIR, SCL, SDA, PGO on the other.",
+  "pins": {
+    "VCC": {
+      "needs": [
+        3.3,
+        5.0
+      ]
+    },
+    "OUT": {
+      "wants": "adc"
+    },
+    "GND": {
+      "ground": true
+    },
+    "DIR": {
+      "wants": "out"
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    },
+    "PGO": {
+      "free": true
+    }
+  },
+  "look": "Small board about 25 x 18 mm seen from above with the AS5600 chip at the centre and pads for the magnet to hover over its middle. Three header pins stand along one short edge, left to right VCC, OUT, GND, and four along the opposite short edge, DIR, SCL, SDA, PGO, all on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.tinkered.ai/components/as5600",
+    "https://shillehtek.com/blogs/shillehtek-product-manuals/as5600-magnetic-encoder-pre-soldered-module-manual",
+    "https://cdn.sparkfun.com/assets/f/a/b/b/a/AS5600_Datasheet.pdf"
+  ]
+}

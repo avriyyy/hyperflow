@@ -1,0 +1,33 @@
+{
+  "id": "capacitor-ceramic",
+  "name": "Ceramic Disc Capacitor",
+  "short": "Ceramic cap",
+  "ref": "C",
+  "group": "Basics",
+  "words": "capacitor ceramic disc 104 100nf decoupling kapasitor keramik",
+  "about": "Non-polarized ceramic disc capacitor commonly used for decoupling and filtering; it can be wired either way around. Common code 104 means 100 nF (0.1 µF).",
+  "pins": {
+    "1": {},
+    "2": {}
+  },
+  "set": {
+    "capacitance": {
+      "kind": "number",
+      "label": "Capacitance",
+      "unit": "nF",
+      "start": 100,
+      "min": 0.001,
+      "max": 1000,
+      "common": [
+        10,
+        22,
+        100
+      ]
+    }
+  },
+  "look": "Round orange-tan ceramic disc about 5 mm diameter and 3 mm thick with '104' printed on one face. Two tinned leads drop straight from the bottom edge on a 5.08 mm (or 2.54 mm) pitch.",
+  "sources": [
+    "https://components101.com/capacitors/ceramic-capacitor",
+    "https://xsortexhub.com/products/104-100nf-50v-ceramic-disc-capacitor/"
+  ]
+}

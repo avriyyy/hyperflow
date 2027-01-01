@@ -1,0 +1,389 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1080 534" width="1080" height="534" text-anchor="middle" font-weight="600" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>Arduino Mega 2560 Rev3</title>
+<defs>
+<linearGradient id="arduino-mega-2560-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="arduino-mega-2560-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="arduino-mega-2560-cap"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#arduino-mega-2560-metal)" stroke="#828c91" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.7" fill="#b79469"/><path d="M-5 3V-3.6H5" fill="none" stroke="#d8ba8e" stroke-width="1"/></g>
+<g id="arduino-mega-2560-res"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#arduino-mega-2560-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.8" fill="#22282c"/><path d="M-5 3V-3.6H5" fill="none" stroke="#454d51" stroke-width="1"/></g>
+<g id="arduino-mega-2560-sot"><rect x="-3" y="-16" width="6" height="10" rx="1" fill="url(#arduino-mega-2560-metal)"/><rect x="-12" y="6" width="6" height="10" rx="1" fill="url(#arduino-mega-2560-metal)"/><rect x="6" y="6" width="6" height="10" rx="1" fill="url(#arduino-mega-2560-metal)"/><rect x="-15" y="-8" width="30" height="16" rx="1.5" fill="#22282c" stroke="#11171a" stroke-width="1"/><path d="M-14 7V-7H14" fill="none" stroke="#535b5d" stroke-width="1"/></g>
+<g id="arduino-mega-2560-post"><path d="M-8-12.7H8L12.7-8V8L8 12.7H-8L-12.7 8V-8Z" fill="#11171a"/><path d="M-8-11H8L11-8V8L8 11H-8L-11 8V-8Z" fill="#30363a"/><path d="M-11 7V-8L-8-11H8" fill="none" stroke="#525b60" stroke-width="1.3"/><rect x="-5" y="-5" width="10" height="10" rx="1" fill="#916832" stroke="#11171a" stroke-width="1"/><rect x="-4" y="-4" width="8" height="8" rx="0.6" fill="#d5ab5d"/><rect x="-3.4" y="-3.4" width="5.7" height="5.7" rx="0.4" fill="#ffdf94"/></g>
+<g id="arduino-mega-2560-socket"><rect x="-12.65" y="-12.3" width="25.3" height="24.6" rx="1" fill="#272e32" stroke="#11171a" stroke-width="0.7"/><path d="M-11.8 10V-11.3H11.8" fill="none" stroke="#51595e" stroke-width="1.1"/><path d="M-8-8H8V8H-8Z" fill="#464e52"/><path d="M-8-8H8L5-5H-5V5L-8 8Z" fill="#171d20"/><rect x="-5.6" y="-5.6" width="11.2" height="11.2" rx="0.8" fill="#0e1214"/><path d="M-4 4H4" fill="none" stroke="#b18d56" stroke-width="1.4"/></g>
+<g id="arduino-mega-2560-can"><rect x="-32" y="-32" width="64" height="64" rx="6" fill="#22282c" stroke="#11171a" stroke-width="1"/><circle cx="0" cy="0" r="30.5" fill="url(#arduino-mega-2560-metal)" stroke="#5c666c" stroke-width="1.2"/><circle cx="0" cy="0" r="26" fill="none" stroke="#92999a" stroke-width="1"/><path d="M-21-20A29 29 0 0 0-21 20L-15 15V-15Z" fill="#59656b"/><text x="4" y="-0.044" font-size="14" font-weight="700" fill="#5c666c">47</text><text x="4" y="11.682" font-size="10.4" fill="#5c666c">25V</text></g>
+<g id="arduino-mega-2560-legs8"><rect x="-21.188" y="-32" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="-15.562" y="-32" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="-9.938" y="-32" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="-4.312" y="-32" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="1.312" y="-32" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="6.938" y="-32" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="12.562" y="-32" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="18.188" y="-32" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/></g>
+<g id="arduino-mega-2560-legs9"><rect x="-66.3" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="-60.9" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="-55.5" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="-50.1" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="-44.7" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="-39.3" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="-33.9" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="-28.5" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="-23.1" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="-17.7" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="-12.3" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="-6.9" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="-1.5" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="3.9" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="9.3" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="14.7" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="20.1" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="25.5" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="30.9" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="36.3" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="41.7" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="47.1" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="52.5" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="57.9" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/><rect x="63.3" y="-77" width="3" height="8" rx="0.5" fill="url(#arduino-mega-2560-metal)"/></g>
+</defs>
+<g transform="translate(63.4 0)">
+<path d="M11 1H974L990 17V130L1015 155V495L978 533H11Q1 533 1 523V11Q1 1 11 1ZM136.4 25.4a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM123.7 508a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM644.4 177.8a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM644.4 457.2a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM885.7 25.4a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM949.2 508a16 16 0 1 0 32 0a16 16 0 1 0 -32 0Z" fill="#12728b" stroke="#094c64" stroke-width="1.6" fill-rule="evenodd"/>
+<circle cx="152.4" cy="25.4" r="19" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="152.4" cy="25.4" r="16.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="152.4" cy="25.4" r="21.9" fill="none" stroke="#094c64" stroke-width="0.9"/>
+<circle cx="139.7" cy="508" r="19" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="139.7" cy="508" r="16.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="139.7" cy="508" r="21.9" fill="none" stroke="#094c64" stroke-width="0.9"/>
+<circle cx="660.4" cy="177.8" r="19" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="660.4" cy="177.8" r="16.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="660.4" cy="177.8" r="21.9" fill="none" stroke="#094c64" stroke-width="0.9"/>
+<circle cx="660.4" cy="457.2" r="19" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="660.4" cy="457.2" r="16.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="660.4" cy="457.2" r="21.9" fill="none" stroke="#094c64" stroke-width="0.9"/>
+<circle cx="901.7" cy="25.4" r="19" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="901.7" cy="25.4" r="16.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="901.7" cy="25.4" r="21.9" fill="none" stroke="#094c64" stroke-width="0.9"/>
+<circle cx="965.2" cy="508" r="19" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="965.2" cy="508" r="16.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="965.2" cy="508" r="21.9" fill="none" stroke="#094c64" stroke-width="0.9"/>
+<path d="M3 519V11Q3 3 11 3H145M185 3H640" fill="none" stroke="#428fa2" stroke-width="1.5"/>
+<path d="M325.0 37v78l60 60v93M391.0 497v-55l-38-38v-95" fill="none" stroke="#217d92" stroke-width="3"/>
+<path d="M940 140.0h-95l-68 68H710" fill="none" stroke="#217d92" stroke-width="3.3"/>
+<path d="M350.4 37v72l60 60v93M416.4 497v-59l-38-38v-95" fill="none" stroke="#217d92" stroke-width="3"/>
+<path d="M940 165.4h-107l-68 68H710" fill="none" stroke="#217d92" stroke-width="3.3"/>
+<path d="M375.8 37v66l60 60v93M441.8 497v-63l-38-38v-95" fill="none" stroke="#217d92" stroke-width="3"/>
+<path d="M940 190.8h-119l-68 68H710" fill="none" stroke="#217d92" stroke-width="3.3"/>
+<path d="M401.2 37v60l60 60v93M467.2 497v-67l-38-38v-95" fill="none" stroke="#217d92" stroke-width="3"/>
+<path d="M940 216.2h-131l-68 68H710" fill="none" stroke="#217d92" stroke-width="3.3"/>
+<path d="M426.6 37v54l60 60v93M492.6 497v-71l-38-38v-95" fill="none" stroke="#217d92" stroke-width="3"/>
+<path d="M940 241.6h-143l-68 68H710" fill="none" stroke="#217d92" stroke-width="3.3"/>
+<path d="M452.0 37v48l60 60v93M518.0 497v-75l-38-38v-95" fill="none" stroke="#217d92" stroke-width="3"/>
+<path d="M940 267.0h-155l-68 68H710" fill="none" stroke="#217d92" stroke-width="3.3"/>
+<use xlink:href="#arduino-mega-2560-socket" x="187.96" y="25.4"/>
+<g transform="translate(187.96 7)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">SCL</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="213.36" y="25.4"/>
+<g transform="translate(213.36 7)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">SDA</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="238.76" y="25.4"/>
+<g transform="translate(238.76 50) scale(.7 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">AREF</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="264.16" y="25.4"/>
+<g transform="translate(264.16 50)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">GND</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="289.56" y="25.4"/>
+<g transform="translate(289.56 50)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">D13</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="314.96" y="25.4"/>
+<g transform="translate(314.96 50)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">D12</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="340.36" y="25.4"/>
+<g transform="translate(340.36 50)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">D11</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="365.76" y="25.4"/>
+<g transform="translate(365.76 50)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">D10</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="391.16" y="25.4"/>
+<g transform="translate(391.16 50)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">D9</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="416.56" y="25.4"/>
+<g transform="translate(416.56 50)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">D8</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="457.2" y="25.4"/>
+<g transform="translate(457.2 50)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">D7</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="482.6" y="25.4"/>
+<g transform="translate(482.6 50)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">D6</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="508" y="25.4"/>
+<g transform="translate(508 50)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">D5</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="533.4" y="25.4"/>
+<g transform="translate(533.4 50)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">D4</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="558.8" y="25.4"/>
+<g transform="translate(558.8 50)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">D3</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="584.2" y="25.4"/>
+<g transform="translate(584.2 50)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">D2</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="609.6" y="25.4"/>
+<g transform="translate(609.6 50)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">D1</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="635" y="25.4"/>
+<g transform="translate(635 50)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">D0</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="279.4" y="508"/>
+<g transform="translate(279.4 484)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">NC</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="304.8" y="508"/>
+<g transform="translate(304.8 484) scale(.7 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">IOREF</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="330.2" y="508"/>
+<g transform="translate(330.2 484) scale(.7 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">RESET</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="355.6" y="508"/>
+<g transform="translate(355.6 484)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">3V3</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="381" y="508"/>
+<g transform="translate(381 484)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">5V</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="406.4" y="508"/>
+<g transform="translate(406.4 484)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">GND</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="431.8" y="508"/>
+<g transform="translate(431.8 484)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">GND</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="457.2" y="508"/>
+<g transform="translate(457.2 484)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">VIN</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="508" y="508"/>
+<g transform="translate(508 484)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">A0</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="533.4" y="508"/>
+<g transform="translate(533.4 484)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">A1</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="558.8" y="508"/>
+<g transform="translate(558.8 484)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">A2</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="584.2" y="508"/>
+<g transform="translate(584.2 484)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">A3</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="609.6" y="508"/>
+<g transform="translate(609.6 484)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">A4</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="635" y="508"/>
+<g transform="translate(635 484)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">A5</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="660.4" y="508"/>
+<g transform="translate(660.4 484)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">A6</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="685.8" y="508"/>
+<g transform="translate(685.8 484)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">A7</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="685.8" y="25.4"/>
+<g transform="translate(685.8 50)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">D14</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="711.2" y="25.4"/>
+<g transform="translate(711.2 50)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">D15</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="736.6" y="25.4"/>
+<g transform="translate(736.6 50)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">D16</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="762" y="25.4"/>
+<g transform="translate(762 50)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">D17</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="787.4" y="25.4"/>
+<g transform="translate(787.4 50)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">D18</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="812.8" y="25.4"/>
+<g transform="translate(812.8 50)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">D19</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="838.2" y="25.4"/>
+<g transform="translate(838.2 50)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">D20</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="863.6" y="25.4"/>
+<g transform="translate(863.6 50)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">D21</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="736.6" y="508"/>
+<g transform="translate(736.6 484)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">A8</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="762" y="508"/>
+<g transform="translate(762 484)"><text x="0" y="4.248" font-size="12" fill="#f3f6ed">A9</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="787.4" y="508"/>
+<g transform="translate(787.4 484)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">A10</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="812.8" y="508"/>
+<g transform="translate(812.8 484)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">A11</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="838.2" y="508"/>
+<g transform="translate(838.2 484)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">A12</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="863.6" y="508"/>
+<g transform="translate(863.6 484)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">A13</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="889" y="508"/>
+<g transform="translate(889 484)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">A14</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="914.4" y="508"/>
+<g transform="translate(914.4 484)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">A15</text></g>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="25.4"/>
+<text x="953" y="10.186" font-size="9" fill="#f3f6ed">5V</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="25.4"/>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="50.8"/>
+<text x="893" y="54.34" font-size="10" fill="#f3f6ed">22 / 23</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="50.8"/>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="76.2"/>
+<text x="893" y="79.74" font-size="10" fill="#f3f6ed">24 / 25</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="76.2"/>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="101.6"/>
+<text x="893" y="105.14" font-size="10" fill="#f3f6ed">26 / 27</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="101.6"/>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="127"/>
+<text x="893" y="130.54" font-size="10" fill="#f3f6ed">28 / 29</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="127"/>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="152.4"/>
+<text x="893" y="155.94" font-size="10" fill="#f3f6ed">30 / 31</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="152.4"/>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="177.8"/>
+<text x="912" y="181.34" font-size="10" fill="#f3f6ed">D32</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="177.8"/>
+<text x="993" y="181.34" font-size="10" fill="#f3f6ed">D33</text>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="203.2"/>
+<text x="912" y="206.74" font-size="10" fill="#f3f6ed">D34</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="203.2"/>
+<text x="993" y="206.74" font-size="10" fill="#f3f6ed">D35</text>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="228.6"/>
+<text x="912" y="232.14" font-size="10" fill="#f3f6ed">D36</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="228.6"/>
+<text x="993" y="232.14" font-size="10" fill="#f3f6ed">D37</text>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="254"/>
+<text x="912" y="257.54" font-size="10" fill="#f3f6ed">D38</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="254"/>
+<text x="993" y="257.54" font-size="10" fill="#f3f6ed">D39</text>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="279.4"/>
+<text x="912" y="282.94" font-size="10" fill="#f3f6ed">D40</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="279.4"/>
+<text x="993" y="282.94" font-size="10" fill="#f3f6ed">D41</text>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="304.8"/>
+<text x="912" y="308.34" font-size="10" fill="#f3f6ed">D42</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="304.8"/>
+<text x="993" y="308.34" font-size="10" fill="#f3f6ed">D43</text>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="330.2"/>
+<text x="912" y="333.74" font-size="10" fill="#f3f6ed">D44</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="330.2"/>
+<text x="993" y="333.74" font-size="10" fill="#f3f6ed">D45</text>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="355.6"/>
+<text x="912" y="359.14" font-size="10" fill="#f3f6ed">D46</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="355.6"/>
+<text x="993" y="359.14" font-size="10" fill="#f3f6ed">D47</text>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="381"/>
+<text x="912" y="384.54" font-size="10" fill="#f3f6ed">D48</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="381"/>
+<text x="993" y="384.54" font-size="10" fill="#f3f6ed">D49</text>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="406.4"/>
+<text x="912" y="409.94" font-size="10" fill="#f3f6ed">D50</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="406.4"/>
+<text x="993" y="409.94" font-size="10" fill="#f3f6ed">D51</text>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="431.8"/>
+<text x="912" y="435.34" font-size="10" fill="#f3f6ed">D52</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="431.8"/>
+<text x="993" y="435.34" font-size="10" fill="#f3f6ed">D53</text>
+<use xlink:href="#arduino-mega-2560-socket" x="939.8" y="457.2"/>
+<text x="912" y="460.74" font-size="10" fill="#f3f6ed">GND</text>
+<use xlink:href="#arduino-mega-2560-socket" x="965.2" y="457.2"/>
+<text x="993" y="460.74" font-size="10" fill="#f3f6ed">GND</text>
+<text x="373" y="467.602" font-size="13" fill="#f3f6ed">POWER</text><text x="567" y="467.602" font-size="13" fill="#f3f6ed">ANALOG IN</text><text x="450" y="81.956" font-size="14" fill="#f3f6ed">DIGITAL</text><path d="M304 77H403M497 77H629M292 463H333M413 463H455" fill="none" stroke="#f3f6ed" stroke-width="1.3"/>
+<use xlink:href="#arduino-mega-2560-post" x="636.27" y="228.6"/>
+<use xlink:href="#arduino-mega-2560-post" x="661.67" y="228.6"/>
+<use xlink:href="#arduino-mega-2560-post" x="636.27" y="254"/>
+<use xlink:href="#arduino-mega-2560-post" x="661.67" y="254"/>
+<use xlink:href="#arduino-mega-2560-post" x="636.27" y="279.4"/>
+<use xlink:href="#arduino-mega-2560-post" x="661.67" y="279.4"/>
+<text x="648" y="308.894" font-size="11" fill="#f3f6ed">ICSP</text><circle cx="626" cy="210" r="2.5" fill="#f3f6ed"/>
+<use xlink:href="#arduino-mega-2560-post" x="161" y="58.42"/>
+<use xlink:href="#arduino-mega-2560-post" x="186.4" y="58.42"/>
+<use xlink:href="#arduino-mega-2560-post" x="211.8" y="58.42"/>
+<use xlink:href="#arduino-mega-2560-post" x="161" y="83.82"/>
+<use xlink:href="#arduino-mega-2560-post" x="186.4" y="83.82"/>
+<use xlink:href="#arduino-mega-2560-post" x="211.8" y="83.82"/>
+<text x="187" y="114.894" font-size="11" fill="#f3f6ed">USB ICSP</text>
+<rect x="-62.4" y="94" width="158" height="119" rx="4" fill="url(#arduino-mega-2560-metal)" stroke="#5c666c" stroke-width="1.7"/><path d="M-60 211V97H92" fill="none" stroke="#fcfdfa" stroke-width="2"/><path d="M-45 210H86V97" fill="none" stroke="#879194" stroke-width="1.7"/>
+<rect x="-62.4" y="92" width="12" height="123" rx="2" fill="url(#arduino-mega-2560-metal)" stroke="#5c666c" stroke-width="1.3"/><path d="M-59 94V213" fill="none" stroke="#fcfdfa" stroke-width="1.5"/>
+<rect x="-20" y="114" width="58" height="12" rx="2" fill="#748084"/><rect x="-18" y="114.7" width="47" height="10.2" rx="1" fill="url(#arduino-mega-2560-metal)"/><path d="M-16 116H25" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="-20" y="181" width="58" height="12" rx="2" fill="#748084"/><rect x="-18" y="181.7" width="47" height="10.2" rx="1" fill="url(#arduino-mega-2560-metal)"/><path d="M-16 183H25" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<path d="M-48 154H-29l5-5h14l5 5H7l5 5h13l4-5H86" fill="none" stroke="#939d9f" stroke-width="1.2"/><rect x="45" y="129" width="18" height="50" rx="3" fill="none" stroke="#96a0a0" stroke-width="1.6"/><rect x="48" y="131" width="12" height="46" rx="2" fill="url(#arduino-mega-2560-metal)"/>
+<rect x="-17" y="411" width="136" height="90" rx="3" fill="url(#arduino-mega-2560-plastic)" stroke="#11171a" stroke-width="1.8"/><rect x="-17" y="410" width="35" height="92" rx="2" fill="#20272b" stroke="#11171a" stroke-width="1.5"/><path d="M-15 497V412H16M22 414H114" fill="none" stroke="#515c62" stroke-width="2"/>
+<rect x="22" y="422" width="88" height="68" rx="2" fill="#191f22"/><rect x="26" y="425" width="80" height="62" rx="3" fill="url(#arduino-mega-2560-plastic)"/><path d="M85 430H105V481H85V472H95V439H85Z" fill="url(#arduino-mega-2560-metal)" stroke="#5c666c" stroke-width="1"/><rect x="37" y="444" width="35" height="24" rx="3" fill="#141a1d"/><rect x="39" y="447" width="29" height="17" rx="2" fill="url(#arduino-mega-2560-metal)"/><path d="M22 484H109" fill="none" stroke="#131a1e" stroke-width="2"/>
+<text x="56" y="522.46" font-size="12.6" fill="#f3f6ed">DC IN</text>
+<g transform="translate(78 355) rotate(90)"><rect x="-17" y="-37" width="34" height="23" rx="2" fill="url(#arduino-mega-2560-metal)" stroke="#5c666c" stroke-width="1"/><rect x="-26.75" y="-1" width="7.5" height="33" rx="1" fill="url(#arduino-mega-2560-metal)" stroke="#5c666c" stroke-width="0.7"/><rect x="-3.75" y="-1" width="7.5" height="33" rx="1" fill="url(#arduino-mega-2560-metal)" stroke="#5c666c" stroke-width="0.7"/><rect x="19.25" y="-1" width="7.5" height="33" rx="1" fill="url(#arduino-mega-2560-metal)" stroke="#5c666c" stroke-width="0.7"/><rect x="-32" y="-18" width="64" height="36" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.2"/><path d="M-31 16V-17H31" fill="none" stroke="#50595c" stroke-width="1.4"/><text x="0" y="4.248" font-size="12" fill="#a9b1b1">1117</text></g>
+<use xlink:href="#arduino-mega-2560-can" x="184" y="442"/><use xlink:href="#arduino-mega-2560-can" x="255" y="442"/>
+<g transform="translate(196 184) rotate(0)"><use xlink:href="#arduino-mega-2560-legs8" transform="translate(0 0) rotate(0)"/><use xlink:href="#arduino-mega-2560-legs8" transform="translate(0 0) rotate(90)"/><use xlink:href="#arduino-mega-2560-legs8" transform="translate(0 0) rotate(180)"/><use xlink:href="#arduino-mega-2560-legs8" transform="translate(0 0) rotate(270)"/><rect x="-26" y="-26" width="52" height="52" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-25.0 24.0V-25.0H24.0" fill="none" stroke="#51595d" stroke-width="1.4"/><circle cx="-20" cy="-20" r="2.5" fill="#5c666c"/><text x="0" y="5.664" font-size="16" fill="#c1c8c9">16U2</text></g>
+<rect x="128.5" y="261" width="105" height="22" rx="10" fill="url(#arduino-mega-2560-metal)" stroke="#737f85" stroke-width="1"/><rect x="131.5" y="264" width="99" height="16" rx="8" fill="none" stroke="#fcfdfa" stroke-width="1"/><text x="181" y="275.186" font-size="9" fill="#5c666c">16.000</text>
+<g transform="translate(508 249) rotate(0)"><use xlink:href="#arduino-mega-2560-legs9" transform="translate(0 0) rotate(0)"/><use xlink:href="#arduino-mega-2560-legs9" transform="translate(0 0) rotate(90)"/><use xlink:href="#arduino-mega-2560-legs9" transform="translate(0 0) rotate(180)"/><use xlink:href="#arduino-mega-2560-legs9" transform="translate(0 0) rotate(270)"/><rect x="-71" y="-71" width="142" height="142" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-70.0 69.0V-70.0H69.0" fill="none" stroke="#51595d" stroke-width="1.4"/><circle cx="-65" cy="-65" r="2.5" fill="#5c666c"/><text x="0" y="5.664" font-size="16" fill="#c1c8c9">ATmega2560</text></g>
+<text x="773" y="226.346" font-size="49" font-weight="700" fill="#f3f6ed">MEGA</text><text x="773" y="262.974" font-size="31" fill="#f3f6ed">2560</text>
+<use xlink:href="#arduino-mega-2560-cap" x="123" y="320"/>
+<use xlink:href="#arduino-mega-2560-res" x="123" y="342"/>
+<use xlink:href="#arduino-mega-2560-res" x="123" y="366"/>
+<use xlink:href="#arduino-mega-2560-cap" x="153" y="320"/>
+<use xlink:href="#arduino-mega-2560-res" x="153" y="342"/>
+<use xlink:href="#arduino-mega-2560-res" x="153" y="366"/>
+<use xlink:href="#arduino-mega-2560-cap" x="183" y="320"/>
+<use xlink:href="#arduino-mega-2560-res" x="183" y="342"/>
+<use xlink:href="#arduino-mega-2560-res" x="183" y="366"/>
+<use xlink:href="#arduino-mega-2560-cap" x="213" y="320"/>
+<use xlink:href="#arduino-mega-2560-res" x="213" y="342"/>
+<use xlink:href="#arduino-mega-2560-res" x="213" y="366"/>
+<use xlink:href="#arduino-mega-2560-cap" x="243" y="320"/>
+<use xlink:href="#arduino-mega-2560-res" x="243" y="342"/>
+<use xlink:href="#arduino-mega-2560-res" x="243" y="366"/>
+<use xlink:href="#arduino-mega-2560-cap" x="278" y="320"/>
+<use xlink:href="#arduino-mega-2560-res" x="278" y="342"/>
+<use xlink:href="#arduino-mega-2560-res" x="278" y="366"/>
+<use xlink:href="#arduino-mega-2560-cap" x="310" y="320"/>
+<use xlink:href="#arduino-mega-2560-res" x="310" y="342"/>
+<use xlink:href="#arduino-mega-2560-res" x="310" y="366"/>
+<use xlink:href="#arduino-mega-2560-cap" x="340" y="320"/>
+<use xlink:href="#arduino-mega-2560-res" x="340" y="342"/>
+<use xlink:href="#arduino-mega-2560-res" x="340" y="366"/>
+<use xlink:href="#arduino-mega-2560-cap" x="372" y="320"/>
+<use xlink:href="#arduino-mega-2560-res" x="372" y="342"/>
+<use xlink:href="#arduino-mega-2560-res" x="372" y="366"/>
+<use xlink:href="#arduino-mega-2560-cap" x="365" y="129"/>
+<use xlink:href="#arduino-mega-2560-res" x="365" y="151"/>
+<use xlink:href="#arduino-mega-2560-res" x="396" y="129"/>
+<use xlink:href="#arduino-mega-2560-cap" x="396" y="151"/>
+<use xlink:href="#arduino-mega-2560-res" x="612" y="129"/>
+<use xlink:href="#arduino-mega-2560-res" x="612" y="151"/>
+<use xlink:href="#arduino-mega-2560-cap" x="733" y="129"/>
+<use xlink:href="#arduino-mega-2560-res" x="733" y="151"/>
+<use xlink:href="#arduino-mega-2560-res" x="761" y="129"/>
+<use xlink:href="#arduino-mega-2560-cap" x="761" y="151"/>
+<use xlink:href="#arduino-mega-2560-res" x="789" y="129"/>
+<use xlink:href="#arduino-mega-2560-res" x="789" y="151"/>
+<use xlink:href="#arduino-mega-2560-sot" x="291" y="275"/>
+<use xlink:href="#arduino-mega-2560-sot" x="333" y="391"/>
+<use xlink:href="#arduino-mega-2560-sot" x="800" y="333"/>
+</g>
+<g transform="translate(119.4 40)"><rect x="-23" y="-21" width="46" height="42" rx="5" fill="#22282c" stroke="#11171a" stroke-width="1"/><rect x="-21" y="-19" width="42" height="38" rx="3" fill="url(#arduino-mega-2560-metal)" stroke="#5c666c" stroke-width="1"/><circle cx="-16" cy="-14" r="2.5" fill="#22282c"/><circle cx="-16" cy="14" r="2.5" fill="#22282c"/><circle cx="16" cy="-14" r="2.5" fill="#22282c"/><circle cx="16" cy="14" r="2.5" fill="#22282c"/><circle cx="0" cy="0" r="13" fill="#5c666c" stroke="#11171a" stroke-width="1"/></g>
+<text x="119.4" y="79.894" font-size="11" fill="#f3f6ed">RESET</text>
+<g transform="translate(342.4 111)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#arduino-mega-2560-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<text x="367.4" y="114.54" font-size="10" fill="#f3f6ed">L</text>
+<g transform="translate(342.4 167)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#arduino-mega-2560-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<text x="367.4" y="170.54" font-size="10" fill="#f3f6ed">TX</text>
+<g transform="translate(342.4 190)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#arduino-mega-2560-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<text x="367.4" y="193.54" font-size="10" fill="#f3f6ed">RX</text>
+<g transform="translate(827.4 166)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#arduino-mega-2560-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<text x="852.4" y="169.54" font-size="10" fill="#f3f6ed">ON</text>
+<g id="arduino-mega-2560-press-RESET" data-live="press" data-at="119.4 40" data-name="RESET"><circle cx="119.4" cy="40" r="11.5" fill="#bc453c"/><g transform="translate(119.4 40)"><path d="M-9 1A9 9 0 0 1 4-8" fill="none" stroke="#ff9981" stroke-width="1.6"/></g></g>
+<g id="arduino-mega-2560-light-L" data-live="light" data-at="342.4 111" data-name="L" data-r="5.4" color="#91612a"><rect x="336.7" y="106" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(342.4 111)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="arduino-mega-2560-light-TX" data-live="light" data-at="342.4 167" data-name="TX" data-r="5.4" color="#91612a"><rect x="336.7" y="162" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(342.4 167)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="arduino-mega-2560-light-RX" data-live="light" data-at="342.4 190" data-name="RX" data-r="5.4" color="#91612a"><rect x="336.7" y="185" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(342.4 190)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="arduino-mega-2560-light-ON" data-live="light" data-at="827.4 166" data-name="ON" data-r="5.4" color="#2c6844"><rect x="821.7" y="161" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(827.4 166)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="pins">
+<circle data-pin="SCL" cx="251.36" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="SDA" cx="276.76" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="AREF" cx="302.16" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="GND" cx="327.56" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D13" cx="352.96" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D12" cx="378.36" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D11" cx="403.76" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D10" cx="429.16" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D9" cx="454.56" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D8" cx="479.96" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D7" cx="520.6" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D6" cx="546" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D5" cx="571.4" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D4" cx="596.8" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D3" cx="622.2" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D2" cx="647.6" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D1" cx="673" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D0" cx="698.4" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="NC" cx="342.8" cy="508" r="3.5" fill="none"/>
+<circle data-pin="IOREF" cx="368.2" cy="508" r="3.5" fill="none"/>
+<circle data-pin="RESET" cx="393.6" cy="508" r="3.5" fill="none"/>
+<circle data-pin="3V3" cx="419" cy="508" r="3.5" fill="none"/>
+<circle data-pin="5V" cx="444.4" cy="508" r="3.5" fill="none"/>
+<circle data-pin="GND.2" cx="469.8" cy="508" r="3.5" fill="none"/>
+<circle data-pin="GND.3" cx="495.2" cy="508" r="3.5" fill="none"/>
+<circle data-pin="VIN" cx="520.6" cy="508" r="3.5" fill="none"/>
+<circle data-pin="A0" cx="571.4" cy="508" r="3.5" fill="none"/>
+<circle data-pin="A1" cx="596.8" cy="508" r="3.5" fill="none"/>
+<circle data-pin="A2" cx="622.2" cy="508" r="3.5" fill="none"/>
+<circle data-pin="A3" cx="647.6" cy="508" r="3.5" fill="none"/>
+<circle data-pin="A4" cx="673" cy="508" r="3.5" fill="none"/>
+<circle data-pin="A5" cx="698.4" cy="508" r="3.5" fill="none"/>
+<circle data-pin="A6" cx="723.8" cy="508" r="3.5" fill="none"/>
+<circle data-pin="A7" cx="749.2" cy="508" r="3.5" fill="none"/>
+<circle data-pin="D14" cx="749.2" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D15" cx="774.6" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D16" cx="800" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D17" cx="825.4" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D18" cx="850.8" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D19" cx="876.2" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D20" cx="901.6" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D21" cx="927" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="A8" cx="800" cy="508" r="3.5" fill="none"/>
+<circle data-pin="A9" cx="825.4" cy="508" r="3.5" fill="none"/>
+<circle data-pin="A10" cx="850.8" cy="508" r="3.5" fill="none"/>
+<circle data-pin="A11" cx="876.2" cy="508" r="3.5" fill="none"/>
+<circle data-pin="A12" cx="901.6" cy="508" r="3.5" fill="none"/>
+<circle data-pin="A13" cx="927" cy="508" r="3.5" fill="none"/>
+<circle data-pin="A14" cx="952.4" cy="508" r="3.5" fill="none"/>
+<circle data-pin="A15" cx="977.8" cy="508" r="3.5" fill="none"/>
+<circle data-pin="5V.2" cx="1003.2" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="5V.3" cx="1028.6" cy="25.4" r="3.5" fill="none"/>
+<circle data-pin="D22" cx="1003.2" cy="50.8" r="3.5" fill="none"/>
+<circle data-pin="D23" cx="1028.6" cy="50.8" r="3.5" fill="none"/>
+<circle data-pin="D24" cx="1003.2" cy="76.2" r="3.5" fill="none"/>
+<circle data-pin="D25" cx="1028.6" cy="76.2" r="3.5" fill="none"/>
+<circle data-pin="D26" cx="1003.2" cy="101.6" r="3.5" fill="none"/>
+<circle data-pin="D27" cx="1028.6" cy="101.6" r="3.5" fill="none"/>
+<circle data-pin="D28" cx="1003.2" cy="127" r="3.5" fill="none"/>
+<circle data-pin="D29" cx="1028.6" cy="127" r="3.5" fill="none"/>
+<circle data-pin="D30" cx="1003.2" cy="152.4" r="3.5" fill="none"/>
+<circle data-pin="D31" cx="1028.6" cy="152.4" r="3.5" fill="none"/>
+<circle data-pin="D32" cx="1003.2" cy="177.8" r="3.5" fill="none"/>
+<circle data-pin="D33" cx="1028.6" cy="177.8" r="3.5" fill="none"/>
+<circle data-pin="D34" cx="1003.2" cy="203.2" r="3.5" fill="none"/>
+<circle data-pin="D35" cx="1028.6" cy="203.2" r="3.5" fill="none"/>
+<circle data-pin="D36" cx="1003.2" cy="228.6" r="3.5" fill="none"/>
+<circle data-pin="D37" cx="1028.6" cy="228.6" r="3.5" fill="none"/>
+<circle data-pin="D38" cx="1003.2" cy="254" r="3.5" fill="none"/>
+<circle data-pin="D39" cx="1028.6" cy="254" r="3.5" fill="none"/>
+<circle data-pin="D40" cx="1003.2" cy="279.4" r="3.5" fill="none"/>
+<circle data-pin="D41" cx="1028.6" cy="279.4" r="3.5" fill="none"/>
+<circle data-pin="D42" cx="1003.2" cy="304.8" r="3.5" fill="none"/>
+<circle data-pin="D43" cx="1028.6" cy="304.8" r="3.5" fill="none"/>
+<circle data-pin="D44" cx="1003.2" cy="330.2" r="3.5" fill="none"/>
+<circle data-pin="D45" cx="1028.6" cy="330.2" r="3.5" fill="none"/>
+<circle data-pin="D46" cx="1003.2" cy="355.6" r="3.5" fill="none"/>
+<circle data-pin="D47" cx="1028.6" cy="355.6" r="3.5" fill="none"/>
+<circle data-pin="D48" cx="1003.2" cy="381" r="3.5" fill="none"/>
+<circle data-pin="D49" cx="1028.6" cy="381" r="3.5" fill="none"/>
+<circle data-pin="D50" cx="1003.2" cy="406.4" r="3.5" fill="none"/>
+<circle data-pin="D51" cx="1028.6" cy="406.4" r="3.5" fill="none"/>
+<circle data-pin="D52" cx="1003.2" cy="431.8" r="3.5" fill="none"/>
+<circle data-pin="D53" cx="1028.6" cy="431.8" r="3.5" fill="none"/>
+<circle data-pin="GND.4" cx="1003.2" cy="457.2" r="3.5" fill="none"/>
+<circle data-pin="GND.5" cx="1028.6" cy="457.2" r="3.5" fill="none"/>
+<circle data-pin="MISO" cx="699.67" cy="228.6" r="3.5" fill="none"/>
+<circle data-pin="5V.4" cx="725.07" cy="228.6" r="3.5" fill="none"/>
+<circle data-pin="SCK" cx="699.67" cy="254" r="3.5" fill="none"/>
+<circle data-pin="MOSI" cx="725.07" cy="254" r="3.5" fill="none"/>
+<circle data-pin="RESET.2" cx="699.67" cy="279.4" r="3.5" fill="none"/>
+<circle data-pin="GND.6" cx="725.07" cy="279.4" r="3.5" fill="none"/>
+<circle data-pin="USB_RST" cx="224.4" cy="58.42" r="3.5" fill="none"/>
+<circle data-pin="USB_SCK" cx="249.8" cy="58.42" r="3.5" fill="none"/>
+<circle data-pin="USB_MISO" cx="275.2" cy="58.42" r="3.5" fill="none"/>
+<circle data-pin="GND.7" cx="224.4" cy="83.82" r="3.5" fill="none"/>
+<circle data-pin="USB_MOSI" cx="249.8" cy="83.82" r="3.5" fill="none"/>
+<circle data-pin="5V.5" cx="275.2" cy="83.82" r="3.5" fill="none"/>
+</g>
+</svg>

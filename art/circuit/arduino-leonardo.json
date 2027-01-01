@@ -1,0 +1,336 @@
+{
+  "id": "arduino-leonardo",
+  "name": "Arduino Leonardo",
+  "short": "Microcontroller",
+  "ref": "U",
+  "group": "Boards",
+  "words": "arduino leonardo atmega32u4  board papan mikrokontroler",
+  "about": "5 V logic. SPI is on the ICSP header. D0 and D1 are Serial1.",
+  "plugs": false,
+  "chip": {
+    "name": "ATmega32U4",
+    "fqbn": "arduino:avr:leonardo"
+  },
+  "pins": {
+    "SCL": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "scl"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "SDA": {
+      "io": "2",
+      "can": [
+        "in",
+        "out",
+        "sda"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "AREF": {},
+    "GND": {
+      "ground": true
+    },
+    "D13": {
+      "io": "13",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D12": {
+      "io": "12",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D11": {
+      "io": "11",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D10": {
+      "io": "10",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D9": {
+      "io": "9",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D8": {
+      "io": "8",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D7": {
+      "io": "7",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D6": {
+      "io": "6",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D5": {
+      "io": "5",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D4": {
+      "io": "4",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D3": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "scl"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D2": {
+      "io": "2",
+      "can": [
+        "in",
+        "out",
+        "sda"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D1": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "tx"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D0": {
+      "io": "0",
+      "can": [
+        "in",
+        "out",
+        "rx"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "NC": {
+      "free": true
+    },
+    "IOREF": {
+      "gives": 5
+    },
+    "RESET": {},
+    "3V3": {
+      "gives": 3.3
+    },
+    "5V": {
+      "gives": 5
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "GND.3": {
+      "ground": true
+    },
+    "VIN": {
+      "needs": [
+        7,
+        12
+      ]
+    },
+    "A0": {
+      "io": "A0",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A1": {
+      "io": "A1",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A2": {
+      "io": "A2",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A3": {
+      "io": "A3",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A4": {
+      "io": "A4",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A5": {
+      "io": "A5",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "MISO": {
+      "io": "14",
+      "can": [
+        "in",
+        "out",
+        "miso"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "5V.2": {
+      "gives": 5
+    },
+    "SCK": {
+      "io": "15",
+      "can": [
+        "in",
+        "out",
+        "sck"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "MOSI": {
+      "io": "16",
+      "can": [
+        "in",
+        "out",
+        "mosi"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "RESET.2": {},
+    "GND.4": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "SCL",
+      "D3"
+    ],
+    [
+      "SDA",
+      "D2"
+    ],
+    [
+      "GND",
+      "GND.2",
+      "GND.3",
+      "GND.4"
+    ],
+    [
+      "IOREF",
+      "5V",
+      "5V.2"
+    ],
+    [
+      "RESET",
+      "RESET.2"
+    ]
+  ],
+  "sources": [
+    "https://docs.arduino.cc/resources/pinouts/A000057-full-pinout.pdf",
+    "https://store.arduino.cc/products/arduino-leonardo-with-headers",
+    "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/leonardo/pins_arduino.h"
+  ]
+}

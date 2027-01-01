@@ -1,0 +1,18 @@
+{
+  "id": "led-power-1w",
+  "name": "High-Power LED 1 W on Star Board",
+  "short": "Power LED 1 W",
+  "ref": "D",
+  "group": "Outputs",
+  "words": "power led 1w high bright star aluminium led terang",
+  "about": "A 1 W power LED soldered to a 20 mm aluminium star board, drawing about 350 mA at a forward voltage of about 3.0 V to 3.4 V for white (lower for red), so it needs a constant-current driver or a MOSFET with current limiting and a heatsink - never a GPIO pin and never straight across 5 V. The + pad is the anode and the - pad is the cathode, and it gets hot and bright enough to hurt eyes.",
+  "pins": {
+    "+": {},
+    "-": {}
+  },
+  "look": "Silver aluminium star-shaped board about 20 mm across seen from above with the LED die in a white ring at the centre. Two large solder pads sit on opposite star points, + on the left and - on the right, about 12 mm apart, with no pins.",
+  "sources": [
+    "https://electrolark.com/components/high-power-led-1-w-white-star",
+    "https://bluegrays.com/en/blog/high-power-led-arduino-driver"
+  ]
+}

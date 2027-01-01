@@ -1,0 +1,34 @@
+{
+  "id": "turbidity-module",
+  "name": "Turbidity Sensor Module",
+  "short": "Turbidity",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "turbidity sensor water cloudy module kekeruhan air",
+  "about": "Optical water turbidity module: VCC must be 5 V (3.3 V is not supported), AO gives an analog voltage from 0 V to 5 V that changes with how cloudy the water is between the probe LED and sensor, and DO is a digital output that flips at the threshold set by the trimmer on the board. Dip only the probe head in the water, keep the signal board dry, and calibrate AO against known samples because the voltage is not linear in NTU.",
+  "plugs": true,
+  "pins": {
+    "VCC": {
+      "needs": [
+        5.0,
+        5.0
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "AO": {
+      "wants": "adc",
+      "high": 5
+    },
+    "DO": {
+      "wants": "in",
+      "high": 5
+    }
+  },
+  "look": "Light-blue signal board about 32 x 21 mm seen from above with a comparator chip, a blue trimmer and two LEDs, connected by a three-wire cable to a separate clear probe head. Four header pins stand in one row along the bottom edge, left to right VCC, GND, AO, DO, on a 2.54 mm pitch.",
+  "sources": [
+    "https://mikroelectron.com/product/me-12801",
+    "https://www.auscomtech.com.au/product/keyestudio-turbidity-liquid-water-testing-sensor-v1-0-compatible-arduino/"
+  ]
+}

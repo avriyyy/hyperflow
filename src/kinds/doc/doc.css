@@ -1,0 +1,528 @@
+.doc-editor {
+  display: flex;
+  position: absolute;
+  inset: 0 var(--w-right) 0 0;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--w-gap) 0 0;
+}
+.doc-bar,
+.doc-status {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.doc-bar {
+  height: 40px;
+  margin: 0 calc(var(--w-gap) + var(--w-corner)) 0 var(--w-gap);
+  padding: 0 0 0 6px;
+}
+/* What does not fit fades out, so it is clear that the bar goes on. */
+.doc-bar::after {
+  content: '';
+  position: sticky;
+  right: 0;
+  flex: none;
+  align-self: stretch;
+  width: 22px;
+  margin-left: auto;
+  background: linear-gradient(to left, var(--w-panel), transparent);
+  pointer-events: none;
+}
+.doc-bar > i {
+  height: 18px;
+  border-left: 1px solid var(--w-line);
+  margin: 0 3px;
+}
+.doc-bar > * {
+  flex: none;
+}
+.doc-bar .w-button {
+  flex: none;
+  min-width: 28px;
+  padding: 0 5px;
+}
+.doc-bar .w-select {
+  max-width: 112px;
+  font-size: 12px;
+}
+.doc-bar .w-anchor:nth-of-type(1) .w-select {
+  min-width: 92px;
+}
+.doc-bar .w-anchor:nth-of-type(2) .w-select {
+  min-width: 84px;
+}
+.doc-bar .doc-size {
+  appearance: textfield;
+  background: var(--w-soft);
+  border: none;
+  border-radius: 6px;
+  width: 39px;
+  text-align: center;
+  height: 27px;
+  font-size: 12px;
+}
+.doc-size::-webkit-inner-spin-button {
+  display: none;
+}
+.doc-color {
+  height: 24px;
+  width: 21px;
+  flex: none;
+  margin: 0 4px;
+  text-align: center;
+  border-bottom: 3px solid;
+  position: relative;
+  font-weight: 600;
+}
+.doc-color input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.doc-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 22px 12px;
+  scrollbar-width: thin;
+  overflow-anchor: none;
+}
+.doc-stack {
+  margin: auto;
+  position: relative;
+  letter-spacing: normal;
+  color-scheme: light;
+}
+.doc-page {
+  position: absolute;
+  background: white;
+  color: #202124;
+  box-shadow:
+    0 0 0 1px #16172915,
+    0 2px 6px #1617290d;
+  cursor: text;
+}
+/* Many pages at once: the edge keeps its width and every page says its number. */
+[data-small] > .doc-page {
+  box-shadow:
+    0 0 0 var(--one) #16172926,
+    0 calc(var(--one) * 2) calc(var(--one) * 6) #1617290d;
+}
+[data-small] > .doc-page::after {
+  content: attr(data-page);
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: calc(var(--one) * 1.5);
+  text-align: center;
+  font: calc(var(--one) * 10) / 1.1 Inter, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--w-muted);
+  pointer-events: none;
+}
+.doc-page > svg {
+  display: block;
+  pointer-events: none;
+}
+.doc-host,
+.doc-host > .ProseMirror {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  outline: none !important;
+}
+.doc-host .doc-paragraph {
+  position: absolute;
+  white-space: pre;
+  pointer-events: auto;
+  cursor: text;
+  outline: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  letter-spacing: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.doc-host .doc-object,
+.doc-newline {
+  display: none;
+}
+/* A tab is as wide as the way to its stop. */
+.doc-host .doc-tab {
+  position: relative;
+  display: inline-block;
+}
+.doc-host .doc-dots::before {
+  content: '................................................................................................................................................................................................................................................................................................................';
+  position: absolute;
+  inset: 0 2px 0 3px;
+  overflow: hidden;
+  direction: rtl;
+  pointer-events: none;
+}
+.doc-host .doc-wrap {
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+.doc-host .doc-field {
+  background: #e2eefb;
+  color: #245481;
+  border-radius: 3px;
+}
+/* The brackets are there for the file. Nobody has to see them. */
+.doc-host .doc-brace {
+  font-size: 0;
+}
+.doc-host .doc-field {
+  cursor: pointer;
+}
+.doc-host .doc-paragraph:is(:hover, :focus-within) .doc-filled {
+  box-shadow: 0 1px 0 #7ea6cf;
+}
+p.doc-hint {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--w-muted);
+}
+.doc-fill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.doc-fill > .w-field {
+  flex: 1;
+  min-width: 0;
+}
+.doc-host .doc-comment {
+  background: #ffe998;
+}
+.doc-host .doc-suggestion {
+  background: #daf5de;
+  text-decoration: underline #28854b;
+}
+.doc-host .doc-paragraph:only-child:has(> br:only-child)::before {
+  content: 'Type / to insert';
+  color: #94979e;
+  pointer-events: none;
+  position: absolute;
+}
+.doc-status {
+  padding: 0 14px;
+  gap: 13px;
+  color: var(--w-muted);
+  font-size: 11.5px;
+  height: 32px;
+  font-variant-numeric: tabular-nums;
+}
+.doc-status span:nth-child(2) {
+  margin-right: auto;
+}
+.doc-status button {
+  cursor: pointer;
+}
+.doc-zoom {
+  min-width: 38px;
+  padding: 4px 0;
+  border-radius: 6px;
+  color: inherit;
+}
+.doc-zoom:hover {
+  color: var(--w-text);
+}
+.doc-details summary {
+  cursor: pointer;
+  padding: 3px 0;
+}
+.doc-details[open] .w-field {
+  margin-top: 6px;
+}
+.doc-notes,
+.doc-target {
+  position: absolute;
+  z-index: 2;
+}
+.doc-target {
+  cursor: pointer;
+  min-height: 5px;
+}
+.doc-target:hover,
+.doc-target[aria-pressed='true'] {
+  outline: 1px solid var(--w-select);
+}
+.doc-notes {
+  right: 16px;
+  cursor: auto;
+  color: var(--w-text);
+  font:
+    13px/1.5 Inter,
+    sans-serif;
+}
+.doc-notes article,
+.doc-notes summary,
+.doc-outline,
+.doc-find {
+  border-radius: 10px;
+  background: var(--w-panel);
+  box-shadow: var(--w-shadow);
+  padding: 10px;
+}
+.doc-notes summary {
+  cursor: pointer;
+  list-style: none;
+}
+.doc-notes article {
+  width: 205px;
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: 4px;
+}
+.doc-find,
+.doc-outline {
+  position: absolute;
+  top: calc(48px + var(--w-gap));
+  z-index: 4;
+  max-width: 95%;
+}
+.doc-find {
+  right: var(--w-gap);
+  display: grid;
+  gap: 8px;
+  width: 330px;
+}
+.doc-find input {
+  min-width: 0;
+  background: var(--w-soft);
+  padding: 6px;
+  border: 1px solid var(--w-line);
+  border-radius: 6px;
+}
+.doc-outline {
+  left: var(--w-gap);
+  width: 225px;
+  max-height: 80%;
+  overflow: auto;
+  display: grid;
+  gap: 6px;
+}
+.doc-outline .w-button {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+}
+.doc-outline > b {
+  padding: 5px;
+}
+.doc-outline button:not(.w-button) {
+  padding: 6px;
+  text-align: left;
+  cursor: pointer;
+}
+.doc-outline button:hover {
+  background: var(--w-soft);
+}
+.doc-grid {
+  max-height: 210px;
+  overflow: auto;
+  border: 1px solid var(--w-line);
+}
+.doc-grid > div {
+  display: flex;
+}
+.doc-grid button {
+  border: 1px solid var(--w-line);
+  padding: 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.doc-grid button[aria-pressed='true'] {
+  background: var(--w-tint);
+  outline: 1px solid var(--w-select);
+  outline-offset: -1px;
+}
+.doc-fields {
+  display: grid;
+  gap: 4px;
+}
+@media (max-width: 600px) {
+  .doc-editor {
+    padding: 0 0 var(--w-low);
+  }
+  .doc-bar {
+    order: 1;
+    height: 44px;
+  }
+  .doc-status {
+    display: none;
+  }
+  .doc-find,
+  .doc-outline {
+    top: var(--w-gap);
+  }
+  .doc-scroll {
+    padding: 0;
+    border-radius: 12px 12px 0 0;
+  }
+  .doc-page {
+    box-shadow: none;
+  }
+  .doc-bar .w-button {
+    min-width: 34px;
+  }
+}
+.doc-notes {
+  z-index: 4;
+  max-height: 360px;
+  overflow: auto;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+.doc-notes article {
+  margin-bottom: 6px;
+  border: 1px solid var(--w-line);
+  box-shadow: none;
+}
+.doc-notes .doc-accept {
+  background: var(--w-panel);
+  margin-bottom: 6px;
+}
+@media (max-width: 600px) {
+  .doc-scroll {
+    padding-block: 18px;
+    background: white;
+  }
+}
+.doc-ruler {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -25px;
+  height: 18px;
+  background: var(--w-press);
+  color: var(--w-muted);
+  font:
+    10px Inter,
+    sans-serif;
+  user-select: none;
+}
+.doc-ruler > div {
+  position: absolute;
+  inset-block: 0;
+  background: var(--w-panel);
+}
+.doc-ruler > svg {
+  position: relative;
+  fill: currentColor;
+}
+.doc-ruler path {
+  stroke: currentColor;
+}
+.doc-ruler .doc-grip {
+  position: absolute;
+  top: 0;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%);
+  cursor: ew-resize;
+  touch-action: none;
+  background: var(--w-muted);
+  clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.doc-ruler .doc-indent {
+  top: 9px;
+  transform: translateX(-50%) rotate(180deg);
+  background: var(--w-accent);
+}
+.doc-ruler .doc-grip:hover,
+.doc-ruler .doc-grip:focus {
+  background: var(--w-select);
+}
+.doc-scroll:has(.doc-ruler) {
+  padding-top: 32px;
+}
+
+.doc-page .doc-cell {
+  position: absolute;
+  z-index: 3;
+  border: 1px solid var(--w-accent);
+  background: white;
+  color: #202124;
+  padding: 4px;
+  resize: none;
+  font:
+    11pt/1.3 Arial,
+    sans-serif;
+  overflow: auto;
+}
+.doc-citation::before {
+  content: attr(data-label);
+  white-space: nowrap;
+}
+.doc-source-form {
+  display: grid;
+  gap: 8px;
+}
+.doc-source-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.doc-source-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.doc-source-list button {
+  min-width: 0;
+  white-space: normal;
+  text-align: left;
+}
+.doc-inline-equation {
+  display: inline-block;
+  vertical-align: middle;
+  background-repeat: no-repeat;
+}
+.doc-inline-equation::before {
+  content: attr(data-label);
+  white-space: nowrap;
+}
+.doc-equation-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.doc-equation-preview {
+  max-width: 100%;
+  justify-self: center;
+}
+
+.doc-source-form :is(.w-select, .w-switch, .w-text, label, summary, small, output) {
+  color: var(--w-text) !important;
+}
+.doc-source-form .w-field textarea:focus-visible {
+  outline-offset: -2px;
+}
+.doc-source-form .w-main {
+  justify-self: start;
+}
+
+.doc-outline-stats {
+  padding: 0 8px;
+  color: var(--w-text);
+}

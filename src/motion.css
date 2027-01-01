@@ -1,0 +1,199 @@
+/* One place for how things move. Motion says where something came from or that
+   a press arrived. Whatever opens with a key or on every right click stays
+   instant. Based on the design skills of Emil Kowalski, see NOTICE. */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+.studio {
+  /* Menus grow out of the button that opened them. */
+  :is(.f-menu, .nav-dropdown, .resource-menu, .add-pop, .icon-picker, .branch-panel, .rail .file-menu) {
+    transform-origin: top left;
+    transition:
+      opacity 150ms var(--ease-out),
+      scale 150ms var(--ease-out);
+    @starting-style {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  :is(.f-menu.right, .folder-item .f-menu, .add-pop, .people-dropdown) {
+    transform-origin: top right;
+  }
+  .file-card .f-menu {
+    transform-origin: bottom right;
+  }
+  :is(.resource-menu, .canvas-help .branch-panel) {
+    transform-origin: bottom left;
+  }
+  .zoom-tools .branch-panel {
+    transform-origin: bottom right;
+  }
+  .icon-picker {
+    transform-origin: top;
+  }
+  .icon-picker[data-up='true'] {
+    transform-origin: bottom;
+  }
+  /* A dialog belongs to the whole screen, so it grows from its middle. */
+  dialog.u-dialog[open] {
+    transition:
+      opacity 200ms var(--ease-out),
+      scale 200ms var(--ease-out);
+    @starting-style {
+      opacity: 0;
+      scale: 0.96;
+    }
+  }
+  dialog.u-dialog[open]::backdrop {
+    transition: opacity 200ms ease;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  .canvas-toast {
+    transition:
+      opacity 220ms var(--ease-out),
+      translate 220ms var(--ease-out);
+    @starting-style {
+      opacity: 0;
+      translate: -50% 12px;
+    }
+  }
+  /* The page takes over from the loader instead of popping in. */
+  :is(.f-content, .f-overview, .u-page) {
+    transition: opacity 180ms ease;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  .section-label svg,
+  .twist svg {
+    transition: transform 160ms var(--ease-out);
+  }
+  .file-card,
+  .folder {
+    transition:
+      border-color 150ms ease,
+      box-shadow 200ms ease,
+      scale 140ms var(--ease-out);
+  }
+  :is(.file-card, .folder):active:not(:has(button:active, .f-menu)) {
+    scale: 0.985;
+  }
+  .thumb img {
+    transition: scale 260ms var(--ease-out);
+  }
+  .more {
+    transition:
+      opacity 120ms ease,
+      background-color 160ms ease,
+      transform 140ms var(--ease-out);
+  }
+  .f-switch::before {
+    transition: translate 180ms var(--ease-in-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .file-card:hover {
+      box-shadow: 0 6px 20px #1714231a;
+    }
+    .file-card:hover .thumb img {
+      scale: 1.025;
+    }
+  }
+  @media (hover: none) {
+    :is(.u-card, .page-options button):hover {
+      transform: none;
+    }
+  }
+  :is(time, .card-meta small, .zoom-tools, .panel-head small) {
+    font-variant-numeric: tabular-nums;
+  }
+}
+/* Colours and fades still explain what changed. Movement is left out. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  *::backdrop {
+    transition-property: opacity, color, background-color, border-color, box-shadow !important;
+  }
+  .studio :is(button, .btn, .file-card, .folder):active {
+    transform: none;
+    scale: none;
+  }
+  .studio .file-card:hover .thumb img {
+    scale: none;
+  }
+}
+
+/* The desktop app opens: src/studio/curtain.tsx. */
+.curtain {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  --behind: #f3f2f5;
+  --settle: cubic-bezier(0.3, 0.7, 0.1, 1);
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--behind);
+  }
+  & svg {
+    position: absolute;
+    left: calc(50% - 36px);
+    top: calc(50% - 36px);
+    width: 72px;
+    height: 72px;
+    fill: none;
+    stroke: #f3428f;
+    stroke-width: 9.41;
+    stroke-linecap: round;
+  }
+}
+[data-studio-theme='Dark'] .curtain {
+  --behind: #18181b;
+}
+[data-opening] .curtain {
+  display: block;
+}
+[data-opening='up'] .curtain {
+  pointer-events: none;
+  &::before {
+    opacity: 0;
+    transition: opacity 320ms ease;
+  }
+  & svg {
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-opening='up'] {
+    & .curtain svg[data-home] {
+      opacity: 1;
+      transform: var(--to);
+      transition: transform 640ms var(--settle);
+    }
+    /* It arrives there at the end. */
+    &:has(.curtain svg[data-home]) .w-space .hf-mark {
+      opacity: 0;
+    }
+    & .w-side > * {
+      animation: opening-in 460ms cubic-bezier(0.3, 0.7, 0.1, 1) 120ms backwards;
+      --by: -10px, 0;
+    }
+    & .w-body {
+      animation: opening-in 560ms cubic-bezier(0.3, 0.7, 0.1, 1) 60ms backwards;
+      --by: 0, 18px;
+    }
+  }
+}
+@keyframes opening-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--by));
+  }
+}

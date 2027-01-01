@@ -1,0 +1,48 @@
+{
+  "id": "adxl345-i2c",
+  "name": "ADXL345 GY-291 I2C",
+  "short": "Accelerometer",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "adxl345 gy-291 accelerometer i2c akselerasi sensor gerak",
+  "about": "Three-axis accelerometer on the GY-291 board in I2C mode: VCC takes 3.3 V or 5 V into the board regulator (use 3.3 V on 3.3 V boards so INT and bus lines stay at 3.3 V), CS must be tied high for I2C (many boards pull it up), SDO tied to GND gives address 0x53 or to the 3.3 V logic rail gives 0x1D, and INT1/INT2 are optional interrupt outputs. Wire SDA and SCL to the board I2C pins.",
+  "address": [
+    "0x53",
+    "0x1D"
+  ],
+  "plugs": true,
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        3.3,
+        5.0
+      ]
+    },
+    "CS": {
+      "wants": "out"
+    },
+    "INT1": {
+      "wants": "in"
+    },
+    "INT2": {
+      "wants": "in"
+    },
+    "SDO": {},
+    "SDA": {
+      "wants": "sda"
+    },
+    "SCL": {
+      "wants": "scl"
+    }
+  },
+  "look": "Blue board about 26 x 15 mm seen from above with the ADXL345 chip and surface-mount passives near the centre. Eight header pins stand in one row along the bottom edge, left to right GND, VCC, CS, INT1, INT2, SDO, SDA, SCL, on a 2.54 mm pitch.",
+  "sources": [
+    "https://solderhub.com/en/sensors/adxl345",
+    "https://voltdocs.dev/components/sensor.accelerometer.adxl345/",
+    "https://synacorp.my/v3/en/index.php?controller=attachment&id_attachment=631",
+    "https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL345.pdf"
+  ]
+}

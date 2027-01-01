@@ -1,0 +1,19 @@
+{
+  "id": "button-arcade",
+  "name": "Arcade Button 30 mm",
+  "short": "Arcade button",
+  "ref": "S",
+  "group": "Input",
+  "words": "arcade button 30mm push microswitch tombol arcade",
+  "about": "Large momentary push button with a microswitch underneath: at rest COM joins NC, pressed COM joins NO, so the usual wiring is COM to GND and NO to a pull-up input, which then reads low when pressed. The NC contact can be left unconnected, and the button snaps into a panel hole of about 28 mm to 30 mm.",
+  "pins": {
+    "COM": {},
+    "NO": {},
+    "NC": {}
+  },
+  "look": "Round coloured plunger about 33 mm across seen from above on a flange about 40 mm across, with a retaining nut below the panel. Three spade terminals stand underneath the microswitch body, left to right COM, NO, NC as printed, about 6 mm apart.",
+  "sources": [
+    "https://omniretro.com/en/emulators/microswitch-buttons-arcade-machine/",
+    "https://retroarcadecrafts.com/pages/support-arcade-parts"
+  ]
+}

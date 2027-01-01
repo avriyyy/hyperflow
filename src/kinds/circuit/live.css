@@ -1,0 +1,8 @@
+.circuit-value {
+  pointer-events: none;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+.circuit-broken {
+  pointer-events: all;
+}

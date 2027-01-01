@@ -1,0 +1,36 @@
+{
+  "id": "buck-mp1584",
+  "name": "MP1584 Mini Buck Module",
+  "short": "MP1584 buck",
+  "ref": "U",
+  "group": "Power",
+  "words": "mp1584 mini buck step down converter mini penurun tegangan",
+  "about": "Tiny adjustable step-down converter: IN+ takes about 4.5 V to 28 V DC and OUT+ gives the lower voltage set with the trimmer (about 0.8 V to 20 V, sold as 3 A but it needs a heat path past about 2 A), so measure OUT+ before connecting a load. IN- and OUT- are joined as the common ground inside the board.",
+  "unsure": "Some MP1584 mini boards have bare solder pads instead of pin headers at IN and OUT; sheet uses the common pin-header version.",
+  "pins": {
+    "IN+": {
+      "needs": [
+        4.5,
+        28.0
+      ]
+    },
+    "IN-": {
+      "ground": true
+    },
+    "OUT+": {},
+    "OUT-": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "IN-",
+      "OUT-"
+    ]
+  ],
+  "look": "Small dark board about 22 x 17 mm seen from above with a tiny inductor and a brass trimmer at one corner. Pins stand along one short edge IN+ then IN-, and along the opposite short edge OUT+ then OUT-, on a 2.54 mm pitch.",
+  "sources": [
+    "https://protosupplies.com/product/mp1584-mini-adjustable-dc-dc-step-down-module/",
+    "https://components101.com/modules/mini-mp1584-dc-dc-3a-adjustable-buck-module"
+  ]
+}

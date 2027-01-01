@@ -1,0 +1,45 @@
+{
+  "id": "can-mcp2515",
+  "name": "MCP2515 CAN Bus Module (TJA1050)",
+  "short": "CAN MCP2515",
+  "ref": "U",
+  "group": "Radio",
+  "words": "mcp2515 tja1050 can bus spi otomotif kendaraan",
+  "about": "SPI-to-CAN controller with a TJA1050 transceiver that strictly needs 5 V. On a 3.3 V board, shift SO and INT down before connecting; fit the onboard jumper only at the physical ends of the CAN bus to enable the 120 Ω terminator.",
+  "library": "mcp_can",
+  "pins": {
+    "INT": {
+      "wants": "in",
+      "high": 5
+    },
+    "SCK": {
+      "wants": "sck"
+    },
+    "SI": {
+      "wants": "mosi"
+    },
+    "SO": {
+      "wants": "miso",
+      "high": 5
+    },
+    "CS": {
+      "wants": "cs"
+    },
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        4.5,
+        5.5
+      ]
+    },
+    "CANH": {},
+    "CANL": {}
+  },
+  "look": "Blue rectangular PCB about 40 x 28 mm seen from above with the MCP2515 and TJA1050 chips, an 8 MHz crystal, a 2-pin blue screw terminal (CANH, CANL) on the right edge, and a 2-pin terminator jumper. Seven header pins stand along the left edge, top to bottom INT, SCK, SI, SO, CS, GND, VCC on a 2.54 mm pitch.",
+  "sources": [
+    "https://components101.com/modules/mcp2515-can-bus-module-pinout-datasheet",
+    "https://handsontec.com/dataspecs/module/MCP2515%20CAN%20BUS.pdf"
+  ]
+}

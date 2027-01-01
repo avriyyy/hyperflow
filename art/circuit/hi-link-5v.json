@@ -1,0 +1,26 @@
+{
+  "id": "hi-link-5v",
+  "name": "Hi-Link HLK-5M05 5 V Module",
+  "short": "Hi-Link 5 V",
+  "ref": "U",
+  "group": "Power",
+  "words": "hi-link hlk-5m05 ac dc module 5v 220v modul listrik",
+  "about": "Mains voltage is present on the AC1 and AC2 pins - it is dangerous and the drawing is no replacement for an electrician. This isolated AC-DC module takes 85 V to 265 V AC on AC1 and AC2 and gives a regulated 5 V on +VO with -VO as its ground; fit a fuse and a varistor on the AC side, keep the pins insulated, and do not touch the board while it is powered.",
+  "unsure": "Five-pin HLK-5M05 variants add an NC pin between AC2 and -VO; sheet uses the common four-pin version.",
+  "pins": {
+    "AC1": {},
+    "AC2": {},
+    "-VO": {
+      "ground": true
+    },
+    "+VO": {
+      "gives": 5
+    }
+  },
+  "look": "Sealed HLK-PM01, AC pair at left, -VO above +VO at right. The drawing exposes the underside pins.",
+  "sources": [
+    "https://www.microscale.net/products/5v-1a-ac-dc-power-supply-hi-link",
+    "https://www.electroboat.in/products/details/hi-link-hlk-5m05-5v-5w-ac-dc-step-down-switch-power-supply-module",
+    "https://www.bastlik.cz/user/documents/upload/datasheet5/Datasheet_hlk-pm01_EN.pdf"
+  ]
+}

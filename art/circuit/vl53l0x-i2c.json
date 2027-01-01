@@ -1,0 +1,57 @@
+{
+  "id": "vl53l0x-i2c",
+  "name": "VL53L0X",
+  "short": "Distance sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "vl53l0x distance sensor jarak laser lidar tof",
+  "about": "Seven-pin carrier with level shifting on I²C. Release SHDN to its pull-up or drive it low, and keep GPIO at 2.8 V logic.",
+  "plugs": true,
+  "draws": 20,
+  "library": "Adafruit_VL53L0X",
+  "address": [
+    "0x29"
+  ],
+  "pins": {
+    "VIN": {
+      "needs": [
+        3,
+        5
+      ]
+    },
+    "2V8": {
+      "gives": 2.8
+    },
+    "GND": {
+      "ground": true
+    },
+    "GPIO": {
+      "wants": "in",
+      "high": 2.8
+    },
+    "SHDN": {
+      "wants": "out"
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    }
+  },
+  "feels": {
+    "distance": {
+      "kind": "number",
+      "label": "Distance",
+      "unit": "mm",
+      "start": 350,
+      "min": 30,
+      "max": 2000
+    }
+  },
+  "sources": [
+    "https://cdn-learn.adafruit.com/downloads/pdf/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout.pdf#page=5",
+    "https://learn.adafruit.com/adafruit-vl53l0x-micro-lidar-distance-sensor-breakout?view=all",
+    "https://make.cs.umass.edu/uc/vl53l0x.html"
+  ]
+}

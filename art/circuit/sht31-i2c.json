@@ -1,0 +1,81 @@
+{
+  "id": "sht31-i2c",
+  "name": "SHT31-D",
+  "short": "Humidity sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "sht31-d humidity sensor temperature kelembapan suhu",
+  "about": "Match VIN to bus voltage. Tie ADDR high for 0x45, pull RST low to reset and leave ALR open if unused.",
+  "plugs": true,
+  "draws": 1.5,
+  "library": "Adafruit SHT31 Library",
+  "address": [
+    "0x44",
+    "0x45"
+  ],
+  "set": {
+    "address": {
+      "kind": "choice",
+      "label": "Address",
+      "start": "0x44",
+      "choices": [
+        [
+          "0x44",
+          "0x44"
+        ],
+        [
+          "0x45",
+          "0x45"
+        ]
+      ]
+    }
+  },
+  "pins": {
+    "VIN": {
+      "needs": [
+        3,
+        5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    },
+    "ADDR": {},
+    "RST": {
+      "wants": "out"
+    },
+    "ALR": {
+      "wants": "in",
+      "high": 5.5
+    }
+  },
+  "feels": {
+    "temperature": {
+      "kind": "number",
+      "label": "Temperature",
+      "unit": "°C",
+      "start": 25,
+      "min": -40,
+      "max": 125
+    },
+    "humidity": {
+      "kind": "number",
+      "label": "Relative humidity",
+      "unit": "%",
+      "start": 55,
+      "min": 0,
+      "max": 100
+    }
+  },
+  "sources": [
+    "https://learn.adafruit.com/adafruit-sht31-d-temperature-and-humidity-sensor-breakout/pinouts",
+    "https://www.digikey.ph/Site/Global/Layouts/DownloadPdf.ashx?pdfUrl=EAC6987A4BAA4BF8BCFB9551292FBC28#page=5",
+    "https://learn.adafruit.com/adafruit-sht31-d-temperature-and-humidity-sensor-breakout/overview"
+  ]
+}

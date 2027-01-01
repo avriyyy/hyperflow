@@ -1,0 +1,118 @@
+name: Desktop
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, local-first]
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, macos-latest, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf rpm xdotool xvfb imagemagick
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build && npm run pack:desktop
+        env:
+          NODE_OPTIONS: --max-old-space-size=4096
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            desktop/src-tauri/target
+          key: desktop-${{ matrix.os }}-${{ hashFiles('desktop/src-tauri/Cargo.lock') }}
+      - name: Package
+        working-directory: desktop/src-tauri
+        run: |
+          version=$(node -p "require('../../engine/version.json').version")
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then test "v$version" = "$GITHUB_REF_NAME"; fi
+          rm -rf target/release/bundle
+          mkdir -p out
+          case "$RUNNER_OS" in
+            Windows) bundles=nsis ;;
+            macOS) bundles=app,dmg ;;
+            Linux) bundles=deb,rpm,appimage ;;
+          esac
+          npx --yes @tauri-apps/cli@2.13.1 build --bundles "$bundles" --config "{\"version\":\"$version\",\"bundle\":{\"macOS\":{\"signingIdentity\":\"-\"}}}"
+          cd target/release/bundle
+          case "$RUNNER_OS" in
+            Windows) cp nsis/*-setup.exe ../../../out/ ;;
+            macOS) cp dmg/*.dmg ../../../out/ ;;
+            Linux) cp appimage/*.AppImage rpm/*.rpm deb/*.deb ../../../out/ ;;
+          esac
+      - name: Install and test desktop, MCP, persistence and all editors
+        timeout-minutes: 18
+        run: |
+          out=desktop/src-tauri/out
+          if [ "$RUNNER_OS" = Windows ]; then
+            powershell -Command "Start-Process -Wait -FilePath (Get-ChildItem $out/*-setup.exe) -ArgumentList '/S'"
+            dir="$(cygpath -m "$LOCALAPPDATA")/Hyperflow"
+            program="$dir/hyperflow.exe"
+            export ENGINE="$dir/engine"
+          elif [ "$RUNNER_OS" = macOS ]; then
+            hdiutil attach -nobrowse -mountpoint /tmp/hf "$out"/*.dmg
+            cp -R /tmp/hf/Hyperflow.app /Applications/
+            hdiutil detach /tmp/hf
+            codesign --verify --deep --strict /Applications/Hyperflow.app
+            program=/Applications/Hyperflow.app/Contents/MacOS/hyperflow
+            export ENGINE=/Applications/Hyperflow.app/Contents/Resources/engine
+          else
+            sudo dpkg -i "$out"/*.deb
+            rpm -qpl "$out"/*.rpm | grep hyperflow
+            program=/usr/bin/hyperflow
+            export ENGINE=/usr/lib/hyperflow/engine
+            export WEBKIT_DISABLE_DMABUF_RENDERER=1
+          fi
+          export KEEP="$(node -p "require('path').resolve('trial')")"
+          npm test
+          if [ "$RUNNER_OS" = Linux ]; then
+            xvfb-run -a node desktop/try.mjs "$program" "$KEEP" tried
+          else
+            node desktop/try.mjs "$program" "$KEEP" tried
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-${{ matrix.os }}
+          path: tried/*.png
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ matrix.os }}
+          path: desktop/src-tauri/out/*
+          if-no-files-found: error
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: packages-*
+          merge-multiple: true
+          path: installers
+      - working-directory: installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum * > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" ./* -R "$GITHUB_REPOSITORY" --verify-tag --title "Hyperflow ${GITHUB_REF_NAME#v}" --notes "Local desktop workspace with MCP agents and circuit simulation. Windows installers are unsigned. macOS builds are ad hoc signed and not notarized. Verify downloaded files against SHA256SUMS."

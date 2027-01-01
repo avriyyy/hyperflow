@@ -1,0 +1,36 @@
+{
+  "id": "lm393-dip8",
+  "name": "LM393 Dual Comparator (DIP-8)",
+  "short": "LM393 comp",
+  "ref": "U",
+  "group": "Chips",
+  "words": "lm393 comparator dual open collector dip8 komparator",
+  "about": "Dual voltage comparator running from 2 to 30 V (or ±1 to ±15 V). Outputs are open-collector, so each output needs an external pull-up resistor to your logic supply.",
+  "plugs": true,
+  "pins": {
+    "1OUT": {
+      "wants": "in"
+    },
+    "1IN-": {},
+    "1IN+": {},
+    "GND": {
+      "ground": true
+    },
+    "2IN+": {},
+    "2IN-": {},
+    "2OUT": {
+      "wants": "in"
+    },
+    "VCC": {
+      "needs": [
+        2.0,
+        30
+      ]
+    }
+  },
+  "look": "Black plastic DIP-8 package about 9.8 x 6.4 mm seen from above with a semicircle notch on the left short edge. Pin 1 is at the bottom left when the notch is at the left; pins 1 to 4 run left to right along the bottom, and pins 5 to 8 run right to left along the top, on a 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/lm393.pdf",
+    "https://prudixic.com/lm393-pinout-datasheet-equivalent/"
+  ]
+}

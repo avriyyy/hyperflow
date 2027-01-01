@@ -1,0 +1,23 @@
+{
+  "id": "led-3mm",
+  "name": "LED 3 mm",
+  "short": "LED 3 mm",
+  "ref": "D",
+  "group": "Outputs",
+  "words": "led 3mm diode light emitting dioda lampu",
+  "about": "Light-emitting diode with a 3 mm dome: the lead with the bend is the anode + (the longer one on a real LED) and the straight lead next to the flat side of the rim is the cathode -, so drive + from an output through a current-limiting resistor of about 220 ohms to 1K and tie - to ground. Forward voltage is about 2 V for red up to 3.3 V for blue and white, and it must never be wired straight across a supply or a GPIO pin.",
+  "pins": {
+    "A": {
+      "wants": "out"
+    },
+    "K": {
+      "ground": true
+    }
+  },
+  "look": "3 mm LED, kinked A at left, both leads equally long, and straight K by the flat rim at right. Both snap on one 2.54 mm row.",
+  "sources": [
+    "https://prototech.odoo.com/en/shop/led-th-3mm-grn-clr-20ma-001-3mm-green-led-through-hole-20ma-2-0-2-2v-165",
+    "https://www.elektroda.com/qa,led-polarity-identification.html"
+  ],
+  "plugs": true
+}

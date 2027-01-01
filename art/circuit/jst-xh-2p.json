@@ -1,0 +1,19 @@
+{
+  "id": "jst-xh-2p",
+  "name": "JST XH Connector 2-Pin",
+  "short": "JST XH 2 pin",
+  "ref": "J",
+  "group": "Connectors",
+  "words": "jst xh 2 pin connector 2.5mm konektor putih",
+  "about": "White JST XH wire-to-board connector on a 2.50 mm pitch, rated 3 A and 250 V, locking with a click when mated. The board side is a small header box with square pins 1 and 2, and the cable side carries crimped contacts in a white housing; which wire colour lands on pin 1 depends on the cable, so check before connecting power.",
+  "unsure": "Wire colour on pin 1 is not fixed by JST (red is common for power cables); sheet numbers the contacts 1 and 2 without assigning colours.",
+  "pins": {
+    "1": {},
+    "2": {}
+  },
+  "look": "White plastic housing about 7.4 x 7.3 mm seen from above with a locking ramp on top and two wires leaving the back. Two contacts stand in one row inside, left to right 1 then 2, on a 2.50 mm pitch.",
+  "sources": [
+    "https://www.tme.eu/hk/en/details/xhp-2/raster-signal-connectors-2-50mm/jst/",
+    "https://f97.be/conexio/en/electronics/cx-10-009-jst-xh.html"
+  ]
+}

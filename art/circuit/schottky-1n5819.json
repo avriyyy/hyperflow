@@ -1,0 +1,18 @@
+{
+  "id": "schottky-1n5819",
+  "name": "1N5819 Schottky Diode (DO-41)",
+  "short": "Schottky 1N5819",
+  "ref": "D",
+  "group": "Basics",
+  "words": "1n5819 schottky diode low drop do-41 dioda schottky",
+  "about": "Fast 1 A, 40 V Schottky barrier diode with a low forward voltage drop (max 0.6 V at 1 A, ~0.3 V at low current). Silver band marks K (cathode).",
+  "pins": {
+    "A": {},
+    "K": {}
+  },
+  "look": "Black cylindrical DO-41 plastic body about 5.0 mm long and 2.6 mm diameter with a silver band near the right (K, cathode) end. One axial lead extends from each end (A on the left, K on the right).",
+  "sources": [
+    "https://www.vishay.com/docs/88525/1n5817.pdf",
+    "https://www.st.com/resource/en/datasheet/1n5819.pdf"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "darlington-tip120",
+  "name": "TIP120 NPN Darlington Transistor (TO-220)",
+  "short": "TIP120",
+  "ref": "Q",
+  "group": "Basics",
+  "words": "tip120 npn darlington transistor to-220 power switch motor",
+  "about": "High-gain (hFE ≥ 1000) NPN Darlington rated 60 V, 5 A (metal tab is tied to Collector). Use a base resistor (e.g. 1 kΩ) and expect ~1.4 to 2 V VCE(sat) drop; add a flyback diode for motors or solenoids.",
+  "pins": {
+    "B": {},
+    "C": {},
+    "E": {}
+  },
+  "look": "Black plastic TO-220 body about 10.2 x 4.5 mm seen from above (15 mm tall plus a silver metal mounting tab with a 3.6 mm hole). Facing the printed front side with leads pointing down, pins run left to right B, C, E on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.adafruit.com/product/976",
+    "https://www.farnell.com/datasheets/1680778.pdf"
+  ]
+}

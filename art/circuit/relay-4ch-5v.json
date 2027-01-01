@@ -1,0 +1,35 @@
+{
+  "id": "relay-4ch-5v",
+  "name": "Relay Module 4 Channel 5 V",
+  "short": "Relay 4ch",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "relay module 4 channel 5v jd-vcc relai empat saluran",
+  "about": "Four Songle relays triggered active-low by IN1 to IN4 at 5 V logic. Link JD-VCC to VCC for a shared supply or feed JD-VCC from a separate 5 V rail (about 70 mA per coil) with grounds common for full opto isolation. Each channel is a plain NC/COM/NO contact set; keep mains enclosed.",
+  "pins": {
+    "GND": { "ground": true },
+    "IN1": { "wants": "out" },
+    "IN2": { "wants": "out" },
+    "IN3": { "wants": "out" },
+    "IN4": { "wants": "out" },
+    "VCC": { "needs": [4.75, 5.25] },
+    "JD-VCC": { "needs": [4.75, 5.25] },
+    "NC": {},
+    "COM": {},
+    "NO": {},
+    "NC.2": {},
+    "COM.2": {},
+    "NO.2": {},
+    "NC.3": {},
+    "COM.3": {},
+    "NO.3": {},
+    "NC.4": {},
+    "COM.4": {},
+    "NO.4": {}
+  },
+  "look": "Blue board about 75 x 56 mm seen from above with four blue Songle relays in a row across the top and green screw terminals along the front edge. Signal header pins stand along the top edge, left to right GND, IN1, IN2, IN3, IN4, VCC, JD-VCC, on a 2.54 mm pitch; each relay terminal group is left to right NC, COM, NO.",
+  "sources": [
+    "https://www.tinkered.ai/components/relay-module-4-channel",
+    "https://support.envistiamall.com/?p=158"
+  ]
+}

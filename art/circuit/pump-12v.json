@@ -1,0 +1,18 @@
+{
+  "id": "pump-12v",
+  "name": "Water Pump 12 V",
+  "short": "Pump 12 V",
+  "ref": "M",
+  "group": "Outputs",
+  "words": "pump 12v water submersible pompa air",
+  "about": "Two-wire DC pump rated 12 V: red + to a switched 12 V rail through a MOSFET or relay with a flyback diode (the supply must give at least about 1.5 A) and black - to ground, never straight to a GPIO pin. Flow direction follows the plumbing and polarity, some brushless pumps will not run reversed, and this submersible type must stay under water and never run dry.",
+  "pins": {
+    "+": {},
+    "-": {}
+  },
+  "look": "Black plastic pump body about 70 x 45 mm seen from above with an outlet barb on the top front and a screened inlet underneath. Two wires, red + then black -, leave the sealed rear cap about 600 mm long.",
+  "sources": [
+    "https://docs.cirkitdesigner.com/component/bd4571d0-9c9c-4e4b-9cb6-f075fa8c4a49/dc-12v-submersible-water-pump",
+    "https://ifuturetech.org/product/ad20p-1230c-ultra-quiet-dc-12v-3m-240l-h-brushless-submersible-water-pump/"
+  ]
+}

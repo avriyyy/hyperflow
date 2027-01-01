@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 550 256" width="550" height="256" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>TAL220B 5 kg</title>
+<defs>
+<linearGradient id="load-cell-bar-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="load-cell-bar-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="load-cell-bar-cap"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#load-cell-bar-metal)" stroke="#828c91" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.7" fill="#b79469"/><path d="M-5 3V-3.6H5" fill="none" stroke="#d8ba8e" stroke-width="1"/></g>
+<g id="load-cell-bar-res"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#load-cell-bar-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.8" fill="#22282c"/><path d="M-5 3V-3.6H5" fill="none" stroke="#454d51" stroke-width="1"/></g>
+<g id="load-cell-bar-sot"><rect x="-3" y="-16" width="6" height="10" rx="1" fill="url(#load-cell-bar-metal)"/><rect x="-12" y="6" width="6" height="10" rx="1" fill="url(#load-cell-bar-metal)"/><rect x="6" y="6" width="6" height="10" rx="1" fill="url(#load-cell-bar-metal)"/><rect x="-15" y="-8" width="30" height="16" rx="1.5" fill="#22282c" stroke="#11171a" stroke-width="1"/><path d="M-14 7V-7H14" fill="none" stroke="#535b5d" stroke-width="1"/></g>
+<g id="load-cell-bar-pad"><circle cx="0" cy="0" r="9.3" fill="#d5ab5d" stroke="#916832" stroke-width="0.8"/><circle cx="0" cy="0" r="7.5" fill="url(#load-cell-bar-metal)" stroke="#7f8380" stroke-width="0.7"/><rect x="-4" y="-4" width="8" height="8" rx="0.7" fill="#746d62"/><rect x="-3.3" y="-3.3" width="6.1" height="6.1" rx="0.5" fill="#f4deac"/></g>
+<g id="load-cell-bar-post"><path d="M-8-12.7H8L12.7-8V8L8 12.7H-8L-12.7 8V-8Z" fill="#11171a"/><path d="M-8-11H8L11-8V8L8 11H-8L-11 8V-8Z" fill="#30363a"/><path d="M-11 7V-8L-8-11H8" fill="none" stroke="#525b60" stroke-width="1.3"/><rect x="-5" y="-5" width="10" height="10" rx="1" fill="#916832" stroke="#11171a" stroke-width="1"/><rect x="-4" y="-4" width="8" height="8" rx="0.6" fill="#d5ab5d"/><rect x="-3.4" y="-3.4" width="5.7" height="5.7" rx="0.4" fill="#ffdf94"/></g>
+</defs>
+<path d="M355 95V135Q355 193 384.9 193H391.9Q406.9 193 406.9 209" fill="none" stroke="#5c666c" stroke-width="9"/><path d="M355 95V135Q355 193 384.9 193H391.9Q406.9 193 406.9 209" fill="none" stroke="#c9342d" stroke-width="7.5"/>
+<rect x="404.8" y="207" width="4.2" height="48" rx="0.6" fill="url(#load-cell-bar-metal)" stroke="#737f85" stroke-width="0.8"/><path d="M405.7 207V254" fill="none" stroke="#fcfdfa" stroke-width="0.85"/>
+<path d="M364 95V135Q364 182 410.29999999999995 182H417.29999999999995Q432.29999999999995 182 432.29999999999995 209" fill="none" stroke="#5c666c" stroke-width="9"/><path d="M364 95V135Q364 182 410.29999999999995 182H417.29999999999995Q432.29999999999995 182 432.29999999999995 209" fill="none" stroke="#22282c" stroke-width="7.5"/>
+<rect x="430.2" y="207" width="4.2" height="48" rx="0.6" fill="url(#load-cell-bar-metal)" stroke="#737f85" stroke-width="0.8"/><path d="M431.1 207V254" fill="none" stroke="#fcfdfa" stroke-width="0.85"/>
+<path d="M373 95V135Q373 171 435.7 171H442.7Q457.7 171 457.7 209" fill="none" stroke="#5c666c" stroke-width="9"/><path d="M373 95V135Q373 171 435.7 171H442.7Q457.7 171 457.7 209" fill="none" stroke="#e1e1dd" stroke-width="7.5"/>
+<rect x="455.6" y="207" width="4.2" height="48" rx="0.6" fill="url(#load-cell-bar-metal)" stroke="#737f85" stroke-width="0.8"/><path d="M456.5 207V254" fill="none" stroke="#fcfdfa" stroke-width="0.85"/>
+<path d="M382 95V135Q382 160 461.09999999999997 160H468.09999999999997Q483.09999999999997 160 483.09999999999997 209" fill="none" stroke="#5c666c" stroke-width="9"/><path d="M382 95V135Q382 160 461.09999999999997 160H468.09999999999997Q483.09999999999997 160 483.09999999999997 209" fill="none" stroke="#218154" stroke-width="7.5"/>
+<rect x="481" y="207" width="4.2" height="48" rx="0.6" fill="url(#load-cell-bar-metal)" stroke="#737f85" stroke-width="0.8"/><path d="M481.9 207V254" fill="none" stroke="#fcfdfa" stroke-width="0.85"/>
+<path d="M2 2H548V125H2ZM24 63.5a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM99 63.5a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM421 63.5a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM496 63.5a15 15 0 1 0 30 0a15 15 0 1 0 -30 0Z" fill="url(#load-cell-bar-metal)" stroke="#737f85" stroke-width="2" fill-rule="evenodd"/><path d="M5 122V5H545" fill="none" stroke="#fcfdfa" stroke-width="1.5"/>
+<circle cx="39" cy="63.5" r="17" fill="none" stroke="#5c666c" stroke-width="3"/><circle cx="39" cy="63.5" r="20" fill="none" stroke="#fcfdfa" stroke-width="1.2"/>
+<circle cx="114" cy="63.5" r="17" fill="none" stroke="#5c666c" stroke-width="3"/><circle cx="114" cy="63.5" r="20" fill="none" stroke="#fcfdfa" stroke-width="1.2"/>
+<circle cx="436" cy="63.5" r="17" fill="none" stroke="#5c666c" stroke-width="3"/><circle cx="436" cy="63.5" r="20" fill="none" stroke="#fcfdfa" stroke-width="1.2"/>
+<circle cx="511" cy="63.5" r="17" fill="none" stroke="#5c666c" stroke-width="3"/><circle cx="511" cy="63.5" r="20" fill="none" stroke="#fcfdfa" stroke-width="1.2"/>
+<rect x="186" y="10" width="178" height="107" rx="6" fill="#eeeae1" stroke="#a5aaa8" stroke-width="1.5"/><rect x="197" y="21" width="156" height="85" rx="3" fill="#f7f4ec" stroke="#d0d1ca" stroke-width="1"/><text x="275" y="57.018" font-size="17" text-anchor="middle" font-weight="600" fill="#5c666c">TAL220B</text><text x="275" y="83.664" font-size="16" text-anchor="middle" font-weight="600" fill="#5c666c">5 kg</text><path d="M450 88H496V79L516 96L496 113V104H450Z" fill="#5c666c"/>
+<g id="pins">
+<circle data-pin="E+" cx="406.9" cy="251" r="3.5" fill="none"/>
+<circle data-pin="E-" cx="432.3" cy="251" r="3.5" fill="none"/>
+<circle data-pin="A-" cx="457.7" cy="251" r="3.5" fill="none"/>
+<circle data-pin="A+" cx="483.1" cy="251" r="3.5" fill="none"/>
+</g>
+</svg>

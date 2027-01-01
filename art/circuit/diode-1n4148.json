@@ -1,0 +1,18 @@
+{
+  "id": "diode-1n4148",
+  "name": "1N4148 Signal Diode (DO-35)",
+  "short": "Diode 1N4148",
+  "ref": "D",
+  "group": "Basics",
+  "words": "1n4148 diode signal fast switching do-35 dioda sinyal",
+  "about": "Fast-switching small-signal glass diode rated 100 V reverse peak and 150 to 200 mA forward current (~4 ns recovery). Current flows from A (anode) to K (cathode, marked by the black band).",
+  "pins": {
+    "A": {},
+    "K": {}
+  },
+  "look": "Small orange-amber glass DO-35 cylinder about 3.9 mm long and 1.8 mm diameter with a black band near the right (K, cathode) end. One thin axial lead extends from each end (A on the left, K on the right).",
+  "sources": [
+    "https://www.vishay.com/docs/81857/1n4148.pdf",
+    "https://assets.nexperia.com/documents/data-sheet/1N4148_1N4448.pdf"
+  ]
+}

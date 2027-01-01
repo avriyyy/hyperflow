@@ -1,0 +1,43 @@
+{
+  "id": "lora-e32",
+  "name": "Ebyte E32-433T20D LoRa UART Module",
+  "short": "LoRa E32",
+  "ref": "U",
+  "group": "Radio",
+  "words": "lora e32 e32-433t20d ebyte 433mhz uart serial radio nirkabel",
+  "about": "433 MHz LoRa module with a transparent UART interface. Power VCC at 2.3 to 5.5 V (5 V for full TX power), while UART and M0/M1 logic is 3.3 V TTL. Tie M0 and M1 low for normal mode; do not leave them floating.",
+  "plugs": true,
+  "pins": {
+    "M0": {
+      "wants": "out"
+    },
+    "M1": {
+      "wants": "out"
+    },
+    "RXD": {
+      "wants": "tx"
+    },
+    "TXD": {
+      "wants": "rx",
+      "high": 3.3
+    },
+    "AUX": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "VCC": {
+      "needs": [
+        2.3,
+        5.5
+      ]
+    },
+    "GND": {
+      "ground": true
+    }
+  },
+  "look": "Green PCB about 21 x 36 mm seen from above with a large silver RF shield can and a brass SMA-K antenna connector projecting from the top edge. Seven straight header pins stand in one row along the bottom edge, left to right M0, M1, RXD, TXD, AUX, VCC, GND on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.cdebyte.com/products/E32-433T20D",
+    "https://www.rcscomponents.kiev.ua/datasheets/e32-433t20d-datasheet.pdf"
+  ]
+}

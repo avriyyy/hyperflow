@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 254 700.9" width="254" height="700.9" text-anchor="middle" font-weight="600" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>ESP32-S3-DevKitC-1</title>
+<defs>
+<linearGradient id="esp32-s3-devkitc-1-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="esp32-s3-devkitc-1-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="esp32-s3-devkitc-1-cap"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#828c91" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.7" fill="#b79469"/><path d="M-5 3V-3.6H5" fill="none" stroke="#d8ba8e" stroke-width="1"/></g>
+<g id="esp32-s3-devkitc-1-res"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.8" fill="#22282c"/><path d="M-5 3V-3.6H5" fill="none" stroke="#454d51" stroke-width="1"/></g>
+<g id="esp32-s3-devkitc-1-sot"><rect x="-3" y="-16" width="6" height="10" rx="1" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="-12" y="6" width="6" height="10" rx="1" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="6" y="6" width="6" height="10" rx="1" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="-15" y="-8" width="30" height="16" rx="1.5" fill="#22282c" stroke="#11171a" stroke-width="1"/><path d="M-14 7V-7H14" fill="none" stroke="#535b5d" stroke-width="1"/></g>
+<g id="esp32-s3-devkitc-1-post"><path d="M-8-12.7H8L12.7-8V8L8 12.7H-8L-12.7 8V-8Z" fill="#11171a"/><path d="M-8-11H8L11-8V8L8 11H-8L-11 8V-8Z" fill="#30363a"/><path d="M-11 7V-8L-8-11H8" fill="none" stroke="#525b60" stroke-width="1.3"/><rect x="-5" y="-5" width="10" height="10" rx="1" fill="#916832" stroke="#11171a" stroke-width="1"/><rect x="-4" y="-4" width="8" height="8" rx="0.6" fill="#d5ab5d"/><rect x="-3.4" y="-3.4" width="5.7" height="5.7" rx="0.4" fill="#ffdf94"/></g>
+<g id="esp32-s3-devkitc-1-cast"><rect x="-5" y="-4" width="10" height="8" rx="1" fill="#d5ab5d"/><rect x="-4" y="-3" width="8" height="6" fill="url(#esp32-s3-devkitc-1-metal)"/></g>
+<g id="esp32-s3-devkitc-1-pad"><circle cx="0" cy="0" r="9.3" fill="#d5ab5d" stroke="#916832" stroke-width="0.8"/><circle cx="0" cy="0" r="7.5" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#7f8380" stroke-width="0.7"/><rect x="-4" y="-4" width="8" height="8" rx="0.7" fill="#746d62"/><rect x="-3.3" y="-3.3" width="6.1" height="6.1" rx="0.5" fill="#f4deac"/></g>
+<g id="esp32-s3-devkitc-1-legs8"><rect x="-17.333" y="-28.5" width="3" height="8" rx="0.5" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="-11" y="-28.5" width="3" height="8" rx="0.5" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="-4.667" y="-28.5" width="3" height="8" rx="0.5" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="1.667" y="-28.5" width="3" height="8" rx="0.5" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="8" y="-28.5" width="3" height="8" rx="0.5" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="14.333" y="-28.5" width="3" height="8" rx="0.5" fill="url(#esp32-s3-devkitc-1-metal)"/></g>
+</defs>
+<path d="M7 64.5H247q6 0 6 6V683.9q0 6 -6 6H7q-6 0 -6 -6V70.5q0 -6 6 -6Z" fill="#252d31" stroke="#11171a" stroke-width="1.6" fill-rule="evenodd"/>
+<path d="M3 683.9V70.5q0 -4 4 -4H247" fill="none" stroke="#4e5759" stroke-width="1.3"/>
+<path d="M242 287.369h-45.72l-24 24v98.126" fill="none" stroke="#4e5759" stroke-width="3" opacity=".38"/>
+<path d="M242 312.769h-49.72l-24 24v98.126" fill="none" stroke="#4e5759" stroke-width="3" opacity=".38"/>
+<path d="M242 338.169h-53.72l-24 24v98.126" fill="none" stroke="#4e5759" stroke-width="3" opacity=".38"/>
+<path d="M242 363.569h-57.72l-24 24v98.126" fill="none" stroke="#4e5759" stroke-width="3" opacity=".38"/>
+<path d="M12 287.369h45.72l24 24v98.126" fill="none" stroke="#4e5759" stroke-width="3" opacity=".38"/>
+<path d="M12 312.769h49.72l24 24v98.126" fill="none" stroke="#4e5759" stroke-width="3" opacity=".38"/>
+<path d="M12 338.169h53.72l24 24v98.126" fill="none" stroke="#4e5759" stroke-width="3" opacity=".38"/>
+<path d="M12 363.569h57.72l24 24v98.126" fill="none" stroke="#4e5759" stroke-width="3" opacity=".38"/>
+<rect x="37" y="1" width="180" height="253" rx="2" fill="#152324" stroke="#11171a" stroke-width="1.5"/>
+<path d="M47.0 56V10h14.399999999999999v34.5h14.399999999999999v-34.5h14.399999999999999v34.5h14.399999999999999v-34.5h14.399999999999999v34.5h14.399999999999999v-34.5h14.399999999999999v34.5h14.399999999999999v-34.5h44.800000000000004v46m-24.0 0V10" fill="none" stroke="#d5ab5d" stroke-width="4"/>
+<circle cx="127" cy="33" r="20" fill="none" id="esp32-s3-devkitc-1-air" data-live="air" data-at="127 33" data-r="20"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="40" y="78"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="40" y="90.7"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="40" y="103.4"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="40" y="116.1"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="40" y="128.8"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="40" y="141.5"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="40" y="154.2"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="40" y="166.9"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="40" y="179.6"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="40" y="192.3"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="40" y="205"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="40" y="217.7"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="40" y="230.4"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="40" y="243.1"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="214" y="78"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="214" y="90.7"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="214" y="103.4"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="214" y="116.1"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="214" y="128.8"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="214" y="141.5"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="214" y="154.2"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="214" y="166.9"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="214" y="179.6"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="214" y="192.3"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="214" y="205"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="214" y="217.7"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="214" y="230.4"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" x="214" y="243.1"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" transform="translate(69.85 254) rotate(90)"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" transform="translate(82.55 254) rotate(90)"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" transform="translate(95.25 254) rotate(90)"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" transform="translate(107.95 254) rotate(90)"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" transform="translate(120.65 254) rotate(90)"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" transform="translate(133.35 254) rotate(90)"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" transform="translate(146.05 254) rotate(90)"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" transform="translate(158.75 254) rotate(90)"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" transform="translate(171.45 254) rotate(90)"/>
+<use xlink:href="#esp32-s3-devkitc-1-cast" transform="translate(184.15 254) rotate(90)"/>
+<rect x="44" y="66" width="166" height="181" rx="6" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#737f85" stroke-width="1.6"/><rect x="48" y="70" width="158" height="173" rx="4" fill="none" stroke="#fcfdfa" stroke-width="1.3"/><text x="127" y="145.85" font-size="25" font-weight="700" fill="#5c666c">ESP32-S3</text><text x="127" y="168.664" font-size="16" fill="#5c666c">WROOM-1</text><text x="127" y="204.894" font-size="11" fill="#5c666c">2.4 GHz</text>
+<circle cx="55" cy="80" r="2.3" fill="#90999a"/><circle cx="55" cy="80.8" r="1.3" fill="#fcfdfa"/>
+<circle cx="55" cy="231" r="2.3" fill="#90999a"/><circle cx="55" cy="231.8" r="1.3" fill="#fcfdfa"/>
+<circle cx="199" cy="80" r="2.3" fill="#90999a"/><circle cx="199" cy="80.8" r="1.3" fill="#fcfdfa"/>
+<circle cx="199" cy="231" r="2.3" fill="#90999a"/><circle cx="199" cy="231.8" r="1.3" fill="#fcfdfa"/>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="79.7"/><g transform="translate(26.5 79.7) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">3V</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="105.1"/><g transform="translate(26.5 105.1) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">3V</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="130.5"/><g transform="translate(26.5 130.5) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">R</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="155.9"/><g transform="translate(26.5 155.9) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">4</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="181.3"/><g transform="translate(26.5 181.3) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">5</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="206.7"/><g transform="translate(26.5 206.7) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">6</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="232.1"/><g transform="translate(26.5 232.1) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">7</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="257.5"/><g transform="translate(26.5 257.5) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">15</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="282.9"/><g transform="translate(33.7 282.9) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">16</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="308.3"/><g transform="translate(33.7 308.3) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">17</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="333.7"/><g transform="translate(33.7 333.7) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">18</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="359.1"/><g transform="translate(33.7 359.1) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">8</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="384.5"/><g transform="translate(33.7 384.5) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">3</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="409.9"/><g transform="translate(33.7 409.9) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">46</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="435.3"/><g transform="translate(33.7 435.3) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">9</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="460.7"/><g transform="translate(33.7 460.7) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">10</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="486.1"/><g transform="translate(33.7 486.1) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">11</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="511.5"/><g transform="translate(33.7 511.5) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">12</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="536.9"/><g transform="translate(33.7 536.9) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">13</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="562.3"/><g transform="translate(33.7 562.3) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">14</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="587.7"/><g transform="translate(33.7 587.7) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">5V</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="12.7" y="613.1"/><g transform="translate(33.7 613.1) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">GND</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="79.7"/><g transform="translate(227.5 79.7) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">G</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="105.1"/><g transform="translate(227.5 105.1) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">TX</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="130.5"/><g transform="translate(227.5 130.5) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">RX</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="155.9"/><g transform="translate(227.5 155.9) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">1</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="181.3"/><g transform="translate(227.5 181.3) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">2</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="206.7"/><g transform="translate(227.5 206.7) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">42</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="232.1"/><g transform="translate(227.5 232.1) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">41</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="257.5"/><g transform="translate(227.5 257.5) scale(.76 1)"><text x="0" y="3.186" font-size="9" fill="#f3f6ed">40</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="282.9"/><g transform="translate(220.3 282.9) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">39</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="308.3"/><g transform="translate(220.3 308.3) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">38</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="333.7"/><g transform="translate(220.3 333.7) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">37</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="359.1"/><g transform="translate(220.3 359.1) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">36</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="384.5"/><g transform="translate(220.3 384.5) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">35</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="409.9"/><g transform="translate(220.3 409.9) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">0</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="435.3"/><g transform="translate(220.3 435.3) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">45</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="460.7"/><g transform="translate(220.3 460.7) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">48</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="486.1"/><g transform="translate(220.3 486.1) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">47</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="511.5"/><g transform="translate(220.3 511.5) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">21</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="536.9"/><g transform="translate(220.3 536.9) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">20</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="562.3"/><g transform="translate(220.3 562.3) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">19</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="587.7"/><g transform="translate(220.3 587.7) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">GND</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-pad" x="241.3" y="613.1"/><g transform="translate(220.3 613.1) scale(.86 1)"><text x="0" y="3.54" font-size="10" fill="#f3f6ed">GND</text></g>
+<g transform="translate(157 306) rotate(-90)"><rect x="-17" y="-37" width="34" height="23" rx="2" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#5c666c" stroke-width="1"/><rect x="-26.75" y="-1" width="7.5" height="33" rx="1" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#5c666c" stroke-width="0.7"/><rect x="-3.75" y="-1" width="7.5" height="33" rx="1" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#5c666c" stroke-width="0.7"/><rect x="19.25" y="-1" width="7.5" height="33" rx="1" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#5c666c" stroke-width="0.7"/><rect x="-32" y="-18" width="64" height="36" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.2"/><path d="M-31 16V-17H31" fill="none" stroke="#50595c" stroke-width="1.4"/><text x="0" y="4.248" font-size="12" fill="#a9b1b1">1117</text></g>
+<use xlink:href="#esp32-s3-devkitc-1-sot" x="72" y="308"/><use xlink:href="#esp32-s3-devkitc-1-sot" x="73" y="350"/>
+<use xlink:href="#esp32-s3-devkitc-1-cap" x="58" y="271"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="58" y="380"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="58" y="405"/>
+<use xlink:href="#esp32-s3-devkitc-1-cap" x="83" y="271"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="83" y="380"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="83" y="405"/>
+<use xlink:href="#esp32-s3-devkitc-1-cap" x="108" y="271"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="108" y="380"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="108" y="405"/>
+<use xlink:href="#esp32-s3-devkitc-1-cap" x="134" y="271"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="134" y="380"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="134" y="405"/>
+<use xlink:href="#esp32-s3-devkitc-1-cap" x="160" y="271"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="160" y="380"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="160" y="405"/>
+<use xlink:href="#esp32-s3-devkitc-1-cap" x="185" y="271"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="185" y="380"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="185" y="405"/>
+<use xlink:href="#esp32-s3-devkitc-1-cap" x="201" y="290"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="201" y="305"/>
+<g transform="translate(151 493.9) rotate(0)"><use xlink:href="#esp32-s3-devkitc-1-legs8" transform="translate(0 0) rotate(0)"/><use xlink:href="#esp32-s3-devkitc-1-legs8" transform="translate(0 0) rotate(90)"/><use xlink:href="#esp32-s3-devkitc-1-legs8" transform="translate(0 0) rotate(180)"/><use xlink:href="#esp32-s3-devkitc-1-legs8" transform="translate(0 0) rotate(270)"/><rect x="-22.5" y="-22.5" width="45" height="45" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-21.5 20.5V-21.5H20.5" fill="none" stroke="#51595d" stroke-width="1.4"/><circle cx="-16.5" cy="-16.5" r="2.5" fill="#5c666c"/><text x="0" y="3.451" font-size="9.75" fill="#c1c8c9">CP2102</text></g>
+<g transform="translate(201 365)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<rect x="52" y="484.9" width="30" height="30" rx="3" fill="#f5f5e5" stroke="#737f85" stroke-width="1"/>
+<g transform="translate(67 499.9)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<g transform="translate(76 571.9) scale(0.79) translate(-76 -571.9)"><g transform="translate(76 571.9)"><rect x="-23" y="-21" width="46" height="42" rx="5" fill="#22282c" stroke="#11171a" stroke-width="1"/><rect x="-21" y="-19" width="42" height="38" rx="3" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#5c666c" stroke-width="1"/><circle cx="-16" cy="-14" r="2.5" fill="#22282c"/><circle cx="-16" cy="14" r="2.5" fill="#22282c"/><circle cx="16" cy="-14" r="2.5" fill="#22282c"/><circle cx="16" cy="14" r="2.5" fill="#22282c"/><circle cx="0" cy="0" r="13" fill="#5c666c" stroke="#11171a" stroke-width="1"/></g></g>
+<text x="76" y="546.44" font-size="10" fill="#f3f6ed">BOOT</text>
+<g transform="translate(76 700.9) rotate(0)"><g transform="translate(0 0) rotate(180)"><rect x="-11.6" y="62" width="3.2" height="13" rx="0.6" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="-6.6" y="62" width="3.2" height="13" rx="0.6" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="-1.6" y="62" width="3.2" height="13" rx="0.6" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="3.4" y="62" width="3.2" height="13" rx="0.6" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="8.4" y="62" width="3.2" height="13" rx="0.6" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="-39" y="7" width="78" height="55" rx="3" fill="#22282c" stroke="#11171a" stroke-width="1"/><rect x="-37" y="4" width="74" height="61" rx="3" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#5c666c" stroke-width="1.5"/><path d="M-35.0 61V7H35.0" fill="none" stroke="#fcfdfa" stroke-width="1.4"/><rect x="-25" y="23" width="11" height="23" rx="1.6" fill="#5c666c"/><path d="M-24.0 45v-15l4-5h5v20Z" fill="url(#esp32-s3-devkitc-1-metal)"/><path d="M-23.0 43V30" fill="none" stroke="#fcfdfa" stroke-width="1"/><rect x="14" y="23" width="11" height="23" rx="1.6" fill="#5c666c"/><path d="M15.0 45v-15l4-5h5v20Z" fill="url(#esp32-s3-devkitc-1-metal)"/><path d="M16.0 43V30" fill="none" stroke="#fcfdfa" stroke-width="1"/><rect x="-41" y="1" width="82" height="12" rx="2" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#5c666c" stroke-width="1.4"/><path d="M-39.0 3H39.0" fill="none" stroke="#fcfdfa" stroke-width="1.4"/><path d="M-37.0 10H37.0" fill="none" stroke="#737f85" stroke-width="2"/></g></g>
+<text x="76" y="615.44" font-size="10" fill="#f3f6ed">UART</text>
+<g transform="translate(178 571.9) scale(0.79) translate(-178 -571.9)"><g transform="translate(178 571.9)"><rect x="-23" y="-21" width="46" height="42" rx="5" fill="#22282c" stroke="#11171a" stroke-width="1"/><rect x="-21" y="-19" width="42" height="38" rx="3" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#5c666c" stroke-width="1"/><circle cx="-16" cy="-14" r="2.5" fill="#22282c"/><circle cx="-16" cy="14" r="2.5" fill="#22282c"/><circle cx="16" cy="-14" r="2.5" fill="#22282c"/><circle cx="16" cy="14" r="2.5" fill="#22282c"/><circle cx="0" cy="0" r="13" fill="#5c666c" stroke="#11171a" stroke-width="1"/></g></g>
+<text x="178" y="546.44" font-size="10" fill="#f3f6ed">RST</text>
+<g transform="translate(178 700.9) rotate(0)"><g transform="translate(0 0) rotate(180)"><rect x="-11.6" y="62" width="3.2" height="13" rx="0.6" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="-6.6" y="62" width="3.2" height="13" rx="0.6" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="-1.6" y="62" width="3.2" height="13" rx="0.6" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="3.4" y="62" width="3.2" height="13" rx="0.6" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="8.4" y="62" width="3.2" height="13" rx="0.6" fill="url(#esp32-s3-devkitc-1-metal)"/><rect x="-39" y="7" width="78" height="55" rx="3" fill="#22282c" stroke="#11171a" stroke-width="1"/><rect x="-37" y="4" width="74" height="61" rx="3" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#5c666c" stroke-width="1.5"/><path d="M-35.0 61V7H35.0" fill="none" stroke="#fcfdfa" stroke-width="1.4"/><rect x="-25" y="23" width="11" height="23" rx="1.6" fill="#5c666c"/><path d="M-24.0 45v-15l4-5h5v20Z" fill="url(#esp32-s3-devkitc-1-metal)"/><path d="M-23.0 43V30" fill="none" stroke="#fcfdfa" stroke-width="1"/><rect x="14" y="23" width="11" height="23" rx="1.6" fill="#5c666c"/><path d="M15.0 45v-15l4-5h5v20Z" fill="url(#esp32-s3-devkitc-1-metal)"/><path d="M16.0 43V30" fill="none" stroke="#fcfdfa" stroke-width="1"/><rect x="-41" y="1" width="82" height="12" rx="2" fill="url(#esp32-s3-devkitc-1-metal)" stroke="#5c666c" stroke-width="1.4"/><path d="M-39.0 3H39.0" fill="none" stroke="#fcfdfa" stroke-width="1.4"/><path d="M-37.0 10H37.0" fill="none" stroke="#737f85" stroke-width="2"/></g></g>
+<text x="178" y="615.44" font-size="10" fill="#f3f6ed">USB</text>
+<use xlink:href="#esp32-s3-devkitc-1-cap" x="104" y="448"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="104" y="466"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="104" y="484"/>
+<use xlink:href="#esp32-s3-devkitc-1-cap" x="104" y="502"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="194" y="448"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="194" y="466"/>
+<use xlink:href="#esp32-s3-devkitc-1-cap" x="194" y="484"/>
+<use xlink:href="#esp32-s3-devkitc-1-res" x="194" y="502"/>
+<g id="esp32-s3-devkitc-1-light-power" data-live="light" data-at="201 365" data-name="power" data-r="5.4" color="#882e2a"><rect x="195.3" y="360" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(201 365)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="esp32-s3-devkitc-1-light-38" data-live="light" data-at="67 499.9" data-name="38" data-r="5.4" color="#254d81"><rect x="61.3" y="494.9" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(67 499.9)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="esp32-s3-devkitc-1-press-BOOT" data-live="press" data-at="76 571.9" data-name="BOOT"><circle cx="76" cy="571.9" r="9.085" fill="#22282c"/><g transform="translate(76 571.9) scale(0.79)"><path d="M-9 1A9 9 0 0 1 4-8" fill="none" stroke="#5c666c" stroke-width="1.6"/></g></g>
+<g id="esp32-s3-devkitc-1-press-RST" data-live="press" data-at="178 571.9" data-name="RST"><circle cx="178" cy="571.9" r="9.085" fill="#22282c"/><g transform="translate(178 571.9) scale(0.79)"><path d="M-9 1A9 9 0 0 1 4-8" fill="none" stroke="#5c666c" stroke-width="1.6"/></g></g>
+<g id="pins">
+<circle data-pin="3V3" cx="12.7" cy="79.7" r="3.5" fill="none"/>
+<circle data-pin="3V3.2" cx="12.7" cy="105.1" r="3.5" fill="none"/>
+<circle data-pin="RST" cx="12.7" cy="130.5" r="3.5" fill="none"/>
+<circle data-pin="4" cx="12.7" cy="155.9" r="3.5" fill="none"/>
+<circle data-pin="5" cx="12.7" cy="181.3" r="3.5" fill="none"/>
+<circle data-pin="6" cx="12.7" cy="206.7" r="3.5" fill="none"/>
+<circle data-pin="7" cx="12.7" cy="232.1" r="3.5" fill="none"/>
+<circle data-pin="15" cx="12.7" cy="257.5" r="3.5" fill="none"/>
+<circle data-pin="16" cx="12.7" cy="282.9" r="3.5" fill="none"/>
+<circle data-pin="17" cx="12.7" cy="308.3" r="3.5" fill="none"/>
+<circle data-pin="18" cx="12.7" cy="333.7" r="3.5" fill="none"/>
+<circle data-pin="8" cx="12.7" cy="359.1" r="3.5" fill="none"/>
+<circle data-pin="3" cx="12.7" cy="384.5" r="3.5" fill="none"/>
+<circle data-pin="46" cx="12.7" cy="409.9" r="3.5" fill="none"/>
+<circle data-pin="9" cx="12.7" cy="435.3" r="3.5" fill="none"/>
+<circle data-pin="10" cx="12.7" cy="460.7" r="3.5" fill="none"/>
+<circle data-pin="11" cx="12.7" cy="486.1" r="3.5" fill="none"/>
+<circle data-pin="12" cx="12.7" cy="511.5" r="3.5" fill="none"/>
+<circle data-pin="13" cx="12.7" cy="536.9" r="3.5" fill="none"/>
+<circle data-pin="14" cx="12.7" cy="562.3" r="3.5" fill="none"/>
+<circle data-pin="5V" cx="12.7" cy="587.7" r="3.5" fill="none"/>
+<circle data-pin="GND" cx="12.7" cy="613.1" r="3.5" fill="none"/>
+<circle data-pin="GND.2" cx="241.3" cy="79.7" r="3.5" fill="none"/>
+<circle data-pin="TX" cx="241.3" cy="105.1" r="3.5" fill="none"/>
+<circle data-pin="RX" cx="241.3" cy="130.5" r="3.5" fill="none"/>
+<circle data-pin="1" cx="241.3" cy="155.9" r="3.5" fill="none"/>
+<circle data-pin="2" cx="241.3" cy="181.3" r="3.5" fill="none"/>
+<circle data-pin="42" cx="241.3" cy="206.7" r="3.5" fill="none"/>
+<circle data-pin="41" cx="241.3" cy="232.1" r="3.5" fill="none"/>
+<circle data-pin="40" cx="241.3" cy="257.5" r="3.5" fill="none"/>
+<circle data-pin="39" cx="241.3" cy="282.9" r="3.5" fill="none"/>
+<circle data-pin="38" cx="241.3" cy="308.3" r="3.5" fill="none"/>
+<circle data-pin="37" cx="241.3" cy="333.7" r="3.5" fill="none"/>
+<circle data-pin="36" cx="241.3" cy="359.1" r="3.5" fill="none"/>
+<circle data-pin="35" cx="241.3" cy="384.5" r="3.5" fill="none"/>
+<circle data-pin="0" cx="241.3" cy="409.9" r="3.5" fill="none"/>
+<circle data-pin="45" cx="241.3" cy="435.3" r="3.5" fill="none"/>
+<circle data-pin="48" cx="241.3" cy="460.7" r="3.5" fill="none"/>
+<circle data-pin="47" cx="241.3" cy="486.1" r="3.5" fill="none"/>
+<circle data-pin="21" cx="241.3" cy="511.5" r="3.5" fill="none"/>
+<circle data-pin="20" cx="241.3" cy="536.9" r="3.5" fill="none"/>
+<circle data-pin="19" cx="241.3" cy="562.3" r="3.5" fill="none"/>
+<circle data-pin="GND.3" cx="241.3" cy="587.7" r="3.5" fill="none"/>
+<circle data-pin="GND.4" cx="241.3" cy="613.1" r="3.5" fill="none"/>
+</g>
+</svg>

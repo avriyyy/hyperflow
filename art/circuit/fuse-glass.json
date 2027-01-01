@@ -1,0 +1,35 @@
+{
+  "id": "fuse-glass",
+  "name": "Glass Cartridge Fuse (5x20 mm)",
+  "short": "Glass fuse",
+  "ref": "F",
+  "group": "Basics",
+  "words": "fuse glass 5x20mm cartridge protection sekering kaca",
+  "about": "Non-polarized overcurrent fuse rated up to 250 V AC. Always match the amperage and speed (F fast-blow or T slow-blow) to the load.",
+  "pins": {
+    "1": {},
+    "2": {}
+  },
+  "set": {
+    "amps": {
+      "kind": "number",
+      "label": "Current rating",
+      "unit": "A",
+      "start": 1,
+      "min": 0.1,
+      "max": 20,
+      "common": [
+        0.5,
+        1,
+        2,
+        5,
+        10
+      ]
+    }
+  },
+  "look": "Clear glass cylinder 20 mm long and 5 mm diameter with shiny nickel-plated brass end caps and a thin visible filament inside. Leads attach at each metal end cap.",
+  "sources": [
+    "https://www.schurter.com/en/datasheet/FST_5x20",
+    "https://www.tme.eu/en/katalog/glass-fuses-5x20mm_100191/"
+  ]
+}

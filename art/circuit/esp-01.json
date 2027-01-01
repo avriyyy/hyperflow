@@ -1,0 +1,75 @@
+{
+  "id": "esp-01",
+  "name": "ESP-01",
+  "short": "Microcontroller",
+  "ref": "U",
+  "group": "Boards",
+  "words": "esp 01 esp8266ex wifi board papan mikrokontroler",
+  "about": "Use a regulated 3.3 V supply, pull EN high and fit a breadboard adapter.",
+  "plugs": false,
+  "chip": {
+    "name": "ESP8266EX",
+    "fqbn": "esp8266:esp8266:generic"
+  },
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "2": {
+      "io": "2",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "0": {
+      "io": "0",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "RX": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "rx"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "TX": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "tx"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "EN": {},
+    "RST": {},
+    "VCC": {
+      "needs": [
+        3,
+        3.6
+      ]
+    }
+  },
+  "sources": [
+    "https://home-assistant-guide.com/wp-content/uploads/2021/04/ESP-01-Datasheet-V1_0.pdf",
+    "https://www.mantech.co.za/Datasheets/Products/ESP-01_BG.pdf"
+  ]
+}

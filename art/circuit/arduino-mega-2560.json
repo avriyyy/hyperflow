@@ -1,0 +1,849 @@
+{
+  "id": "arduino-mega-2560",
+  "name": "Arduino Mega 2560 Rev3",
+  "short": "Microcontroller",
+  "ref": "U",
+  "group": "Boards",
+  "words": "arduino mega 2560 atmega2560  board papan mikrokontroler",
+  "about": "5 V logic. D0 and D1 share USB serial. D20 and D21 also appear on SDA and SCL.",
+  "plugs": false,
+  "chip": {
+    "name": "ATmega2560",
+    "fqbn": "arduino:avr:mega"
+  },
+  "pins": {
+    "SCL": {
+      "io": "21",
+      "can": [
+        "in",
+        "out",
+        "scl"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "SDA": {
+      "io": "20",
+      "can": [
+        "in",
+        "out",
+        "sda"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "AREF": {},
+    "GND": {
+      "ground": true
+    },
+    "D13": {
+      "io": "13",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D12": {
+      "io": "12",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D11": {
+      "io": "11",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D10": {
+      "io": "10",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D9": {
+      "io": "9",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D8": {
+      "io": "8",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D7": {
+      "io": "7",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D6": {
+      "io": "6",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D5": {
+      "io": "5",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D4": {
+      "io": "4",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D3": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D2": {
+      "io": "2",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D1": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "tx"
+      ],
+      "most": 5.5,
+      "high": 5,
+      "care": "Shared with the USB serial bridge."
+    },
+    "D0": {
+      "io": "0",
+      "can": [
+        "in",
+        "out",
+        "rx"
+      ],
+      "most": 5.5,
+      "high": 5,
+      "care": "Shared with the USB serial bridge."
+    },
+    "NC": {
+      "free": true
+    },
+    "IOREF": {
+      "gives": 5
+    },
+    "RESET": {},
+    "3V3": {
+      "gives": 3.3
+    },
+    "5V": {
+      "gives": 5
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "GND.3": {
+      "ground": true
+    },
+    "VIN": {
+      "needs": [
+        7,
+        12
+      ]
+    },
+    "A0": {
+      "io": "A0",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A1": {
+      "io": "A1",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A2": {
+      "io": "A2",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A3": {
+      "io": "A3",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A4": {
+      "io": "A4",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A5": {
+      "io": "A5",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A6": {
+      "io": "A6",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A7": {
+      "io": "A7",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D14": {
+      "io": "14",
+      "can": [
+        "in",
+        "out",
+        "tx"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D15": {
+      "io": "15",
+      "can": [
+        "in",
+        "out",
+        "rx"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D16": {
+      "io": "16",
+      "can": [
+        "in",
+        "out",
+        "tx"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D17": {
+      "io": "17",
+      "can": [
+        "in",
+        "out",
+        "rx"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D18": {
+      "io": "18",
+      "can": [
+        "in",
+        "out",
+        "tx"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D19": {
+      "io": "19",
+      "can": [
+        "in",
+        "out",
+        "rx"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D20": {
+      "io": "20",
+      "can": [
+        "in",
+        "out",
+        "sda"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D21": {
+      "io": "21",
+      "can": [
+        "in",
+        "out",
+        "scl"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A8": {
+      "io": "A8",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A9": {
+      "io": "A9",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A10": {
+      "io": "A10",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A11": {
+      "io": "A11",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A12": {
+      "io": "A12",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A13": {
+      "io": "A13",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A14": {
+      "io": "A14",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A15": {
+      "io": "A15",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "5V.2": {
+      "gives": 5
+    },
+    "5V.3": {
+      "gives": 5
+    },
+    "D22": {
+      "io": "22",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D23": {
+      "io": "23",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D24": {
+      "io": "24",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D25": {
+      "io": "25",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D26": {
+      "io": "26",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D27": {
+      "io": "27",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D28": {
+      "io": "28",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D29": {
+      "io": "29",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D30": {
+      "io": "30",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D31": {
+      "io": "31",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D32": {
+      "io": "32",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D33": {
+      "io": "33",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D34": {
+      "io": "34",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D35": {
+      "io": "35",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D36": {
+      "io": "36",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D37": {
+      "io": "37",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D38": {
+      "io": "38",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D39": {
+      "io": "39",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D40": {
+      "io": "40",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D41": {
+      "io": "41",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D42": {
+      "io": "42",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D43": {
+      "io": "43",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D44": {
+      "io": "44",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D45": {
+      "io": "45",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D46": {
+      "io": "46",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D47": {
+      "io": "47",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D48": {
+      "io": "48",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D49": {
+      "io": "49",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D50": {
+      "io": "50",
+      "can": [
+        "in",
+        "out",
+        "miso"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D51": {
+      "io": "51",
+      "can": [
+        "in",
+        "out",
+        "mosi"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D52": {
+      "io": "52",
+      "can": [
+        "in",
+        "out",
+        "sck"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D53": {
+      "io": "53",
+      "can": [
+        "in",
+        "out",
+        "cs"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "GND.4": {
+      "ground": true
+    },
+    "GND.5": {
+      "ground": true
+    },
+    "MISO": {
+      "io": "50",
+      "can": [
+        "in",
+        "out",
+        "miso"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "5V.4": {
+      "gives": 5
+    },
+    "SCK": {
+      "io": "52",
+      "can": [
+        "in",
+        "out",
+        "sck"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "MOSI": {
+      "io": "51",
+      "can": [
+        "in",
+        "out",
+        "mosi"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "RESET.2": {},
+    "GND.6": {
+      "ground": true
+    },
+    "USB_RST": {},
+    "USB_SCK": {},
+    "USB_MISO": {},
+    "GND.7": {
+      "ground": true
+    },
+    "USB_MOSI": {},
+    "5V.5": {
+      "gives": 5
+    }
+  },
+  "joins": [
+    [
+      "SCL",
+      "D21"
+    ],
+    [
+      "SDA",
+      "D20"
+    ],
+    [
+      "GND",
+      "GND.2",
+      "GND.3",
+      "GND.4",
+      "GND.5",
+      "GND.6",
+      "GND.7"
+    ],
+    [
+      "IOREF",
+      "5V",
+      "5V.2",
+      "5V.3",
+      "5V.4",
+      "5V.5"
+    ],
+    [
+      "RESET",
+      "RESET.2"
+    ],
+    [
+      "D50",
+      "MISO"
+    ],
+    [
+      "D51",
+      "MOSI"
+    ],
+    [
+      "D52",
+      "SCK"
+    ]
+  ],
+  "sources": [
+    "https://docs.arduino.cc/resources/pinouts/A000067-full-pinout.pdf",
+    "https://docs.arduino.cc/resources/datasheets/A000067-datasheet.pdf",
+    "https://raw.githubusercontent.com/arduino/ArduinoCore-avr/master/variants/mega/pins_arduino.h"
+  ]
+}

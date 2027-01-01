@@ -1,0 +1,112 @@
+{
+  "id": "mpu6050-i2c",
+  "name": "GY-521 MPU6050",
+  "short": "Motion sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "gy-521 mpu6050 motion sensor accelerometer gyro gerak gyroscope percepatan",
+  "about": "GY-521 uses 3.3 V logic. Pull AD0 high for 0x69 and leave auxiliary XDA and XCL open unless attaching another sensor.",
+  "plugs": true,
+  "draws": 3.9,
+  "library": "Adafruit MPU6050",
+  "address": [
+    "0x68",
+    "0x69"
+  ],
+  "set": {
+    "address": {
+      "kind": "choice",
+      "label": "Address",
+      "start": "0x68",
+      "choices": [
+        [
+          "0x68",
+          "0x68"
+        ],
+        [
+          "0x69",
+          "0x69"
+        ]
+      ]
+    }
+  },
+  "pins": {
+    "VCC": {
+      "needs": [
+        3.3,
+        5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    },
+    "XDA": {},
+    "XCL": {},
+    "AD0": {},
+    "INT": {
+      "wants": "in",
+      "high": 3.3
+    }
+  },
+  "feels": {
+    "ax": {
+      "kind": "number",
+      "label": "Acceleration X",
+      "unit": "g",
+      "start": 0,
+      "min": -16,
+      "max": 16
+    },
+    "ay": {
+      "kind": "number",
+      "label": "Acceleration Y",
+      "unit": "g",
+      "start": 0,
+      "min": -16,
+      "max": 16
+    },
+    "az": {
+      "kind": "number",
+      "label": "Acceleration Z",
+      "unit": "g",
+      "start": 1,
+      "min": -16,
+      "max": 16
+    },
+    "gx": {
+      "kind": "number",
+      "label": "Rotation X",
+      "unit": "°/s",
+      "start": 0,
+      "min": -2000,
+      "max": 2000
+    },
+    "gy": {
+      "kind": "number",
+      "label": "Rotation Y",
+      "unit": "°/s",
+      "start": 0,
+      "min": -2000,
+      "max": 2000
+    },
+    "gz": {
+      "kind": "number",
+      "label": "Rotation Z",
+      "unit": "°/s",
+      "start": 0,
+      "min": -2000,
+      "max": 2000
+    }
+  },
+  "sources": [
+    "https://elkim.no/wp-content/uploads/2020/08/DATASHEET-gy-521_mpu-6050_3-axis_gyroscope_and_acceleration_sensor_en.pdf#page=7",
+    "https://earthpeopletechnology.com/wp-content/uploads/2022/03/MPU6050_BREAKOUT_UM.pdf#page=16",
+    "https://revistabrmecatronica.sp.senai.br/ojs/index.php/revistabrmecatronica/article/download/130/124/273#page=4"
+  ]
+}

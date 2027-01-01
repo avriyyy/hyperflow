@@ -1,0 +1,22 @@
+{
+  "id": "battery-18650",
+  "name": "18650 Li-ion Cell 3.7 V",
+  "short": "18650 cell",
+  "ref": "BT",
+  "group": "Power",
+  "words": "18650 li-ion cell 3.7v rechargeable baterai lithium isi ulang",
+  "about": "A single lithium-ion cell: about 3.7 V nominal, 4.2 V charged, empty near 2.5 V to 3.0 V. Charge it only with a proper 4.2 V CC/CV charger, never short the can, and use a holder or spot-welded tabs instead of soldering to the cell. A protection board alone does not regulate charging.",
+  "pins": {
+    "+": {
+      "gives": 3.7
+    },
+    "-": {
+      "ground": true
+    }
+  },
+  "look": "Cylindrical cell lying on its side, footprint about 65 x 18 mm seen from above, usually in a coloured plastic sleeve. The raised button end is +, and the flat end and the metal can are -, about 65 mm apart along the cell.",
+  "sources": [
+    "https://www.tinkered.ai/components/battery-18650",
+    "https://corporate.ameridroid.com/products/18650-li-ion-2600mah-3-7v-rechargeable-battery-1"
+  ]
+}

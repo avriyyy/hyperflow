@@ -1,0 +1,47 @@
+{
+  "id": "rain-sensor-yl83",
+  "name": "YL-83",
+  "short": "Rain sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "yl-83 rain sensor hujan rain drops plate fc37",
+  "about": "The two probe wires are interchangeable. Power at logic voltage only while sampling to slow corrosion.",
+  "plugs": false,
+  "draws": 5,
+  "pins": {
+    "AO": {
+      "wants": "adc",
+      "high": 5.0
+    },
+    "DO": {
+      "wants": "in",
+      "high": 5.0
+    },
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        3.3,
+        5
+      ]
+    }
+  },
+  "look": "Jumper wires shortened for the editor.",
+  "feels": {
+    "wetness": {
+      "kind": "number",
+      "label": "Plate wetness",
+      "unit": "%",
+      "start": 30,
+      "min": 0,
+      "max": 100
+    }
+  },
+  "sources": [
+    "https://repository.pnj.ac.id/id/eprint/7282/1/Bagian%20Identitas%20Skripsi%20%26%20Pembukaan%20%28Bab%201%29%20dan%20Penutup%20%28Bab%205%29.pdf#page=32",
+    "https://dspace.univ-bba.dz/server/api/core/bitstreams/c13e1c8c-f7a6-47aa-bd9b-2bb7c387c55f/content#page=45",
+    "https://lumica.co.in/product/yl-83-rain-detection-sensor/",
+    "https://aluno.escoladigital.pr.gov.br/sites/alunos/arquivos_restritos/files/documento/2025-09/aula34_miniestacao_meteorologica_parte1_ef2_m3.pdf#page=16"
+  ]
+}

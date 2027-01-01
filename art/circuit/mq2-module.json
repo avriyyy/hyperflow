@@ -1,0 +1,44 @@
+{
+  "id": "mq2-module",
+  "name": "MQ-2",
+  "short": "Gas sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "mq-2 gas sensor gas asap smoke lpg",
+  "about": "Check the can-side header against the labels on the back. Allow heater warm-up, calibrate for the gas and level-shift both outputs for 3.3 V inputs.",
+  "plugs": true,
+  "draws": 180,
+  "pins": {
+    "VCC": {
+      "needs": [
+        5,
+        5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "DO": {
+      "wants": "in",
+      "high": 5.0
+    },
+    "AO": {
+      "wants": "adc",
+      "high": 5.0
+    }
+  },
+  "feels": {
+    "gas": {
+      "kind": "number",
+      "label": "LPG",
+      "unit": "ppm",
+      "start": 400,
+      "min": 300,
+      "max": 10000
+    }
+  },
+  "sources": [
+    "https://sist.sathyabama.ac.in/sist_naac/aqar_2022_2023/documents/1.3.4/b.e-ece-19-23-batchno-39.pdf#page=34",
+    "https://bigganproject.bd/en/module/bpprojectfiles/download?id=8&view=1#page=5"
+  ]
+}

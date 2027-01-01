@@ -1,0 +1,42 @@
+{
+  "id": "flow-yf-s201",
+  "name": "YF-S201",
+  "short": "Flow sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "yf-s201 flow sensor debit aliran air water meter hall",
+  "about": "Red is power, black ground and yellow the pulse signal. Use 5 V and level-shift yellow for 3.3 V inputs, as higher supply ratings vary.",
+  "plugs": false,
+  "draws": 15,
+  "pins": {
+    "VCC": {
+      "needs": [
+        5,
+        18
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "OUT": {
+      "wants": "in",
+      "high": 5.0
+    }
+  },
+  "look": "Pipe and cable shortened for the editor.",
+  "feels": {
+    "flow": {
+      "kind": "number",
+      "label": "Water flow",
+      "unit": "L/min",
+      "start": 5,
+      "min": 0,
+      "max": 30
+    }
+  },
+  "sources": [
+    "https://iarduino.ru/lib/030a1a8fb4305472cd4292028b8ea907.pdf#page=1",
+    "https://electropeak.com/learn/interfacing-yf-s201-transparent-water-liquid-flow-sensor-with-arduino/",
+    "https://www.y-ic.com/blog/YF-S201-Water-Flow-Sensor-Working-Principle%2CPinout%2CSpecifications.html"
+  ]
+}

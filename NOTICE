@@ -1,0 +1,78 @@
+Hyperflow, Copyright (c) 2026-2027 Hyperflow. AGPL-3.0-only.
+Third-party material retains its own licenses.
+
+Hyperflow uses work of other people.
+
+Design skills by Emil Kowalski, https://github.com/emilkowalski/skills
+The motion and interface detail rules in src/studio/taste.ts, src/studio/critique.ts
+and src/motion.css are based on these skills and written for this project.
+
+antislop by Miqdad Badjuber, https://github.com/miqdadbadjuber/anti-slop
+The list of habits to avoid in src/studio/taste.ts and the checks in
+src/studio/slop.ts are based on these rules and written for this project. So are
+the rules for writing in src/server/runner/skills.ts and words.ts.
+
+Both are used under this license:
+
+MIT License
+
+Copyright (c) 2026 Emil Kowalski
+Copyright (c) 2026 Miqdad Badjuber (antislop)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Logos of agents in public/agents come from Lobe Icons (MIT License, Copyright (c)
+2023 LobeHub), https://github.com/lobehub/lobe-icons, under the terms above, and
+from Simple Icons (CC0 1.0), https://simpleicons.org. Additional agent icons
+(including Auggie and Factory Droid) and command metadata come from the ACP Registry,
+https://github.com/agentclientprotocol/registry (Apache 2.0, see
+public/agents/acp-registry-LICENSE.txt). The logos are trademarks of
+their owners and only show which agent is connected.
+
+The display typeface is Albert Sans (Copyright 2021 The Albert Sans Project
+Authors), under the SIL Open Font License 1.1.
+
+Typing, mouse and paper sounds in the library are cut from recordings on
+Freesound released under CC0 1.0: https://freesound.org/s/565645,
+https://freesound.org/s/855467 and https://freesound.org/s/807469. The music with
+the mood Elegant is played with notes of the VCSL and VSCO 2 Community Edition
+sample libraries by Versilian Studios, both CC0 1.0, https://github.com/sgossner.
+
+Document equations use MathJax and MathJax New Computer Modern, distributed
+under Apache License 2.0, https://github.com/mathjax/MathJax.
+
+Words of attached PDF files are read with unpdf (MIT License, Copyright (c) 2023
+Johann Schopplich), https://github.com/unjs/unpdf, which contains PDF.js (Apache
+License 2.0, Mozilla), https://github.com/mozilla/pdf.js. The licences of the
+decoders in it are in node_modules/unpdf/dist/licenses.
+
+The geometry in src/kinds/diagram/stencil-data.json was compacted from the
+draw.io basic, flowchart, arrows, and BPMN stencil libraries by draw.io Ltd
+and draw.io AG. The supplied stencil data is attributed under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/jgraph/drawio/tree/dev/src/main/webapp/stencils
+Upstream also specifies terms for use of its stencil libraries in Atlassian
+products and the Atlassian Marketplace.
+https://github.com/jgraph/drawio/blob/dev/src/main/webapp/stencils/LICENSE
+
+Circuits run Arduino programs with avr8js and rp2040js (MIT License, Copyright
+(c) 2019-2025 Uri Shaked), https://github.com/wokwi. The start code of the
+Raspberry Pi Pico in src/kinds/circuit/sim/pico.ts is cut from its boot ROM
+(BSD-3-Clause, Copyright (c) 2020 Raspberry Pi (Trading) Ltd.),
+https://github.com/raspberrypi/pico-bootrom.

@@ -1,0 +1,86 @@
+.crew {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+  & > canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+.crew-one {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: translate3d(-200px, -200px, 0);
+  will-change: transform;
+  transition: opacity 0.22s;
+  &[data-leaves='true'] {
+    opacity: 0;
+  }
+  & > .crew-bubble {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+  }
+  &[data-mood='type'] > .crew-bubble {
+    top: calc(var(--line, 22px) / 2 + 3px);
+    left: 3px;
+  }
+}
+.crew-chip {
+  position: absolute;
+  bottom: var(--at-y, 70px);
+  left: var(--at-x, 50%);
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: min(420px, 100% - 32px);
+  min-height: 32px;
+  padding: 4px 13px 4px 12px;
+  border-radius: 17px;
+  background: var(--w-panel);
+  color: var(--w-text);
+  box-shadow: 0 0 0 1px var(--w-edge), 0 6px 20px #16122521;
+  font-size: 12px;
+  pointer-events: auto;
+  animation: crew-in 0.28s cubic-bezier(0.2, 0.8, 0.25, 1);
+  &:has(button) {
+    padding-right: 4px;
+  }
+  & > i {
+    display: flex;
+    flex: none;
+    margin-left: -5px;
+  }
+  & > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  & > button {
+    flex: none;
+    height: 24px;
+    margin-left: 2px;
+    padding: 0 11px;
+    border-radius: 12px;
+    background: var(--w-text);
+    color: var(--w-panel);
+    font-weight: 540;
+  }
+}
+@keyframes crew-in {
+  from {
+    opacity: 0;
+    translate: -50% 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crew-chip {
+    animation: none;
+  }
+}

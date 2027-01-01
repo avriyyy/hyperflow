@@ -1,0 +1,40 @@
+{
+  "id": "touch-ttp223",
+  "name": "TTP223",
+  "short": "Touch sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "ttp223 touch sensor sentuh capacitive kapasitif button",
+  "about": "Touch the circular area on the reverse. With both jumpers open, OUT is high during contact and follows supply voltage.",
+  "plugs": true,
+  "draws": 3,
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "OUT": {
+      "wants": "in",
+      "high": 5.5
+    },
+    "VCC": {
+      "needs": [
+        2,
+        5.5
+      ]
+    }
+  },
+  "feels": {
+    "touch": {
+      "kind": "number",
+      "label": "Touch",
+      "unit": "",
+      "start": 0,
+      "min": 0,
+      "max": 1
+    }
+  },
+  "sources": [
+    "https://adiy.in/wp-content/uploads/2022/08/A145378_ADIY-TTP223-Red-Touch-Sensor-Module_Datasheet.pdf#page=2",
+    "https://www.rajguruelectronics.com/Product/14537/A145378_ADIY%20TTP223%20Red%20Touch%20Sensor%20Module_Datasheet.pdf#page=2"
+  ]
+}

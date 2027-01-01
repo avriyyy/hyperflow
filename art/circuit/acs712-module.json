@@ -1,0 +1,43 @@
+{
+  "id": "acs712-module",
+  "name": "ACS712 5 A",
+  "short": "Current sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "acs712 5 a current sensor arus listrik hall 5 ampere",
+  "about": "Wire in series with a low-voltage load and verify terminal direction on your board. The 5 A version gives half VCC at zero and changes by 185 mV/A.",
+  "plugs": false,
+  "draws": 10,
+  "pins": {
+    "IP-": {},
+    "IP+": {},
+    "VCC": {
+      "needs": [
+        4.5,
+        5.5
+      ]
+    },
+    "OUT": {
+      "wants": "adc",
+      "high": 5.5
+    },
+    "GND": {
+      "ground": true
+    }
+  },
+  "feels": {
+    "current": {
+      "kind": "number",
+      "label": "Current",
+      "unit": "A",
+      "start": 1,
+      "min": -5,
+      "max": 5
+    }
+  },
+  "sources": [
+    "https://www.berrybase.de/en/product-datasheet/019234a3788d73c598eaac74c7143e54/create#page=3",
+    "https://www.allegromicro.com/-/media/files/datasheets/acs712-datasheet.pdf#page=4",
+    "https://cdn.sparkfun.com/assets/4/a/a/0/8/ACS712.pdf#page=3"
+  ]
+}

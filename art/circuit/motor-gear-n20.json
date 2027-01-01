@@ -1,0 +1,19 @@
+{
+  "id": "motor-gear-n20",
+  "name": "N20 Gear Motor 6 V",
+  "short": "N20 motor",
+  "ref": "M",
+  "group": "Outputs",
+  "words": "n20 gear motor micro dc gearbox motor kecil",
+  "about": "Tiny brushed gear motor rated about 6 V (working range roughly 3 V to 12 V) with two solder tabs: + to one driver output and - to the other, and swapping the two wires reverses the slow output shaft. Drive it from a transistor or motor driver, never a GPIO pin, and expect a few hundred milliamps at stall.",
+  "unsure": "Versions with a Hall-sensor encoder have six wires instead of two tabs; sheet is the common plain two-terminal N20.",
+  "pins": {
+    "+": {},
+    "-": {}
+  },
+  "look": "Small gearbox motor seen from above with a square gearbox face about 12 x 10 mm at the front and a 3 mm D-shaft sticking out of its centre. The round motor can sits behind the gearbox for a total length of about 26 mm, and two flat solder tabs stand at the rear end, left to right + then -, about 6.2 mm apart.",
+  "sources": [
+    "https://docs.cirkitdesigner.com/component/879a326e-bccb-4286-b5fc-67836a2d5018/polulu-n20-motor",
+    "https://ekit.edu.lk/library/n20-gear-motor"
+  ]
+}

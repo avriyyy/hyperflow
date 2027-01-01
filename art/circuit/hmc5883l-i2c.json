@@ -1,0 +1,39 @@
+{
+  "id": "hmc5883l-i2c",
+  "name": "HMC5883L GY-273 Compass",
+  "short": "Compass",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "hmc5883l gy-273 compass magnetometer i2c kompas",
+  "about": "Three-axis digital compass at I2C address 0x1E: VCC takes 3.3 V or 5 V into the board regulator (the bare chip itself is a 3.3 V part, so use 3.3 V on 3.3 V boards and keep SDA and SCL pulled up to 3.3 V there), and DRDY is an optional data-ready output to a digital input. Keep it away from motors, magnets and steel, which pull the heading off.",
+  "address": [
+    "0x1E"
+  ],
+  "plugs": true,
+  "unsure": "Some clones print SDA before SCL in the header row; sheet uses VCC, GND, SCL, SDA, DRDY left to right - read the silkscreen on the board in hand.",
+  "pins": {
+    "VCC": {
+      "needs": [
+        3.3,
+        5.0
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "SDA": {
+      "wants": "sda"
+    },
+    "DRDY": {
+      "wants": "in"
+    }
+  },
+  "look": "Small board about 20 x 15 mm seen from above with the HMC5883L chip at the centre and a small capacitor beside it. Five header pins stand in one row along the bottom edge, left to right VCC, GND, SCL, SDA, DRDY, on a 2.54 mm pitch.",
+  "sources": [
+    "https://shillehtek.com/blogs/shillehtek-product-manuals/hmc5883l-gy-273-magnetometer-compass-module-manual",
+    "https://docs.cirkitdesigner.com/component/74fdabb2-a323-45b4-8d27-03fcfe441221/gy273"
+  ]
+}

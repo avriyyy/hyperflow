@@ -1,0 +1,48 @@
+{
+  "id": "sim800l",
+  "name": "SIM800L GSM/GPRS Module",
+  "short": "SIM800L GSM",
+  "ref": "U",
+  "group": "Radio",
+  "words": "sim800l gsm gprs cellular sms uart modem seluler",
+  "about": "2G GSM/GPRS modem powered strictly at 3.4 to 4.4 V (4.0 V ideal; 5 V will destroy it) with up to 2 A burst current—never power from an Arduino pin. UART logic is 2.8 to 3.3 V, so use a divider on RXD from a 5 V board.",
+  "draws": 2000,
+  "pins": {
+    "NET": {},
+    "VCC": {
+      "needs": [
+        3.4,
+        4.4
+      ]
+    },
+    "RST": {
+      "wants": "out"
+    },
+    "RXD": {
+      "wants": "tx"
+    },
+    "TXD": {
+      "wants": "rx",
+      "high": 2.8
+    },
+    "GND": {
+      "ground": true
+    },
+    "RING": {
+      "wants": "in",
+      "high": 2.8
+    },
+    "DTR": {
+      "wants": "out"
+    },
+    "MIC+": {},
+    "MIC-": {},
+    "SPK+": {},
+    "SPK-": {}
+  },
+  "look": "Red rectangular PCB about 25 x 23 mm seen from above with a silver-shielded SIM800L chip on top, a micro-SIM slot on the back, and a U.FL/spring antenna pad. Two 6-pin rows sit along opposite edges on a 2.54 mm pitch: left row top to bottom NET, VCC, RST, RXD, TXD, GND; right row top to bottom RING, DTR, MIC+, MIC-, SPK+, SPK-.",
+  "sources": [
+    "https://tinkered.ai/components/sim800l-gsm-module/",
+    "https://pinouthub.com/modules/sim800l/"
+  ]
+}

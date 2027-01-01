@@ -1,0 +1,21 @@
+{
+  "id": "laser-ky008",
+  "name": "KY-008 Laser Module 650 nm",
+  "short": "Laser",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "ky-008 laser module 650nm red laser merah",
+  "about": "Red laser diode module: drive S high to turn the beam on (PWM dims it) and feed the middle pin at 5 V. Never look into the beam; the module draws about 30 mA while on, so check the pin can supply it.",
+  "plugs": true,
+  "unsure": "Middle pin function varies: on the common 3-pin board it is VCC (+), on some boards it is unconnected; two-pin laser heads also exist.",
+  "pins": {
+    "S": { "wants": "pwm" },
+    "+": { "needs": [3.0, 5.0] },
+    "-": { "ground": true }
+  },
+  "look": "Small red board about 18 x 15 mm seen from above with a brass laser head cylinder standing at the centre pointing forward. Three header pins stand in one row along the bottom edge, left to right S, +, -, on a 2.54 mm pitch.",
+  "sources": [
+    "https://arduinomodules.info/ky-008-laser-transmitter-module/",
+    "https://www.antoniadis.com.cy/en/stem-robotics-programming/arduino/components/5v-laser-head-sensor-module-ky-006"
+  ]
+}

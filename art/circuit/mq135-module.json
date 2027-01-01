@@ -1,0 +1,45 @@
+{
+  "id": "mq135-module",
+  "name": "MQ-135",
+  "short": "Gas sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "mq-135 gas sensor gas air quality udara ammonia",
+  "about": "Check the can-side header against the labels on the back. Allow heater warm-up, calibrate for the gas and level-shift both outputs for 3.3 V inputs.",
+  "plugs": true,
+  "draws": 180,
+  "pins": {
+    "VCC": {
+      "needs": [
+        5,
+        5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "DO": {
+      "wants": "in",
+      "high": 5.0
+    },
+    "AO": {
+      "wants": "adc",
+      "high": 5.0
+    }
+  },
+  "feels": {
+    "gas": {
+      "kind": "number",
+      "label": "Ammonia",
+      "unit": "ppm",
+      "start": 20,
+      "min": 10,
+      "max": 300
+    }
+  },
+  "sources": [
+    "https://adiy.in/wp-content/uploads/2022/04/MQ135-GAS-SENSOR-MODULE_Datasheet.pdf#page=3",
+    "https://ecrobotics.cl/wp-content/uploads/2024/07/4.13-Sensor-MQ135-Datasheet.pdf#page=3",
+    "https://components101.com/sensors/mq135-gas-sensor-for-air-quality"
+  ]
+}

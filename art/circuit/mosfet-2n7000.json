@@ -1,0 +1,19 @@
+{
+  "id": "mosfet-2n7000",
+  "name": "2N7000 N-Channel MOSFET (TO-92)",
+  "short": "2N7000 MOSFET",
+  "ref": "Q",
+  "group": "Basics",
+  "words": "2n7000 mosfet n-channel to-92 small signal switch",
+  "about": "Small-signal N-channel MOSFET (60 V, 200 mA) suitable for low-current switching and level shifting. Pinout is S-G-D looking at the flat side—opposite of many BJTs.",
+  "pins": {
+    "S": {},
+    "G": {},
+    "D": {}
+  },
+  "look": "Black plastic D-shaped TO-92 body about 4.5 x 3.5 mm seen from above (4.5 mm tall) with the flat printed face toward the viewer. Three leads drop from the bottom, left to right S, G, D on a 1.27 mm pitch (spread to 2.54 mm for breadboard use).",
+  "sources": [
+    "https://tinkered.ai/components/2n7000-mosfet/",
+    "https://www.tme.eu/Document/2n7000.pdf"
+  ]
+}

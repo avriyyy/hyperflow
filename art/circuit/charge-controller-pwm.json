@@ -1,0 +1,35 @@
+{
+  "id": "charge-controller-pwm",
+  "name": "PWM Solar Charge Controller 12/24 V",
+  "short": "Charge controller",
+  "ref": "U",
+  "group": "Power",
+  "words": "solar charge controller pwm 12v 24v pengatur surya",
+  "about": "PWM controller for a nominal 12 V or 24 V battery: connect the battery first to BAT+ and BAT- so it detects the system voltage, then the panel to PV+ and PV- and the DC load to LOAD+ and LOAD-. Never connect the panel before the battery, and on these common-negative units PV-, BAT- and LOAD- are joined inside.",
+  "unsure": "Screw labels vary by brand: cheap units use solar, battery and load icons with + and - under each pair, while branded units print PV+, BAT+ and LOAD+; sheet uses PV, BAT and LOAD names.",
+  "pins": {
+    "PV+": {},
+    "PV-": {},
+    "BAT+": {
+      "needs": [
+        12.0,
+        24.0
+      ]
+    },
+    "BAT-": {},
+    "LOAD+": {},
+    "LOAD-": {}
+  },
+  "joins": [
+    [
+      "PV-",
+      "BAT-",
+      "LOAD-"
+    ]
+  ],
+  "look": "Black plastic box about 95 x 65 mm seen from above with a small display and three LEDs on top. A row of six screw terminals stands along the bottom edge, left to right PV+, PV-, BAT+, BAT-, LOAD+, LOAD-, about 8 mm apart.",
+  "sources": [
+    "https://ifuturetech.org/product/12v-24v-10a-pwm-solar-charge-controller/",
+    "https://www.schematik.io/parts/renogy-wanderer-10a-pwm-solar-charge-controller-12v-24v-lcd"
+  ]
+}

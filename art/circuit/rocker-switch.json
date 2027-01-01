@@ -1,0 +1,19 @@
+{
+  "id": "rocker-switch",
+  "name": "Rocker Switch KCD11 2-Pin",
+  "short": "Rocker switch",
+  "ref": "S",
+  "group": "Input",
+  "words": "rocker switch kcd11 sakelar jungkit power on off",
+  "about": "Snap-in SPST rocker for panel power wiring, marked I for on and O for off. For mains loads respect the printed rating and keep mains wiring enclosed; larger KCD1 and illuminated 3-pin versions share this name.",
+  "unsure": "Pin count varies by version: sheet is the common 2-terminal KCD11; KCD1 illuminated rockers add a third lamp pin.",
+  "pins": {
+    "1": {},
+    "2": {}
+  },
+  "look": "Black rectangular rocker face about 15 x 10 mm seen from above, slightly domed with I at the top and O at the bottom. Two spade terminals stand at the back underneath, top and bottom, about 5 mm apart.",
+  "sources": [
+    "https://www.nznelectronics.co.nz/products/kcd11-10x15mm-mini-rocker-switch",
+    "https://shop.microtronicbd.com/product.php?s=kcd11-mini-on-off-rocker-switch-3-pin-power-switch"
+  ]
+}

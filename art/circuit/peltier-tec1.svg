@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 505" width="400" height="505" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>Peltier TEC1-12706</title>
+<defs>
+<linearGradient id="peltier-tec1-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<linearGradient id="peltier-tec1-abs" x2="85%" y2="100%"><stop offset="0" stop-color="#fdfdf9"/><stop offset="0.5" stop-color="#f5f5f2"/><stop offset="1" stop-color="#e9ebea"/></linearGradient>
+</defs>
+<rect x="171.6" y="469" width="6" height="35" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/><path d="M32.0 394C32.0 432 174.6 433 174.6 473" fill="none" stroke="#cd3834" stroke-width="11"/><path d="M30.0 394C30.0 432 172.6 433 172.6 472" fill="none" stroke="#fcfdfa" stroke-width="1.4" opacity=".38"/>
+<rect x="222.4" y="469" width="6" height="35" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/><path d="M368.0 394C368.0 432 225.4 433 225.4 473" fill="none" stroke="#252b2f" stroke-width="11"/><path d="M366.0 394C366.0 432 223.4 433 223.4 472" fill="none" stroke="#fcfdfa" stroke-width="1.4" opacity=".38"/>
+<rect x="2" y="2" width="396" height="396" rx="3" fill="url(#peltier-tec1-abs)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(2 2)"><path d="M3 392V4Q3 3 4 3H392" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<circle cx="32" cy="381" r="10" fill="#cd3834" stroke="#11171a" stroke-width="1.7"/><g transform="translate(32 381)"><path d="M-7 0A7 7 0 0 1 0 -7" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<text x="32" y="360.142" font-size="23" text-anchor="middle" font-weight="700" fill="#252b2f">+</text>
+<circle cx="368" cy="381" r="10" fill="#252b2f" stroke="#11171a" stroke-width="1.7"/><g transform="translate(368 381)"><path d="M-7 0A7 7 0 0 1 0 -7" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<text x="368" y="360.142" font-size="23" text-anchor="middle" font-weight="700" fill="#252b2f">−</text>
+<rect x="50" y="392" width="12" height="5" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="71" y="392" width="12" height="5" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="92" y="392" width="12" height="5" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="113" y="392" width="12" height="5" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="134" y="392" width="12" height="5" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="155" y="392" width="12" height="5" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="176" y="392" width="12" height="5" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="197" y="392" width="12" height="5" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="218" y="392" width="12" height="5" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="239" y="392" width="12" height="5" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="260" y="392" width="12" height="5" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="281" y="392" width="12" height="5" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="302" y="392" width="12" height="5" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="323" y="392" width="12" height="5" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/>
+<rect x="344" y="392" width="12" height="5" rx="1" fill="url(#peltier-tec1-metal)" stroke="#737f85" stroke-width="1"/>
+<text x="200" y="151.682" font-size="33" text-anchor="middle" font-weight="700" fill="#475356">TEC1-12706</text>
+<text x="200" y="187.018" font-size="17" text-anchor="middle" font-weight="700" fill="#5c666c">12 V   6 A</text>
+<g id="pins">
+<circle data-pin="+" cx="174.6" cy="501" r="3.5" fill="none"/>
+<circle data-pin="-" cx="225.4" cy="501" r="3.5" fill="none"/>
+</g>
+</svg>

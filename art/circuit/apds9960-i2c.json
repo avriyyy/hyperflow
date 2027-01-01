@@ -1,0 +1,46 @@
+{
+  "id": "apds9960-i2c",
+  "name": "APDS-9960 Gesture Sensor I2C",
+  "short": "Gesture sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "apds9960 gesture proximity rgb i2c sensor gerak warna",
+  "about": "I2C sensor for gesture, proximity, ambient light and RGB color at address 0x39: VCC is 2.4 V to 3.6 V only - 5 V damages the bare chip, so power it at 3.3 V and pull SDA and SCL up to 3.3 V on 5 V boards (or use a level shifter). INT is an optional active-low interrupt output, and VL is the separate IR LED supply pin that stays unconnected on jumpered boards where VL is already joined to VCC. This drawing assumes the VL jumper is closed.",
+  "address": [
+    "0x39"
+  ],
+  "plugs": true,
+  "unsure": "GY-9960 clone boards often omit the VL pin (five pins) and can swap INT position; sheet uses the six-pin SparkFun order VL, GND, VCC, SDA, SCL, INT.",
+  "pins": {
+    "VL": {},
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        2.4,
+        3.6
+      ]
+    },
+    "SDA": {
+      "wants": "sda"
+    },
+    "SCL": {
+      "wants": "scl"
+    },
+    "INT": {
+      "wants": "in"
+    }
+  },
+  "look": "Dark purple or black board about 25 x 20 mm seen from above with a rectangular sensor window at the top centre and a small clear IR LED below it. Six header pins stand in one row along the bottom edge, left to right VL, GND, VCC, SDA, SCL, INT, on a 2.54 mm pitch.",
+  "sources": [
+    "https://learn.sparkfun.com/tutorials/apds-9960-rgb-and-gesture-sensor-hookup-guide",
+    "https://randomnerdtutorials.com/arduino-apds9960-gesture-sensor/"
+  ],
+  "joins": [
+    [
+      "VL",
+      "VCC"
+    ]
+  ]
+}

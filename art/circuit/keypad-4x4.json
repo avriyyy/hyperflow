@@ -1,0 +1,25 @@
+{
+  "id": "keypad-4x4",
+  "name": "4x4 Matrix Keypad Membrane",
+  "short": "Keypad 4x4",
+  "ref": "S",
+  "group": "Input",
+  "words": "keypad 4x4 matrix membrane papan tombol 16 tombol",
+  "about": "No supply pins: four rows are driven outputs and four columns are inputs with pull-ups, scanned by the board. Connector order is R1, R2, R3, R4, C1, C2, C3, C4.",
+  "library": "Keypad",
+  "pins": {
+    "R1": { "wants": "out" },
+    "R2": { "wants": "out" },
+    "R3": { "wants": "out" },
+    "R4": { "wants": "out" },
+    "C1": { "wants": "in" },
+    "C2": { "wants": "in" },
+    "C3": { "wants": "in" },
+    "C4": { "wants": "in" }
+  },
+  "look": "Thin white membrane pad about 70 x 77 mm seen from above with 16 printed keys in four rows and four columns. A flat ribbon cable leaves the bottom edge, its eight contacts left to right R1, R2, R3, R4, C1, C2, C3, C4 on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.phippselectronics.com/support/4x4-16-key-matrix-membrane-keypad-support-documentation/",
+    "https://www.antoniadis.com.cy/en/electronics/electronic-components/keypads/membrane-4x4-matrix-keypad"
+  ]
+}

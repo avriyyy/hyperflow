@@ -1,0 +1,283 @@
+{
+  "id": "nano-expansion-shield",
+  "name": "Nano IO Expansion Shield V3",
+  "short": "Nano shield",
+  "ref": "U",
+  "group": "Boards",
+  "words": "nano expansion shield io v3 sensor shield perisai nano",
+  "about": "Carrier shield that sockets onto an Arduino Nano and breaks every Nano pin out as a G-V-S triple header (ground, supply, signal) for three-wire sensors and servos: D0/D1 are the USB serial pair, A4/A5 double as SDA/SCL (also on the separate I2C header), A6/A7 are analog inputs only, and 5V is the Nano supply rail. The 3V3 pins come from the Nano onboard regulator and can only spare a little current, and common versions have no power regulator of their own, so the Nano itself must be powered first.",
+  "unsure": "Layout varies by clone (some add a DC barrel jack and screw terminal for external power, others repeat I2C and UART as four-pin headers at one end); sheet is the common blue V3.0 board powered through the Nano.",
+  "pins": {
+    "SCL": {
+      "io": "A5",
+      "can": [
+        "in",
+        "out",
+        "adc",
+        "scl"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "SDA": {
+      "io": "A4",
+      "can": [
+        "in",
+        "out",
+        "adc",
+        "sda"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D13": {
+      "io": "13",
+      "can": [
+        "in",
+        "out",
+        "sck"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D12": {
+      "io": "12",
+      "can": [
+        "in",
+        "out",
+        "miso"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D11": {
+      "io": "11",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "mosi"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D10": {
+      "io": "10",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "cs"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D9": {
+      "io": "9",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D8": {
+      "io": "8",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D7": {
+      "io": "7",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D6": {
+      "io": "6",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D5": {
+      "io": "5",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D4": {
+      "io": "4",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D3": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D2": {
+      "io": "2",
+      "can": [
+        "in",
+        "out"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "D1": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "tx"
+      ],
+      "most": 5.5,
+      "high": 5,
+      "care": "Shared with the USB serial bridge."
+    },
+    "D0": {
+      "io": "0",
+      "can": [
+        "in",
+        "out",
+        "rx"
+      ],
+      "most": 5.5,
+      "high": 5,
+      "care": "Shared with the USB serial bridge."
+    },
+    "5V": {
+      "gives": 5
+    },
+    "GND": {
+      "ground": true
+    },
+    "A0": {
+      "io": "A0",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A1": {
+      "io": "A1",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A2": {
+      "io": "A2",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A3": {
+      "io": "A3",
+      "can": [
+        "in",
+        "out",
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A4": {
+      "io": "A4",
+      "can": [
+        "in",
+        "out",
+        "adc",
+        "sda"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A5": {
+      "io": "A5",
+      "can": [
+        "in",
+        "out",
+        "adc",
+        "scl"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A6": {
+      "io": "A6",
+      "can": [
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "A7": {
+      "io": "A7",
+      "can": [
+        "adc"
+      ],
+      "most": 5.5,
+      "high": 5
+    },
+    "3V3": {
+      "gives": 3.3
+    },
+    "GND.2": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "SCL",
+      "A5"
+    ],
+    [
+      "SDA",
+      "A4"
+    ],
+    [
+      "GND",
+      "GND.2"
+    ]
+  ],
+  "look": "Blue board about 57 x 55 mm seen from above with two long female socket strips in the middle where the Nano sits and a reset button at one corner. Signal columns stand along the top edge D13 down to D0 and along the bottom edge A0 to A7, each as a G-V-S triple on a 2.54 mm pitch, with power pins 5V, 3V3 and GND repeated at the ends and small UART and I2C headers at one short end.",
+  "sources": [
+    "https://www.fixitoday.com/blog/arduino-nano-io-expansion-shield-wiring",
+    "https://www.nznelectronics.co.nz/products/nano-io-expansion-shield-v3-0-servo-sensor-breakout-board-arduino-nano-compatible-blue"
+  ]
+}

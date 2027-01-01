@@ -1,0 +1,21 @@
+{
+  "id": "buzzer-active",
+  "name": "KY-012 Active Buzzer Module",
+  "short": "Active buzzer",
+  "ref": "LS",
+  "group": "Outputs",
+  "words": "ky-012 active buzzer piezo bel aktif bunyi",
+  "about": "Active piezo buzzer on a small module: a steady high on S sounds it and low silences it, no tone frequency needed. The buzzer current (about 25 to 30 mA) comes through S on the Keyes board, so do not hang it on a weak pin.",
+  "plugs": true,
+  "unsure": "Middle pin is unconnected on Keyes KY-012 boards but printed VCC on clones, and transistor-module clones trigger on the opposite level; read the silkscreen on the board in hand.",
+  "pins": {
+    "S": { "wants": "out" },
+    "+": { "needs": [3.3, 5.0] },
+    "-": { "ground": true }
+  },
+  "look": "Small black board about 19 x 15 mm seen from above with a round black piezo buzzer can at the centre. Three header pins stand in one row along the bottom edge, left to right S, +, -, on a 2.54 mm pitch.",
+  "sources": [
+    "https://arduinomodules.info/ky-012-active-buzzer-module/",
+    "https://docs.cirkitdesigner.com/component/f9df094c-e4e1-4ec0-8383-c1c393df5a75/ky-012-5v-buzzer"
+  ]
+}

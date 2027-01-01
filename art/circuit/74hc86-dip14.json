@@ -1,0 +1,62 @@
+{
+  "id": "74hc86-dip14",
+  "name": "74HC86 Quad 2-Input XOR Gate (DIP-14)",
+  "short": "74HC86 XOR",
+  "ref": "U",
+  "group": "Chips",
+  "words": "74hc86 sn74hc86 xor gate exclusive or logic cmos dip14 gerbang logika",
+  "about": "Four independent 2-input exclusive-OR (XOR) gates running from 2 to 6 V. Output is high only when the two inputs differ; tie unused inputs to GND or VCC.",
+  "plugs": true,
+  "pins": {
+    "1A": {
+      "wants": "out"
+    },
+    "1B": {
+      "wants": "out"
+    },
+    "1Y": {
+      "wants": "in"
+    },
+    "2A": {
+      "wants": "out"
+    },
+    "2B": {
+      "wants": "out"
+    },
+    "2Y": {
+      "wants": "in"
+    },
+    "GND": {
+      "ground": true
+    },
+    "3Y": {
+      "wants": "in"
+    },
+    "3A": {
+      "wants": "out"
+    },
+    "3B": {
+      "wants": "out"
+    },
+    "4Y": {
+      "wants": "in"
+    },
+    "4A": {
+      "wants": "out"
+    },
+    "4B": {
+      "wants": "out"
+    },
+    "VCC": {
+      "needs": [
+        2.0,
+        6.0
+      ]
+    }
+  },
+  "look": "Black plastic DIP-14 package about 19.3 x 6.4 mm seen from above with a semicircle notch on the left short edge. Pin 1 is at the bottom left when the notch is at the left; pins 1 to 7 run left to right along the bottom, and pins 8 to 14 run right to left along the top, on a 2.54 mm pitch and 7.62 mm row spacing.",
+  "sources": [
+    "https://www.ti.com/lit/ds/symlink/sn74hc86.pdf",
+    "https://www.utmel.com/components/74hc86-quad-2-input-xor-gate-pinout-datasheet-applications?id=1030"
+  ]
+}

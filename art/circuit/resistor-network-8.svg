@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 230 99" width="230" height="99" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>8-Resistor Bussed Network (SIP-9)</title>
+<defs>
+<linearGradient id="resistor-network-8-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<linearGradient id="resistor-network-8-coat" x2="85%" y2="100%"><stop offset="0" stop-color="#fada78"/><stop offset="0.5" stop-color="#eab138"/><stop offset="1" stop-color="#c28925"/></linearGradient>
+</defs>
+<rect x="11.2" y="35" width="4.4" height="62" rx="0.5" fill="url(#resistor-network-8-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M12.200000000000006 35v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="36.6" y="35" width="4.4" height="62" rx="0.5" fill="url(#resistor-network-8-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M37.60000000000001 35v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="62" y="35" width="4.4" height="62" rx="0.5" fill="url(#resistor-network-8-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M63.0 35v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="87.4" y="35" width="4.4" height="62" rx="0.5" fill="url(#resistor-network-8-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M88.39999999999999 35v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="112.8" y="35" width="4.4" height="62" rx="0.5" fill="url(#resistor-network-8-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M113.8 35v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="138.2" y="35" width="4.4" height="62" rx="0.5" fill="url(#resistor-network-8-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M139.20000000000002 35v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="163.6" y="35" width="4.4" height="62" rx="0.5" fill="url(#resistor-network-8-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M164.60000000000002 35v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="189" y="35" width="4.4" height="62" rx="0.5" fill="url(#resistor-network-8-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M190.0 35v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="214.4" y="35" width="4.4" height="62" rx="0.5" fill="url(#resistor-network-8-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M215.4 35v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="1" y="1" width="228" height="49" rx="8" fill="url(#resistor-network-8-coat)" stroke="#97691f" stroke-width="1.6"/><path d="M5 41V10Q5 5 10 5H220" fill="none" stroke="#fff0a8" stroke-width="2"/><circle cx="13.4" cy="36" r="4" fill="#22282c"/>
+<text x="115" y="32.372" font-size="18" text-anchor="middle" font-weight="700" fill="#22282c">A09  •  103</text>
+<g id="pins">
+<circle data-pin="COM" cx="13.4" cy="95" r="3.5" fill="none"/>
+<circle data-pin="R1" cx="38.8" cy="95" r="3.5" fill="none"/>
+<circle data-pin="R2" cx="64.2" cy="95" r="3.5" fill="none"/>
+<circle data-pin="R3" cx="89.6" cy="95" r="3.5" fill="none"/>
+<circle data-pin="R4" cx="115" cy="95" r="3.5" fill="none"/>
+<circle data-pin="R5" cx="140.4" cy="95" r="3.5" fill="none"/>
+<circle data-pin="R6" cx="165.8" cy="95" r="3.5" fill="none"/>
+<circle data-pin="R7" cx="191.2" cy="95" r="3.5" fill="none"/>
+<circle data-pin="R8" cx="216.6" cy="95" r="3.5" fill="none"/>
+</g>
+</svg>

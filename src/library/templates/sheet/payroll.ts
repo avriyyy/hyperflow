@@ -1,0 +1,113 @@
+import { book } from '../book'
+
+export default book(
+  "payroll",
+  "Payroll worksheet",
+  "Operations",
+  "gaji penggajian upah",
+  "Reconcile hours and agreed adjustments before deductions.",
+  "#2c4a61",
+  "column",
+  "Team member|Gross USD|Hours|Hourly USD|Bonus USD",
+  "=C?*D?+E?",
+  [
+    [
+      "Ari",
+      32.0,
+      21.0,
+      40.0
+    ],
+    [
+      "Fin",
+      36.0,
+      22.0,
+      0.0
+    ],
+    [
+      "Lou",
+      28.0,
+      24.0,
+      50.0
+    ],
+    [
+      "Mae",
+      40.0,
+      23.0,
+      0.0
+    ],
+    [
+      "Teo",
+      35.0,
+      21.0,
+      45.0
+    ],
+    [
+      "Al",
+      24,
+      22,
+      0
+    ],
+    [
+      "Fin",
+      25,
+      22,
+      5
+    ],
+    [
+      "Gil",
+      26,
+      22,
+      10
+    ],
+    [
+      "Lena",
+      27,
+      22,
+      15
+    ],
+    [
+      "Sal",
+      28,
+      22,
+      20
+    ],
+    [
+      "Ned",
+      29,
+      22,
+      25
+    ],
+    [
+      "Aya",
+      30,
+      22,
+      30
+    ],
+    [
+      "Tom",
+      31,
+      22,
+      35
+    ],
+    [
+      "Mel",
+      32,
+      22,
+      40
+    ],
+    [
+      "Oona",
+      33,
+      22,
+      45
+    ],
+    [
+      "Poe",
+      34,
+      22,
+      50
+    ]
+  ],
+  "Gross payroll|SUM",
+  "Gross USD / Team member"
+)

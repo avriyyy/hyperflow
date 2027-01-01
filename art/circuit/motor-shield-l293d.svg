@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 525" width="680" height="525" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>L293D Motor Shield</title>
+<defs>
+<linearGradient id="motor-shield-l293d-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="motor-shield-l293d-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="motor-shield-l293d-cap"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#828c91" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.7" fill="#b79469"/><path d="M-5 3V-3.6H5" fill="none" stroke="#d8ba8e" stroke-width="1"/></g>
+<g id="motor-shield-l293d-res"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.8" fill="#22282c"/><path d="M-5 3V-3.6H5" fill="none" stroke="#454d51" stroke-width="1"/></g>
+<g id="motor-shield-l293d-post"><path d="M-8-12.7H8L12.7-8V8L8 12.7H-8L-12.7 8V-8Z" fill="#11171a"/><path d="M-8-11H8L11-8V8L8 11H-8L-11 8V-8Z" fill="#30363a"/><path d="M-11 7V-8L-8-11H8" fill="none" stroke="#525b60" stroke-width="1.3"/><rect x="-5" y="-5" width="10" height="10" rx="1" fill="#916832" stroke="#11171a" stroke-width="1"/><rect x="-4" y="-4" width="8" height="8" rx="0.6" fill="#d5ab5d"/><rect x="-3.4" y="-3.4" width="5.7" height="5.7" rx="0.4" fill="#ffdf94"/></g>
+<linearGradient id="motor-shield-l293d-blue" x2="85%" y2="100%"><stop offset="0" stop-color="#418bc5"/><stop offset="0.5" stop-color="#2d76b6"/><stop offset="1" stop-color="#2364a4"/></linearGradient>
+<g id="motor-shield-l293d-socket"><rect x="-12.7" y="-12.7" width="25.4" height="25.4" rx="1" fill="url(#motor-shield-l293d-plastic)" stroke="#11171a" stroke-width="1"/><rect x="-8" y="-8" width="16" height="16" rx="1" fill="#5c666c"/><rect x="-5.6" y="-5.6" width="11.2" height="11.2" fill="#0e1214"/><rect x="-4" y="3" width="8" height="2" fill="#d5ab5d"/></g>
+<g id="motor-shield-l293d-clamp"><rect x="-25" y="-36" width="50" height="72" rx="2" fill="url(#motor-shield-l293d-blue)" stroke="#13385b" stroke-width="1.5"/><path d="M-22 34V-33H23" fill="none" stroke="#70a7d4" stroke-width="1.3"/><rect x="-19" y="-26" width="38" height="42" rx="5" fill="#184976"/><circle cx="0" cy="-6" r="16" fill="url(#motor-shield-l293d-metal)" stroke="#5c666c" stroke-width="1.5"/><path d="M-10 4L10-16" fill="none" stroke="#5c666c" stroke-width="5"/><path d="M-8 6L12-14" fill="none" stroke="#fcfdfa" stroke-width="1"/><rect x="-15" y="23" width="30" height="10" rx="2" fill="#22282c"/><path d="M-10 29H10" fill="none" stroke="#d5ab5d" stroke-width="2"/></g>
+</defs>
+<path d="M7 1H673q6 0 6 6V518q0 6 -6 6H7q-6 0 -6 -6V7q0 -6 6 -6ZM15 30a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM15 495a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM635 30a15 15 0 1 0 30 0a15 15 0 1 0 -30 0ZM635 495a15 15 0 1 0 30 0a15 15 0 1 0 -30 0Z" fill="#235481" stroke="#123955" stroke-width="1.6" fill-rule="evenodd"/>
+<circle cx="30" cy="30" r="18" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="30" cy="30" r="15.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="30" cy="30" r="20.9" fill="none" stroke="#123955" stroke-width="0.9"/>
+<circle cx="30" cy="495" r="18" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="30" cy="495" r="15.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="30" cy="495" r="20.9" fill="none" stroke="#123955" stroke-width="0.9"/>
+<circle cx="650" cy="30" r="18" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="650" cy="30" r="15.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="650" cy="30" r="20.9" fill="none" stroke="#123955" stroke-width="0.9"/>
+<circle cx="650" cy="495" r="18" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="650" cy="495" r="15.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="650" cy="495" r="20.9" fill="none" stroke="#123955" stroke-width="0.9"/>
+<path d="M3 518V7q0 -4 4 -4H673" fill="none" stroke="#467498" stroke-width="1.3"/>
+<use xlink:href="#motor-shield-l293d-clamp" transform="translate(153.4 42) rotate(180)"/>
+<text x="153.4" y="92.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">M1A</text>
+<use xlink:href="#motor-shield-l293d-clamp" transform="translate(204.2 42) rotate(180)"/>
+<text x="204.2" y="92.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">M1B</text>
+<use xlink:href="#motor-shield-l293d-clamp" transform="translate(255 42) rotate(180)"/>
+<text x="255" y="92.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">GND</text>
+<use xlink:href="#motor-shield-l293d-clamp" transform="translate(305.8 42) rotate(180)"/>
+<text x="305.8" y="92.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">M2A</text>
+<use xlink:href="#motor-shield-l293d-clamp" transform="translate(356.6 42) rotate(180)"/>
+<text x="356.6" y="92.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">M2B</text>
+<use xlink:href="#motor-shield-l293d-clamp" x="153.4" y="483"/>
+<text x="153.4" y="439.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">M4A</text>
+<use xlink:href="#motor-shield-l293d-clamp" x="204.2" y="483"/>
+<text x="204.2" y="439.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">M4B</text>
+<use xlink:href="#motor-shield-l293d-clamp" x="255" y="483"/>
+<text x="255" y="439.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">GND</text>
+<use xlink:href="#motor-shield-l293d-clamp" x="305.8" y="483"/>
+<text x="305.8" y="439.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">M3A</text>
+<use xlink:href="#motor-shield-l293d-clamp" x="356.6" y="483"/>
+<text x="356.6" y="439.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">M3B</text>
+<use xlink:href="#motor-shield-l293d-clamp" x="540.6" y="483"/>
+<text x="540.6" y="439.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">+M</text>
+<use xlink:href="#motor-shield-l293d-clamp" x="591.4" y="483"/>
+<text x="591.4" y="439.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">GND</text>
+<g transform="translate(565 389)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<text x="567" y="367.31" font-size="15" text-anchor="middle" font-weight="700" fill="#f3f6ed">EXT_PWR</text>
+<rect x="134" y="116" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(134 116)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="159.4" y="116" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(159.4 116)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="184.8" y="116" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(184.8 116)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="210.2" y="116" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(210.2 116)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="235.6" y="116" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(235.6 116)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="261" y="116" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(261 116)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="286.4" y="116" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(286.4 116)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="311.8" y="116" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(311.8 116)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="123" y="130" width="203" height="78" rx="4" fill="url(#motor-shield-l293d-plastic)" stroke="#11171a" stroke-width="1.6"/><g transform="translate(123 130)"><path d="M3 73V5Q3 3 5 3H198" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<text x="224" y="178.558" font-size="27" text-anchor="middle" font-weight="700" fill="#c1c8c9">L293D</text>
+<circle cx="141" cy="191" r="5" fill="#5c666c" stroke="#11171a" stroke-width="1.7"/><g transform="translate(141 191)"><path d="M-2 0A2 2 0 0 1 0 -2" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="76" cy="169" r="30" fill="url(#motor-shield-l293d-plastic)" stroke="#11171a" stroke-width="1.7"/><g transform="translate(76 169)"><path d="M-27 0A27 27 0 0 1 0 -27" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="76" cy="169" r="26" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.7"/><g transform="translate(76 169)"><path d="M-23 0A23 23 0 0 1 0 -23" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<g transform="translate(76 169)"><path d="M0 0v-22M0 0l18.919999999999998 11.0M0 0l-18.919999999999998 11.0" fill="none" stroke="#737f85" stroke-width="1.8"/></g>
+<circle cx="372" cy="169" r="30" fill="url(#motor-shield-l293d-plastic)" stroke="#11171a" stroke-width="1.7"/><g transform="translate(372 169)"><path d="M-27 0A27 27 0 0 1 0 -27" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="372" cy="169" r="26" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.7"/><g transform="translate(372 169)"><path d="M-23 0A23 23 0 0 1 0 -23" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<g transform="translate(372 169)"><path d="M0 0v-22M0 0l18.919999999999998 11.0M0 0l-18.919999999999998 11.0" fill="none" stroke="#737f85" stroke-width="1.8"/></g>
+<rect x="134" y="304" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(134 304)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="159.4" y="304" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(159.4 304)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="184.8" y="304" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(184.8 304)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="210.2" y="304" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(210.2 304)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="235.6" y="304" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(235.6 304)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="261" y="304" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(261 304)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="286.4" y="304" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(286.4 304)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="311.8" y="304" width="10" height="106" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(311.8 304)"><path d="M3 104V2Q3 3 2 3H8" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<rect x="123" y="318" width="203" height="78" rx="4" fill="url(#motor-shield-l293d-plastic)" stroke="#11171a" stroke-width="1.6"/><g transform="translate(123 318)"><path d="M3 73V5Q3 3 5 3H198" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<text x="224" y="366.558" font-size="27" text-anchor="middle" font-weight="700" fill="#c1c8c9">L293D</text>
+<circle cx="141" cy="379" r="5" fill="#5c666c" stroke="#11171a" stroke-width="1.7"/><g transform="translate(141 379)"><path d="M-2 0A2 2 0 0 1 0 -2" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="76" cy="357" r="30" fill="url(#motor-shield-l293d-plastic)" stroke="#11171a" stroke-width="1.7"/><g transform="translate(76 357)"><path d="M-27 0A27 27 0 0 1 0 -27" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="76" cy="357" r="26" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.7"/><g transform="translate(76 357)"><path d="M-23 0A23 23 0 0 1 0 -23" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<g transform="translate(76 357)"><path d="M0 0v-22M0 0l18.919999999999998 11.0M0 0l-18.919999999999998 11.0" fill="none" stroke="#737f85" stroke-width="1.8"/></g>
+<circle cx="372" cy="357" r="30" fill="url(#motor-shield-l293d-plastic)" stroke="#11171a" stroke-width="1.7"/><g transform="translate(372 357)"><path d="M-27 0A27 27 0 0 1 0 -27" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<circle cx="372" cy="357" r="26" fill="url(#motor-shield-l293d-metal)" stroke="#737f85" stroke-width="1.7"/><g transform="translate(372 357)"><path d="M-23 0A23 23 0 0 1 0 -23" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<g transform="translate(372 357)"><path d="M0 0v-22M0 0l18.919999999999998 11.0M0 0l-18.919999999999998 11.0" fill="none" stroke="#737f85" stroke-width="1.8"/></g>
+<g transform="translate(224 263)"><rect x="-47.8" y="-29" width="6.7" height="58" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-35.1" y="-29" width="6.7" height="58" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-22.4" y="-29" width="6.7" height="58" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-9.7" y="-29" width="6.7" height="58" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="3" y="-29" width="6.7" height="58" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="15.7" y="-29" width="6.7" height="58" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="28.4" y="-29" width="6.7" height="58" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="41.1" y="-29" width="6.7" height="58" rx="1" fill="url(#motor-shield-l293d-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-50.8" y="-20" width="101.6" height="40" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-48.8 17V-18h97.6" fill="none" stroke="#51595d" stroke-width="1.5"/><circle cx="-44.8" cy="13" r="2.5" fill="#5c666c"/><text x="0" y="3.186" font-size="9" text-anchor="middle" font-weight="600" fill="#bac3c1">74HC595</text></g>
+<use xlink:href="#motor-shield-l293d-post" x="456" y="62"/>
+<use xlink:href="#motor-shield-l293d-post" x="456" y="87.4"/>
+<use xlink:href="#motor-shield-l293d-post" x="481.4" y="62"/>
+<use xlink:href="#motor-shield-l293d-post" x="481.4" y="87.4"/>
+<use xlink:href="#motor-shield-l293d-post" x="506.8" y="62"/>
+<use xlink:href="#motor-shield-l293d-post" x="506.8" y="87.4"/>
+<use xlink:href="#motor-shield-l293d-post" x="532.2" y="62"/>
+<use xlink:href="#motor-shield-l293d-post" x="532.2" y="87.4"/>
+<use xlink:href="#motor-shield-l293d-post" x="557.6" y="62"/>
+<use xlink:href="#motor-shield-l293d-post" x="557.6" y="87.4"/>
+<use xlink:href="#motor-shield-l293d-post" x="583" y="62"/>
+<use xlink:href="#motor-shield-l293d-post" x="583" y="87.4"/>
+<use xlink:href="#motor-shield-l293d-socket" x="456" y="148"/>
+<use xlink:href="#motor-shield-l293d-socket" x="481.4" y="148"/>
+<use xlink:href="#motor-shield-l293d-socket" x="506.8" y="148"/>
+<use xlink:href="#motor-shield-l293d-socket" x="532.2" y="148"/>
+<use xlink:href="#motor-shield-l293d-socket" x="557.6" y="148"/>
+<use xlink:href="#motor-shield-l293d-socket" x="583" y="148"/>
+<g transform="translate(608 236)"><rect x="-23" y="-21" width="46" height="42" rx="5" fill="#22282c" stroke="#11171a" stroke-width="1"/><rect x="-21" y="-19" width="42" height="38" rx="3" fill="url(#motor-shield-l293d-metal)" stroke="#5c666c" stroke-width="1"/><circle cx="-16" cy="-14" r="2.5" fill="#22282c"/><circle cx="-16" cy="14" r="2.5" fill="#22282c"/><circle cx="16" cy="-14" r="2.5" fill="#22282c"/><circle cx="16" cy="14" r="2.5" fill="#22282c"/><circle cx="0" cy="0" r="13" fill="#5c666c" stroke="#11171a" stroke-width="1"/></g>
+<text x="495" y="239.204" font-size="26" text-anchor="middle" font-weight="700" fill="#f3f6ed">MOTOR</text>
+<text x="495" y="271.204" font-size="26" text-anchor="middle" font-weight="700" fill="#f3f6ed">SHIELD</text>
+<use xlink:href="#motor-shield-l293d-cap" x="440" y="309"/>
+<use xlink:href="#motor-shield-l293d-res" x="440" y="330"/>
+<use xlink:href="#motor-shield-l293d-cap" x="468" y="309"/>
+<use xlink:href="#motor-shield-l293d-res" x="468" y="330"/>
+<use xlink:href="#motor-shield-l293d-cap" x="496" y="309"/>
+<use xlink:href="#motor-shield-l293d-res" x="496" y="330"/>
+<use xlink:href="#motor-shield-l293d-cap" x="524" y="309"/>
+<use xlink:href="#motor-shield-l293d-res" x="524" y="330"/>
+<use xlink:href="#motor-shield-l293d-socket" x="31" y="110"/>
+<use xlink:href="#motor-shield-l293d-socket" x="31" y="135.4"/>
+<use xlink:href="#motor-shield-l293d-socket" x="31" y="160.8"/>
+<use xlink:href="#motor-shield-l293d-socket" x="31" y="412"/>
+<use xlink:href="#motor-shield-l293d-socket" x="31" y="437.4"/>
+<g id="motor-shield-l293d-light-power" data-live="light" data-at="565 389" data-name="power" data-r="5.4" color="#882e2a"><rect x="559.3" y="384" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(565 389)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="motor-shield-l293d-press-RESET" data-live="press" data-at="608 236" data-name="RESET"><circle cx="608" cy="236" r="11.5" fill="#cd3834"/><g transform="translate(608 236)"><path d="M-9 1A9 9 0 0 1 4-8" fill="none" stroke="#ff8a74" stroke-width="1.6"/></g></g>
+<g id="pins">
+<circle data-pin="M1A" cx="153.4" cy="48" r="3.5" fill="none"/>
+<circle data-pin="M1B" cx="204.2" cy="48" r="3.5" fill="none"/>
+<circle data-pin="GND" cx="255" cy="48" r="3.5" fill="none"/>
+<circle data-pin="M2A" cx="305.8" cy="48" r="3.5" fill="none"/>
+<circle data-pin="M2B" cx="356.6" cy="48" r="3.5" fill="none"/>
+<circle data-pin="M4A" cx="153.4" cy="477" r="3.5" fill="none"/>
+<circle data-pin="M4B" cx="204.2" cy="477" r="3.5" fill="none"/>
+<circle data-pin="GND.2" cx="255" cy="477" r="3.5" fill="none"/>
+<circle data-pin="M3A" cx="305.8" cy="477" r="3.5" fill="none"/>
+<circle data-pin="M3B" cx="356.6" cy="477" r="3.5" fill="none"/>
+<circle data-pin="+M" cx="540.6" cy="477" r="3.5" fill="none"/>
+<circle data-pin="GND.3" cx="591.4" cy="477" r="3.5" fill="none"/>
+</g>
+</svg>

@@ -1,0 +1,26 @@
+{
+  "id": "power-supply-12v-psu",
+  "name": "Switching Power Supply 12 V",
+  "short": "PSU 12 V",
+  "ref": "U",
+  "group": "Power",
+  "words": "power supply 12v psu enclosed switching mean well catu daya",
+  "about": "Mains voltage is present on the L, N and earth terminals - it is dangerous and the drawing is no replacement for an electrician. Feed 100 V to 240 V AC to L and N with earth to GND, and take the regulated +12 V from +V with -V as the DC return; fit a mains fuse and keep the terminal strip covered. GND marks protective earth, separate from the DC return.",
+  "unsure": "Larger units duplicate the -V and +V terminals (two of each, joined inside); sheet shows one -V and one +V. Terminal spacing also varies with wattage.",
+  "pins": {
+    "L": {},
+    "N": {},
+    "GND": {},
+    "-V": {
+      "ground": true
+    },
+    "+V": {
+      "gives": 12
+    }
+  },
+  "look": "Grey perforated metal box about 130 x 100 mm seen from above with a screw terminal strip along one long front edge. Terminals stand left to right L, N, GND (earth symbol), -V, +V, about 8 mm apart, with an adjustment hole and a red LED near the strip.",
+  "sources": [
+    "https://protosupplies.com/product/mean-well-power-supply12v-6a-72w-lrs-75-12/",
+    "https://docs.cirkitdesigner.com/component/ebdb1557-0cc9-48b5-9b9d-76ba062cbca1/smps-psu-12v-10a"
+  ]
+}

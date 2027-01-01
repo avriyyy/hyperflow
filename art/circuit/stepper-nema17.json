@@ -1,0 +1,21 @@
+{
+  "id": "stepper-nema17",
+  "name": "NEMA 17 Bipolar Stepper Motor",
+  "short": "Stepper NEMA17",
+  "ref": "M",
+  "group": "Outputs",
+  "words": "nema17 bipolar stepper motor 42mm langkah motor stepper",
+  "about": "Bipolar 200 steps/rev motor with two coils (A+, A- and B+, B-) rated about 1.2 A to 1.7 A per phase depending on model. Never connect it straight to a board: use a current-limited driver (A4988 class) at 12 V to 24 V, and pair the four wires into two coils with a multimeter first because colours differ by maker.",
+  "unsure": "Wire colours and connector pairing differ by maker; functions A+, A-, B+, B- are standard but colours are not.",
+  "pins": {
+    "A+": {},
+    "A-": {},
+    "B+": {},
+    "B-": {}
+  },
+  "look": "Square black body about 42 x 42 mm seen from above with a round boss and 5 mm shaft at the top centre and four corner screw holes. Four wires leave the back end toward the driver, in function order A+, A-, B+, B- in a 2 mm pitch plug.",
+  "sources": [
+    "https://solderhub.com/en/actuators/nema17/arduino-uno",
+    "https://www.microscale.net/products/stepper-motor-nema17-17hs440?country=NG&currency=NGN&gad_campaignid=23568253610&utm_matchtype&utm_term&variant=47681045299475"
+  ]
+}

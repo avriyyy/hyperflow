@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 103.6 85" width="103.6" height="85" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>ATtiny85-20PU Microcontroller (DIP-8)</title>
+<defs>
+<linearGradient id="attiny85-dip8-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="attiny85-dip8-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="attiny85-dip8-leg"><rect x="-5" y="-3.5" width="10" height="14" rx="1" fill="url(#attiny85-dip8-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M-4 9V-2H4" fill="none" stroke="#fcfdfa" stroke-width="1"/><path d="M-4 2H4" fill="none" stroke="#5c666c" stroke-width="1"/></g>
+</defs>
+<use xlink:href="#attiny85-dip8-leg" transform="translate(13.7 80.6) rotate(180)"/>
+<use xlink:href="#attiny85-dip8-leg" transform="translate(39.1 80.6) rotate(180)"/>
+<use xlink:href="#attiny85-dip8-leg" transform="translate(64.5 80.6) rotate(180)"/>
+<use xlink:href="#attiny85-dip8-leg" transform="translate(89.9 80.6) rotate(180)"/>
+<use xlink:href="#attiny85-dip8-leg" x="89.9" y="4.4"/>
+<use xlink:href="#attiny85-dip8-leg" x="64.5" y="4.4"/>
+<use xlink:href="#attiny85-dip8-leg" x="39.1" y="4.4"/>
+<use xlink:href="#attiny85-dip8-leg" x="13.7" y="4.4"/>
+<path d="M4 11H99.6l3 3v57l-3 3H4l-3-3V51a8.5 8.5 0 0 0 0-17V14Z" fill="url(#attiny85-dip8-plastic)" stroke="#11171a" stroke-width="1.8"/>
+<path d="M3 32V15l2-2H98.6l2 2" fill="none" stroke="#626a6d" stroke-width="2"/><path d="M3 52V70H100.6V15" fill="none" stroke="#151b1f" stroke-width="3"/>
+<circle cx="13.7" cy="61" r="4.3" fill="#11171a" stroke="#50595d" stroke-width="1"/><circle cx="13" cy="60" r="2.6" fill="#171c20"/>
+<text x="53.8" y="47.245" font-size="14.816" text-anchor="middle" font-weight="700" fill="#d3d8d3">ATtiny85</text>
+<g id="pins">
+<circle data-pin="PB5" cx="13.7" cy="80.6" r="3.5" fill="none"/>
+<circle data-pin="PB3" cx="39.1" cy="80.6" r="3.5" fill="none"/>
+<circle data-pin="PB4" cx="64.5" cy="80.6" r="3.5" fill="none"/>
+<circle data-pin="GND" cx="89.9" cy="80.6" r="3.5" fill="none"/>
+<circle data-pin="PB0" cx="89.9" cy="4.4" r="3.5" fill="none"/>
+<circle data-pin="PB1" cx="64.5" cy="4.4" r="3.5" fill="none"/>
+<circle data-pin="PB2" cx="39.1" cy="4.4" r="3.5" fill="none"/>
+<circle data-pin="VCC" cx="13.7" cy="4.4" r="3.5" fill="none"/>
+</g>
+</svg>

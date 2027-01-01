@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 511 102.2" width="511" height="102.2" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>WS2812 · eight RGB pixels</title>
+<defs>
+<linearGradient id="ws2812-stick-8-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#fdfdf9"/><stop offset="0.5" stop-color="#f5f5f2"/><stop offset="1" stop-color="#e9ebea"/></linearGradient>
+<linearGradient id="ws2812-stick-8-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="ws2812-stick-8-pad"><circle cx="0" cy="0" r="9.3" fill="#d5ab5d" stroke="#916832" stroke-width="0.8"/><circle cx="0" cy="0" r="7.5" fill="url(#ws2812-stick-8-metal)" stroke="#7f8380" stroke-width="0.7"/><rect x="-4" y="-4" width="8" height="8" rx="0.7" fill="#746d62"/><rect x="-3.3" y="-3.3" width="6.1" height="6.1" rx="0.5" fill="#f4deac"/></g>
+<g id="ws2812-stick-8-cap"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#ws2812-stick-8-metal)" stroke="#828c91" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.7" fill="#b79469"/><path d="M-5 3V-3.6H5" fill="none" stroke="#d8ba8e" stroke-width="1"/></g>
+<g id="ws2812-stick-8-res"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#ws2812-stick-8-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.8" fill="#22282c"/><path d="M-5 3V-3.6H5" fill="none" stroke="#454d51" stroke-width="1"/></g>
+<g id="ws2812-stick-8-sot"><rect x="-3" y="-16" width="6" height="10" rx="1" fill="url(#ws2812-stick-8-metal)"/><rect x="-12" y="6" width="6" height="10" rx="1" fill="url(#ws2812-stick-8-metal)"/><rect x="6" y="6" width="6" height="10" rx="1" fill="url(#ws2812-stick-8-metal)"/><rect x="-15" y="-8" width="30" height="16" rx="1.5" fill="#22282c" stroke="#11171a" stroke-width="1"/><path d="M-14 7V-7H14" fill="none" stroke="#535b5d" stroke-width="1"/></g>
+<g id="ws2812-stick-8-pixel"><rect x="-25" y="-25" width="50" height="50" rx="4" fill="url(#ws2812-stick-8-plastic)" stroke="#899397" stroke-width="1.2"/><path d="M-23 19V-21Q-23-23-21-23H20" fill="none" stroke="#fcfdfa" stroke-width="1.3"/><path d="M15 24L24 15V21Q24 24 21 24Z" fill="#a6afaf"/><circle cx="0" cy="0" r="20" fill="#a7aeac" stroke="#e0e3df" stroke-width="1.2"/><circle cx="0" cy="0" r="18" fill="#d9d6bc"/></g>
+<g id="ws2812-stick-8-die"><circle cx="0" cy="0" r="17.7" fill="currentColor"/><g opacity=".45"><rect x="-11" y="-6" width="9" height="12" rx="1" fill="#454d4f"/><path d="M-5-4L5-10M-5 0H9M-5 4L5 10" fill="none" stroke="#a78040" stroke-width="1.1"/><rect x="3" y="-12" width="4" height="4" rx="0.5" fill="#a27a37"/><rect x="7" y="-2" width="4" height="4" rx="0.5" fill="#a27a37"/><rect x="3" y="8" width="4" height="4" rx="0.5" fill="#a27a37"/></g><path d="M-14-3Q-12-13-3-14" fill="none" stroke="#fcfdfa" stroke-width="2.3" opacity=".78"/></g>
+</defs>
+<path d="M7 1H504q6 0 6 6V95.2q0 6 -6 6H7q-6 0 -6 -6V7q0 -6 6 -6ZM30 51.1a6 6 0 1 0 12 0a6 6 0 1 0 -12 0ZM469 51.1a6 6 0 1 0 12 0a6 6 0 1 0 -12 0Z" fill="#252d31" stroke="#11171a" stroke-width="1.6" fill-rule="evenodd"/>
+<circle cx="36" cy="51.1" r="9" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="36" cy="51.1" r="6.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="36" cy="51.1" r="11.9" fill="none" stroke="#11171a" stroke-width="0.9"/>
+<circle cx="475" cy="51.1" r="9" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="475" cy="51.1" r="6.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="475" cy="51.1" r="11.9" fill="none" stroke="#11171a" stroke-width="0.9"/>
+<path d="M3 95.2V7q0 -4 4 -4H504" fill="none" stroke="#4e5759" stroke-width="1.3"/>
+<path d="M17 19H494M17 84H494M50 51H461" fill="none" stroke="#394548" stroke-width="3"/>
+<use xlink:href="#ws2812-stick-8-pad" x="14.2" y="25.7"/>
+<text x="35" y="13.434" font-size="9.7" text-anchor="middle" font-weight="600" fill="#f3f6ed">GND</text>
+<use xlink:href="#ws2812-stick-8-pad" x="14.2" y="51.1"/>
+<text x="35" y="33.434" font-size="9.7" text-anchor="middle" font-weight="600" fill="#f3f6ed">5V</text>
+<use xlink:href="#ws2812-stick-8-pad" x="14.2" y="76.5"/>
+<text x="35" y="93.434" font-size="9.7" text-anchor="middle" font-weight="600" fill="#f3f6ed">DIN</text>
+<use xlink:href="#ws2812-stick-8-pad" x="496.8" y="25.7"/>
+<text x="476" y="13.434" font-size="9.7" text-anchor="middle" font-weight="600" fill="#f3f6ed">GND</text>
+<use xlink:href="#ws2812-stick-8-pad" x="496.8" y="51.1"/>
+<text x="476" y="33.434" font-size="9.7" text-anchor="middle" font-weight="600" fill="#f3f6ed">5V</text>
+<use xlink:href="#ws2812-stick-8-pad" x="496.8" y="76.5"/>
+<text x="476" y="93.434" font-size="9.7" text-anchor="middle" font-weight="600" fill="#f3f6ed">DOUT</text>
+<use xlink:href="#ws2812-stick-8-pixel" x="73.5" y="51.1"/><use xlink:href="#ws2812-stick-8-cap" x="73.5" y="89"/><text x="73.5" y="15.894" font-size="11" text-anchor="middle" font-weight="600" fill="#f3f6ed">1</text>
+<g transform="translate(99.5 89)"><path d="M-6-2H0V-5L7 0L0 5V2H-6Z" fill="#f3f6ed"/></g>
+<use xlink:href="#ws2812-stick-8-pixel" x="125.5" y="51.1"/><use xlink:href="#ws2812-stick-8-cap" x="125.5" y="89"/><text x="125.5" y="15.894" font-size="11" text-anchor="middle" font-weight="600" fill="#f3f6ed">2</text>
+<g transform="translate(151.5 89)"><path d="M-6-2H0V-5L7 0L0 5V2H-6Z" fill="#f3f6ed"/></g>
+<use xlink:href="#ws2812-stick-8-pixel" x="177.5" y="51.1"/><use xlink:href="#ws2812-stick-8-cap" x="177.5" y="89"/><text x="177.5" y="15.894" font-size="11" text-anchor="middle" font-weight="600" fill="#f3f6ed">3</text>
+<g transform="translate(203.5 89)"><path d="M-6-2H0V-5L7 0L0 5V2H-6Z" fill="#f3f6ed"/></g>
+<use xlink:href="#ws2812-stick-8-pixel" x="229.5" y="51.1"/><use xlink:href="#ws2812-stick-8-cap" x="229.5" y="89"/><text x="229.5" y="15.894" font-size="11" text-anchor="middle" font-weight="600" fill="#f3f6ed">4</text>
+<g transform="translate(255.5 89)"><path d="M-6-2H0V-5L7 0L0 5V2H-6Z" fill="#f3f6ed"/></g>
+<use xlink:href="#ws2812-stick-8-pixel" x="281.5" y="51.1"/><use xlink:href="#ws2812-stick-8-cap" x="281.5" y="89"/><text x="281.5" y="15.894" font-size="11" text-anchor="middle" font-weight="600" fill="#f3f6ed">5</text>
+<g transform="translate(307.5 89)"><path d="M-6-2H0V-5L7 0L0 5V2H-6Z" fill="#f3f6ed"/></g>
+<use xlink:href="#ws2812-stick-8-pixel" x="333.5" y="51.1"/><use xlink:href="#ws2812-stick-8-cap" x="333.5" y="89"/><text x="333.5" y="15.894" font-size="11" text-anchor="middle" font-weight="600" fill="#f3f6ed">6</text>
+<g transform="translate(359.5 89)"><path d="M-6-2H0V-5L7 0L0 5V2H-6Z" fill="#f3f6ed"/></g>
+<use xlink:href="#ws2812-stick-8-pixel" x="385.5" y="51.1"/><use xlink:href="#ws2812-stick-8-cap" x="385.5" y="89"/><text x="385.5" y="15.894" font-size="11" text-anchor="middle" font-weight="600" fill="#f3f6ed">7</text>
+<g transform="translate(411.5 89)"><path d="M-6-2H0V-5L7 0L0 5V2H-6Z" fill="#f3f6ed"/></g>
+<use xlink:href="#ws2812-stick-8-pixel" x="437.5" y="51.1"/><use xlink:href="#ws2812-stick-8-cap" x="437.5" y="89"/><text x="437.5" y="15.894" font-size="11" text-anchor="middle" font-weight="600" fill="#f3f6ed">8</text>
+<g id="ws2812-stick-8-light-1" data-live="light" data-at="73.5 51.1" data-name="1" data-r="17.7" color="#d4cfb5"><use xlink:href="#ws2812-stick-8-die" x="73.5" y="51.1"/></g>
+<g id="ws2812-stick-8-light-2" data-live="light" data-at="125.5 51.1" data-name="2" data-r="17.7" color="#d4cfb5"><use xlink:href="#ws2812-stick-8-die" x="125.5" y="51.1"/></g>
+<g id="ws2812-stick-8-light-3" data-live="light" data-at="177.5 51.1" data-name="3" data-r="17.7" color="#d4cfb5"><use xlink:href="#ws2812-stick-8-die" x="177.5" y="51.1"/></g>
+<g id="ws2812-stick-8-light-4" data-live="light" data-at="229.5 51.1" data-name="4" data-r="17.7" color="#d4cfb5"><use xlink:href="#ws2812-stick-8-die" x="229.5" y="51.1"/></g>
+<g id="ws2812-stick-8-light-5" data-live="light" data-at="281.5 51.1" data-name="5" data-r="17.7" color="#d4cfb5"><use xlink:href="#ws2812-stick-8-die" x="281.5" y="51.1"/></g>
+<g id="ws2812-stick-8-light-6" data-live="light" data-at="333.5 51.1" data-name="6" data-r="17.7" color="#d4cfb5"><use xlink:href="#ws2812-stick-8-die" x="333.5" y="51.1"/></g>
+<g id="ws2812-stick-8-light-7" data-live="light" data-at="385.5 51.1" data-name="7" data-r="17.7" color="#d4cfb5"><use xlink:href="#ws2812-stick-8-die" x="385.5" y="51.1"/></g>
+<g id="ws2812-stick-8-light-8" data-live="light" data-at="437.5 51.1" data-name="8" data-r="17.7" color="#d4cfb5"><use xlink:href="#ws2812-stick-8-die" x="437.5" y="51.1"/></g>
+<g id="pins">
+<circle data-pin="GND" cx="14.2" cy="25.7" r="3.5" fill="none"/>
+<circle data-pin="5V" cx="14.2" cy="51.1" r="3.5" fill="none"/>
+<circle data-pin="DIN" cx="14.2" cy="76.5" r="3.5" fill="none"/>
+<circle data-pin="GND.2" cx="496.8" cy="25.7" r="3.5" fill="none"/>
+<circle data-pin="5V.2" cx="496.8" cy="51.1" r="3.5" fill="none"/>
+<circle data-pin="DOUT" cx="496.8" cy="76.5" r="3.5" fill="none"/>
+</g>
+</svg>

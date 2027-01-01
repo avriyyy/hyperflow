@@ -1,0 +1,41 @@
+{
+  "id": "tcs3200",
+  "name": "TCS3200 Color Sensor",
+  "short": "Color sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "tcs3200 color sensor rgb frequency warna sensor",
+  "about": "Programmable color light-to-frequency converter: VCC takes about 2.7 V to 5.5 V, S0 and S1 set the output frequency scaling (both low powers the output down) and S2 and S3 select the red, green, blue or clear photodiode filter, while OUT gives a square wave whose frequency rises with the selected light intensity. Measure OUT by counting pulses on a digital input pin, never an analog pin, and hold the sensor close to the surface under steady light.",
+  "plugs": true,
+  "pins": {
+    "VCC": {
+      "needs": [
+        2.7,
+        5.5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "S0": {
+      "wants": "out"
+    },
+    "S1": {
+      "wants": "out"
+    },
+    "S2": {
+      "wants": "out"
+    },
+    "S3": {
+      "wants": "out"
+    },
+    "OUT": {
+      "wants": "in"
+    }
+  },
+  "look": "Small board about 31 x 22 mm seen from above with a dark sensor window at the front centre flanked by four white LEDs. Seven header pins stand in one row along the back edge, left to right VCC, GND, S0, S1, S2, S3, OUT, on a 2.54 mm pitch.",
+  "sources": [
+    "https://voltdocs.dev/components/sensor.color.tcs3200/",
+    "https://solderhub.com/en/sensors/tcs3200"
+  ]
+}

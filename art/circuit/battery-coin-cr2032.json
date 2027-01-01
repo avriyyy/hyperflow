@@ -1,0 +1,22 @@
+{
+  "id": "battery-coin-cr2032",
+  "name": "CR2032 Coin Cell 3 V",
+  "short": "CR2032 cell",
+  "ref": "BT",
+  "group": "Power",
+  "words": "cr2032 coin cell 3v lithium button baterai koin",
+  "about": "Non-rechargeable 3 V lithium coin cell for very low currents such as clocks and sensor nodes that sleep most of the time. The printed face is + and the plain underside is -, and it must never be recharged or put in a charger for rechargeable cells.",
+  "pins": {
+    "+": {
+      "gives": 3
+    },
+    "-": {
+      "ground": true
+    }
+  },
+  "look": "Flat silver disc 20 mm across and 3.2 mm thick seen from above with CR2032 and + printed on the top face. The printed top face is +, and the plain underside is -. The black tab represents the underside contact.",
+  "sources": [
+    "https://electroway.org/product/cr2032-3v-coin-cell-battery/",
+    "https://rcl.lt/en/products/bel2032-energizer-ultimate-lithium-cr2032-lithium-coin-batteries-3-v-235-mah"
+  ]
+}

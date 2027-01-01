@@ -1,0 +1,18 @@
+{
+  "id": "peltier-tec1",
+  "name": "Peltier TEC1-12706",
+  "short": "Peltier",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "peltier tec1-12706 thermoelectric cooler tec pendingin",
+  "about": "Thermoelectric cooler tile drawing about 6 A at its nominal 12 V (maximum about 15 V): red + and black - to a strong 12 V supply through a MOSFET or relay, never a GPIO pin, and reversing polarity swaps which face gets cold. Current in cools the printed face, so mount the other face on a finned heatsink with a fan running before power, or the tile overheats and destroys itself.",
+  "pins": {
+    "+": {},
+    "-": {}
+  },
+  "look": "White ceramic square tile about 40 x 40 mm seen from above with the part number printed on one face and small solder dots around the edge. Two thick leads leave one edge, red + then black -, about 30 cm long.",
+  "sources": [
+    "https://mokxi.com/parts/peltier",
+    "https://www.schematik.io/parts/tec1-12706-peltier-module"
+  ]
+}

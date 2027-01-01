@@ -1,0 +1,51 @@
+{
+  "id": "hx711-module",
+  "name": "HX711",
+  "short": "Scale amplifier",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "hx711 scale amplifier berat timbangan load cell strain gauge",
+  "about": "Connect bridge excitation to E+ and E− and signal to A+ and A−. Use a GPIO for SCK and match VCC to controller logic.",
+  "plugs": true,
+  "draws": 1.5,
+  "library": "HX711 Arduino Library",
+  "pins": {
+    "E+": {},
+    "E-": {},
+    "A-": {},
+    "A+": {},
+    "B-": {},
+    "B+": {},
+    "GND": {
+      "ground": true
+    },
+    "DT": {
+      "wants": "in",
+      "high": 5.5
+    },
+    "SCK": {
+      "wants": "out"
+    },
+    "VCC": {
+      "needs": [
+        2.7,
+        5.5
+      ]
+    }
+  },
+  "feels": {
+    "signal": {
+      "kind": "number",
+      "label": "Bridge output",
+      "unit": "mV",
+      "start": 1,
+      "min": -20,
+      "max": 20
+    }
+  },
+  "sources": [
+    "https://www.icstation.com/product_document/Download/13009_Installation_Manual.pdf#page=13",
+    "https://gradex.staffs.ac.uk/wp-content/uploads/2025/05/5361_Strain-Gauge-Finger-Position-Tracking-Presentation-edition.pdf#page=78",
+    "https://docs.soldered.com/hx711/hardware/"
+  ]
+}

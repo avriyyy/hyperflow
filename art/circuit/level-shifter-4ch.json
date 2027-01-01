@@ -1,0 +1,49 @@
+{
+  "id": "level-shifter-4ch",
+  "name": "4-Channel Bi-Directional Logic Level Shifter",
+  "short": "Level shifter",
+  "ref": "U",
+  "group": "Radio",
+  "words": "logic level shifter converter 3.3v 5v bss138 i2c konverter tegangan",
+  "about": "Four bi-directional MOSFET (BSS138) channels shifting logic between a low side (LV, e.g. 3.3 V) and a high side (HV, e.g. 5 V). Both LV and HV must be powered and both GND pins tied to common ground.",
+  "plugs": true,
+  "pins": {
+    "HV1": {},
+    "HV2": {},
+    "HV": {
+      "needs": [
+        3.3,
+        5.5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "HV3": {},
+    "HV4": {},
+    "LV1": {},
+    "LV2": {},
+    "LV": {
+      "needs": [
+        1.8,
+        3.6
+      ]
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "LV3": {},
+    "LV4": {}
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2"
+    ]
+  ],
+  "look": "Tiny blue or red PCB about 13.2 x 16 mm seen from above with four tiny SOT-23 BSS138 MOSFETs and two rows of 10k SMD pull-up resistors across the center. Two 6-pin rows stand along the left and right edges spaced 10.16 mm apart on a 2.54 mm pitch: left row top to bottom HV1, HV2, HV, GND, HV3, HV4; right row top to bottom LV1, LV2, LV, GND, LV3, LV4.",
+  "sources": [
+    "https://www.sparkfun.com/products/12009",
+    "https://www.theengineeringprojects.com/2020/04/introduction-to-logic-level-converter.html"
+  ]
+}

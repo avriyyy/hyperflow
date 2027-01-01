@@ -1,0 +1,25 @@
+{
+  "id": "epaper-154",
+  "name": "E-Paper Module 1.54 inch SPI Waveshare",
+  "short": "E-paper 1.54 inch",
+  "ref": "U",
+  "group": "Displays",
+  "words": "epaper e-ink 1.54 inch spi kertas elektronik layar",
+  "about": "SPI e-paper holds its image with no power; BUSY is low while the panel refreshes and must be waited out. Boards with the level converter take 3.3 V or 5 V VCC; DIN is MOSI and CLK is the clock.",
+  "library": "GxEPD2",
+  "pins": {
+    "VCC": { "needs": [3.3, 5.0] },
+    "GND": { "ground": true },
+    "DIN": { "wants": "mosi" },
+    "CLK": { "wants": "sck" },
+    "CS": { "wants": "cs" },
+    "DC": { "wants": "out" },
+    "RST": { "wants": "out" },
+    "BUSY": { "wants": "in", "high": 3.3 }
+  },
+  "look": "Blue adapter board about 48 x 34 mm seen from above with a white 1.54 inch e-paper panel mounted on top centre. Eight header pins stand in one row along the bottom edge, left to right VCC, GND, DIN, CLK, CS, DC, RST, BUSY, on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.waveshare.com/wiki/1.54inch_e-Paper_Module_(C)",
+    "https://files.waveshare.com/upload/7/71/1.54inch-e-paper-module-c-user-manual-en.pdf"
+  ]
+}

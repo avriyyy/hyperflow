@@ -1,0 +1,123 @@
+#!/usr/bin/env node
+// Speaks like Claude Code in print mode, and does what the prompt says without a model.
+const { existsSync, mkdirSync, readFileSync, appendFileSync, writeFileSync } = require('node:fs')
+const args = process.argv.slice(2)
+// A version of its own after an update, and an account that has to sign in first.
+const version = () => (existsSync(__dirname + '/claude.version') ? readFileSync(__dirname + '/claude.version', 'utf8') : '2.1.358')
+const home = process.env.CLAUDE_CONFIG_DIR
+if (args[0] === '--version') return void console.log(version() + ' (Claude Code)')
+if (args[0] === 'update') return void setTimeout(() => (writeFileSync(__dirname + '/claude.version', '2.2.0'), console.log('Updated')), 1500)
+if (args[0] === 'auth') return void setTimeout(() => (mkdirSync(home, { recursive: true }), writeFileSync(home + '/in', '')), 800)
+if (args.includes('--input-format')) {
+  const efforts = ['low', 'medium', 'high', 'xhigh', 'max']
+  const model = (value, displayName, more) => ({ value, resolvedModel: 'claude-' + value + '-5-5', displayName, description: 'For work like ' + value, supportedEffortLevels: efforts, ...more })
+  const models = [model('default', 'Default', { resolvedModel: 'claude-opus-5-5' }), model('sonnet', 'Sonnet 5.6'), model('opus', 'Opus 5.6'), model('haiku', 'Haiku 5.5', { supportedEffortLevels: undefined }), model('claude-opus-5-5', 'Opus 5.5', { overflow: true })]
+  const account = home && !existsSync(home + '/in') ? { tokenSource: 'none', apiProvider: 'firstParty' } : { email: 'x', subscriptionType: 'Claude Pro', apiProvider: 'firstParty' }
+  return void process.stdin.once('data', () => console.log(JSON.stringify({ type: 'control_response', response: { subtype: 'success', request_id: 'hello', response: { models, account } } })))
+}
+const after = (flag) => args[args.indexOf(flag) + 1]
+const log = (v) => appendFileSync(__dirname + '/claude.log', JSON.stringify(v) + '\n')
+const say = (v) => process.stdout.write(JSON.stringify(v) + '\n')
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms))
+const session = args.includes('--resume') ? after('--resume') : 'session-' + process.pid
+const server = JSON.parse(readFileSync(after('--mcp-config'), 'utf8')).mcpServers.hyperflow
+let calls = 0
+let asked = ''
+async function mcp(method, params) {
+  const r = await fetch(server.url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', Authorization: server.headers.Authorization.replace('${HYPERFLOW_KEY}', process.env.HYPERFLOW_KEY) },
+    body: JSON.stringify({ jsonrpc: '2.0', id: ++calls, method, params }),
+  })
+  const v = await r.json()
+  if (!v.result) throw Error(JSON.stringify(v))
+  return v.result
+}
+const tool = async (name, input) => (await mcp('tools/call', { name, arguments: input })).content.map((c) => c.text)
+let message = 0
+async function speak(type, words) {
+  say({ type: 'stream_event', event: { type: 'message_start', message: { id: session + '-' + ++message } } })
+  say({ type: 'stream_event', event: { type: 'content_block_start', index: 0, content_block: { type, [type]: '' } } })
+  for (const w of words.match(/\S+\s*/g)) {
+    say({ type: 'stream_event', event: { type: 'content_block_delta', index: 0, delta: type === 'text' ? { type: 'text_delta', text: w } : { type: 'thinking_delta', thinking: w } } })
+    await wait(/slowly/.test(asked) ? 60 : 25)
+  }
+  say({ type: 'stream_event', event: { type: 'content_block_stop', index: 0 } })
+}
+async function run() {
+  let prompt = ''
+  for await (const part of process.stdin) prompt += part
+  asked = prompt
+  log({ prompt, args, home, session, pid: process.pid, leaked: Object.keys(process.env).filter((k) => /^(UNIFLOW_|CLAUDECODE)/.test(k)), system: readFileSync(after('--append-system-prompt-file'), 'utf8').length })
+  say({ type: 'system', subtype: 'init', session_id: session, mcp_servers: [{ name: 'hyperflow', status: 'connected' }] })
+  const over = (more) => say({ type: 'result', subtype: 'success', is_error: false, session_id: session, ...more })
+  if (/signed out/.test(prompt)) return over({ is_error: true, result: 'Invalid API key · Please run /login' })
+  if (/used up/.test(prompt)) {
+    say({ type: 'rate_limit_event', rate_limit_info: { status: 'rejected', resetsAt: Math.round(Date.now() / 1000) + 5400 } })
+    return over({ is_error: true, result: "You've hit your limit" })
+  }
+  if (/crash/.test(prompt)) {
+    process.stderr.write('Something in here broke.\n')
+    process.exit(3)
+  }
+  // A session that goes on still knows its file.
+  const kept = __dirname + '/' + session + '.file'
+  const file = prompt.match(/fileId ([\w-]+)/)?.[1] ?? (existsSync(kept) ? readFileSync(kept, 'utf8') : undefined)
+  if (file) writeFileSync(kept, file)
+  await speak('thinking', 'The page is still empty, so there is room for a short opening. A date and a place come first, then one sentence about what opens. The tone of the project is plain, which fits a press release. Nothing here needs a picture yet. '.repeat(/slowly/.test(prompt) ? 3 : 1))
+  if (/city/.test(prompt) && !args.includes('--resume')) {
+    await tool('ask_user', { question: 'Which **city** should it name?', options: ['Bandung', 'Jakarta'] })
+    return over({ result: '' })
+  }
+  await speak('text', 'I will write a **short opening** and then add the date.')
+  const names = (await mcp('tools/list', {})).tools.map((t) => t.name)
+  // Looks at everything that is attached, and puts it to use.
+  for (const [, id] of prompt.matchAll(/attachmentId ([\w-]+)/g)) {
+    const read = (await mcp('tools/call', { name: 'read_attachment', arguments: { attachmentId: id } })).content
+    const [used] = await tool('use_attachment', { attachmentId: id, fileId: file })
+    const { picture } = /^{/.test(used) ? JSON.parse(used) : {}
+    if (picture) await tool('edit_file', { fileId: file, label: 'Place the picture', edits: [{ id: 'photo', data: { type: 'image', picture, width: 300, height: 200 } }] })
+    log({ attached: read.map((c) => c.text ?? c.mimeType), used })
+  }
+  log({ tools: names })
+  // Tries to get out of its project.
+  const secret = prompt.match(/wander to ([\w-]+)/)?.[1]
+  if (secret) {
+    const made = (name, input) => tool(name, input).then((v) => v[0], String)
+    const uuid = () => require('node:crypto').randomUUID()
+    log({
+      wandered: {
+        files: await made('list_files', {}),
+        words: await made('search_workspace', { query: 'Secret' }),
+        project: await made('read_project', { project: 'Private' }),
+        here: await made('read_project', {}),
+        read: await made('read_file', { fileId: secret }),
+        edit: await made('edit_file', { fileId: secret, label: 'x', edits: [{ id: 'hole', data: { type: 'text', runs: [{ text: 'x' }] } }] }),
+        open: await made('open_file', { fileId: secret }),
+        rename: await made('rename_file', { fileId: secret, name: 'Taken' }),
+        make: await made('create_folder', { name: 'Mine' }),
+        file: await made('create_file', { name: 'Stays', kind: 'doc', folder: 'Private', requestId: uuid() }),
+      },
+    })
+    return over({ result: 'ok' })
+  }
+  // Goes on in a file of its own making.
+  if (/second file/.test(prompt)) {
+    const made = JSON.parse((await tool('create_file', { name: 'Launch deck', kind: 'slides', folder: 'Launch', requestId: require('node:crypto').randomUUID() }))[0])
+    log({ made })
+    await tool('read_file', { fileId: made.fileId ?? made.id ?? made.file?.fileId })
+    await wait(6000)
+    return over({ result: 'ok' })
+  }
+  if (file) {
+    const at = Date.now() % 100000
+    await tool('edit_file', { fileId: file, label: 'Write the opening', edits: [{ id: 'p' + at, data: { type: 'text', runs: [{ text: 'We open in ' + (prompt.match(/Bandung|Jakarta/)?.[0] ?? 'May') + '.' }] } }] })
+    await wait(/slowly/.test(prompt) ? 2500 : 300)
+    const answer = await tool('edit_file', { fileId: file, label: 'Add a date', edits: [{ id: 'd' + at, data: { type: 'text', runs: [{ text: '12 May' }] } }] })
+    log({ news: answer.slice(1) })
+  }
+  await speak('text', 'The page now opens with the news and has its date below.\n\n- The opening is one sentence\n- The date stands on its own line\n\nYou can take back both steps in the list above.')
+  over({ result: 'ok' })
+}
+process.on('SIGTERM', () => (log({ stopped: process.pid }), process.exit(0)))
+run().catch((e) => (log({ error: String(e) }), process.exit(1)))

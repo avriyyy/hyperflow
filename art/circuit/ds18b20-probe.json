@@ -1,0 +1,43 @@
+{
+  "id": "ds18b20-probe",
+  "name": "DS18B20 probe",
+  "short": "Temperature sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "ds18b20 probe temperature sensor suhu termometer one wire waterproof",
+  "about": "Black is ground, yellow data and red power on this probe. Check cable colors before powering up. Pull DQ up to the logic supply through 4.7 kΩ.",
+  "plugs": false,
+  "draws": 1.5,
+  "library": "DallasTemperature",
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "DQ": {
+      "wants": "in",
+      "high": 5.5
+    },
+    "VCC": {
+      "needs": [
+        3,
+        5.5
+      ]
+    }
+  },
+  "look": "Probe cable shortened for the editor.",
+  "feels": {
+    "temperature": {
+      "kind": "number",
+      "label": "Temperature",
+      "unit": "°C",
+      "start": 25,
+      "min": -55,
+      "max": 100
+    }
+  },
+  "sources": [
+    "https://www.addicore.com/collections/temperature-and-humidity/products/ds18b20-digital-temperature-probe-waterproof",
+    "https://uomus.edu.iq/img/lectures21/MUCLecture_2024_31837444.pdf#page=10",
+    "https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf#page=1"
+  ]
+}

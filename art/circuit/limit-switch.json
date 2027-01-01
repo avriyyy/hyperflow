@@ -1,0 +1,19 @@
+{
+  "id": "limit-switch",
+  "name": "Limit Switch Lever Microswitch",
+  "short": "Limit switch",
+  "ref": "S",
+  "group": "Input",
+  "words": "limit switch lever microswitch sakelar batas tuas",
+  "about": "Changeover switch: at rest COM joins NC, pressed it joins NO. Simplest wiring is COM to GND and NO to a pull-up input (reads LOW when pressed); NC wiring fails safe if a wire breaks.",
+  "pins": {
+    "COM": {},
+    "NO": {},
+    "NC": {}
+  },
+  "look": "Small black body about 28 x 10 mm seen from above with a steel lever arm along the top. Three spade terminals stand along the bottom edge, left to right COM, NO, NC as printed on the body, about 6.3 mm apart.",
+  "sources": [
+    "https://www.nznelectronics.co.nz/products/sc7301-micro-limit-switch-lever-3-pin-spdt-5a-250vac",
+    "https://mokxi.com/docs/parts/microswitch"
+  ]
+}

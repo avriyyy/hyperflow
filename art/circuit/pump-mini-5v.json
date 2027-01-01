@@ -1,0 +1,18 @@
+{
+  "id": "pump-mini-5v",
+  "name": "Mini Submersible Water Pump 5 V",
+  "short": "Water pump",
+  "ref": "M",
+  "group": "Outputs",
+  "words": "pump mini water submersible 5v pompa air kecil",
+  "about": "Submersible DC pump rated 3 V to 6 V (about 100 mA to 220 mA running, more at start): red + to a switched 5 V rail through a MOSFET or relay, black - to ground. It pushes water but cannot suck it up, so keep it submerged and never run it dry.",
+  "pins": {
+    "+": {},
+    "-": {}
+  },
+  "look": "Cream-white plastic body about 56 x 33 mm seen from above (lying on its side) with a short outlet spout on top and a strainer base underneath. Two wires (red + then black -) leave the back end cap about 600 mm long.",
+  "sources": [
+    "https://makerhub.my/tutorials/mini-water-pump-3v-5v-choose-and-drive/",
+    "https://shillehtek.com/blogs/shillehtek-product-manuals/mini-submersible-water-pump-5v-120lph-arduino-esp32-manual"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "soil-resistive-yl69",
+  "name": "YL-69",
+  "short": "Soil sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "yl-69 soil sensor kelembapan tanah resistive moisture yl38",
+  "about": "The two probe wires are interchangeable. Power at logic voltage only while sampling to slow corrosion.",
+  "plugs": false,
+  "draws": 5,
+  "pins": {
+    "VCC": {
+      "needs": [
+        3.3,
+        5
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "DO": {
+      "wants": "in",
+      "high": 5.0
+    },
+    "AO": {
+      "wants": "adc",
+      "high": 5.0
+    }
+  },
+  "look": "Fork and jumper wires shortened for the editor.",
+  "feels": {
+    "moisture": {
+      "kind": "number",
+      "label": "Soil moisture",
+      "unit": "%",
+      "start": 30,
+      "min": 0,
+      "max": 100
+    }
+  },
+  "sources": [
+    "https://synacorp.my/v3/en/index.php?controller=attachment&id_attachment=386#page=5",
+    "https://voltdocs.dev/components/sensor.soil.yl69/"
+  ]
+}

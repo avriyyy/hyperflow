@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 580" width="200" height="580" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>Water level</title>
+<defs>
+<linearGradient id="water-level-sensor-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="water-level-sensor-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="water-level-sensor-cap"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#water-level-sensor-metal)" stroke="#828c91" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.7" fill="#b79469"/><path d="M-5 3V-3.6H5" fill="none" stroke="#d8ba8e" stroke-width="1"/></g>
+<g id="water-level-sensor-res"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#water-level-sensor-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.8" fill="#22282c"/><path d="M-5 3V-3.6H5" fill="none" stroke="#454d51" stroke-width="1"/></g>
+<g id="water-level-sensor-sot"><rect x="-3" y="-16" width="6" height="10" rx="1" fill="url(#water-level-sensor-metal)"/><rect x="-12" y="6" width="6" height="10" rx="1" fill="url(#water-level-sensor-metal)"/><rect x="6" y="6" width="6" height="10" rx="1" fill="url(#water-level-sensor-metal)"/><rect x="-15" y="-8" width="30" height="16" rx="1.5" fill="#22282c" stroke="#11171a" stroke-width="1"/><path d="M-14 7V-7H14" fill="none" stroke="#535b5d" stroke-width="1"/></g>
+<g id="water-level-sensor-pad"><circle cx="0" cy="0" r="9.3" fill="#d5ab5d" stroke="#916832" stroke-width="0.8"/><circle cx="0" cy="0" r="7.5" fill="url(#water-level-sensor-metal)" stroke="#7f8380" stroke-width="0.7"/><rect x="-4" y="-4" width="8" height="8" rx="0.7" fill="#746d62"/><rect x="-3.3" y="-3.3" width="6.1" height="6.1" rx="0.5" fill="#f4deac"/></g>
+<g id="water-level-sensor-post"><path d="M-8-12.7H8L12.7-8V8L8 12.7H-8L-12.7 8V-8Z" fill="#11171a"/><path d="M-8-11H8L11-8V8L8 11H-8L-11 8V-8Z" fill="#30363a"/><path d="M-11 7V-8L-8-11H8" fill="none" stroke="#525b60" stroke-width="1.3"/><rect x="-5" y="-5" width="10" height="10" rx="1" fill="#916832" stroke="#11171a" stroke-width="1"/><rect x="-4" y="-4" width="8" height="8" rx="0.6" fill="#d5ab5d"/><rect x="-3.4" y="-3.4" width="5.7" height="5.7" rx="0.4" fill="#ffdf94"/></g>
+</defs>
+<path d="M7 51H193q6 0 6 6V573q0 6 -6 6H7q-6 0 -6 -6V57q0 -6 6 -6ZM12 79a13 13 0 1 0 26 0a13 13 0 1 0 -26 0ZM162 79a13 13 0 1 0 26 0a13 13 0 1 0 -26 0Z" fill="#ac3636" stroke="#752224" stroke-width="1.6" fill-rule="evenodd"/>
+<circle cx="25" cy="79" r="16" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="25" cy="79" r="13.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="25" cy="79" r="18.9" fill="none" stroke="#752224" stroke-width="0.9"/>
+<circle cx="175" cy="79" r="16" fill="none" stroke="#d5ab5d" stroke-width="5"/><circle cx="175" cy="79" r="13.6" fill="none" stroke="#916832" stroke-width="1.3"/><circle cx="175" cy="79" r="18.9" fill="none" stroke="#752224" stroke-width="0.9"/>
+<path d="M3 573V57q0 -4 4 -4H193" fill="none" stroke="#da6861" stroke-width="1.3"/>
+<rect x="72.1" y="1" width="5" height="58" rx="1" fill="#d5ab5d" stroke="#916832" stroke-width="1"/><use xlink:href="#water-level-sensor-post" x="74.6" y="57"/><text x="74.6" y="84.602" font-size="13" text-anchor="middle" font-weight="600" fill="#f3f6ed">S</text>
+<rect x="97.5" y="1" width="5" height="58" rx="1" fill="#d5ab5d" stroke="#916832" stroke-width="1"/><use xlink:href="#water-level-sensor-post" x="100" y="57"/><text x="100" y="84.602" font-size="13" text-anchor="middle" font-weight="600" fill="#f3f6ed">+</text>
+<rect x="122.9" y="1" width="5" height="58" rx="1" fill="#d5ab5d" stroke="#916832" stroke-width="1"/><use xlink:href="#water-level-sensor-post" x="125.4" y="57"/><text x="125.4" y="84.602" font-size="13" text-anchor="middle" font-weight="600" fill="#f3f6ed">−</text>
+<text x="100" y="123.018" font-size="17" text-anchor="middle" font-weight="600" fill="#f3f6ed">Water Sensor</text><use xlink:href="#water-level-sensor-sot" x="100" y="155"/>
+<use xlink:href="#water-level-sensor-cap" x="60" y="149"/>
+<use xlink:href="#water-level-sensor-res" x="60" y="165"/>
+<use xlink:href="#water-level-sensor-res" x="140" y="165"/>
+<g transform="translate(140 145)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#water-level-sensor-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<path d="M9 192H191" fill="none" stroke="#f3f6ed" stroke-width="2"/><path d="M16 216H166M34 555H184" fill="none" stroke="#d5ab5d" stroke-width="10"/>
+<rect x="11" y="216" width="10" height="313" rx="2" fill="#d5ab5d" stroke="#916832" stroke-width="0.6"/><path d="M13 220v306" fill="none" stroke="#f5d186" stroke-width="1.2"/>
+<rect x="29.6" y="243" width="10" height="313" rx="2" fill="#d5ab5d" stroke="#916832" stroke-width="0.6"/><path d="M31.6 247v306" fill="none" stroke="#f5d186" stroke-width="1.2"/>
+<rect x="48.2" y="216" width="10" height="313" rx="2" fill="#d5ab5d" stroke="#916832" stroke-width="0.6"/><path d="M50.2 220v306" fill="none" stroke="#f5d186" stroke-width="1.2"/>
+<rect x="66.8" y="243" width="10" height="313" rx="2" fill="#d5ab5d" stroke="#916832" stroke-width="0.6"/><path d="M68.8 247v306" fill="none" stroke="#f5d186" stroke-width="1.2"/>
+<rect x="85.4" y="216" width="10" height="313" rx="2" fill="#d5ab5d" stroke="#916832" stroke-width="0.6"/><path d="M87.4 220v306" fill="none" stroke="#f5d186" stroke-width="1.2"/>
+<rect x="104" y="243" width="10" height="313" rx="2" fill="#d5ab5d" stroke="#916832" stroke-width="0.6"/><path d="M106 247v306" fill="none" stroke="#f5d186" stroke-width="1.2"/>
+<rect x="122.6" y="216" width="10" height="313" rx="2" fill="#d5ab5d" stroke="#916832" stroke-width="0.6"/><path d="M124.6 220v306" fill="none" stroke="#f5d186" stroke-width="1.2"/>
+<rect x="141.2" y="243" width="10" height="313" rx="2" fill="#d5ab5d" stroke="#916832" stroke-width="0.6"/><path d="M143.2 247v306" fill="none" stroke="#f5d186" stroke-width="1.2"/>
+<rect x="159.8" y="216" width="10" height="313" rx="2" fill="#d5ab5d" stroke="#916832" stroke-width="0.6"/><path d="M161.8 220v306" fill="none" stroke="#f5d186" stroke-width="1.2"/>
+<rect x="178.4" y="243" width="10" height="313" rx="2" fill="#d5ab5d" stroke="#916832" stroke-width="0.6"/><path d="M180.4 247v306" fill="none" stroke="#f5d186" stroke-width="1.2"/>
+<g id="water-level-sensor-light-power" data-live="light" data-at="140 145" data-name="power" data-r="5.4" color="#882e2a"><rect x="134.3" y="140" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(140 145)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="pins">
+<circle data-pin="S" cx="74.6" cy="4" r="3.5" fill="none"/>
+<circle data-pin="VCC" cx="100" cy="4" r="3.5" fill="none"/>
+<circle data-pin="GND" cx="125.4" cy="4" r="3.5" fill="none"/>
+</g>
+</svg>

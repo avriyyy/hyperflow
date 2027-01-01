@@ -1,0 +1,29 @@
+{
+  "id": "hall-a3144",
+  "name": "A3144 Hall Sensor TO-92",
+  "short": "Hall sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "a3144 hall effect sensor magnet magnetic medan magnet",
+  "about": "Unipolar digital Hall switch in a TO-92 package: VCC takes about 4.5 V to 24 V (use the board 5 V pin in practice), GND is common, and OUT is an open-collector output that pulls low only when a south pole faces the printed side, so read it with a pull-up input (INPUT_PULLUP) or a pull-up resistor to the logic voltage. It has one fixed threshold and no analog output.",
+  "plugs": true,
+  "pins": {
+    "VCC": {
+      "needs": [
+        4.5,
+        24.0
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "OUT": {
+      "wants": "in"
+    }
+  },
+  "look": "Flat black TO-92 body about 5 x 4 mm seen from above with the printed face up and white lettering. Three legs stand in one row along the bottom edge, left to right VCC, GND, OUT on a 2.54 mm pitch.",
+  "sources": [
+    "https://voltdocs.dev/components/sensor.hall.a3144/",
+    "https://solderhub.com/en/sensors/a3144"
+  ]
+}

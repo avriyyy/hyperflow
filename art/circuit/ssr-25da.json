@@ -1,0 +1,20 @@
+{
+  "id": "ssr-25da",
+  "name": "SSR-25DA Solid State Relay DC-AC",
+  "short": "SSR",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "ssr-25da solid state relay zero cross relai padat",
+  "about": "Zero-cross solid state relay: control with 3 V to 32 V DC on terminals 3 (+) and 4 (-), switch 24 V to 380 V AC on terminals 1 and 2 at up to 25 A with a proper heatsink. It switches AC loads only (heaters, lamps); never use it to switch DC, and treat the load side as mains-live metal.",
+  "pins": {
+    "1": {},
+    "2": {},
+    "3": { "needs": [3.0, 32.0] },
+    "4": { "ground": true }
+  },
+  "look": "White rectangular body about 60 x 45 mm seen from above with four screw terminals: load terminals 1 and 2 along the top edge and control terminals 3 and 4 along the bottom edge. Terminals stand about 10 mm apart in two rows about 32 mm apart, no header pins.",
+  "sources": [
+    "https://mokxi.com/parts/ssr",
+    "https://bluegrays.com/en/blog/solid-state-relay-ssr-arduino"
+  ]
+}

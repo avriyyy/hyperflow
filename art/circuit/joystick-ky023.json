@@ -1,0 +1,23 @@
+{
+  "id": "joystick-ky023",
+  "name": "KY-023 Dual-Axis Joystick Module",
+  "short": "Joystick",
+  "ref": "U",
+  "group": "Input",
+  "words": "ky-023 joystick dual axis analog tombol analog tuas",
+  "about": "VRx and VRy are potentiometer wipers giving about half the supply at centre; SW is a push button to ground, low when pressed, so it needs a pull-up input. Power at 3.3 V on 3.3 V boards so the analog range matches.",
+  "plugs": true,
+  "unsure": "First two pin labels and order vary: sheet uses GND, +5V, VRx, VRy, SW left to right; some boards print VCC first and GND second.",
+  "pins": {
+    "GND": { "ground": true },
+    "+5V": { "needs": [3.3, 5.0] },
+    "VRx": { "wants": "adc" },
+    "VRy": { "wants": "adc" },
+    "SW": { "wants": "in" }
+  },
+  "look": "Black board about 34 x 26 mm seen from above with a tall thumbstick cap on a post at the centre. Five header pins stand in one row along the bottom edge, left to right GND, +5V, VRx, VRy, SW, on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.rp2040learning.com/code/micropython/a-raspberry-pi-pico-and-ky-023-dual-axis-joystick-module.php",
+    "https://www.espboards.dev/sensors/ky-023/"
+  ]
+}

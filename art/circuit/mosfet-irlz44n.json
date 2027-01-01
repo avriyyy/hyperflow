@@ -1,0 +1,20 @@
+{
+  "id": "mosfet-irlz44n",
+  "name": "IRLZ44N Logic-Level N-Channel MOSFET (TO-220)",
+  "short": "IRLZ44N MOSFET",
+  "ref": "Q",
+  "group": "Basics",
+  "words": "irlz44n mosfet n-channel logic level to-220 switch motor pwm",
+  "about": "Logic-level N-channel MOSFET with up to 35 mΩ on-resistance at 4.5 V gate drive. The tab connects to Drain. Use a gate pull-down resistor.",
+  "pins": {
+    "G": {},
+    "D": {},
+    "S": {}
+  },
+  "look": "Black plastic TO-220AB body about 10.3 x 4.5 mm seen from above (15 mm tall plus a silver metal mounting tab with a 3.6 mm hole). Facing the printed front side with leads pointing down, pins run left to right G, D, S on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.infineon.com/dgdl/Infineon-IRLZ44N-DataSheet-v01_01-EN.pdf",
+    "https://components101.com/mosfets/irlz44n-mosfet-pinout-datasheet",
+    "https://www.infineon.com/part/IRLZ44N"
+  ]
+}

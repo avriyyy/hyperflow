@@ -1,0 +1,32 @@
+{
+  "id": "ws2812-strip",
+  "name": "WS2812B LED Strip",
+  "short": "LED strip",
+  "ref": "D",
+  "group": "Outputs",
+  "words": "ws2812 strip led addressable pita led neopixel",
+  "about": "Addressable strip fed at one end: DIN through about 330 ohms from a digital output, 5 V power with ground shared to the board, DOUT onward to the next strip. Power long strips from a separate 5 V supply, not the board 5 V pin; pads are often printed 5V instead of VCC.",
+  "library": "Adafruit NeoPixel",
+  "pins": {
+    "VCC": {
+      "needs": [
+        3.5,
+        5.3
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "DIN": {
+      "wants": "out"
+    },
+    "DOUT": {
+      "wants": "in"
+    }
+  },
+  "look": "Flexible strip, 10 mm wide seen from above, shown as a 100 mm sample length with square LEDs and gold pads repeating along it. Input pads at the start end are left to right VCC (often printed 5V), GND, DIN, DOUT at the far end, about 2.54 mm apart; follow the arrow so data enters at DIN. Shown shortened to 60 mm with six pixels.",
+  "sources": [
+    "https://bildr.org/part/ws2812b",
+    "https://wiki.hyphi.art/diy/led-wiring"
+  ]
+}

@@ -1,0 +1,92 @@
+import { book } from '../book'
+
+export default book(
+  "project-plan",
+  "Project plan",
+  "Planning",
+  "jadwal proyek gantt tugas",
+  "Move start and end weeks to shift the timeline bars.",
+  "#20565d",
+  "bar",
+  "Workstream|Weeks|Start|End|W1|W2|W3|W4|W5|W6",
+  "=D?-C?+1",
+  [
+    [
+      "Survey",
+      1.0,
+      1.0
+    ],
+    [
+      "Design",
+      1.0,
+      3.0
+    ],
+    [
+      "Copy",
+      2.0,
+      3.0
+    ],
+    [
+      "Print",
+      4.0,
+      5.0
+    ],
+    [
+      "Install",
+      6.0,
+      6.0
+    ],
+    [
+      "Permits",
+      1,
+      1
+    ],
+    [
+      "Brief",
+      1,
+      1
+    ],
+    [
+      "Quote",
+      1,
+      2
+    ],
+    [
+      "Edit",
+      3,
+      4
+    ],
+    [
+      "Photos",
+      2,
+      3
+    ],
+    [
+      "Proof",
+      4,
+      4
+    ],
+    [
+      "Inspection",
+      5,
+      6
+    ],
+    [
+      "Mounts",
+      4,
+      5
+    ],
+    [
+      "Packing",
+      5,
+      5
+    ],
+    [
+      "Delivery",
+      6,
+      6
+    ]
+  ],
+  "Longest task|MAX",
+  "Weeks / Workstream"
+)

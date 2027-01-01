@@ -1,0 +1,419 @@
+.sheet-editor {
+  position: absolute;
+  inset: 0 var(--w-right) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--w-gap);
+  padding: var(--w-gap);
+  color: var(--w-text);
+}
+.sheet-toolbar,
+.sheet-bar,
+.sheet-bottom,
+.sheet-view,
+.sheet-align,
+.sheet-tabs,
+.sheet-tab {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+}
+.sheet-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: clip;
+}
+/* Nothing to change, no tools: the buttons at the right then stand on the card. */
+.sheet-editor > .sheet-card:first-child > .sheet-bar {
+  padding-right: var(--w-corner);
+}
+.sheet-toolbar {
+  height: 40px;
+  margin-right: var(--w-corner);
+  padding: 0 0 0 6px;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  & > i {
+    height: 17px;
+    border-left: 1px solid var(--w-line);
+    margin: 0 5px;
+  }
+  & .w-button {
+    height: 30px;
+    min-width: 30px;
+  }
+  & .w-button[aria-pressed='true'] {
+    background: var(--w-tint);
+    color: var(--w-accent) !important;
+  }
+  & .w-select.bare {
+    width: 100px;
+  }
+}
+/* What does not fit fades out, so it is clear that the bar goes on. */
+.sheet-toolbar::after {
+  content: '';
+  position: sticky;
+  right: 0;
+  flex: none;
+  align-self: stretch;
+  width: 22px;
+  margin-left: auto;
+  background: linear-gradient(to left, var(--w-panel), transparent);
+  pointer-events: none;
+}
+.sheet-paint {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--w-muted);
+  position: relative;
+  border-radius: 7px;
+  &:hover {
+    background: var(--w-soft);
+  }
+  & input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+  & b {
+    position: absolute;
+    bottom: 3px;
+    width: 16px;
+    height: 2px;
+  }
+}
+.sheet-bar {
+  height: 34px;
+  border-bottom: 1px solid var(--w-line);
+  gap: 0;
+  & input {
+    border: none;
+    outline: none !important;
+    background: none;
+    height: 100%;
+    min-width: 0;
+  }
+}
+.sheet-address {
+  width: 94px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.sheet-fx {
+  color: var(--w-muted);
+  padding: 0 13px;
+  border-left: 1px solid var(--w-line);
+  font: italic 16px Georgia;
+}
+.sheet-formula {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  font:
+    13px/34px Arial,
+    sans-serif;
+  & input,
+  .sheet-coloured {
+    padding: 0 8px;
+    position: absolute;
+    inset: 0;
+    white-space: pre;
+    overflow: hidden;
+    width: 100%;
+  }
+  & input {
+    color: transparent !important;
+    caret-color: var(--w-text);
+  }
+  & input::selection {
+    background: #5692ef44;
+  }
+  &:focus-within {
+    box-shadow: inset 0 -2px #168367;
+  }
+}
+.sheet-help {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 5;
+  display: grid;
+  background: var(--w-panel);
+  box-shadow: var(--w-shadow);
+  border: 1px solid var(--w-line);
+  border-radius: 8px;
+  max-width: 100%;
+  padding: 5px;
+  & span,
+  & button {
+    padding: 0 10px !important;
+    text-align: left;
+    border-radius: 5px;
+  }
+  & button:hover,
+  & button[aria-selected='true'] {
+    background: var(--w-soft);
+  }
+}
+.sheet-grid {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: auto;
+  outline: none !important;
+  background: #fff;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #bbbfc4 #f5f6f7;
+  & canvas {
+    position: sticky;
+    left: 0;
+    top: 0;
+    display: block;
+    touch-action: pan-x pan-y;
+    user-select: none;
+  }
+}
+.sheet-spacer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.sheet-float {
+  position: sticky;
+  left: 0;
+  bottom: 100%;
+  height: 0;
+  pointer-events: none;
+}
+.sheet-chart {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  cursor: move;
+  touch-action: none;
+  &[aria-pressed='true'] {
+    outline: 2px solid #08785f;
+  }
+  & img {
+    display: block;
+    background: white;
+    pointer-events: none;
+  }
+}
+.sheet-bottom {
+  height: 39px;
+  border-top: 1px solid var(--w-line);
+  background: var(--w-panel);
+  gap: 7px;
+  padding: 0 10px;
+  & output {
+    color: var(--w-muted);
+    font-size: 12px;
+    margin-left: auto;
+    white-space: pre;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+  }
+}
+.sheet-tabs {
+  flex: 0 1 auto;
+  min-width: 90px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  height: 100%;
+  gap: 4px;
+}
+.sheet-tab {
+  height: 100%;
+  border-bottom: 2px solid;
+  flex: none;
+  color: var(--w-muted);
+  gap: 0;
+  & > button {
+    height: 100%;
+    padding: 0 12px !important;
+    white-space: nowrap;
+    font-size: 12px !important;
+  }
+  &[data-on='true'] {
+    color: var(--w-text);
+    font-weight: 600;
+    background: var(--w-soft);
+  }
+  &:hover {
+    background: var(--w-soft);
+  }
+  & .w-button {
+    min-width: 24px;
+    padding: 0 3px !important;
+  }
+}
+.sheet-view {
+  padding: 0 6px;
+  background: var(--w-soft);
+}
+.sheet-align {
+  justify-content: space-between;
+}
+.sheet-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  top: 0;
+  left: 0;
+}
+.sheet-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.sheet-dialog {
+  display: grid;
+  gap: 10px;
+  & :is(input, textarea) {
+    border: 1px solid var(--w-line);
+    border-radius: 6px;
+    width: 100%;
+    background: var(--w-soft);
+    padding: 9px;
+  }
+  & > div {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 600px) {
+  .sheet-editor {
+    padding-bottom: var(--w-low);
+  }
+  .sheet-toolbar {
+    order: 1;
+    height: 44px;
+  }
+  .sheet-address {
+    width: 70px;
+  }
+  .sheet-bar {
+    height: 38px;
+  }
+  .sheet-bottom {
+    padding: 0 5px;
+  }
+  .sheet-bottom output {
+    max-width: 40%;
+  }
+  .sheet-toolbar .w-button {
+    min-width: 34px;
+  }
+}
+@media (max-width: 600px) {
+  .sheet-chart img {
+    max-width: calc(100vw - 66px);
+    height: auto;
+  }
+}
+.sheet-editing {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  background: #fff;
+  color: #202931;
+  outline: 2px solid #08785f;
+  white-space: pre;
+  padding: 0 6px;
+  font:
+    13px Arial,
+    sans-serif;
+  max-width: calc(100% - 60px);
+  overflow: hidden;
+}
+.sheet-touch {
+  display: none;
+}
+@media (pointer: coarse) {
+  .sheet-touch {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    translate: -50% -50%;
+    pointer-events: auto;
+    touch-action: none;
+    z-index: 2;
+  }
+  .sheet-touch::after {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #08785f;
+    border: 2px solid white;
+  }
+}
+
+.sheet-link {
+  text-decoration: none;
+}
+
+.sheet-link-text {
+  overflow: hidden;
+  max-width: 12rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sheet-note-tip {
+  position: fixed;
+  z-index: 12;
+  max-width: 16rem;
+  max-height: 8rem;
+  overflow: hidden;
+  padding: 8px 12px;
+  border: 1px solid var(--w-edge);
+  border-radius: 8px;
+  color: var(--w-text);
+  background: var(--w-raise);
+  box-shadow: var(--w-shadow);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  & strong {
+    display: block;
+    margin-bottom: 3px;
+  }
+}
+
+.sheet-note-focus {
+  position: absolute;
+  right: calc(var(--w-gap) + 8px);
+  bottom: calc(var(--w-gap) + 46px);
+}
+
+.sheet-link-error {
+  color: var(--w-danger);
+}
+
+.sheet-dialog textarea {
+  min-height: 7rem;
+  resize: vertical;
+}

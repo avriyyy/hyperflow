@@ -1,0 +1,28 @@
+{
+  "id": "max7219-7seg-8",
+  "name": "MAX7219 8-Digit 7-Segment Module",
+  "short": "8-digit display",
+  "ref": "U",
+  "group": "Displays",
+  "words": "max7219 8 digit seven segment display delapan digit",
+  "about": "Needs a steady 5 V supply (not 3.3 V) with a common ground; DIN carries serial data, CS latches the word, CLK clocks it rising-edge. The far header cascades to the next module.",
+  "library": "LedControl",
+  "pins": {
+    "VCC": { "needs": [4.0, 5.5] },
+    "GND": { "ground": true },
+    "DIN": { "wants": "mosi" },
+    "CS": { "wants": "cs" },
+    "CLK": { "wants": "sck" },
+    "VCC.2": { "needs": [4.0, 5.5] },
+    "GND.2": { "ground": true },
+    "DOUT": { "wants": "in" },
+    "CS.2": { "wants": "cs" },
+    "CLK.2": { "wants": "sck" }
+  },
+  "joins": [["VCC", "VCC.2"], ["GND", "GND.2"], ["CS", "CS.2"], ["CLK", "CLK.2"]],
+  "look": "Red board about 50 x 15 mm seen from above with eight red digit windows in a row and a MAX7219 chip behind the right end. Five-pin headers stand on the left and right ends; input end top to bottom VCC, GND, DIN, CS, CLK and output end VCC.2, GND.2, DOUT, CS.2, CLK.2, each on a 2.54 mm pitch.",
+  "sources": [
+    "https://solderhub.com/en/displays/max7219-7seg",
+    "https://epartners.co.nz/products/7-segment-led-8-digit-7-segment-led-display?pr_prod_strat=e5_desc&pr_rec_id=1e640ad9f&pr_rec_pid=7603414368506&pr_ref_pid=7601730584826&pr_request_id=dd09f3ef-8246-4e1b-9da2-b4d3094fcf56-1796744241&pr_seq=uniform"
+  ]
+}

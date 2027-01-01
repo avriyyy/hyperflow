@@ -1,0 +1,273 @@
+.flowy[data-ink] {
+  color: color-mix(in srgb, var(--ink), white var(--lift, 0%));
+}
+svg.flowy[data-mood] {
+  flex: none;
+  overflow: visible;
+  & .flowy-pose,
+  & .flowy-action {
+    transform-origin: 12px 12px;
+  }
+  & .flowy-eyes,
+  & .flowy-pupils {
+    transform-origin: 12px 11px;
+  }
+}
+.flowy-right {
+  transform-origin: 16.4px 11px;
+}
+.flowy-plus,
+.flowy-bridge,
+.flowy-rims {
+  opacity: 0;
+}
+[data-mood='calculate'] .flowy-plus,
+[data-mood='connect'] .flowy-bridge,
+[data-mood='read'] .flowy-rims {
+  opacity: 1;
+}
+[data-mood='done'] .flowy-right {
+  transform: scale(1.9, 0.45);
+}
+[data-mood='read'] .flowy-pupils {
+  opacity: 0;
+}
+[data-mood='connect'] .flowy-pupils {
+  transform: scaleY(1.35);
+}
+[data-still]:not(:hover > *, :hover) :is(.flowy-eyes, .flowy-action, .flowy-right) {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flowy-right,
+  .flowy-pupils,
+  .flowy-pose {
+    transition:
+      transform 0.24s ease-out,
+      opacity 0.2s;
+  }
+  .flowy-pose path {
+    transition:
+      d 0.24s ease-out,
+      opacity 0.2s;
+  }
+  .flowy-eyes {
+    animation: flowy-blink 4.9s infinite;
+  }
+  .flowy-action {
+    animation: var(--flowy-action) ease-in-out infinite;
+  }
+  .flowy[data-mood='think'] {
+    --flowy-action: flowy-think 4s;
+  }
+  .flowy[data-mood='type'] {
+    --flowy-action: flowy-type 1.9s;
+  }
+  [data-mood='draw'] .flowy-eyes {
+    animation: flowy-squint 2.7s infinite;
+  }
+  .flowy[data-mood='draw'] {
+    --flowy-action: flowy-draw 2.7s;
+  }
+  .flowy[data-mood='move'] {
+    --flowy-action: flowy-move 2.4s;
+  }
+  .flowy[data-mood='paint'] {
+    --flowy-action: flowy-paint 3s;
+  }
+  .flowy[data-mood='read'] {
+    --flowy-action: flowy-read 3.5s;
+  }
+  .flowy[data-mood='look'] {
+    --flowy-action: flowy-look 4s;
+  }
+  .flowy[data-mood='sort'] {
+    --flowy-action: flowy-sort 2.4s;
+  }
+  .flowy[data-mood='calculate'] {
+    --flowy-action: flowy-count 2.5s;
+  }
+  .flowy[data-mood='connect'] {
+    --flowy-action: flowy-link 2s;
+  }
+  .flowy[data-mood='cut'] {
+    --flowy-action: flowy-cut 2.6s;
+  }
+  .flowy[data-mood='wait'] {
+    --flowy-action: flowy-sleep 4s;
+  }
+  .flowy[data-mood='ask'] {
+    --flowy-action: flowy-ask 3s;
+  }
+  [data-mood='done'] .flowy-right {
+    animation: flowy-wink 3s infinite;
+  }
+  .flowy[data-mood='oops'] {
+    --flowy-action: flowy-oops 3s;
+  }
+  .flowy[data-mood='hello'] {
+    --flowy-action: flowy-hello 3s;
+  }
+}
+@keyframes flowy-blink {
+  0%,
+  60%,
+  64%,
+  100% {
+    transform: scaleY(1);
+  }
+  62% {
+    transform: scaleY(0.23);
+  }
+}
+@keyframes flowy-think {
+  31%,
+  57% {
+    transform: translate(2.3px, -0.6px);
+  }
+}
+@keyframes flowy-type {
+  14%,
+  23% {
+    transform: translate(-1.5px, 0.4px);
+  }
+  35%,
+  42% {
+    transform: translate(-0.6px, 0);
+  }
+  53%,
+  60% {
+    transform: translate(0.6px, 0.4px);
+  }
+  72%,
+  85% {
+    transform: translate(1.6px, 0);
+  }
+}
+@keyframes flowy-draw {
+  40% {
+    transform: translate(-2px, -1px) rotate(-8deg);
+  }
+  65% {
+    transform: translate(-1px, 0.3px);
+  }
+}
+@keyframes flowy-move {
+  23%,
+  50% {
+    transform: translate(0.85px, -0.35px) skewX(-5deg);
+  }
+}
+@keyframes flowy-paint {
+  25% {
+    transform: translate(-1px, 1px);
+  }
+  60% {
+    transform: rotate(18deg) translate(1px, -1px);
+  }
+}
+@keyframes flowy-read {
+  10%,
+  54% {
+    transform: translate(-1px, -0.6px);
+  }
+  45%,
+  90% {
+    transform: translate(1px, 0);
+  }
+}
+@keyframes flowy-look {
+  40%,
+  69% {
+    transform: translateX(-4px);
+  }
+}
+@keyframes flowy-sort {
+  25% {
+    transform: translate(-1px, 1px);
+  }
+  50% {
+    transform: translate(1px, -1px);
+  }
+  75% {
+    transform: translate(1px, 1px);
+  }
+}
+@keyframes flowy-count {
+  20%,
+  60% {
+    transform: rotate(-7deg);
+  }
+  40%,
+  80% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes flowy-link {
+  40%,
+  65% {
+    transform: scaleX(0.8);
+  }
+}
+@keyframes flowy-cut {
+  15%,
+  38% {
+    transform: scaleY(0.78);
+  }
+  25%,
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes flowy-sleep {
+  50% {
+    transform: translateY(0.9px) scale(0.95);
+  }
+}
+@keyframes flowy-ask {
+  22%,
+  45% {
+    transform: rotate(-12deg) translateY(-1px);
+  }
+}
+@keyframes flowy-wink {
+  0%,
+  9%,
+  94%,
+  100% {
+    transform: scale(1.9, 0.45);
+  }
+  14%,
+  89% {
+    transform: scale(1);
+  }
+}
+@keyframes flowy-oops {
+  9%,
+  27% {
+    transform: translateX(-1px);
+  }
+  18% {
+    transform: translateX(1px);
+  }
+  40% {
+    transform: translateY(0.7px);
+  }
+}
+@keyframes flowy-hello {
+  12%,
+  36% {
+    transform: translateY(-1.5px);
+  }
+  24%,
+  48% {
+    transform: translateY(0.5px);
+  }
+}
+
+@keyframes flowy-squint {
+  35%,
+  58% {
+    transform: scaleY(0.6);
+  }
+}

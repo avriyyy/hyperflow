@@ -1,0 +1,22 @@
+{
+  "id": "rgb-module-ky016",
+  "name": "KY-016 RGB LED Module",
+  "short": "RGB LED",
+  "ref": "D",
+  "group": "Outputs",
+  "words": "ky-016 rgb led module pwm warna led rgb",
+  "about": "Common-cathode RGB LED with a resistor per colour on board: drive R, G and B with PWM outputs and tie - to GND. No VCC pin is fitted; the driving pins supply the LED current.",
+  "plugs": true,
+  "unsure": "Header order varies by maker; sheet uses -, R, G, B left to right as on the common Keyes board, always read the silkscreen.",
+  "pins": {
+    "-": { "ground": true },
+    "R": { "wants": "pwm" },
+    "G": { "wants": "pwm" },
+    "B": { "wants": "pwm" }
+  },
+  "look": "Small black board about 15 x 15 mm seen from above with a clear 5 mm RGB LED standing at the centre top. Four header pins stand in one row along the bottom edge, left to right -, R, G, B, on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.espboards.dev/sensors/ky-016/",
+    "https://arduinomodules.info/ky-016-rgb-full-color-led-module/"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "dip-switch-4",
+  "name": "DIP Switch 4 Position",
+  "short": "DIP switch",
+  "ref": "S",
+  "group": "Input",
+  "words": "dip switch 4 position sakelar dip 8 pin",
+  "about": "Each of the four sliders joins its left pin to the opposite right pin when on. One side is the common side for pull-ups to the board; the opposite pins go to inputs.",
+  "plugs": true,
+  "pins": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {},
+    "1.2": {},
+    "2.2": {},
+    "3.2": {},
+    "4.2": {}
+  },
+  "look": "Red rectangular body about 11.7 x 10 mm seen from above with four white sliders in a row across the top. Eight pins stand underneath in two rows, left row top to bottom 1, 2, 3, 4 and opposite right row 1.2, 2.2, 3.2, 4.2, on a 2.54 mm pitch with rows 7.62 mm apart.",
+  "sources": [
+    "https://diyables.io/products/dip-switch-red-4-position-pack-of-10-compatible-with-arduino-esp32-esp8266-raspberry-pi-dip-4-way-toggle-switch-for-diy-electronics-and-prototyping",
+    "https://www.led-tact-switch.com/dip-switch/4-position-2-54mm-dip-switch-black.html"
+  ]
+}

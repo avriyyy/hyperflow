@@ -1,0 +1,45 @@
+{
+  "id": "sound-sensor-ky037",
+  "name": "KY-037",
+  "short": "Sound sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "ky-037 sound sensor microphone suara mikrofon noise",
+  "about": "AO carries the microphone signal and DO switches at the selected threshold. Protect 3.3 V inputs from both 5 V outputs.",
+  "plugs": true,
+  "draws": 5,
+  "pins": {
+    "AO": {
+      "wants": "adc",
+      "high": 5.0
+    },
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        5,
+        5
+      ]
+    },
+    "DO": {
+      "wants": "in",
+      "high": 5.0
+    }
+  },
+  "feels": {
+    "sound": {
+      "kind": "number",
+      "label": "Sound level",
+      "unit": "%",
+      "start": 10,
+      "min": 0,
+      "max": 100
+    }
+  },
+  "sources": [
+    "https://www.fabian.com.mt/viewer/39718/pdf.pdf#page=1",
+    "https://www.datasheetcafe.com/download.php?file=KY-037#page=2",
+    "https://support.envistiamall.com/kb/ky-037-microphone-audio-sound-detection-sensor-module/"
+  ]
+}

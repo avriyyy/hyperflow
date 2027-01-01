@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 260 134" width="260" height="134" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>X9C103S Digital Potentiometer Module (10 kΩ)</title>
+<defs>
+<linearGradient id="potentiometer-digital-x9c-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="potentiometer-digital-x9c-cap"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#potentiometer-digital-x9c-metal)" stroke="#828c91" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.7" fill="#b79469"/><path d="M-5 3V-3.6H5" fill="none" stroke="#d8ba8e" stroke-width="1"/></g>
+<g id="potentiometer-digital-x9c-res"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#potentiometer-digital-x9c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.8" fill="#22282c"/><path d="M-5 3V-3.6H5" fill="none" stroke="#454d51" stroke-width="1"/></g>
+<g id="potentiometer-digital-x9c-pad"><circle cx="0" cy="0" r="9.3" fill="#d5ab5d" stroke="#916832" stroke-width="0.8"/><circle cx="0" cy="0" r="7.5" fill="url(#potentiometer-digital-x9c-metal)" stroke="#7f8380" stroke-width="0.7"/><rect x="-4" y="-4" width="8" height="8" rx="0.7" fill="#746d62"/><rect x="-3.3" y="-3.3" width="6.1" height="6.1" rx="0.5" fill="#f4deac"/></g>
+</defs>
+<path d="M7 1H253q6 0 6 6V127q0 6 -6 6H7q-6 0 -6 -6V7q0 -6 6 -6Z" fill="#235481" stroke="#123955" stroke-width="1.6" fill-rule="evenodd"/>
+<path d="M3 127V7q0 -4 4 -4H253" fill="none" stroke="#467498" stroke-width="1.3"/>
+<path d="M100.0 12.0V47.0l21 21H165.0V121.0" fill="none" stroke="#fcfdfa" stroke-width="3" opacity=".09"/>
+<path d="M110.0 12.0V57.0l21 21H175.0V121.0" fill="none" stroke="#fcfdfa" stroke-width="3" opacity=".09"/>
+<path d="M120.0 12.0V67.0l21 21H185.0V121.0" fill="none" stroke="#fcfdfa" stroke-width="3" opacity=".09"/>
+<use xlink:href="#potentiometer-digital-x9c-pad" x="15.7" y="16.2"/>
+<g transform="translate(39.7 16.2) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">INC</text></g>
+<use xlink:href="#potentiometer-digital-x9c-pad" x="15.7" y="41.6"/>
+<g transform="translate(39.7 41.6) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">U/D</text></g>
+<use xlink:href="#potentiometer-digital-x9c-pad" x="15.7" y="67"/>
+<g transform="translate(39.7 67) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">CS</text></g>
+<use xlink:href="#potentiometer-digital-x9c-pad" x="15.7" y="92.4"/>
+<g transform="translate(39.7 92.4) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">VCC</text></g>
+<use xlink:href="#potentiometer-digital-x9c-pad" x="15.7" y="117.8"/>
+<g transform="translate(39.7 117.8) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">GND</text></g>
+<use xlink:href="#potentiometer-digital-x9c-pad" x="244.3" y="41.6"/>
+<g transform="translate(220.3 41.6) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">VH</text></g>
+<use xlink:href="#potentiometer-digital-x9c-pad" x="244.3" y="67"/>
+<g transform="translate(220.3 67) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">VW</text></g>
+<use xlink:href="#potentiometer-digital-x9c-pad" x="244.3" y="92.4"/>
+<g transform="translate(220.3 92.4) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">VL</text></g>
+<g transform="translate(130 68)"><rect x="-22.4" y="-29" width="6.7" height="58" rx="1" fill="url(#potentiometer-digital-x9c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-9.7" y="-29" width="6.7" height="58" rx="1" fill="url(#potentiometer-digital-x9c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="3" y="-29" width="6.7" height="58" rx="1" fill="url(#potentiometer-digital-x9c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="15.7" y="-29" width="6.7" height="58" rx="1" fill="url(#potentiometer-digital-x9c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-25.4" y="-20" width="50.8" height="40" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-23.4 17V-18h46.8" fill="none" stroke="#51595d" stroke-width="1.5"/><circle cx="-19.4" cy="13" r="2.5" fill="#5c666c"/><text x="0" y="3.186" font-size="9" text-anchor="middle" font-weight="600" fill="#bac3c1">X9C103</text></g>
+<text x="130" y="27.018" font-size="17" text-anchor="middle" font-weight="700" fill="#f3f6ed">X9C103S</text>
+<use xlink:href="#potentiometer-digital-x9c-cap" x="80" y="61"/>
+<use xlink:href="#potentiometer-digital-x9c-res" x="80" y="78"/>
+<use xlink:href="#potentiometer-digital-x9c-cap" x="180" y="61"/>
+<use xlink:href="#potentiometer-digital-x9c-res" x="180" y="78"/>
+<g transform="translate(130 115)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#potentiometer-digital-x9c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<g id="potentiometer-digital-x9c-led" data-live="light" data-at="130 115" data-name="led" data-r="5.4" color="#882e2a"><rect x="124.3" y="110" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(130 115)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="pins">
+<circle data-pin="INC" cx="15.7" cy="16.2" r="3.5" fill="none"/>
+<circle data-pin="U/D" cx="15.7" cy="41.6" r="3.5" fill="none"/>
+<circle data-pin="CS" cx="15.7" cy="67" r="3.5" fill="none"/>
+<circle data-pin="VCC" cx="15.7" cy="92.4" r="3.5" fill="none"/>
+<circle data-pin="GND" cx="15.7" cy="117.8" r="3.5" fill="none"/>
+<circle data-pin="VH" cx="244.3" cy="41.6" r="3.5" fill="none"/>
+<circle data-pin="VW" cx="244.3" cy="67" r="3.5" fill="none"/>
+<circle data-pin="VL" cx="244.3" cy="92.4" r="3.5" fill="none"/>
+</g>
+</svg>

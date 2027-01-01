@@ -1,0 +1,22 @@
+{
+  "id": "inmp441-i2s",
+  "name": "INMP441 I2S Microphone Module",
+  "short": "I2S microphone",
+  "ref": "U",
+  "group": "Input",
+  "words": "inmp441 i2s microphone mems mic mikrofon i2s",
+  "about": "I2S MEMS microphone for 3.3 V only (never 5 V): the board generates SCK and WS clocks, SD returns digital audio, and L/R held low selects the left slot. Wire SCK to the board BCLK pin and WS to its LRCLK pin.",
+  "pins": {
+    "VDD": { "needs": [1.8, 3.3] },
+    "GND": { "ground": true },
+    "SCK": { "wants": "out" },
+    "WS": { "wants": "out" },
+    "SD": { "wants": "in", "high": 3.3 },
+    "L/R": { "wants": "out" }
+  },
+  "look": "Blue board about 20 x 15 mm seen from above with a small silver MEMS microphone can near the top centre and a hole beside it. Six header pins stand in one row along the bottom edge, left to right VDD, GND, SCK, WS, SD, L/R, on a 2.54 mm pitch.",
+  "sources": [
+    "https://esp32engine.com/components/inmp441-i2s-microphone.html",
+    "https://www.riglib.com/en/components/mic-i2s-inmp441"
+  ]
+}

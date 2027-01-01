@@ -1,0 +1,25 @@
+{
+  "id": "nokia-5110",
+  "name": "Nokia 5110 LCD Module PCD8544",
+  "short": "LCD 84x48",
+  "ref": "U",
+  "group": "Displays",
+  "words": "nokia 5110 pcd8544 lcd 84x48 display layar",
+  "about": "84x48 monochrome display for 3.3 V only; all signals must be 3.3 V (divide or level-shift 5 V board pins). CE is the chip enable (also printed SCE or CS), DC selects data vs command, DIN is MOSI and CLK is the clock.",
+  "library": "Adafruit PCD8544 Nokia 5110 LCD Library",
+  "pins": {
+    "RST": { "wants": "out" },
+    "CE": { "wants": "cs" },
+    "DC": { "wants": "out" },
+    "DIN": { "wants": "mosi" },
+    "CLK": { "wants": "sck" },
+    "VCC": { "needs": [3.0, 3.3] },
+    "LIGHT": { "wants": "out" },
+    "GND": { "ground": true }
+  },
+  "look": "Blue board about 36 x 27 mm seen from above with a grey-green 84x48 window in the centre. Eight header pins stand in one row along the bottom edge, left to right RST, CE, DC, DIN, CLK, VCC, LIGHT, GND, on a 2.54 mm pitch.",
+  "sources": [
+    "https://randomnerdtutorials.com/complete-guide-for-nokia-5110-lcd-with-arduino/",
+    "https://www.tinkered.ai/components/nokia-5110-lcd"
+  ]
+}

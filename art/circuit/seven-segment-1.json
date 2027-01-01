@@ -1,0 +1,53 @@
+{
+  "id": "seven-segment-1",
+  "name": "7-Segment Display 1 Digit 0.56 inch Common Cathode",
+  "short": "Digit display",
+  "ref": "D",
+  "group": "Displays",
+  "words": "seven segment 1 digit 0.56 common cathode tampilan tujuh segmen",
+  "about": "Common-cathode single digit: drive each segment A to G and DP through about 330 ohms and tie COM to GND. Pins 3 and 8 are the same common inside; use only one of them.",
+  "plugs": true,
+  "pins": {
+    "E": {
+      "wants": "out"
+    },
+    "D": {
+      "wants": "out"
+    },
+    "COM": {
+      "ground": true
+    },
+    "C": {
+      "wants": "out"
+    },
+    "DP": {
+      "wants": "out"
+    },
+    "B": {
+      "wants": "out"
+    },
+    "A": {
+      "wants": "out"
+    },
+    "COM.2": {
+      "ground": true
+    },
+    "F": {
+      "wants": "out"
+    },
+    "G": {
+      "wants": "out"
+    }
+  },
+  "joins": [
+    [
+      "COM",
+      "COM.2"
+    ]
+  ],
+  "look": "Red rectangular body about 12.7 x 19 mm seen from above with one large digit window on top. Ten pins stand underneath in two rows of five, bottom row left to right E, D, COM, C, DP and top row left to right G, F, COM.2, A, B, at 2.54 mm pitch with 15.24 mm between rows.",
+  "sources": [
+    "https://www.microscale.net/products/1-digit-7-segment-display",
+    "https://epartners.co.nz/products/np1038"
+  ]
+}

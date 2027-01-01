@@ -1,0 +1,29 @@
+{
+  "id": "l298n-module",
+  "name": "L298N Dual Motor Driver Module",
+  "short": "L298N driver",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "l298n motor driver dual hbridge penggerak motor",
+  "about": "Dual H-bridge for two DC motors (or one bipolar stepper): the terminal printed 12V takes 5 V to 35 V motor power, OUT1/OUT2 and OUT3/OUT4 go to the motors. With the 5V jumper fitted and motor power above 7 V the 5V terminal outputs 5 V for the board; remove the jumper to feed logic 5 V in. ENA/ENB jumpers must come off for PWM speed control.",
+  "pins": {
+    "ENA": { "wants": "pwm" },
+    "IN1": { "wants": "out" },
+    "IN2": { "wants": "out" },
+    "IN3": { "wants": "out" },
+    "IN4": { "wants": "out" },
+    "ENB": { "wants": "pwm" },
+    "12V": { "needs": [5.0, 35.0] },
+    "GND": { "ground": true },
+    "5V": { "gives": 5 },
+    "OUT1": {},
+    "OUT2": {},
+    "OUT3": {},
+    "OUT4": {}
+  },
+  "look": "Red board about 43 x 43 mm seen from above with a tall finned heatsink in the centre and green screw terminals along the bottom edge. Signal header pins stand along the top edge, left to right ENA, IN1, IN2, IN3, IN4, ENB, on a 2.54 mm pitch; power terminals left to right are 12V, GND, 5V, then motor terminals OUT1, OUT2, OUT3, OUT4.",
+  "sources": [
+    "https://solderhub.com/en/actuators/l298n-driver",
+    "https://www.phippselectronics.com/support/l298n-dual-motor-controller-h-bridge-driver-module-users-guide/"
+  ]
+}

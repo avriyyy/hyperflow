@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 104 202" width="104" height="202" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>TIP120 NPN Darlington Transistor (TO-220)</title>
+<defs>
+<linearGradient id="darlington-tip120-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="darlington-tip120-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+</defs>
+<rect x="24.4" y="138" width="4.4" height="62" rx="0.5" fill="url(#darlington-tip120-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M25.400000000000002 138v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="49.8" y="138" width="4.4" height="62" rx="0.5" fill="url(#darlington-tip120-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M50.8 138v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<rect x="75.2" y="138" width="4.4" height="62" rx="0.5" fill="url(#darlington-tip120-metal)" stroke="#737f85" stroke-width="0.9"/><path d="M76.2 138v61" fill="none" stroke="#fcfdfa" stroke-width="1"/>
+<path d="M3 4L6 1H98L101 4V69H3ZM34.5 28a17.5 17.5 0 1 0 35.0 0a17.5 17.5 0 1 0 -35.0 0Z" fill="url(#darlington-tip120-metal)" stroke="#737f85" stroke-width="1.6" fill-rule="evenodd"/><circle cx="52" cy="28" r="19" fill="none" stroke="#fcfdfa" stroke-width="1.4"/><path d="M5 54V5H97" fill="none" stroke="#fcfdfa" stroke-width="1.5"/>
+<rect x="1" y="54" width="102" height="99" rx="4" fill="url(#darlington-tip120-plastic)" stroke="#11171a" stroke-width="1.8"/><path d="M4 147V57H100" fill="none" stroke="#586166" stroke-width="2"/><path d="M5 149H99" fill="none" stroke="#11171a" stroke-width="3"/>
+<text x="52" y="93.018" font-size="17" text-anchor="middle" font-weight="700" fill="#f3f6ed">TIP120</text>
+<path d="M16 105H88" fill="none" stroke="#556065" stroke-width="1"/>
+<text x="26.6" y="121.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">B</text>
+<text x="26.6" y="141.248" font-size="12" text-anchor="middle" font-weight="700" fill="#c1c8c9">1</text>
+<text x="52" y="121.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">C</text>
+<text x="52" y="141.248" font-size="12" text-anchor="middle" font-weight="700" fill="#c1c8c9">2</text>
+<text x="77.4" y="121.894" font-size="11" text-anchor="middle" font-weight="700" fill="#f3f6ed">E</text>
+<text x="77.4" y="141.248" font-size="12" text-anchor="middle" font-weight="700" fill="#c1c8c9">3</text>
+<g id="pins">
+<circle data-pin="B" cx="26.6" cy="198" r="3.5" fill="none"/>
+<circle data-pin="C" cx="52" cy="198" r="3.5" fill="none"/>
+<circle data-pin="E" cx="77.4" cy="198" r="3.5" fill="none"/>
+</g>
+</svg>

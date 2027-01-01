@@ -1,0 +1,32 @@
+{
+  "id": "fingerprint-as608",
+  "name": "Fingerprint Module AS608",
+  "short": "Fingerprint",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "fingerprint as608 scanner biometric sidik jari",
+  "about": "Optical fingerprint reader with UART at 57600 baud: VCC takes about 3.6 V to 6 V, TX of the module goes to RX of the board and RX of the module to TX of the board (crossed, as usual for serial), and GND is common. The module stores templates internally and does its own matching, so the board only sends get-image, decode and match commands - and it draws a few hundred milliamps in short bursts when scanning.",
+  "unsure": "Some AS608 boards add a fifth TOUCH wake pin; sheet is the common four-wire harness version (red VCC, black GND, yellow TX, white RX).",
+  "pins": {
+    "VCC": {
+      "needs": [
+        3.6,
+        6.0
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "TX": {
+      "wants": "rx"
+    },
+    "RX": {
+      "wants": "tx"
+    }
+  },
+  "look": "Black optical module about 56 x 30 mm seen from above with an oval glass window at the front left and a prism body filling the rest. Four wires leave the rear edge - red VCC, black GND, yellow TX, white RX - to a small white JST plug, about 2 mm apart at the plug.",
+  "sources": [
+    "https://voltdocs.dev/components/sensor.biometric.as608/",
+    "https://docs.cirkitdesigner.com/component/9f0f16de-44fd-424f-8329-9b80079c477d/as608"
+  ]
+}

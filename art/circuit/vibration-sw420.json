@@ -1,0 +1,40 @@
+{
+  "id": "vibration-sw420",
+  "name": "SW-420",
+  "short": "Vibration sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "sw-420 vibration sensor getaran shake motion",
+  "about": "The trimmer sets the vibration threshold. Use the same supply as the controller logic.",
+  "plugs": true,
+  "draws": 5,
+  "pins": {
+    "DO": {
+      "wants": "in",
+      "high": 5.0
+    },
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        3.3,
+        5
+      ]
+    }
+  },
+  "feels": {
+    "vibration": {
+      "kind": "number",
+      "label": "Vibration",
+      "unit": "%",
+      "start": 0,
+      "min": 0,
+      "max": 100
+    }
+  },
+  "sources": [
+    "https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2018/01/Vibration-sensor-module-alarm-Motion-sensor-module-vibration-switch-SW-420.pdf#page=1",
+    "https://handsontec.com/dataspecs/sensor/Vibration%20Sensor.pdf#page=1"
+  ]
+}

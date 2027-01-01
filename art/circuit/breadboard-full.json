@@ -1,0 +1,14 @@
+{
+  "id": "breadboard-full",
+  "name": "Full breadboard · 830",
+  "short": "Breadboard",
+  "ref": "J",
+  "group": "Breadboards",
+  "words": "breadboard full   breadboard papan percobaan",
+  "about": "Each column has two independent strips of five. Four continuous power rails run lengthwise.",
+  "plugs": false,
+  "sources": [
+    "https://www.busboard.com/BB830",
+    "https://busboard.com/documents/datasheets/BPS-DAT-%28BB830%29-Datasheet.pdf"
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "id": "esp32-cam",
+  "name": "ESP32-CAM",
+  "short": "Microcontroller",
+  "ref": "U",
+  "group": "Boards",
+  "words": "esp32 cam esp32 kamera camera wifi ov2640 board papan mikrokontroler",
+  "about": "AI Thinker with three grounds and VCC jumpered to 3.3 V. Use 5V power and 3.3 V logic, and check for GND/R variants.",
+  "plugs": true,
+  "chip": {
+    "name": "ESP32",
+    "fqbn": "esp32:esp32:esp32cam"
+  },
+  "pins": {
+    "5V": {
+      "gives": 5
+    },
+    "GND": {
+      "ground": true
+    },
+    "12": {
+      "io": "12",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Keep low at reset for 3.3 V flash."
+    },
+    "13": {
+      "io": "13",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "15": {
+      "io": "15",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "14": {
+      "io": "14",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "2": {
+      "io": "2",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "4": {
+      "io": "4",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "3V3": {
+      "gives": 3.3
+    },
+    "16": {
+      "io": "16",
+      "can": [],
+      "care": "Used by onboard PSRAM."
+    },
+    "0": {
+      "io": "0",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "VCC": {
+      "gives": 3.3
+    },
+    "RX": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "rx"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "TX": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "tx"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GND.3": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2",
+      "GND.3"
+    ],
+    [
+      "3V3",
+      "VCC"
+    ]
+  ],
+  "sources": [
+    "https://www.laskakit.cz/user/related_files/esp32-cam_product_specification.pdf",
+    "https://randomnerdtutorials.com/esp32-cam-ai-thinker-pinout/",
+    "https://raw.githubusercontent.com/espressif/arduino-esp32/master/variants/esp32/pins_arduino.h"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "triac-bt136",
+  "name": "BT136 TRIAC (TO-220)",
+  "short": "TRIAC BT136",
+  "ref": "Q",
+  "group": "Basics",
+  "words": "bt136 triac ac dimmer switch to-220 sakelar ac",
+  "about": "4 A, 600 V TRIAC for switching AC mains loads (usually driven through an opto-triac like MOC3021). Metal mounting tab is internally connected to MT2 and is live at mains voltage.",
+  "pins": {
+    "MT1": {},
+    "MT2": {},
+    "G": {}
+  },
+  "look": "Black plastic TO-220AB body about 10.3 x 4.5 mm seen from above (15 mm tall plus a silver metal mounting tab with a 3.6 mm hole). Facing the printed front side with leads pointing down, pins run left to right MT1, MT2, G on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.sunrom.com/get/433000",
+    "https://www.vishay.com/docs/95222/to220ab.pdf"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "ds18b20-to92",
+  "name": "DS18B20 TO-92",
+  "short": "Temperature sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "ds18b20 to-92 temperature sensor suhu termometer one wire",
+  "about": "With the flat face forward the left lead is ground. Pull DQ up to the logic supply through 4.7 kΩ.",
+  "plugs": true,
+  "draws": 1.5,
+  "library": "DallasTemperature",
+  "pins": {
+    "GND": {
+      "ground": true
+    },
+    "DQ": {
+      "wants": "in",
+      "high": 5.5
+    },
+    "VCC": {
+      "needs": [
+        3,
+        5.5
+      ]
+    }
+  },
+  "feels": {
+    "temperature": {
+      "kind": "number",
+      "label": "Temperature",
+      "unit": "°C",
+      "start": 25,
+      "min": -55,
+      "max": 125
+    }
+  },
+  "sources": [
+    "https://www.nznelectronics.co.nz/apps/nzn/doc/ds18b20-compatible-digital-temperature-sensor-to-92-1-wire/46807423484000#page=1",
+    "https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf#page=1"
+  ]
+}

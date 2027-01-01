@@ -1,0 +1,31 @@
+{
+  "id": "rf433-tx",
+  "name": "FS1000A 433 MHz RF Transmitter",
+  "short": "RF 433 TX",
+  "ref": "U",
+  "group": "Radio",
+  "words": "fs1000a 433mhz rf transmitter ask ook pemancar radio nirkabel",
+  "about": "Simple ASK/OOK 433 MHz transmitter powered from 3 to 12 V (higher voltage gives longer range). Feed digital pulses into DATA and solder a ~17.3 cm wire to the ANT pad.",
+  "plugs": true,
+  "draws": 28,
+  "pins": {
+    "DATA": {
+      "wants": "out"
+    },
+    "VCC": {
+      "needs": [
+        3.0,
+        12.0
+      ]
+    },
+    "GND": {
+      "ground": true
+    },
+    "ANT": {}
+  },
+  "look": "Small green square PCB about 19 x 19 mm seen from above with a silver metal crystal can, a coil inductor, and an SMD transistor. Three header pins stand along the bottom edge, left to right DATA, VCC, GND on a 2.54 mm pitch, with a separate ANT solder pad at the top corner.",
+  "sources": [
+    "https://components101.com/wireless/433mhz-rf-transmitter-module-fs1000a",
+    "https://www.berrybase.de/en/433mhz-rf-transmitter-and-receiver-link-kit"
+  ]
+}

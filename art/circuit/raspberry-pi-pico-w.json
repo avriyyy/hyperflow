@@ -1,0 +1,343 @@
+{
+  "id": "raspberry-pi-pico-w",
+  "name": "Raspberry Pi Pico W",
+  "short": "Microcontroller",
+  "ref": "U",
+  "group": "Boards",
+  "words": "raspberry pi pico w rp2040 raspi wifi board papan mikrokontroler",
+  "about": "Use 3.3 V logic. VSYS takes 1.8–5.5 V and VBUS connects to USB power.",
+  "plugs": true,
+  "chip": {
+    "name": "RP2040",
+    "fqbn": "rp2040:rp2040:rpipicow"
+  },
+  "pins": {
+    "GP0": {
+      "io": "0",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "tx"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP1": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "rx"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GND": {
+      "ground": true
+    },
+    "GP2": {
+      "io": "2",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP3": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP4": {
+      "io": "4",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "sda"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP5": {
+      "io": "5",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "scl"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GND.2": {
+      "ground": true
+    },
+    "GP6": {
+      "io": "6",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP7": {
+      "io": "7",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP8": {
+      "io": "8",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP9": {
+      "io": "9",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GND.3": {
+      "ground": true
+    },
+    "GP10": {
+      "io": "10",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP11": {
+      "io": "11",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP12": {
+      "io": "12",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP13": {
+      "io": "13",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GND.4": {
+      "ground": true
+    },
+    "GP14": {
+      "io": "14",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP15": {
+      "io": "15",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "VBUS": {
+      "gives": 5
+    },
+    "VSYS": {
+      "needs": [
+        1.8,
+        5.5
+      ]
+    },
+    "GND.5": {
+      "ground": true
+    },
+    "3V3_EN": {},
+    "3V3": {
+      "gives": 3.3
+    },
+    "ADC_VREF": {},
+    "GP28": {
+      "io": "28",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "AGND": {
+      "ground": true
+    },
+    "GP27": {
+      "io": "27",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP26": {
+      "io": "26",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "RUN": {},
+    "GP22": {
+      "io": "22",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GND.6": {
+      "ground": true
+    },
+    "GP21": {
+      "io": "21",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP20": {
+      "io": "20",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP19": {
+      "io": "19",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "mosi"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP18": {
+      "io": "18",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "sck"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GND.7": {
+      "ground": true
+    },
+    "GP17": {
+      "io": "17",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "cs"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "GP16": {
+      "io": "16",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "miso"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    }
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2",
+      "GND.3",
+      "GND.4",
+      "GND.5",
+      "AGND",
+      "GND.6",
+      "GND.7"
+    ]
+  ],
+  "sources": [
+    "https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf",
+    "https://raw.githubusercontent.com/earlephilhower/arduino-pico/master/variants/rpipicow/pins_arduino.h",
+    "https://www.raspberrypi.com/documentation/microcontrollers/pico-series.html"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "motor-shield-l293d",
+  "name": "L293D Motor Shield",
+  "short": "Motor shield",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "l293d motor shield hw-130 uno driver penggerak motor",
+  "about": "Uno-size shield with two L293D chips for up to four DC motors or two stepper coils: each motor goes across its A and B terminal pair (M1A/M1B motor 1, M2A/M2B motor 2, M3A/M3B motor 3, M4A/M4B motor 4), the GND screws between pairs are ground only and not motor wires, and EXT_PWR +M with its GND feeds the motor supply while the shield passes the Uno pins through. Speed and direction come from the Uno pins the shield stacks on (PWM pins in the AFMotor style), never from feeding motor current through GPIO pins.",
+  "unsure": "Clone silkscreens alternate between M1/M2 pairs and M1A/M1B per-screw labels, and which Uno PWM pins drive M3 and M4 varies by library; sheet uses the A/B per-screw labels.",
+  "pins": {
+    "M1A": {},
+    "M1B": {},
+    "GND": {
+      "ground": true
+    },
+    "M2A": {},
+    "M2B": {},
+    "M4A": {},
+    "M4B": {},
+    "GND.2": {
+      "ground": true
+    },
+    "M3A": {},
+    "M3B": {},
+    "+M": {
+      "needs": [
+        4.5,
+        36.0
+      ]
+    },
+    "GND.3": {
+      "ground": true
+    }
+  },
+  "joins": [
+    [
+      "GND",
+      "GND.2",
+      "GND.3"
+    ]
+  ],
+  "look": "Blue board about 69 x 53 mm seen from above (Uno footprint) with two black L293D chips and tall blue screw terminals along both long edges. One edge stands left to right M1A, M1B, GND, M2A, M2B and the opposite edge M4A, M4B, GND.2, M3A, M3B, with the two-pole EXT_PWR terminal (+M, GND.3) at one short end, screws about 5 mm apart.",
+  "sources": [
+    "https://hobidevre.com/en/library/arduino-l293-motor-driver-shield-module-hw-130-4-dc-2-step-2/",
+    "https://solderhub.com/en/actuators/l293d-motor-driver-shield/esp-32"
+  ]
+}

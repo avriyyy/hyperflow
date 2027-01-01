@@ -1,0 +1,311 @@
+{
+  "id": "esp32-expansion-30",
+  "name": "ESP32 Expansion Board 30 Pin",
+  "short": "ESP32 shield 30",
+  "ref": "U",
+  "group": "Boards",
+  "words": "esp32 expansion board 30 pin shield devkit papan ekspansi",
+  "about": "Carrier shield that sockets onto a 30-pin ESP32 DevKit board and repeats every DevKit pin as a G-V-S triple header (ground, supply, signal) along both long edges, so the signal pins here are the host ESP32 pins passed through at 3.3 V logic. D34, D35, VP and VN are input-only adc pins with no pull resistors, D22/D21 are the default SCL/SDA and D18/D19/D23/D5 carry SPI clock, miso, mosi and cs, and 5V/3V3 give the shield supply rails from the DevKit USB or its DC jack - power the shield through one source only.",
+  "unsure": "Clone layouts vary in connector order and USB socket type (USB-C or micro-USB) and some omit the DC jack; sheet uses the common 30-pin board whose rows are listed in the look text.",
+  "pins": {
+    "EN": {},
+    "VP": {
+      "io": "36",
+      "can": [
+        "in",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Input only, without internal pull resistors."
+    },
+    "VN": {
+      "io": "39",
+      "can": [
+        "in",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Input only, without internal pull resistors."
+    },
+    "D34": {
+      "io": "34",
+      "can": [
+        "in",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Input only, without internal pull resistors."
+    },
+    "D35": {
+      "io": "35",
+      "can": [
+        "in",
+        "adc"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Input only, without internal pull resistors."
+    },
+    "D32": {
+      "io": "32",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D33": {
+      "io": "33",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D25": {
+      "io": "25",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "dac"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D26": {
+      "io": "26",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "dac"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D27": {
+      "io": "27",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D14": {
+      "io": "14",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D12": {
+      "io": "12",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin: keep low at reset for 3.3 V flash."
+    },
+    "D13": {
+      "io": "13",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D23": {
+      "io": "23",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "mosi"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D22": {
+      "io": "22",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "scl"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "TX0": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "tx"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Shared with the USB serial bridge."
+    },
+    "RX0": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "rx"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Shared with the USB serial bridge."
+    },
+    "D21": {
+      "io": "21",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "sda"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D19": {
+      "io": "19",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "miso"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D18": {
+      "io": "18",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "sck"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D5": {
+      "io": "5",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "cs"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "D17": {
+      "io": "17",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D16": {
+      "io": "16",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D4": {
+      "io": "4",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D2": {
+      "io": "2",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "D15": {
+      "io": "15",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "adc",
+        "touch"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "5V": {
+      "gives": 5
+    },
+    "3V3": {
+      "gives": 3.3
+    },
+    "GND": {
+      "ground": true
+    }
+  },
+  "look": "Black or red board about 92 x 56 mm seen from above with a long socket in the middle where the 30-pin DevKit sits lengthwise and a DC jack with a USB socket at one short end. Signal triples stand along both long edges on a 2.54 mm pitch: one edge in order EN, VP, VN, D34, D35, D32, D33, D25, D26, D27, D14, D12, D13 and the other D23, D22, TX0, RX0, D21, D19, D18, D5, D17, D16, D4, D2, D15, with 5V, 3V3 and GND pins at the far end.",
+  "sources": [
+    "https://makerhub.my/tutorials/esp32-expansion-board-do-you-need-one/",
+    "https://envistiamall.com/products/esp32-devkit-expansion-board-for-30-pin-esp32-wroom-32"
+  ]
+}

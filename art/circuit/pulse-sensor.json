@@ -1,0 +1,29 @@
+{
+  "id": "pulse-sensor",
+  "name": "Pulse Sensor Heart Rate",
+  "short": "Pulse sensor",
+  "ref": "U",
+  "group": "Sensors",
+  "words": "pulse sensor heart rate heartbeat bpm sensor detak jantung",
+  "about": "Optical heartbeat sensor: + takes 3.3 V or 5 V, - is ground, and S gives an analog voltage that pulses with each heartbeat when a fingertip covers the pale dome. Read S with an adc input (and use power at the board logic voltage so peaks fit the adc range), keep ambient light steady, and expect to filter the waveform in code before counting beats.",
+  "unsure": "Pin labels vary: the original PulseSensor board prints +, -, S while many clones print VCC, GND, SIG on the same three holes and use a purple signal wire; sheet uses +, -, S as on the original board.",
+  "pins": {
+    "+": {
+      "needs": [
+        3.3,
+        5.0
+      ]
+    },
+    "-": {
+      "ground": true
+    },
+    "S": {
+      "wants": "adc"
+    }
+  },
+  "look": "Small round board about 16 mm across seen from above with a pale translucent sensor dome in the centre and a hole beside it. Three solder holes stand along one edge, left to right +, -, S on a 2.54 mm pitch, with red +, black - and blue or purple S wires soldered in.",
+  "sources": [
+    "https://lastminuteengineers.com/pulse-sensor-arduino-tutorial/",
+    "https://www.microscale.net/products/heart-pulse-sensor-sen-11574"
+  ]
+}

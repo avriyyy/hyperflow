@@ -1,0 +1,34 @@
+{
+  "id": "gps-neo6m",
+  "name": "NEO-6M GPS Module (GY-GPS6MV2)",
+  "short": "GPS NEO-6M",
+  "ref": "U",
+  "group": "Radio",
+  "words": "neo-6m gy-gps6mv2 gps gnss uart serial lokasi satelit",
+  "about": "u-blox NEO-6M GPS receiver with onboard regulator and backup battery. Power VCC at 3.3 to 5 V; UART logic is 3.3 V, so add a voltage divider between a 5 V board TX and RX.",
+  "draws": 45,
+  "library": "TinyGPSPlus",
+  "pins": {
+    "VCC": {
+      "needs": [
+        3.3,
+        5.0
+      ]
+    },
+    "RX": {
+      "wants": "tx"
+    },
+    "TX": {
+      "wants": "rx",
+      "high": 3.3
+    },
+    "GND": {
+      "ground": true
+    }
+  },
+  "look": "Blue rectangular PCB about 25 x 35 mm seen from above carrying a silver-shielded NEO-6M chip, a small coin backup battery, an EEPROM, and a U.FL socket for a 25 x 25 mm ceramic patch antenna. Four header pins stand along one edge, left to right VCC, RX, TX, GND on a 2.54 mm pitch.",
+  "sources": [
+    "https://randomnerdtutorials.com/guide-to-neo-6m-gps-module-with-arduino/",
+    "https://tinkered.ai/components/neo-6m-gps-module/"
+  ]
+}

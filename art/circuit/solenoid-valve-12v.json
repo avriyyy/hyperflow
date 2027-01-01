@@ -1,0 +1,18 @@
+{
+  "id": "solenoid-valve-12v",
+  "name": "Solenoid Valve Water 12 V Normally Closed",
+  "short": "Solenoid valve",
+  "ref": "M",
+  "group": "Outputs",
+  "words": "solenoid valve water 12v normally closed katup solenoid",
+  "about": "12 V DC coil (common 1/2 inch valve draws about 0.5 A): closed with no power, opens when the coil is energised through a MOSFET or relay, never a GPIO. The two coil wires have no polarity; fit a flyback diode across the coil and mount the coil upright.",
+  "pins": {
+    "+": {},
+    "-": {}
+  },
+  "look": "White plastic valve body about 57 x 57 mm seen from above with brass 1/2 inch ports on both sides and a black cylindrical coil standing on top centre. Two coil wires (red + then black -) leave the coil top connector about 400 mm long.",
+  "sources": [
+    "https://www.adafruit.com/product/997",
+    "https://ekostra.com/shop/ab099-electric-solenoid-valve-1-2-inch-12v-dc-for-water-air-normally-closed-369"
+  ]
+}

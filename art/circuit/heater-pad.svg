@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 448 553" width="448" height="553" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>Silicone Heater Pad 12 V</title>
+<defs>
+<linearGradient id="heater-pad-plastic" x2="85%" y2="100%"><stop offset="0" stop-color="#393f43"/><stop offset="0.5" stop-color="#282e32"/><stop offset="1" stop-color="#1f2427"/></linearGradient>
+<linearGradient id="heater-pad-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+</defs>
+<rect x="195.6" y="517" width="6" height="35" rx="1" fill="url(#heater-pad-metal)" stroke="#737f85" stroke-width="1"/><path d="M32.0 442C32.0 480 198.6 481 198.6 521" fill="none" stroke="#cd3834" stroke-width="11"/><path d="M30.0 442C30.0 480 196.6 481 196.6 520" fill="none" stroke="#fcfdfa" stroke-width="1.4" opacity=".38"/>
+<rect x="246.4" y="517" width="6" height="35" rx="1" fill="url(#heater-pad-metal)" stroke="#737f85" stroke-width="1"/><path d="M416.0 442C416.0 480 249.4 481 249.4 521" fill="none" stroke="#252b2f" stroke-width="11"/><path d="M414.0 442C414.0 480 247.4 481 247.4 520" fill="none" stroke="#fcfdfa" stroke-width="1.4" opacity=".38"/>
+<rect x="2" y="2" width="444" height="444" rx="12" fill="url(#heater-pad-plastic)" stroke="#737f85" stroke-width="1.6"/><g transform="translate(2 2)"><path d="M3 431V13Q3 3 13 3H431" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<circle cx="32" cy="429" r="10" fill="#cd3834" stroke="#11171a" stroke-width="1.7"/><g transform="translate(32 429)"><path d="M-7 0A7 7 0 0 1 0 -7" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<text x="32" y="408.142" font-size="23" text-anchor="middle" font-weight="700" fill="#c1c8c9">+</text>
+<circle cx="416" cy="429" r="10" fill="#252b2f" stroke="#11171a" stroke-width="1.7"/><g transform="translate(416 429)"><path d="M-7 0A7 7 0 0 1 0 -7" fill="none" stroke="#fcfdfa" stroke-width="1.6" opacity=".52"/></g>
+<text x="416" y="408.142" font-size="23" text-anchor="middle" font-weight="700" fill="#c1c8c9">−</text>
+<rect x="16" y="16" width="416" height="416" rx="10" fill="none" stroke="#5c666c" stroke-width="2"/>
+<rect x="36" y="35" width="376" height="18" rx="9" fill="none" stroke="#3a4144" stroke-width="2"/>
+<rect x="36" y="72" width="376" height="18" rx="9" fill="none" stroke="#3a4144" stroke-width="2"/>
+<rect x="36" y="109" width="376" height="18" rx="9" fill="none" stroke="#3a4144" stroke-width="2"/>
+<rect x="36" y="146" width="376" height="18" rx="9" fill="none" stroke="#3a4144" stroke-width="2"/>
+<rect x="36" y="183" width="376" height="18" rx="9" fill="none" stroke="#3a4144" stroke-width="2"/>
+<rect x="36" y="220" width="376" height="18" rx="9" fill="none" stroke="#3a4144" stroke-width="2"/>
+<rect x="36" y="257" width="376" height="18" rx="9" fill="none" stroke="#3a4144" stroke-width="2"/>
+<rect x="36" y="294" width="376" height="18" rx="9" fill="none" stroke="#3a4144" stroke-width="2"/>
+<rect x="36" y="331" width="376" height="18" rx="9" fill="none" stroke="#3a4144" stroke-width="2"/>
+<rect x="36" y="368" width="376" height="18" rx="9" fill="none" stroke="#3a4144" stroke-width="2"/>
+<rect x="101" y="169" width="246" height="105" rx="6" fill="url(#heater-pad-plastic)" stroke="#5c666c" stroke-width="1.6"/><g transform="translate(101 169)"><path d="M3 98V7Q3 3 7 3H239" fill="none" stroke="#fcfdfa" stroke-width="1.5" opacity=".32"/></g>
+<text x="224" y="211.558" font-size="27" text-anchor="middle" font-weight="700" fill="#f3f6ed">HEATER</text>
+<text x="224" y="250.08" font-size="20" text-anchor="middle" font-weight="700" fill="#c1c8c9">12 V    20 W</text>
+<g id="pins">
+<circle data-pin="+" cx="198.6" cy="549" r="3.5" fill="none"/>
+<circle data-pin="-" cx="249.4" cy="549" r="3.5" fill="none"/>
+</g>
+</svg>

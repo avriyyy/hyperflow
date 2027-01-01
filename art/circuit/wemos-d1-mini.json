@@ -1,0 +1,161 @@
+{
+  "id": "wemos-d1-mini",
+  "name": "Wemos D1 mini",
+  "short": "Microcontroller",
+  "ref": "U",
+  "group": "Boards",
+  "words": "wemos d1 mini esp8266ex wifi lolin board papan mikrokontroler",
+  "about": "LOLIN v3.1.0 uses 3.3 V logic. Keep A0 at or below 3.2 V.",
+  "plugs": true,
+  "chip": {
+    "name": "ESP8266EX",
+    "fqbn": "esp8266:esp8266:d1_mini"
+  },
+  "pins": {
+    "RST": {},
+    "A0": {
+      "io": "A0",
+      "can": [
+        "adc"
+      ],
+      "most": 3.2,
+      "care": "Analog input only."
+    },
+    "D0": {
+      "io": "16",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D5": {
+      "io": "14",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "sck"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D6": {
+      "io": "12",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "miso"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D7": {
+      "io": "13",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "mosi"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D8": {
+      "io": "15",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "cs"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "3V3": {
+      "gives": 3.3
+    },
+    "TX": {
+      "io": "1",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "tx"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Shared with the USB serial bridge."
+    },
+    "RX": {
+      "io": "3",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "rx"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Shared with the USB serial bridge."
+    },
+    "D1": {
+      "io": "5",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "scl"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D2": {
+      "io": "4",
+      "can": [
+        "in",
+        "out",
+        "pwm",
+        "sda"
+      ],
+      "most": 3.6,
+      "high": 3.3
+    },
+    "D3": {
+      "io": "0",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "D4": {
+      "io": "2",
+      "can": [
+        "in",
+        "out",
+        "pwm"
+      ],
+      "most": 3.6,
+      "high": 3.3,
+      "care": "Strapping pin sampled at reset."
+    },
+    "GND": {
+      "ground": true
+    },
+    "5V": {
+      "gives": 5
+    }
+  },
+  "sources": [
+    "https://docs.wemos.cc/en/latest/d1/d1_mini_3.1.0.html",
+    "https://raw.githubusercontent.com/esp8266/Arduino/master/variants/d1_mini/pins_arduino.h"
+  ]
+}

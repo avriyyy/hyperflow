@@ -1,0 +1,19 @@
+{
+  "id": "dc-jack",
+  "name": "DC Barrel Jack 5.5 mm",
+  "short": "DC jack",
+  "ref": "J",
+  "group": "Power",
+  "words": "dc jack barrel socket 5.5mm soket dc",
+  "about": "Socket for a 5.5 mm barrel plug, centre-positive on most boards: centre contact is + supply and the outer sleeve contact is -. Check the polarity symbol on the board, because centre-negative jacks also exist, and the jack brings in whatever voltage the plug supplies.",
+  "unsure": "Three-pin switched PCB jacks add a switch pin that joins the sleeve pin when no plug is in; sheet uses the common two-pin jack.",
+  "pins": {
+    "+": {},
+    "-": {}
+  },
+  "look": "Round black socket about 14 mm across seen from above with a 5.5 mm bore in the centre and a nut or panel face around it. Two solder pins leave the back, + to the centre contact and - to the sleeve contact, a few millimetres apart.",
+  "sources": [
+    "https://www.hardwarebook.info/DC_Barrel_Jack",
+    "https://docs.cirkitdesigner.com/component/bcda956b-27b2-470e-979a-ef0b9af5e71c/barrel-jack-male"
+  ]
+}

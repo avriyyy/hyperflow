@@ -1,0 +1,41 @@
+{
+  "id": "hc-05",
+  "name": "HC-05 Bluetooth Module",
+  "short": "Bluetooth HC-05",
+  "ref": "U",
+  "group": "Radio",
+  "words": "hc-05 hc05 bluetooth uart serial master slave nirkabel",
+  "about": "Classic Bluetooth serial (SPP) module that can work as master or slave. Power VCC at 3.6 to 6 V (usually 5 V); UART logic is 3.3 V, so use a voltage divider from a 5 V board TX into RXD. Hold EN/KEY high during power-up for AT mode.",
+  "plugs": true,
+  "pins": {
+    "STATE": {
+      "wants": "in",
+      "high": 3.3
+    },
+    "RXD": {
+      "wants": "tx"
+    },
+    "TXD": {
+      "wants": "rx",
+      "high": 3.3
+    },
+    "GND": {
+      "ground": true
+    },
+    "VCC": {
+      "needs": [
+        3.6,
+        6.0
+      ]
+    },
+    "EN": {
+      "wants": "out"
+    }
+  },
+  "look": "Blue breakout board about 37 x 16 mm seen from above carrying a green bare HC-05 module with a zigzag PCB antenna at one end and a tiny push button near the pins. Six header pins stand along the bottom edge, left to right STATE, RXD, TXD, GND, VCC, EN on a 2.54 mm pitch.",
+  "unsure": "Silkscreen order of the 6-pin header is either STATE, RXD, TXD, GND, VCC, EN or reversed (EN, VCC, GND, TXD, RXD, STATE) depending on viewing side.",
+  "sources": [
+    "https://controllerstech.com/hc-05-bluetooth-module-interfacing-with-stm32/",
+    "https://www.etechnophiles.com/hc05-pinout-specifications-datasheet/"
+  ]
+}

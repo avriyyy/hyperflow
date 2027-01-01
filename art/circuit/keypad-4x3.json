@@ -1,0 +1,24 @@
+{
+  "id": "keypad-4x3",
+  "name": "4x3 Matrix Keypad Membrane",
+  "short": "Keypad 4x3",
+  "ref": "S",
+  "group": "Input",
+  "words": "keypad 4x3 matrix membrane 12 papan tombol",
+  "about": "No supply pins: four rows are driven outputs and three columns are inputs with pull-ups, scanned by the board. Connector order is R1, R2, R3, R4, C1, C2, C3.",
+  "library": "Keypad",
+  "pins": {
+    "R1": { "wants": "out" },
+    "R2": { "wants": "out" },
+    "R3": { "wants": "out" },
+    "R4": { "wants": "out" },
+    "C1": { "wants": "in" },
+    "C2": { "wants": "in" },
+    "C3": { "wants": "in" }
+  },
+  "look": "Thin membrane pad about 70 x 77 mm seen from above with 12 printed keys in four rows and three columns. A flat ribbon cable leaves the bottom edge, its seven contacts left to right R1, R2, R3, R4, C1, C2, C3 on a 2.54 mm pitch.",
+  "sources": [
+    "https://www.tinkered.ai/components/keypad-4x3",
+    "https://shillehtek.com/blogs/shillehtek-product-manuals/4x3-membrane-switch-matrix-keypad-manual"
+  ]
+}

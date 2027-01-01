@@ -1,0 +1,27 @@
+{
+  "id": "pin-header-female",
+  "name": "Pin Header Strip Female 1x10",
+  "short": "Pin header female",
+  "ref": "J",
+  "group": "Connectors",
+  "words": "pin header female socket 2.54mm strip soket pin betina",
+  "about": "Breakable strip of square female sockets on the standard 2.54 mm grid for soldering to a board and receiving male pins or modules. Any length of the 40-pin strip can be snapped off, and every socket here is a plain contact numbered 1 to 10 along the strip.",
+  "plugs": true,
+  "pins": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {},
+    "5": {},
+    "6": {},
+    "7": {},
+    "8": {},
+    "9": {},
+    "10": {}
+  },
+  "look": "Black plastic strip about 25 x 2.5 mm seen from above with ten square socket holes in a row through it. Sockets stand left to right 1 to 10 on a 2.54 mm pitch, each hole taking a 0.64 mm square male pin about 6 mm deep.",
+  "sources": [
+    "https://en.wikipedia.org/wiki/Pin_header",
+    "https://lk-tronics.com/product/40-pin-2-54mm-straight-pin-male-female-header/"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "battery-lipo",
+  "name": "LiPo Battery 1S 3.7 V",
+  "short": "LiPo cell",
+  "ref": "BT",
+  "group": "Power",
+  "words": "lipo battery 3.7v 1s lithium polymer pouch baterai lipo",
+  "about": "A single lithium-polymer cell at about 3.7 V nominal and 4.2 V charged: red + and black - to a 1S CC/CV charger or protected load only. Never puncture, bend or short the pouch, and charge it only under supervision with a charger made for 1S LiPo.",
+  "unsure": "Pouch size, capacity and connector (bare leads, JST PH or SH) vary by capacity; sheet uses a typical 50 x 35 mm pouch with red + and black - leads. Voltage and polarity are the same on all 1S packs.",
+  "pins": {
+    "+": {
+      "gives": 3.7
+    },
+    "-": {
+      "ground": true
+    }
+  },
+  "look": "Flat rectangular foil pouch about 50 x 35 mm seen from above, usually silver or blue with a printed label. Two leads, red + then black -, leave one short edge and end in a small two-pin JST plug or bare tinned ends.",
+  "sources": [
+    "https://ameridroid.com/products/3-7v-3000mah-103665-lipo-battery-w-jst-1-25-connector",
+    "https://ydlbattery.com/products/ydl-602045-500mah-3-7v-lithium-polymer-battery-6x20x47mm-with-ph2-0-connector"
+  ]
+}

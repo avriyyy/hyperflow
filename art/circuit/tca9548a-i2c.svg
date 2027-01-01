@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 214 315" width="214" height="315" font-family="Inter, Arial, sans-serif" stroke-linejoin="round">
+<title>TCA9548A 8-Channel I2C Multiplexer</title>
+<defs>
+<linearGradient id="tca9548a-i2c-metal" x2="85%" y2="100%"><stop offset="0" stop-color="#eef0eb"/><stop offset="0.333" stop-color="#c2c9ca"/><stop offset="0.667" stop-color="#d8dcda"/><stop offset="1" stop-color="#9da7ad"/></linearGradient>
+<g id="tca9548a-i2c-cap"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#tca9548a-i2c-metal)" stroke="#828c91" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.7" fill="#b79469"/><path d="M-5 3V-3.6H5" fill="none" stroke="#d8ba8e" stroke-width="1"/></g>
+<g id="tca9548a-i2c-res"><rect x="-9" y="-4.7" width="18" height="9.4" rx="1" fill="url(#tca9548a-i2c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-5.8" y="-4.6" width="11.6" height="9.2" rx="0.8" fill="#22282c"/><path d="M-5 3V-3.6H5" fill="none" stroke="#454d51" stroke-width="1"/></g>
+<g id="tca9548a-i2c-pad"><circle cx="0" cy="0" r="9.3" fill="#d5ab5d" stroke="#916832" stroke-width="0.8"/><circle cx="0" cy="0" r="7.5" fill="url(#tca9548a-i2c-metal)" stroke="#7f8380" stroke-width="0.7"/><rect x="-4" y="-4" width="8" height="8" rx="0.7" fill="#746d62"/><rect x="-3.3" y="-3.3" width="6.1" height="6.1" rx="0.5" fill="#f4deac"/></g>
+</defs>
+<path d="M7 1H207q6 0 6 6V308q0 6 -6 6H7q-6 0 -6 -6V7q0 -6 6 -6Z" fill="#235481" stroke="#123955" stroke-width="1.6" fill-rule="evenodd"/>
+<path d="M3 308V7q0 -4 4 -4H207" fill="none" stroke="#467498" stroke-width="1.3"/>
+<path d="M77.0 102.5V137.5l21 21H142.0V211.5" fill="none" stroke="#fcfdfa" stroke-width="3" opacity=".09"/>
+<path d="M87.0 102.5V147.5l21 21H152.0V211.5" fill="none" stroke="#fcfdfa" stroke-width="3" opacity=".09"/>
+<path d="M97.0 102.5V157.5l21 21H162.0V211.5" fill="none" stroke="#fcfdfa" stroke-width="3" opacity=".09"/>
+<use xlink:href="#tca9548a-i2c-pad" x="18.1" y="17.8"/>
+<g transform="translate(42.1 17.8) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">VIN</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="18.1" y="43.2"/>
+<g transform="translate(42.1 43.2) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">GND</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="18.1" y="68.6"/>
+<g transform="translate(42.1 68.6) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SDA</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="18.1" y="94"/>
+<g transform="translate(42.1 94) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SCL</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="18.1" y="119.4"/>
+<g transform="translate(42.1 119.4) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">RST</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="18.1" y="144.8"/>
+<g transform="translate(42.1 144.8) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">A0</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="18.1" y="170.2"/>
+<g transform="translate(42.1 170.2) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">A1</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="18.1" y="195.6"/>
+<g transform="translate(42.1 195.6) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">A2</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="18.1" y="221"/>
+<g transform="translate(42.1 221) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SD0</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="18.1" y="246.4"/>
+<g transform="translate(42.1 246.4) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SC0</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="18.1" y="271.8"/>
+<g transform="translate(42.1 271.8) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SD1</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="18.1" y="297.2"/>
+<g transform="translate(42.1 297.2) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SC1</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="195.9" y="17.8"/>
+<g transform="translate(171.9 17.8) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SD2</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="195.9" y="43.2"/>
+<g transform="translate(171.9 43.2) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SC2</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="195.9" y="68.6"/>
+<g transform="translate(171.9 68.6) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SD3</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="195.9" y="94"/>
+<g transform="translate(171.9 94) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SC3</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="195.9" y="119.4"/>
+<g transform="translate(171.9 119.4) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SD4</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="195.9" y="144.8"/>
+<g transform="translate(171.9 144.8) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SC4</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="195.9" y="170.2"/>
+<g transform="translate(171.9 170.2) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SD5</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="195.9" y="195.6"/>
+<g transform="translate(171.9 195.6) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SC5</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="195.9" y="221"/>
+<g transform="translate(171.9 221) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SD6</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="195.9" y="246.4"/>
+<g transform="translate(171.9 246.4) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SC6</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="195.9" y="271.8"/>
+<g transform="translate(171.9 271.8) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SD7</text></g>
+<use xlink:href="#tca9548a-i2c-pad" x="195.9" y="297.2"/>
+<g transform="translate(171.9 297.2) scale(1 1)"><text x="0" y="3.717" font-size="10.5" text-anchor="middle" font-weight="600" fill="#f3f6ed">SC7</text></g>
+<text x="107" y="34.372" font-size="18" text-anchor="middle" font-weight="700" fill="#f3f6ed">TCA9548A</text>
+<g transform="translate(107 157.5)rotate(90) scale(.88)"><g transform="translate(0 0)"><rect x="-73.2" y="-29" width="6.7" height="58" rx="1" fill="url(#tca9548a-i2c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-60.5" y="-29" width="6.7" height="58" rx="1" fill="url(#tca9548a-i2c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-47.8" y="-29" width="6.7" height="58" rx="1" fill="url(#tca9548a-i2c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-35.1" y="-29" width="6.7" height="58" rx="1" fill="url(#tca9548a-i2c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-22.4" y="-29" width="6.7" height="58" rx="1" fill="url(#tca9548a-i2c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-9.7" y="-29" width="6.7" height="58" rx="1" fill="url(#tca9548a-i2c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="3" y="-29" width="6.7" height="58" rx="1" fill="url(#tca9548a-i2c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="15.7" y="-29" width="6.7" height="58" rx="1" fill="url(#tca9548a-i2c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="28.4" y="-29" width="6.7" height="58" rx="1" fill="url(#tca9548a-i2c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="41.1" y="-29" width="6.7" height="58" rx="1" fill="url(#tca9548a-i2c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="53.8" y="-29" width="6.7" height="58" rx="1" fill="url(#tca9548a-i2c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="66.5" y="-29" width="6.7" height="58" rx="1" fill="url(#tca9548a-i2c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-76.2" y="-20" width="152.4" height="40" rx="2" fill="#22282c" stroke="#11171a" stroke-width="1.5"/><path d="M-74.19999999999999 17V-18h148.39999999999998" fill="none" stroke="#51595d" stroke-width="1.5"/><circle cx="-70.2" cy="13" r="2.5" fill="#5c666c"/><text x="0" y="3.186" font-size="9" text-anchor="middle" font-weight="600" fill="#bac3c1">TCA9548A</text></g></g>
+<use xlink:href="#tca9548a-i2c-cap" x="65" y="84"/>
+<use xlink:href="#tca9548a-i2c-res" x="65" y="102"/>
+<use xlink:href="#tca9548a-i2c-res" x="65" y="120"/>
+<use xlink:href="#tca9548a-i2c-cap" x="65" y="138"/>
+<use xlink:href="#tca9548a-i2c-res" x="65" y="156"/>
+<use xlink:href="#tca9548a-i2c-res" x="65" y="174"/>
+<use xlink:href="#tca9548a-i2c-cap" x="65" y="192"/>
+<use xlink:href="#tca9548a-i2c-res" x="65" y="210"/>
+<use xlink:href="#tca9548a-i2c-res" x="65" y="228"/>
+<use xlink:href="#tca9548a-i2c-cap" x="149" y="84"/>
+<use xlink:href="#tca9548a-i2c-res" x="149" y="102"/>
+<use xlink:href="#tca9548a-i2c-res" x="149" y="120"/>
+<use xlink:href="#tca9548a-i2c-cap" x="149" y="138"/>
+<use xlink:href="#tca9548a-i2c-res" x="149" y="156"/>
+<use xlink:href="#tca9548a-i2c-res" x="149" y="174"/>
+<use xlink:href="#tca9548a-i2c-cap" x="149" y="192"/>
+<use xlink:href="#tca9548a-i2c-res" x="149" y="210"/>
+<use xlink:href="#tca9548a-i2c-res" x="149" y="228"/>
+<use xlink:href="#tca9548a-i2c-cap" x="84" y="54"/>
+<use xlink:href="#tca9548a-i2c-res" x="107" y="54"/>
+<use xlink:href="#tca9548a-i2c-res" x="130" y="54"/>
+<use xlink:href="#tca9548a-i2c-cap" x="84" y="263"/>
+<use xlink:href="#tca9548a-i2c-res" x="107" y="263"/>
+<use xlink:href="#tca9548a-i2c-res" x="130" y="263"/>
+<g transform="translate(107 290)"><rect x="-11" y="-6.8" width="22" height="13.6" rx="1" fill="url(#tca9548a-i2c-metal)" stroke="#5c666c" stroke-width="0.6"/><rect x="-7.3" y="-6.6" width="14.6" height="13.2" rx="1" fill="#eee9d6"/></g>
+<g id="tca9548a-i2c-led" data-live="light" data-at="107 290" data-name="led" data-r="5.4" color="#882e2a"><rect x="101.3" y="285" width="11.4" height="10" rx="1.8" fill="currentColor"/><g transform="translate(107 290)"><path d="M-4.5 1V-3.8H2" fill="none" stroke="#fcfdfa" stroke-width="1.3" opacity=".56"/></g></g>
+<g id="pins">
+<circle data-pin="VIN" cx="18.1" cy="17.8" r="3.5" fill="none"/>
+<circle data-pin="GND" cx="18.1" cy="43.2" r="3.5" fill="none"/>
+<circle data-pin="SDA" cx="18.1" cy="68.6" r="3.5" fill="none"/>
+<circle data-pin="SCL" cx="18.1" cy="94" r="3.5" fill="none"/>
+<circle data-pin="RST" cx="18.1" cy="119.4" r="3.5" fill="none"/>
+<circle data-pin="A0" cx="18.1" cy="144.8" r="3.5" fill="none"/>
+<circle data-pin="A1" cx="18.1" cy="170.2" r="3.5" fill="none"/>
+<circle data-pin="A2" cx="18.1" cy="195.6" r="3.5" fill="none"/>
+<circle data-pin="SD0" cx="18.1" cy="221" r="3.5" fill="none"/>
+<circle data-pin="SC0" cx="18.1" cy="246.4" r="3.5" fill="none"/>
+<circle data-pin="SD1" cx="18.1" cy="271.8" r="3.5" fill="none"/>
+<circle data-pin="SC1" cx="18.1" cy="297.2" r="3.5" fill="none"/>
+<circle data-pin="SD2" cx="195.9" cy="17.8" r="3.5" fill="none"/>
+<circle data-pin="SC2" cx="195.9" cy="43.2" r="3.5" fill="none"/>
+<circle data-pin="SD3" cx="195.9" cy="68.6" r="3.5" fill="none"/>
+<circle data-pin="SC3" cx="195.9" cy="94" r="3.5" fill="none"/>
+<circle data-pin="SD4" cx="195.9" cy="119.4" r="3.5" fill="none"/>
+<circle data-pin="SC4" cx="195.9" cy="144.8" r="3.5" fill="none"/>
+<circle data-pin="SD5" cx="195.9" cy="170.2" r="3.5" fill="none"/>
+<circle data-pin="SC5" cx="195.9" cy="195.6" r="3.5" fill="none"/>
+<circle data-pin="SD6" cx="195.9" cy="221" r="3.5" fill="none"/>
+<circle data-pin="SC6" cx="195.9" cy="246.4" r="3.5" fill="none"/>
+<circle data-pin="SD7" cx="195.9" cy="271.8" r="3.5" fill="none"/>
+<circle data-pin="SC7" cx="195.9" cy="297.2" r="3.5" fill="none"/>
+</g>
+</svg>

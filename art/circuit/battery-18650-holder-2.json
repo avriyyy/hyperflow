@@ -1,0 +1,23 @@
+{
+  "id": "battery-18650-holder-2",
+  "name": "2x18650 Battery Holder",
+  "short": "18650 holder 2",
+  "ref": "BT",
+  "group": "Power",
+  "words": "18650 holder 2 cells battery tray baterai wadah baterai",
+  "about": "The common holder wires the two cells in series: about 7.4 V nominal and 8.4 V charged, with red + and black -. Parallel holders giving 3.7 V are sold under the same name, so check the moulded + and - marks before wiring.",
+  "unsure": "Series (7.4 V) versus parallel (3.7 V) wiring differs between holders sold under the same name; sheet uses the common series holder.",
+  "pins": {
+    "+": {
+      "gives": 7.4
+    },
+    "-": {
+      "ground": true
+    }
+  },
+  "look": "Black plastic tray about 78 x 40 mm seen from above holding two 18650 cells side by side with moulded + and - marks at the ends. A red + lead and a black - lead leave together from one end, about 150 mm long.",
+  "sources": [
+    "https://makerhub.my/tutorials/choose-battery-holder-18650-aa-slots-switch/",
+    "https://shillehtek.com/blogs/shillehtek-product-manuals/2-x-18650-battery-holder-box-with-4-wires-no-cover-manual"
+  ]
+}

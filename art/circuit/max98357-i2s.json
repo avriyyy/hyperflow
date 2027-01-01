@@ -1,0 +1,25 @@
+{
+  "id": "max98357-i2s",
+  "name": "MAX98357 I2S Amplifier Module",
+  "short": "I2S amplifier",
+  "ref": "U",
+  "group": "Outputs",
+  "words": "max98357 i2s amplifier 3w speaker penguat suara",
+  "about": "I2S-input 3 W class-D amp: the board must generate the I2S clocks (BCLK, LRC) and data (DIN). Leave GAIN floating for the default 9 dB and SD high or floating for normal play; speaker goes on OUT+ and OUT- and neither lead is grounded.",
+  "pins": {
+    "VIN": { "needs": [2.5, 5.5] },
+    "GND": { "ground": true },
+    "BCLK": { "wants": "out" },
+    "LRC": { "wants": "out" },
+    "DIN": { "wants": "out" },
+    "GAIN": { "wants": "out" },
+    "SD": { "wants": "out" },
+    "OUT+": {},
+    "OUT-": {}
+  },
+  "look": "Red board about 19 x 18 mm seen from above with its amplifier chip in the centre. Seven header pins stand in one row along the top edge, left to right VIN, GND, BCLK, LRC, DIN, GAIN, SD, on a 2.54 mm pitch, with OUT+ and OUT- pads at the bottom edge.",
+  "sources": [
+    "https://randomnerdtutorials.com/esp32-max98357a-i2s-digital-amplifier/",
+    "https://www.studiopieters.nl/audio-amplifier-esp32-arduino/"
+  ]
+}
