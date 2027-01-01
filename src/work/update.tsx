@@ -47,7 +47,7 @@ function Install({ news, settings }: { news: News; settings?: boolean }) {
       type="button"
       className={settings ? 'f-button primary' : 'w-button w-main'}
       disabled={news.checking}
-      title={`Install Hyperflow ${news.version} and restart`}
+      aria-description={`Install Hyperflow ${news.version} and restart`}
       onClick={() => news.send('install/' + news.version)}
     >
       {label}

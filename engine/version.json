@@ -1,4 +1,4 @@
 {
-  "version": "0.6.5",
-  "notes": "Hyperflow now checks for updates in the sidebar. Click Update to install the matching signed package and restart. Your projects and preferences stay in place. You can also check for updates in Settings → General."
+  "version": "0.6.6",
+  "notes": "Linux packages now also run on Debian 12. Click Update to keep the same app, workspace and preferences. Hyperflow chooses the matching package, verifies it and restarts."
 }

@@ -49,12 +49,23 @@ jobs:
           if [[ "$GITHUB_REF" == refs/tags/* ]]; then test "v$version" = "$GITHUB_REF_NAME"; fi
           rm -rf target/release/bundle
           mkdir -p out
-          case "$RUNNER_OS" in
-            Windows) bundles=nsis ;;
-            macOS) bundles=app,dmg ;;
-            Linux) bundles=deb,rpm,appimage ;;
-          esac
-          npx --yes @tauri-apps/cli@2.13.1 build --bundles "$bundles" --config "{\"version\":\"$version\",\"bundle\":{\"macOS\":{\"signingIdentity\":\"-\"}}}"
+          if [ "$RUNNER_OS" = Linux ]; then
+            # Keep the baseline for glibc and bundled GTK libraries in sync with desktop/build.sh.
+            docker build -t hyperflow-linux - < ../Containerfile
+            npm install --prefix "$RUNNER_TEMP/tauri" --no-audit --no-fund --ignore-scripts @tauri-apps/cli@2.13.1
+            mkdir -p "$HOME/.cargo/registry"
+            docker run --rm -v "$GITHUB_WORKSPACE/desktop:/work" -v "$HOME/.cargo/registry:/usr/local/cargo/registry" \
+              -v "$RUNNER_TEMP/tauri:/tools:ro" -e CI=true -e APPIMAGE_EXTRACT_AND_RUN=1 -e VERSION="$version" \
+              -w /work/src-tauri hyperflow-linux bash -euc '
+                /work/engine/node /tools/node_modules/@tauri-apps/cli/tauri.js build --bundles deb,rpm,appimage --config "{\"version\":\"$VERSION\"}"
+                # Load the packaged app and its engine on Debian 12 before testing the DEB on Ubuntu.
+                timeout 60s target/release/bundle/appimage/*.AppImage mcp </dev/null
+              '
+            sudo chown -R "$(id -u):$(id -g)" "$HOME/.cargo/registry" target
+          else
+            if [ "$RUNNER_OS" = Windows ]; then bundles=nsis; else bundles=app,dmg; fi
+            npx --yes @tauri-apps/cli@2.13.1 build --bundles "$bundles" --config "{\"version\":\"$version\",\"bundle\":{\"macOS\":{\"signingIdentity\":\"-\"}}}"
+          fi
           cd target/release/bundle
           case "$RUNNER_OS" in
             Windows) cp nsis/*-setup.exe ../../../out/ ;;

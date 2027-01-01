@@ -6,6 +6,9 @@ from playwright.sync_api import sync_playwright, expect
 
 root = Path(__file__).resolve().parents[1]
 installed = json.loads((root / 'engine/version.json').read_text())['version']
+series, patch = installed.rsplit('.', 1)
+upcoming = f'{series}.{int(patch) + 1}'
+following = f'{series}.{int(patch) + 2}'
 shots = os.environ.get('HF_UI_SCREENSHOTS')
 expect.set_options(timeout=10000)
 with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
@@ -39,7 +42,7 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         def shot(name):
             if shots:
                 page.screenshot(path=str(Path(shots) / (name + '.png')), animations='disabled')
-        def newer(version='0.6.6'):
+        def newer(version=upcoming):
             show(state='new', version=version, checking=False, notes='Updates include improvements to circuit simulation and the Agents panel.')
         page.goto(url, wait_until='domcontentloaded')
         page.locator('input[name=name]').fill('Dani')
@@ -53,7 +56,7 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
             expect(notice).to_have_count(0)
         newer()
         details = notice.locator('.w-update-info')
-        expect(details).to_contain_text('0.6.6')
+        expect(details).to_contain_text(upcoming)
         button = notice.get_by_role('button', name='Update', exact=True)
         expect(button).to_have_count(1)
         assert page.evaluate('actions') == []
@@ -63,7 +66,7 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         expect(button).to_be_hidden()
         shot('folded')
         details.click()
-        box = page.get_by_role('dialog', name='Hyperflow 0.6.6')
+        box = page.get_by_role('dialog', name='Hyperflow ' + upcoming)
         expect(box).to_contain_text('version ' + installed)
         expect(box).to_contain_text('circuit simulation')
         expect(box.locator('a,select')).to_have_count(0)
@@ -73,14 +76,14 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         box.get_by_role('button', name='Update', exact=True).click()
         expect(box.get_by_role('progressbar')).to_have_attribute('value', '32')
         expect(box.get_by_role('button', name='Update', exact=True)).to_have_count(0)
-        assert page.evaluate('actions') == ['install/0.6.6']
+        assert page.evaluate('actions') == ['install/' + upcoming]
         shot('progress')
         show(state='installing')
         expect(box).to_contain_text('Installing')
         show(state='failed', why='download')
         expect(box.get_by_role('alert')).to_contain_text('verify')
         box.get_by_role('button', name='Retry').click()
-        assert page.evaluate('actions') == ['install/0.6.6'] * 2
+        assert page.evaluate('actions') == ['install/' + upcoming] * 2
         newer()
         box.get_by_role('button', name='Skip this version').click()
         expect(notice).to_have_count(0)
@@ -88,11 +91,11 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         page.locator('.w-me').wait_for()
         newer()
         expect(notice).to_have_count(0)
-        newer('0.6.7')
-        expect(details).to_contain_text('0.6.7')
+        newer(following)
+        expect(details).to_contain_text(following)
         page.get_by_role('button', name='Show sidebar').click()
         button.click()
-        assert page.evaluate('actions') == ['install/0.6.7']
+        assert page.evaluate('actions') == ['install/' + following]
         page.goto(origin + '/app/settings/workspace')
         page.get_by_role('heading', name='Updates').wait_for()
         page.get_by_role('radio', name='Dark').click()
@@ -107,14 +110,14 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         expect(page.get_by_text('Could not check for updates.', exact=False)).to_be_visible()
         show(state='current')
         expect(page.get_by_text('Hyperflow is up to date.')).to_be_visible()
-        newer('0.6.7')
+        newer(following)
         shot('settings')
         page.get_by_role('button', name='Update', exact=True).click()
-        assert page.evaluate('actions.at(-1)') == 'install/0.6.7'
+        assert page.evaluate('actions.at(-1)') == 'install/' + following
         page.set_viewport_size({'width': 1024, 'height': 660})
         page.goto(origin + '/app')
         page.locator('.w-me').wait_for()
-        newer('0.6.7')
+        newer(following)
         page.get_by_role('button', name='Show sidebar').click()
         expect(button).to_be_visible()
         shot('dark')

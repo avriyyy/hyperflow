@@ -283,7 +283,8 @@ fn put(item: &Update, bytes: Vec<u8>) -> Result<(), String> {
         let (file, command, args): (_, _, &[&str]) = match kind {
             BundleType::Deb => ("Hyperflow.deb", "/usr/bin/dpkg", &["--refuse-downgrade", "-i"]),
             BundleType::Rpm if Path::new("/usr/bin/dnf").exists() => {
-                ("Hyperflow.rpm", "/usr/bin/dnf", &["-y", "upgrade"])
+                // The verified local package needs no network repository refresh.
+                ("Hyperflow.rpm", "/usr/bin/dnf", &["-y", "--disablerepo=*", "upgrade"])
             }
             _ => ("Hyperflow.rpm", "/usr/bin/rpm", &["-F"]),
         };
