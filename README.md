@@ -1,79 +1,193 @@
-# Hyperflow
+<p align="center">
+  <a href="https://hyperflow.ink"><img src="public/art/hyperflow.svg" width="64" height="64" alt="Hyperflow home"></a>
+</p>
 
-[Hyperflow](https://hyperflow.ink) · [Desktop guide](https://hyperflow.ink/docs) · [Download from GitHub Releases](https://github.com/avriyyy/hyperflow/releases)
+<h1 align="center">Hyperflow</h1>
 
-A desktop workspace for designs, documents, slides, sheets, diagrams, circuits and motion. On first launch, enter your display name and choose a theme. Change the name in Settings → Profile. It is included in each message sent to a panel agent, including resumed conversations. There is no Hyperflow account, hosted workspace, paid tier, or cloud sync.
+<p align="center">
+  An open-source desktop workspace with seven editors for Linux, Windows and macOS.<br>
+  Keep your projects on your computer. Work offline or bring your own coding agent.
+</p>
 
-Opening a new blank tab does not create a saved file. The first edit, including an explicit rename or move, saves it. Closing an untouched tab leaves nothing in Drafts, Recent files or Trash. Imports, templates and files explicitly created by an agent are saved immediately.
+<p align="center">
+  <a href="https://github.com/avriyyy/hyperflow/releases/latest"><img src="https://img.shields.io/github/v/release/avriyyy/hyperflow?color=c92573&amp;label=release" alt="Latest stable release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--only-52525b" alt="License AGPL-3.0-only"></a>
+</p>
 
-This edition keeps its own database. It does not import projects from a hosted Hyperflow account or replace that installation. Export anything you need from the old app before leaving it.
+<p align="center">
+  <a href="https://hyperflow.ink/download"><strong>Download Hyperflow</strong></a> ·
+  <a href="https://hyperflow.ink/docs">Documentation</a> ·
+  <a href="https://hyperflow.ink/library#templates">Templates</a> ·
+  <a href="#run-from-source">Run from source</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
+
+<p align="center">
+  <a href="https://hyperflow.ink"><img src="website/media/films/work.webp" width="900" alt="The Agents panel beside an editable slide showing the Hyperflow template library"></a>
+</p>
+
+## Get started
+
+[Download the desktop app](https://hyperflow.ink/download) or choose a package from [GitHub Releases](https://github.com/avriyyy/hyperflow/releases/latest).
+
+| Platform | Installer |
+| --- | --- |
+| Linux x64 | `.deb` for Debian and Ubuntu, `.rpm` for Fedora, or `.AppImage` |
+| Windows 10 or 11 x64 | `x64-setup.exe` |
+| macOS | `aarch64.dmg` for Apple silicon or `x64.dmg` for Intel |
+
+[Verify the SHA-256 checksum](https://hyperflow.ink/docs/desktop-app) against `SHA256SUMS` in the same release. The Windows installer is unsigned. Mac builds use ad hoc signing and have not been notarized.
+
+On first launch, enter a display name and choose a theme. You can start in **Drafts**, create a project or pick a template. You don't need a Hyperflow account or an agent.
+
+### Updates
+
+Open **Update available** above your profile to read the release notes and choose an installer. Use **Settings → General → Updates** to check manually or turn off automatic checks.
+
+If you have 0.6.3 or earlier, [download the latest version](https://github.com/avriyyy/hyperflow/releases/latest) once to enable notifications.
+
+## Explore the editors
+
+Keep related files in one project. You can [insert a chart from a sheet into a slide](https://hyperflow.ink/docs/brand-and-parts) and refresh it when the numbers change.
+
+| Editor | What you can do |
+| --- | --- |
+| [Documents](https://hyperflow.ink/documents) | Write reports with equations, figures and a table of contents. Export to Word or PDF. |
+| [Slides](https://hyperflow.ink/slides) | Build a deck from project files, present it or download a PowerPoint copy. |
+| [Sheets](https://hyperflow.ink/sheets) | Open Excel or CSV files, calculate totals and chart the results. |
+| [Diagrams](https://hyperflow.ink/diagrams) | Connect steps in a flowchart and export to draw.io, Mermaid or SVG. |
+| [Designs](https://hyperflow.ink/designs) | Draw screens, reuse components and export React or HTML. |
+| [Circuits](https://hyperflow.ink/circuits) · Beta | Wire a board, edit an Arduino sketch and adjust sensor inputs during simulation. |
+| [Motion](https://hyperflow.ink/motion) | Animate a scene, mix audio and export a video or GIF. |
+
+### Try the parking alarm
+
+1. Open **Library → Templates → Distance alarm** and select **Run**. The first run may need to download the board tools.
+2. Select the distance sensor and change **Distance** in **Properties** from 80 cm to 35 cm, then 15 cm.
+3. Watch **Serial**. The alarm starts below 50 cm and beeps faster as the distance shrinks.
+
+[Watch the agent build the circuit](https://hyperflow.ink/circuits) · [Read the walkthrough and simulation limits](https://hyperflow.ink/docs/circuits)
+
+## Work with an agent
+
+Hyperflow detects installed agents such as Claude Code, Codex, Gemini CLI, OpenCode and Muse Code. Both ways of connecting use the [Model Context Protocol (MCP)](https://hyperflow.ink/docs/mcp).
+
+- **Inside Hyperflow**, open a file and press **Ctrl+J** (**⌘J** on Mac). Pick a model, check the file beside **Sees** and send a prompt. The [Agents panel](https://hyperflow.ink/docs/flowy) connects the tools for that task automatically.
+- **From another app**, choose **Settings → External access → Connect**, restart the client and keep Hyperflow open. For other clients, copy the **Manual MCP setup** command into their stdio configuration. An external connection can read and edit your **entire local workspace**.
+
+Try this with the parking alarm open.
+
+> Change the alarm threshold to 30 cm in this circuit. Run it at 40 cm and 20 cm and show me the Serial output.
+
+Your agent receives your display name and may send prompts, file contents and attachments to its provider. The provider may require a separate sign-in and charge for usage.
+
+<details>
+<summary>Agent detection, models and reasoning options</summary>
+
+Use **Manage agents** to rescan or set an executable path if your desktop launcher uses a different `PATH`. [Agent setup](https://hyperflow.ink/docs/connect-an-agent) covers custom Agent Client Protocol (ACP) programs. Muse Code uses `muse acp` and Google Antigravity uses `agy acp`. Install adapters such as `pi-acp` or `amp-acp` separately. ACP agents need HTTP MCP support.
+
+To discover models and reasoning options, Hyperflow may start an empty session in a temporary directory. This check sends no prompt, project files or Hyperflow credentials. The agent may contact its provider or keep an empty history entry. Results are cached for up to ten minutes. Refresh after changing accounts, or use the agent's default model if it supplies no list.
+
+If you move a portable build, update the MCP command in external clients to point to the new location.
+
+</details>
+
+## Local data and backups
+
+Hyperflow saves a new tab on the first edit, rename or move. You can close an untouched tab without leaving a blank file. Imports, templates and files created by an agent are saved immediately.
+
+Projects live in a local SQLite database. Hyperflow has no cloud sync. If you're moving from a hosted edition, export your files from that installation first.
+
+<details>
+<summary>Data folders, backup retention and portable workspaces</summary>
+
+| System | Default data folder |
+| --- | --- |
+| Linux | `~/.local/share/hyperflow` or `$XDG_DATA_HOME/hyperflow` |
+| macOS | `~/Library/Application Support/Hyperflow Local` |
+| Windows | `%LOCALAPPDATA%\Hyperflow Local\Data` |
+
+Quit Hyperflow before [copying your data folder](https://hyperflow.ink/docs/share-and-sync). The app keeps seven daily backups and copies the three newest to `Documents/Hyperflow/Backups` on Linux or `Documents/Hyperflow Local/Backups` on macOS and Windows. Your operating system may sync Documents. Hyperflow does not encrypt workspace files.
+
+For a separate workspace, set `HYPERFLOW_HOME` to an absolute directory. Give external MCP clients the same environment.
+
+</details>
+
+Local editing works offline. Fonts, simulator setup and agent updates may need internet access. By default, Hyperflow [checks GitHub Releases](https://hyperflow.ink/legal/privacy) at startup and every six hours.
 
 ## Run from source
 
-Use Node.js 24 or later and npm. Run these commands from the project root.
+Install Git, Node.js 24 or later and npm.
 
 ```sh
+git clone https://github.com/avriyyy/hyperflow.git
+cd hyperflow
 npm ci
 npm run build
 npm start
 ```
 
-For development the engine prints a private, temporary loopback URL in the JSON field `open`. Open it on the same computer. Keep the terminal running and stop with Ctrl+C. Treat the URL like a password. The packaged desktop app handles this automatically.
+Open the local URL printed in the `open` field on the same computer. Keep the terminal running and press **Ctrl+C** to stop. Keep the URL and the rest of the startup output private.
 
-## Build the desktop app
+<details>
+<summary>Build desktop installers</summary>
 
-On Linux, install Podman and run the following from the project root after building the source.
+Run `npm run build` first. On Linux with Podman, run the following from the repository root.
 
 ```sh
 JOBS=1 bash desktop/build.sh
 ```
 
-Packages are written under `~/.cache/hyperflow-desktop/target/release/bundle`. Set `BUNDLES=rpm`, `BUNDLES=deb`, or `BUNDLES=appimage` to build a single format. Local builds use no production signing keys or remote updater.
+Find the packages under `~/.cache/hyperflow-desktop/target/release/bundle`. Set `BUNDLES=deb`, `BUNDLES=rpm` or `BUNDLES=appimage` to build one format.
 
-For a native build on another platform, install Rust and the Tauri 2 platform prerequisites. Build on the target OS so Node and native dependencies match the machine.
+For a native build, install Rust and the Tauri 2 prerequisites on the target system. Prepare the engine from the repository root.
 
 ```sh
 npm run pack:desktop
-cd desktop
-npx --yes @tauri-apps/cli@2.13.1 build
+cd desktop/src-tauri
 ```
 
-## Agents
-
-The panel searches your local PATH and common install folders for agent CLIs. Muse Code uses `muse acp` and Google Antigravity uses `agy acp`. Some tools need a separate adapter, such as `pi-acp` or `amp-acp`. Hyperflow does not download these automatically. Use Manage agents to rescan or specify the path and arguments of another ACP agent. ACP agents must support HTTP MCP for Hyperflow tools.
-
-Open a project or Drafts and press **Ctrl+J**. The panel discovers installed agent programs, including Claude Code, Codex, Gemini CLI, OpenCode and compatible ACP programs. Manage agents lets you choose a binary path if your desktop launcher has a different PATH. The panel connects agents through MCP.
-
-When you open an ACP agent’s model list or restore a saved model, Hyperflow can start a session in an empty temporary folder to ask the CLI for its models and reasoning options. It sends no prompt, project files or Hyperflow credentials during this check. The CLI may contact its provider or keep an empty session in its history. Hyperflow caches the result for up to ten minutes per agent setup. Use Manage agents to refresh it after changing accounts. If the CLI provides no model list, you can use its configured default.
-
-Hyperflow keeps your workspace on disk. An agent may use a remote model, require its own login, send it file contents, or incur charges. Choose a provider you trust. Some features, including downloading a font, installing an agent update or preparing a circuit toolchain for the first time, may need internet access.
-
-### Other harnesses
-
-Open **Settings → External access** and choose **Connect** for the agent you use. Restart it to load the Hyperflow MCP server. For other clients, copy the command from **Manual MCP setup** into the client’s stdio MCP configuration. Keep Hyperflow open while the agent works. If a client points to an older portable build, update its MCP command to use the current Hyperflow app.
-
-The desktop Agents panel connects to the same MCP tools with access scoped to the current task. An external MCP connection can read and edit the entire local workspace.
-
-## Storage
-
-| System | Default data folder |
+| Target | Build command |
 | --- | --- |
-| Linux | `${XDG_DATA_HOME:-~/.local/share}/hyperflow` |
-| macOS | `~/Library/Application Support/Hyperflow Local` |
-| Windows | `%LOCALAPPDATA%\Hyperflow Local\Data` |
+| Windows | `npx --yes @tauri-apps/cli@2.13.1 build --bundles nsis` |
+| macOS | `npx --yes @tauri-apps/cli@2.13.1 build --bundles app,dmg` |
+| Linux | `npx --yes @tauri-apps/cli@2.13.1 build --bundles deb,rpm,appimage` |
 
-The engine uses SQLite. It keeps seven daily backups and copies the three newest to Documents/Hyperflow/Backups on Linux (Documents/Hyperflow Local/Backups on macOS and Windows). Your OS may sync Documents independently. Set `HYPERFLOW_HOME` to an absolute folder for a separate portable workspace, including backups. Give external MCP clients the same environment. Close the app before copying the entire data folder. Workspace files are not encrypted by Hyperflow.
+The [desktop workflow](.github/workflows/desktop.yml) shows the release configuration and installed-app tests.
 
-## Tests
+</details>
+
+## Contributing
+
+[Report a bug](https://github.com/avriyyy/hyperflow/issues) with your operating system, Hyperflow version, steps to reproduce and the result you expected. Remove credentials, private URLs and project data from logs and screenshots.
+
+For a pull request, describe the change and how you tested it. A screenshot helps reviewers check a visual change.
+
+| Area | Start here |
+| --- | --- |
+| Editors and shared workspace | [src/kinds](src/kinds) · [src/work](src/work) |
+| Agent integrations and MCP | [Agent drivers](src/server/runner) · [MCP bridge](engine/mcp.mjs) |
+| Desktop and local engine | [desktop](desktop) · [engine](engine) |
+| Public website and guides | [Website build and tests](website/README.md) |
+
+### Run tests
+
+After building, run these checks from the repository root.
 
 ```sh
 npm run typecheck
 npm test
+node tests/work/desktop-release.mjs
 node tests/work/circuit-route.mjs
+node tests/work/circuit-trials.mjs
 ```
 
-After packing, use `ENGINE=desktop/engine npm test` to test the shipped engine. On Linux, `python3 tests/local_ui.py` additionally exercises the UI with Playwright Chromium and a fake agent, without a paid provider.
+After `npm run pack:desktop`, run `ENGINE=desktop/engine npm test` in a POSIX shell to test the packaged engine. On Linux with Python Playwright and Chromium installed, `python3 tests/local_ui.py` exercises the editors with a simulated agent. `python3 tests/updates_ui.py` tests update notifications with simulated releases.
 
 ## License
 
-Hyperflow is licensed under [GNU AGPL version 3 only](LICENSE). Preserve notices and provide corresponding source when distributing covered binaries. If you modify the program and let people interact with it remotely over a network, prominently offer them the corresponding source of that version at no charge. The license does not require publishing private edits or contributing to this repository. See [NOTICE](NOTICE) and [the library notices](public/library/NOTICE) for third-party material.
+Hyperflow is licensed under the [GNU Affero General Public License v3.0 only](LICENSE) (`AGPL-3.0-only`).
+
+Preserve notices and provide corresponding source when distributing covered binaries. If you modify Hyperflow and let people interact with it remotely over a network, prominently offer them the corresponding source of that version at no charge. Private edits can stay private.
+
+See [NOTICE](NOTICE) and the [library notices](public/library/NOTICE) for third-party material.
