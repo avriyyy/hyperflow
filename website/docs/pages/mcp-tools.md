@@ -37,6 +37,22 @@ Use `analyze_format` with page 1 to inspect the cover and with block IDs to comp
 
 For [citations](/docs/document-citations), `find_sources` accepts public search terms or a DOI. It queries Crossref. Keep private document text out of the query. Verify each record and the relevant passage with the publisher before using it.
 
+## Bring Circuit code into a document
+
+Use `get_file_guide` with `kind` set to `doc` and `topic` set to `code`. Call `insert_part` with the destination document’s `fileId` and the source circuit’s ID in `from`. Find the part with `code: true` and the requested file name, then call `insert_part` again.
+
+```json
+{
+  "fileId": "DOCUMENT_ID",
+  "from": "CIRCUIT_ID",
+  "part": "PROGRAM_ID",
+  "as": "table",
+  "after": "INTRO_PARAGRAPH_ID"
+}
+```
+
+Replace the example IDs with IDs from the files. The document receives an editable copy with syntax colors and one number per source line. For code supplied in chat, use `edit_file` with the item data `{"type":"code","name":"main.ino","text":"void setup() {}\nvoid loop() {}"}`. Supply the source without line numbers. Inspect the first and last pages of the listing with `look_at_file`.
+
 ## Use the right check
 
 | Tool | When to use it |

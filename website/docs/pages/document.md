@@ -17,9 +17,9 @@ If a heading ends up alone at the bottom of a page, click in it and turn on **Ke
 
 ## Adjust line and paragraph spacing
 
-Click in a paragraph or select several paragraphs. In the toolbar, click the number beside the up and down arrows, just after alignment. The number shows the current spacing. Pick **1.5** for one and a half lines, or open **Line spacing options**.
+Click in a paragraph or select several paragraphs. In the toolbar, click the number beside the up and down arrows, just after alignment. The number shows the current spacing. To change **1.5** to **1.3**, click **1.5** and choose **1.3**. For a custom value, open **Line spacing options**.
 
-- **Multiple** sets a proportion of the normal line height. For example, enter **1.3** for 30% more space.
+- **Multiple** sets a proportion of the normal line height. Enter **1.25** for 25% more space than single spacing.
 - **At least** sets a minimum in points. The line grows to fit larger text.
 - **Exactly** sets a fixed height in points. If tall characters overlap, increase the height or use **At least**.
 

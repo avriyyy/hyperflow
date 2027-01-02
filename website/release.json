@@ -1,54 +1,54 @@
 {
-  "version": "0.6.6",
-  "date": "2027-01-01T20:48:58Z",
+  "version": "0.6.7",
+  "date": "2027-01-02T14:04:02Z",
   "files": [
     {
       "os": "linux",
       "kind": "deb",
       "arch": "x64",
-      "url": "https://github.com/avriyyy/hyperflow/releases/download/v0.6.6/Hyperflow_0.6.6_amd64.deb",
-      "bytes": 83350228,
-      "sha256": "a89aa9668183453658c4de4c7364e15c5734f748d0090f7207654d085fa5cf0d"
+      "url": "https://github.com/avriyyy/hyperflow/releases/download/v0.6.7/Hyperflow_0.6.7_amd64.deb",
+      "bytes": 83505634,
+      "sha256": "c4737f9c1c2bfa64ebf4f528aae5542019bf8adcaf7e012dd5ec61130c31e6e7"
     },
     {
       "os": "linux",
       "kind": "rpm",
       "arch": "x64",
-      "url": "https://github.com/avriyyy/hyperflow/releases/download/v0.6.6/Hyperflow-0.6.6-1.x86_64.rpm",
-      "bytes": 83334791,
-      "sha256": "d3bedd594a0b4ab8f19b574858998777dfca5cc2139b89e343b7576bcf1eb0cf"
+      "url": "https://github.com/avriyyy/hyperflow/releases/download/v0.6.7/Hyperflow-0.6.7-1.x86_64.rpm",
+      "bytes": 83493452,
+      "sha256": "c49114b3171a85c2b914b36e8063d42306aa28f7e27e3ff974b281419d095c65"
     },
     {
       "os": "linux",
       "kind": "AppImage",
       "arch": "x64",
-      "url": "https://github.com/avriyyy/hyperflow/releases/download/v0.6.6/Hyperflow_0.6.6_amd64.AppImage",
-      "bytes": 177170936,
-      "sha256": "889f8e7135bc7d0b2c15933a84d8892480330615f009170b9760b3457175fcd5"
+      "url": "https://github.com/avriyyy/hyperflow/releases/download/v0.6.7/Hyperflow_0.6.7_amd64.AppImage",
+      "bytes": 177297912,
+      "sha256": "63eaa06da1a455e1c632f7c38892703ae766b1744006ecfb803477349218506e"
     },
     {
       "os": "windows",
       "kind": "exe",
       "arch": "x64",
-      "url": "https://github.com/avriyyy/hyperflow/releases/download/v0.6.6/Hyperflow_0.6.6_x64-setup.exe",
-      "bytes": 51453739,
-      "sha256": "9641cfb564584914bf2d5fe194bd36b3f7cf282d619102df1490b6ed773cc544"
+      "url": "https://github.com/avriyyy/hyperflow/releases/download/v0.6.7/Hyperflow_0.6.7_x64-setup.exe",
+      "bytes": 51580125,
+      "sha256": "d9890a9fd297ce4ced0f03d4b34395370429773651b1230ac106a312fa0b7193"
     },
     {
       "os": "mac",
       "kind": "dmg",
       "arch": "arm64",
-      "url": "https://github.com/avriyyy/hyperflow/releases/download/v0.6.6/Hyperflow_0.6.6_aarch64.dmg",
-      "bytes": 75911815,
-      "sha256": "d4007654b0223d413f94b1cb530bebc9cf847ceabd972b5ded6a46ca15aff750"
+      "url": "https://github.com/avriyyy/hyperflow/releases/download/v0.6.7/Hyperflow_0.6.7_aarch64.dmg",
+      "bytes": 76050649,
+      "sha256": "1addcacd14532c74b419e869a7f34126fd713e67a026355dfab1d0c7fec06715"
     },
     {
       "os": "mac",
       "kind": "dmg",
       "arch": "x64",
-      "url": "https://github.com/avriyyy/hyperflow/releases/download/v0.6.6/Hyperflow_0.6.6_x64.dmg",
-      "bytes": 78205365,
-      "sha256": "5c8c97012be283dc8d8ed2671229ca1f4cda6d69ff60ea185702f954ab42e59c"
+      "url": "https://github.com/avriyyy/hyperflow/releases/download/v0.6.7/Hyperflow_0.6.7_x64.dmg",
+      "bytes": 78392330,
+      "sha256": "ee2cdb9a05c3ea2d82cbad76bbedf3223aaabb408677b92053b04df4da627d08"
     }
   ]
 }

@@ -2,6 +2,17 @@
 
 See the [GitHub releases](https://github.com/avriyyy/hyperflow/releases) for the latest packages and their checksums.
 
+## Desktop 0.6.7
+
+- Choose the folder and file name for each export with **Save As** on Linux, macOS and Windows.
+- In [Document](/docs/document), set line spacing by a multiple or in points. The ruler stays visible while you scroll a single page, and text scales with the paper in the multi-page view.
+- [Save a report format](/docs/document-templates) with its cover artwork, fields, headings, paragraph settings, list numbering and table styles. Type `#` in the agent panel to choose a saved template.
+- Generate a table of contents from headings and follow [citations](/docs/document-citations) back to their sources. Insert firmware from a Circuit as editable code with line numbers.
+- Copy tables and code from agent replies. Use the down arrow to return to the latest reply and resume automatic scrolling.
+- Diagram connectors take shorter routes and diagram colors adjust to the canvas background.
+
+**Before updating**, close older copies of Hyperflow and [back up your workspace](/docs/share-and-sync). If your workspace is still in the old default folder, Hyperflow moves it to the [standard data folder for your system](/docs/storage) on first launch. Your exported files stay where you saved them.
+
 ## Desktop 0.6.6
 
 - Linux packages now run on Debian 12. If the 0.6.5 AppImage fails to open with a `GLIBC` error, [download the latest AppImage](/download), replace the file in place and keep it executable. Your projects stay in the same folder.
