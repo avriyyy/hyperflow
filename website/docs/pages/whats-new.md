@@ -2,7 +2,9 @@
 
 See the [GitHub releases](https://github.com/avriyyy/hyperflow/releases) for the latest packages and their checksums.
 
-## Desktop 0.6.7
+## Desktop 0.6.7 Beta
+
+This beta may contain bugs. [Report an issue](/support) with your operating system, Hyperflow version and steps to reproduce the problem.
 
 - Choose the folder and file name for each export with **Save As** on Linux, macOS and Windows.
 - In [Document](/docs/document), set line spacing by a multiple or in points. The ruler stays visible while you scroll a single page, and text scales with the paper in the multi-page view.

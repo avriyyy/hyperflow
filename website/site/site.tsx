@@ -158,7 +158,7 @@ export const About = () => (
         <li><strong>Your tools.</strong> Read the source, build a copy and contribute changes on <a href="https://github.com/avriyyy/hyperflow">GitHub</a>.</li>
       </ul>
       <h2>Where it stands</h2>
-      <p>See the <a href="/docs/whats-new">release notes</a> and <a href="/docs/alpha-limits">current limits</a>. If something goes wrong, <a href="/support">report an issue</a> with a small example.</p>
+      <p>Hyperflow is in beta and may contain bugs. See the <a href="/docs/whats-new">release notes</a> and <a href="/docs/alpha-limits">current limits</a>. If something goes wrong, <a href="/support">report an issue</a> with a small example.</p>
     </article>
   </Site>
 )

@@ -1,6 +1,6 @@
 # Current limits
 
-Hyperflow is under active development. Check the limits that apply to your work before using it for a handoff or a hardware build.
+Hyperflow is in beta. You may encounter bugs in any editor. Check the limits that apply to your work before using it for a handoff or a hardware build.
 
 ## Desktop and storage
 

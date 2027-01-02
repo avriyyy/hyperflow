@@ -1,8 +1,10 @@
 # Install Hyperflow
 
-Choose the installer that matches your operating system and processor. The downloads go to GitHub Releases.
+Hyperflow is in beta and may contain bugs. [Back up important files](/docs/share-and-sync) before trying it. You can [report an issue](/support) with your system, app version and steps to reproduce the problem.
 
 ## Choose an installer
+
+Choose the installer that matches your operating system and processor on the [download page](/download). The files come from GitHub Releases.
 
 | System | Package |
 | --- | --- |
@@ -33,7 +35,7 @@ Your workspace stays on this computer. [Find your data folder](/docs/storage) fo
 
 ## Check for updates
 
-Starting with **0.6.5**, Hyperflow checks GitHub Releases shortly after launch and every six hours. When a newer stable version is ready, a notice appears above your profile.
+Starting with **0.6.5**, Hyperflow checks GitHub Releases shortly after launch and every six hours. When a newer version is available for your system, a notice appears above your profile.
 
 1. Finish any edits and active agent tasks. Click **Update** in the sidebar. If the sidebar is folded, click the download arrow and then **Update**.
 2. Hyperflow downloads the matching package and checks its signature and version. Approve the system prompt if one appears.

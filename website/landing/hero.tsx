@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { Flow } from '../../src/flow/flow'
 import { Get, type Here } from './get'
-import { gsap, ScrollTrigger, useScene } from './motion'
+import { gsap, ScrollTrigger, useBrowserLayout, useScene } from './motion'
 import { Studio } from './studio-window'
 
 const soft = (v: number) => v * v * (3 - 2 * v)
@@ -20,6 +20,19 @@ export function Hero(here: Here) {
   const section = useRef<HTMLElement>(null)
   const progress = useRef(0)
   const path = useRef<{ w: number; h: number; path: Path2D }>(null)
+  useBrowserLayout(() => {
+    const el = section.current!
+    const text = el.querySelector<HTMLElement>('.hero-text')!
+    const front = el.querySelector<HTMLElement>('.hero-window')!
+    const film = front.querySelector<HTMLElement>('.studio-window')!
+    // On narrow screens the copy wraps above the demo. Measure without the scroll transforms.
+    const resize = new ResizeObserver(() => {
+      const offset = text.offsetHeight + 30 - front.offsetTop - film.offsetTop
+      front.style.setProperty('--below-copy', offset + 'px')
+    })
+    for (const part of [text, front, film]) resize.observe(part)
+    return () => resize.disconnect()
+  }, [])
   useScene(() => {
     const el = section.current!
     el.dataset.live = 'true'
@@ -78,7 +91,14 @@ export function Hero(here: Here) {
         <div className="hero-text wide">
           <h1>One workspace for you and your agent</h1>
           <p>Write documents, design slides, build sheets, draw diagrams, simulate circuits and create motion graphics. Your files stay on your computer.</p>
-          <Get {...here} />
+          <div>
+            <Get {...here} />
+            {here.release && (
+              <small className="beta-note">
+                You may encounter bugs. <a href="/support">Report an issue</a>
+              </small>
+            )}
+          </div>
         </div>
         <div className="hero-window">
           <Studio />

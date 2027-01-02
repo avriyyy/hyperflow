@@ -1929,6 +1929,9 @@ input[type='range'] {
     margin-top: 14px;
     color: var(--quiet);
     font-size: 15px;
+    a {
+      display: inline-block;
+    }
   }
 }
 .get-next:not(:empty) {

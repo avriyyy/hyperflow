@@ -10,6 +10,7 @@ export function Get({ release, os }: Here) {
       <a className="go" href="/download">
         <ArrowDownToLine aria-hidden />
         {file ? 'Download for ' + osName[file.os] : 'Get the app'}
+        {release && <span className="beta-tag">Beta</span>}
       </a>
     </div>
   )

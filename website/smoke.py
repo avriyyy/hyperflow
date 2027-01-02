@@ -63,6 +63,17 @@ with sync_playwright() as pw:
                 expect(p.locator('dialog')).to_contain_text('keyframes', ignore_case=True)
                 p.keyboard.press('Escape')
             if path=='/':
+                expect(p.locator('.hero-text .beta-tag')).to_have_text('Beta')
+                expect(p.locator('.hero-text .beta-note')).to_contain_text('bugs')
+                expect(p.locator('.hero-text .beta-note a')).to_have_attribute('href','/support')
+                if width < 860:
+                    for w,h in [(320,568),(375,667),(width,height)]:
+                        p.set_viewport_size({'width':w,'height':h})
+                        p.wait_for_function("""() => {
+                          const note=document.querySelector('.hero-text .beta-note').getBoundingClientRect()
+                          const film=document.querySelector('.hero-window .studio-film').getBoundingClientRect()
+                          return note.bottom <= film.top && note.bottom <= innerHeight
+                        }""")
                 github=p.locator('.bar a[href="https://github.com/avriyyy/hyperflow"]')
                 expect(github).to_have_count(1)
                 expect(github).to_be_visible()
@@ -111,6 +122,9 @@ with sync_playwright() as pw:
                     if len(choices)>1:
                         p.locator('.get-file [name="kind"]').nth(choices.index(f)).locator('..').click()
                     expect(p.locator('.get-file a[download]')).to_have_attribute('href',f['url'])
+                    expect(p.locator('#release-details')).to_contain_text(f"Version {release['version']} Beta")
+                    expect(p.locator('#beta-warning')).to_contain_text('may contain bugs')
+                    expect(p.locator('#beta-warning a')).to_have_attribute('href','/support')
                 capture('mac')
             if path.startswith('/library'):
                 expect(p.locator('.shelf-wall li')).to_have_count(8)

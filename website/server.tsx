@@ -7,10 +7,10 @@ import { App } from './routes'
 
 const origin = 'https://hyperflow.ink'
 const pages: [string, string, string][] = [
-  ['/', 'Hyperflow · One workspace for you and your agent', 'Write documents, design, present, work with data, draw diagrams, simulate circuits and animate in one open source desktop workspace.'],
+  ['/', 'Hyperflow Beta · One workspace for you and your agent', 'Write documents, design, present, work with data, draw diagrams, simulate circuits and animate in one open source desktop workspace.'],
   ['/agents', 'Agents', 'Choose a local agent and let it work in your editor. Connect an external agent through MCP.'],
   ['/library', 'Library', 'Explore editable templates, illustrations and sounds included with Hyperflow.'],
-  ['/download', 'Download Hyperflow', 'Get Hyperflow for Linux, Windows and macOS from GitHub Releases. Compare installer checksums and find setup instructions.'],
+  ['/download', 'Download Hyperflow Beta', 'Get the Hyperflow beta for Linux, Windows and macOS from GitHub Releases. Compare installer checksums and find setup instructions.'],
   ['/pricing', 'Pricing', 'Hyperflow is free and open source. Explore all seven desktop editors, licensing and optional agent costs.'],
   ['/about', 'About', 'How Hyperflow brings seven editors and your agent together on your computer.'],
   ['/status', 'Website status', 'Check your connection to the Hyperflow website.'],

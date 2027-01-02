@@ -388,7 +388,7 @@
     max-width: 7.2em;
   }
   p {
-    max-width: 24em;
+    max-width: min(24em, 44vw);
     margin-top: 28px;
     font-size: clamp(18px, 1.5vw, 23px);
     line-height: 1.4;
@@ -402,6 +402,34 @@
   flex-wrap: wrap;
   gap: 10px;
   margin-top: 34px;
+}
+.beta-tag {
+  padding: 2px 7px;
+  border-radius: 7px 3px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+.beta-note {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.45;
+  a {
+    white-space: nowrap;
+    color: var(--rose);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+.hero-text .beta-note {
+  width: fit-content;
+  margin: 6px -8px 0;
+  padding: 6px 8px;
+  border-radius: 10px 4px;
+  background: #fffffff2;
 }
 .hero-flow {
   position: absolute;
@@ -1050,8 +1078,16 @@
     min-height: 660px;
   }
   .hero-text {
+    height: auto;
     align-content: start;
     padding-top: 112px;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0 calc(-1 * var(--edge)) -48px;
+      z-index: -1;
+      background: linear-gradient(white, #ffffffe6 calc(100% - 48px), transparent);
+    }
     h1 {
       max-width: 7.4em;
       /* Two lines where there is room, so that the window stays below the button. */
@@ -1060,8 +1096,12 @@
       }
     }
     p {
+      max-width: 24em;
       margin-top: 18px;
     }
+  }
+  .hero-text .beta-note {
+    background: none;
   }
   .get {
     margin-top: 22px;
@@ -1073,12 +1113,9 @@
   }
   .hero-window {
     --x: 0vw;
-    --y: 36svh;
+    --y: max(36svh, var(--below-copy, 430px));
     --k: 0;
     inset: 84px 14px 14px;
-    @media (min-width: 560px) {
-      --y: max(36svh, 366px);
-    }
   }
   .studio-window {
     width: min(100%, (100svh - 110px) * 0.8);

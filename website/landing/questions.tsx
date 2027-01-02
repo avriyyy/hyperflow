@@ -9,7 +9,7 @@ const questions: [string, string][] = [
   ['Can I undo agent changes?', 'Yes. Review the response in the agent panel and use Undo all to revert its changes.'],
   ['Can I use it from my code editor?', 'Open Settings → External access, connect your MCP client and restart it. Keep Hyperflow open while the client works.'],
   ['How can I share a file?', 'Export a copy in a format the recipient can open. The available formats depend on the editor.'],
-  ['What is still in beta?', 'Circuits is in beta. Board and peripheral support varies. Check the documentation for simulation limits.'],
+  ['What does beta mean?', 'The whole Hyperflow desktop app is in beta. You may encounter bugs in any editor. Keep a backup of important files. If something goes wrong, report it with your operating system, Hyperflow version and the steps to reproduce it.'],
 ]
 export function Questions(_: Here) {
   const [open, setOpen] = useState(0)

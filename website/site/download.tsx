@@ -76,7 +76,7 @@ export function DownloadPage({ release, machine: first = {} }: Here) {
           <div>
             <h1>{title}</h1>
             <p>
-              Free and open source. Your workspace stays on your computer. Download an installer directly from <a href="https://github.com/avriyyy/hyperflow/releases">GitHub Releases</a>.
+              The Hyperflow beta is free and open source. Your workspace stays on your computer. Get the installer from <a href="https://github.com/avriyyy/hyperflow/releases">GitHub Releases</a>.
             </p>
             {machine.phone && (
               <div className="get">
@@ -109,13 +109,17 @@ export function DownloadPage({ release, machine: first = {} }: Here) {
                     ))}
                   </fieldset>
                 )}
-                <a className="go" href={file.url} download onClick={() => took(file)}>
+                <a className="go" href={file.url} download aria-describedby="release-details beta-warning" onClick={() => took(file)}>
                   <ArrowDownToLine aria-hidden />
                   Download for {osName[os]}
                 </a>
-                <p>
-                  {file.os === 'windows' && <>Unsigned x64 installer<br /></>}Version {release!.version}, {amount(file.bytes)}. <a href="/docs/whats-new">What is new</a>
+                <p id="release-details">
+                  <strong>Version {release!.version} Beta</strong> · {amount(file.bytes)} <a href="/docs/whats-new">What’s new</a>
+                  {file.os === 'windows' && <><br />Unsigned x64 installer</>}
                   {file.os === 'mac' && <><br />{file.arch === 'arm64' ? 'Apple silicon (M1 or newer)' : 'Intel Mac'} · Not notarized</>}
+                </p>
+                <p id="beta-warning" className="beta-note">
+                  This beta may contain bugs. Back up important files. <a href="/support">Report an issue</a>
                 </p>
                 <div className="get-next" role="status">
                   {taken && (
