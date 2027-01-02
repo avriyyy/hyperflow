@@ -1,4 +1,4 @@
 {
-  "version": "0.6.6",
-  "notes": "Linux packages now also run on Debian 12. Click Update to keep the same app, workspace and preferences. Hyperflow chooses the matching package, verifies it and restarts."
+  "version": "0.6.7",
+  "notes": "Save reusable document formats with cover fields, headings and automatic contents. Adjust line spacing, view several pages at once and insert code directly from Circuit. Copy agent tables and code, tidy diagrams and choose where to save exports. Hyperflow moves your workspace to the standard data folder on first launch."
 }
