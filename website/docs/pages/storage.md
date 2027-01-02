@@ -4,13 +4,31 @@ Hyperflow keeps projects, files, conversations and saved templates in a workspac
 
 ## Open the workspace folder
 
-| System | Default data folder | How to open it |
-| --- | --- | --- |
-| Linux | `~/.local/share/hyperflow` | In the file manager, press [[Ctrl L]], enter the path and press [[Enter]] |
-| Windows | `%LOCALAPPDATA%\hyperflow\Data` | Paste the path into the File Explorer address bar |
-| macOS | `~/Library/Application Support/hyperflow` | In Finder choose **Go → Go to Folder** and paste the path |
+### Linux
 
-The Linux default changes to `$XDG_DATA_HOME/hyperflow` when that variable contains an absolute path. Windows expands `%LOCALAPPDATA%` to the current user’s local application data directory. The macOS Library folder can be hidden.
+In the file manager, press [[Ctrl L]], paste this path and press [[Enter]].
+
+```
+~/.local/share/hyperflow
+```
+
+If `XDG_DATA_HOME` contains an absolute path, open its `hyperflow` subfolder instead.
+
+### Windows
+
+Paste this path into the File Explorer address bar and press [[Enter]]. Windows expands `%LOCALAPPDATA%` for the signed-in user.
+
+```
+%LOCALAPPDATA%\hyperflow\Data
+```
+
+### macOS
+
+In Finder choose **Go → Go to Folder** and paste this path. This works even if Library is hidden.
+
+```
+~/Library/Application Support/hyperflow
+```
 
 ## What to keep
 

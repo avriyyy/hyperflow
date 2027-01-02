@@ -817,6 +817,10 @@ html:has(.docs) body {
   .d-table th {
     padding-inline: 12px;
   }
+  /* Give paths and spreadsheet examples the full width below Copy. */
+  .d-code pre {
+    padding: 54px 16px 16px;
+  }
 }
 @media (max-width: 340px) {
   .docs .d-search {

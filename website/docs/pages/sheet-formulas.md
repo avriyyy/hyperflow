@@ -4,15 +4,23 @@ Build a calculation you can test by changing one input. Keep the source values, 
 
 ## Calculate a small order
 
-Enter the headings and values in columns A to C. Enter the formulas in D. Formulas start with `=`. Use English function names and separate arguments with commas.
+Copy these three rows and paste them into A1. The columns are separated by tabs. Check that the first quantity is in B2 and the first unit cost is in C2.
 
-| Row | A · Item | B · Quantity | C · Unit cost | D · Total |
-| --- | --- | --- | --- | --- |
-| 2 | Sensor | 3 | 10 | `=B2*C2` |
-| 3 | Cable | 4 | 2 | `=B3*C3` |
-| 4 | Total | | | `=SUM(D2:D3)` |
+```
+Item	Qty	Price
+Sensor	3	10
+Cable	4	2
+```
 
-The two rows should give 30 and 8. The total should be 38. Change B2 to 4 and check that D4 becomes 48. Press [[Ctrl Z]] to undo the test. Select the cost and total columns and use **Number format** for a consistent display.
+Type Total in D1. Enter the formulas below. Formulas start with `=`. Use English function names and separate arguments with commas.
+
+| Cell | Formula | Result |
+| --- | --- | --- |
+| D2 | `=B2*C2` | 30 |
+| D3 | `=B3*C3` | 8 |
+| D4 | `=SUM(D2:D3)` | 38 |
+
+Change B2 to 4 and check that D4 becomes 48. Press [[Ctrl Z]] to undo the test. Select the cost and total columns and use **Number format** for a consistent display.
 
 ## Choose the right reference
 

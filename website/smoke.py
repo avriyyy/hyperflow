@@ -53,6 +53,11 @@ with sync_playwright() as pw:
                 expect(p.locator('.d-table table').first).to_be_visible()
                 capture(name)
             if path=='/docs/storage':
+                code=p.locator('.d-code pre')
+                expect(code).to_have_count(3)
+                expect(code.first).to_have_text('~/.local/share/hyperflow')
+                expect(code.nth(1)).to_have_text(r'%LOCALAPPDATA%\hyperflow\Data')
+                expect(code.nth(2)).to_have_text('~/Library/Application Support/hyperflow')
                 p.locator('button.d-search').click()
                 p.locator('input[aria-label="Search the docs"]').fill('keyframes')
                 expect(p.locator('dialog')).to_contain_text('keyframes', ignore_case=True)
