@@ -13,6 +13,7 @@ import { scene } from '../kinds/diagram/geometry'
 import type { Page } from '../kinds/diagram/schema'
 import { tidy } from '../kinds/diagram/tidy'
 import { fillIn } from '../kinds/doc/fill-in'
+import { programEdits } from '../kinds/doc/listing'
 import { academicEdits } from '../kinds/doc/academic'
 import { findSources, lookupDoi } from '../kinds/doc/source-import'
 import { fromReference, inspectFormat } from '../kinds/doc/reference'
@@ -327,7 +328,7 @@ export function workTools(
       description:
         'Change slides, a document, a sheet, a diagram, a circuit or motion. One call is one step the user can take back, so put what belongs together in one call. Each edit has an id and one of: data (a new item with type, fields and "in"), set (paths such as "style/size", null removes), or drop:true. Say where it goes with after or before, else it goes to the end.' +
         (several ? ' An edit can name its own fileId: then all files change or none does.' : '') +
-        ' For a blank document with a selected library template use a single edit {id:"start",template:"TEMPLATE_ID"}. For a supplied reference file follow the reference guide. Otherwise use one edit {id:"start",academic:{kind,title}} for Indonesian academic work. suggest=true shows the change to the user first, with Accept and Dismiss. Read get_file_guide first.',
+        ' For Document code use data {type:"code",name:"main.ino",text:"source"} or insert_part as table from Circuit. For a blank document with a selected library template use a single edit {id:"start",template:"TEMPLATE_ID"}. For a supplied reference file follow the reference guide. Otherwise use one edit {id:"start",academic:{kind,title}} for Indonesian academic work. suggest=true shows the change to the user first, with Accept and Dismiss. Read get_file_guide first.',
       inputSchema: {
         ...fileInput,
         edits: z.array(z.record(z.string(), z.unknown())).min(1).max(2000),
@@ -377,7 +378,11 @@ export function workTools(
         })
       }
       const parts = files.map((a): { a: (typeof files)[number]; p: Project; list: Edit[]; who: Who; key?: string } => {
-        const list = plainly(() => asEdits(a.items, expand(a)))
+        const list = plainly(() => {
+          const ordered = asEdits(a.items, expand(a))
+          return a.kind.kind === 'doc' && !chosenTemplate && !a.own.some(e => Object.hasOwn(e, 'reference'))
+            ? programEdits(a.items, ordered) : ordered
+        })
         if (!suggest && !suggests(a.p)) return { a, p: a.p, list, who: { ...a.who, label } }
         const v = plainly(() => waiting(a.items, list, a.who.by, { label, why, on, asked: suggest }))
         if (!v.key) return { a, p: a.p, list, who: { ...a.who, label } }

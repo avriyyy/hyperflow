@@ -1,4 +1,5 @@
-import { linesOf, shares, type Host, type Kind, type Where } from '../../work/kind'
+import { listing } from './listing'
+import { shares, type Host, type Kind, type Where } from '../../work/kind'
 import { inOrder, newId, slot, type Items } from '../../work/model'
 import { face, mm, pt, settings, split } from './data'
 import { estimate, Layout } from './layout'
@@ -17,31 +18,7 @@ export const adopt: Kind['adopt'] = (items, table, where) => {
   const id = newId()
   const p = settings(split(items).page),
     column = (p.inner / mm - (p.columns - 1) * p.gap) / p.columns
-  if (table.code) {
-    // A plain table, as other programs know it: the name on top, the numbers at the side, and small enough that no line breaks.
-    const lines = linesOf(table.code),
-      font = 'Courier New',
-      room = (chars: number, size: number) => ((chars * size * 0.602) / 72) * 25.4 + 4,
-      digits = String(lines.length).length,
-      longest = Math.max(1, ...lines.map((l) => l.reduce((n, r) => n + r.text.length, 0))),
-      size = [9, 8.5, 8, 7.5, 7].find((s) => room(digits, s) + room(longest, s) <= column) ?? 7,
-      side = Math.round(room(digits, size) * 10) / 10,
-      fits = Math.max(10, Math.floor(((((column - side - 4) / 25.4) * 72) / (size * 0.602)))),
-      rows = [],
-      gap = { text: '\n', font, size }
-    // A row stays on one page, so a long program has several.
-    for (let from = 0; from < lines.length; from += 40) {
-      const part = lines.slice(from, from + 40)
-      rows.push([
-        { runs: [{ text: part.map((l, i) => from + i + 1 + '\n'.repeat(Math.max(0, Math.ceil(l.reduce((n, r) => n + r.text.length, 0) / fits) - 1))).join('\n'), font, size, color: '#6d6a78' }], align: 'right' },
-        { runs: part.flatMap((l, i) => [...(i ? [gap] : []), ...l.map((r) => ({ ...r, font, size }))]) },
-      ])
-    }
-    return {
-      id,
-      edits: [{ id, data: { type: 'table', at: spot(items, where).at, header: true, border: '#d5d5dc', widths: [side, Math.round((column - side) * 10) / 10], rows: [[{ runs: [{ text: table.title, font, size, bold: true }], span: 2 }], ...rows] } }],
-    }
-  }
+  if (table.code) return { id, edits: listing(items, table, id, spot(items, where).at) }
   return {
     id,
     edits: [

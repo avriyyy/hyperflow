@@ -1,4 +1,4 @@
-import skill, { academicGuide, referenceGuide, researchGuide } from './skill'
+import skill, { academicGuide, codeGuide, referenceGuide, researchGuide } from './skill'
 
 export const examples = [
   [
@@ -32,12 +32,13 @@ export const guide =
   'Write {{Name}} for a part that is still missing or differs each time: the user clicks it and types, and it keeps its format. ' +
   'Fill such fields by name with fill_fields. Preserve approved wording, and check the pages before export. ' +
   'Use a single toc block for the automatic contents. Only native headings supply its entries and page numbers. ' +
-  'Topics: academic, reference (user template), page setup, references (citations), formatting, examples.\n' + skill
+  'Topics: academic, code, reference (user template), page setup, references (citations), formatting, examples.\n' + skill
 
 // Agents say after or before. The keys of the order are made for them.
 const noKeys = (key: string, value: unknown) => (key === 'at' ? undefined : value)
 export const topics = {
   academic: academicGuide,
+  code: codeGuide,
   reference: referenceGuide,
   'page setup': 'Paper geometry, indents, column widths and band distances are in millimeters. Type and spacing are in points. ' +
     'A section break starts a new page. Set its setup object to override page defaults, including start, numbers, showNumbers, and differentFirst. ' +

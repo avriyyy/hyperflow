@@ -11,9 +11,25 @@ For a longer project, start with [reports and theses](/docs/document-academic), 
 3. Select words and press [[Ctrl B]] for bold, [[Ctrl I]] for italic or [[Ctrl U]] for underline. Press [[Ctrl Home]] or [[Ctrl End]] to jump to the first or last text block.
 4. Open **Properties** in the column on the right. Under **Page setup**, choose the paper size, orientation and margins. Use **Headers and footers** for text that repeats across pages.
 
-To see more at once, hold [[Ctrl]] and scroll, or choose the percentage at the bottom right. Zoomed out far enough, two or more pages stand side by side. Click a page to go on writing there.
+To see more at once, hold [[Ctrl]] and scroll, or choose the percentage at the bottom right. Zoomed out far enough, two or more pages stand side by side. Double-click a page in the overview to return to a single page. In the single-page view, the ruler stays below the toolbar as you scroll. Drag its top handles to change the margins or its lower handles to indent the paragraph.
 
 If a heading ends up alone at the bottom of a page, click in it and turn on **Keep with next** under **Paragraph**. To start a heading on a fresh page, turn on **Page break before**.
+
+## Adjust line and paragraph spacing
+
+Click in a paragraph or select several paragraphs. In the toolbar, click the number beside the up and down arrows, just after alignment. The number shows the current spacing. Pick **1.5** for one and a half lines, or open **Line spacing options**.
+
+- **Multiple** sets a proportion of the normal line height. For example, enter **1.3** for 30% more space.
+- **At least** sets a minimum in points. The line grows to fit larger text.
+- **Exactly** sets a fixed height in points. If tall characters overlap, increase the height or use **At least**.
+
+**Before paragraph** and **After paragraph** control the gaps between paragraphs. To keep rows of a list together, turn on **Skip spacing between paragraphs of the same style**. You can also change spacing in **Properties → Format → Paragraph**.
+
+## Insert source code
+
+Choose **Insert → Code**, enter the file name and paste the source without line numbers. The file extension selects the syntax colors. A long line wraps under its code. Its number stays in a separate column, and the file name repeats on each page.
+
+For firmware in a Circuit file, ask the agent to insert the sketch from that file. For older code written as a series of code paragraphs, click a line, choose **Format as code** in Properties, check the preview and select **Apply**. Undo restores the original paragraphs.
 
 ## Leave places to fill in
 

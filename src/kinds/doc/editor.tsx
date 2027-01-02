@@ -39,6 +39,7 @@ import { EquationPanel } from './equation-panel'
 import { prepareEquations } from './equations'
 import { Cite, Sources } from './source-panel'
 import { Ruler } from './ruler'
+import { SpacingDialog, SpacingMenu } from './spacing'
 import { Inspector, Find, options, title } from './panels'
 import { logoFile } from '../../work/brand'
 import { AssetDialog } from '../../library/assets'
@@ -367,13 +368,7 @@ function Toolbar({ engine: e, menu }: { engine: Prose; menu: (v: string) => void
           </Button>
         )}
       />
-      <Select
-        label="Line spacing"
-        bare
-        value={String(f.line)}
-        options={[...new Set([1, 1.15, 1.3, 1.5, 2, f.line])].sort().map((v) => ({ value: String(v), label: String(v) }))}
-        set={(v) => e.format({ 'format/line': Number(v) })}
-      />
+      <SpacingMenu engine={e} f={f} open={() => menu('spacing')} />
       {(
         [
           ['bullet', List],
@@ -659,11 +654,13 @@ export default function DocEditor({ file, select, selected, part, brand }: Edito
           zoom(0, { x: ev.clientX - room.left, y: ev.clientY - room.top })
         }}
       >
-        <div className="doc-stack" data-small={e && e.across > 1 ? true : undefined}
-          style={e && l ? ({ width: e.width, height: e.height, zoom: e.zoom, '--one': 1 / e.zoom + 'px' } as CSSProperties) : undefined}>
-          {e && !file.readOnly && !e.mobile && e.across === 1 && <Ruler engine={e} />}
-          {e && <Pages engine={e} />}
-          <div className="doc-host" ref={host} />
+        {e && !file.readOnly && !e.mobile && e.across === 1 && <Ruler engine={e} />}
+        <div className="doc-paper-area" style={e && l ? { width: e.width * e.zoom, height: e.height * e.zoom } : undefined}>
+          <div className="doc-stack" data-small={e && e.across > 1 ? true : undefined}
+            style={e && l ? ({ width: e.width, height: e.height, transform: 'scale(' + e.zoom + ')', '--one': 1 / e.zoom + 'px' } as CSSProperties) : undefined}>
+            {e && <Pages engine={e} />}
+            <div className="doc-host" ref={host} />
+          </div>
         </div>
       </div>
       {e && l && (
@@ -788,6 +785,7 @@ export default function DocEditor({ file, select, selected, part, brand }: Edito
               close={close}
             />
           )}
+          {panel === 'spacing' && <SpacingDialog engine={e} close={close} />}
           {panel === 'program' && (
             <ProgramDialog
               close={close}

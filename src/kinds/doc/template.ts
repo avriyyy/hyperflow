@@ -88,7 +88,7 @@ export function coverPlan(layout: Layout, version: number) {
       if (v.length > 400 && f.align !== 'center') break
       add(b.runs, String(i), b.style === 'title' || f.size > body.size)
     } else if (b.type === 'table') {
-      if (b.rows.length > 20 || b.widths.length > 5 || b.caption || b.rows.some(row => row.some(c => c.runs.some(r => r.citation || r.reference || r.equation)))) break
+      if (b.program || b.rows.length > 20 || b.widths.length > 5 || b.caption || b.rows.some(row => row.some(c => c.runs.some(r => r.citation || r.reference || r.equation)))) break
       b.rows.forEach((row, r) => row.forEach((cell, c) => add(cell.runs, [i, r, c].join('.'))))
     } else if (b.type === 'image') images++
     blocks.push((b.type === 'image' ? 'Image / logo' : words(b).trim().replace(/[{}]/g, '').replace(/\s+/g, ' ').slice(0, 54)) || b.type)
@@ -170,7 +170,7 @@ export function formatProfile(book: Book, after: number) {
       return { ...paragraph(book, b), marker: pattern(b, f) }
     }))!
   }
-  const tables = blocks.filter((b): b is Table => b.type === 'table')
+  const tables = blocks.filter((b): b is Table => b.type === 'table' && !b.program)
   preset.table = common(tables.map(tableFormat)) ?? preset.table
   for (const kind of ['table', 'image', 'equation'] as const) {
     const mode = common(blocks.flatMap(b => b.type === kind && b.captionNumber ? [b.captionNumber] : []))
@@ -258,7 +258,7 @@ export function applyPreset(preset: Preset, item: Item, previous?: Item) {
     if (b.caption && !previous?.caption && b.captionNumber == null && preset.captions[b.type])
       set.captionNumber = preset.captions[b.type]
   }
-  if (b.type === 'table' && preset.table && b.rows !== previous?.rows) {
+  if (b.type === 'table' && !b.program && preset.table && b.rows !== previous?.rows) {
     const { head, cells, widths, ...look } = preset.table
     if (!previous) {
       for (const [k, v] of Object.entries(look)) if (v !== undefined && b[k] == null) set[k] = v

@@ -1,7 +1,9 @@
 import type { Format } from '../../work/files'
 import type { Run } from '../../work/kind'
+import { program } from '../../work/program'
+import { listing } from './listing'
 import { between, newId, type Items } from '../../work/model'
-import { blank, bookReferences, level, split, words, type DocRun } from './data'
+import { blank, bookReferences, level, plain, split, words, type DocRun } from './data'
 import { Layout, estimate } from './layout'
 import type { Token } from 'marked'
 
@@ -57,8 +59,14 @@ async function read(bytes: Uint8Array, markdown: boolean) {
             widths: Array(count).fill(155 / count),
             rows: [t.header, ...t.rows].map((row) => row.map((c: { tokens: Token[] }) => ({ runs: inline(c.tokens, notes) }))),
           })
-        } else if (t.type === 'code') add('text', { style: 'code', runs: [{ text: t.text }] })
-        else {
+        } else if (t.type === 'code') {
+          const name = t.lang?.trim().slice(0, 80) || 'Code'
+          const list = listing(new Map(), program(name, t.text), newId(), between(at))
+          for (const entry of list) if ('data' in entry) {
+            at = String(entry.data.at)
+            items.push({ ...entry.data, id: entry.id, type: 'table', at })
+          }
+        } else {
           if (t.type === 'heading' && t.depth > 4) notes.add('Heading levels above four became level four.')
           const style = t.type === 'heading' ? 'heading' + Math.min(4, t.depth) : t.type === 'blockquote' ? 'quote' : undefined
           add('text', { ...(style ? { style } : {}), runs: inline([t], notes) })
@@ -104,6 +112,14 @@ function write(items: Items, md: boolean) {
     .map((b) => {
       if (b.type === 'equation') return md ? '$$\n' + b.latex + '\n$$' : b.latex
       if (b.type === 'bibliography') return refs.entries.map((entry) => md ? cited(entry.text, entry.url) : entry.text).join(md ? '\n\n' : '\n')
+      if (b.type === 'table' && b.program && b.rows.length > 1 && b.rows.slice(1).every(r => r.length === 2)) {
+        const source = b.rows.slice(1).map(row => plain(row[1].runs)).join('\n')
+        if (!md) return source
+        const name = plain(b.rows[0][0].runs).replace(/[`\r\n]/g, '')
+        const ticks = (source.match(/`+/g) ?? []).reduce((n, part) => Math.max(n, part.length), 2)
+        const fence = '`'.repeat(ticks + 1)
+        return fence + name + '\n' + source + '\n' + fence
+      }
       if (!md) {
         notes.add('Plain text keeps only words and line breaks.')
         return b.type === 'text' || b.type === 'footnote' ? inline(b.runs, false) : words(b)

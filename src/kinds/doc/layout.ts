@@ -85,6 +85,7 @@ export function wrap(
   cite?: ReturnType<typeof bookReferences>,
   ref?: (v: CrossReference) => string,
   tabs: Tabs = { stops: f.tabs, step: 12.7 * mm, at: () => 0 },
+  literal = false,
 ) {
   const lines: Line[] = []
   const metrics = new Map<string, [number, number]>()
@@ -236,7 +237,7 @@ export function wrap(
       continue
     }
     // An empty field shows its name. The brackets around it take no room.
-    const blank = r.text.includes('{{')
+    const blank = !literal && r.text.includes('{{')
     let name: DocRun | undefined
     // Keep a measurement and its unit together without modifying the source.
     const tokens = r.text.match(blank
@@ -525,17 +526,20 @@ export class Layout {
           ws = b.widths.map((v) => v * mm),
           margin = b.cellMargins ?? { top: 5 / mm, left: 5 / mm, bottom: 5 / mm, right: 5 / mm },
           pad = { top: margin.top * mm, bottom: margin.bottom * mm, left: margin.left * mm, right: margin.right * mm }
+        const programFace = b.program && { ...face(styles, 'code'), font: 'Courier New', size: 8, line: 1.15,
+          lineHeight: null, italic: false, color: '#202124', weight: 400 }
         const rows = b.rows.map((row, r) =>
           row.map((cell, k) => {
             const col = cols[r][k],
               w = total(ws.slice(col, col + (cell.span ?? 1))),
               x = total(ws.slice(0, col))
-            const f = { ...body, align: cell.align ?? 'left', weight: !r && b.header ? 700 : body.weight }
-            const lines = wrap(cell.runs, f, () => w - pad.left - pad.right, t, this.references, this.referenceText)
+            const base = programFace || body
+            const f = { ...base, align: cell.align ?? 'left', weight: !r && b.header ? 700 : base.weight }
+            const lines = wrap(cell.runs, f, () => w - pad.left - pad.right, t, this.references, this.referenceText, undefined, b.program)
             return { x, w, cell, lines, f, h: total(lines.map((l) => l.h)) + pad.top + pad.bottom }
           }),
         )
-        const heights = rows.map((row) => Math.max(16, ...row.map((v) => (v.cell.rows ? v.h / v.cell.rows : v.h))))
+        const heights = rows.map((row, i) => Math.max(b.program ? (i ? 15 : 26) : 16, ...row.map((v) => (v.cell.rows ? v.h / v.cell.rows : v.h))))
         const rowAt = (r: number) => {
           for (const [column, v] of rows[r].entries()) {
             const h = total(heights.slice(r, r + (v.cell.rows ?? 1))),
@@ -549,15 +553,25 @@ export class Layout {
               cell: [r, column],
               fill: v.cell.fill ?? (!r && b.header ? (b.headFill ?? '#eef0f3') : (b.fill ?? '#ffffff')),
               border: b.border ?? '#a0a5ae',
-              stroke: (b.stroke ?? 0.5) * pt,
+              stroke: b.program && r ? 0 : (b.stroke ?? 0.5) * pt,
             })
-            let y = c.y + pad.top
+            let y = c.y + pad.top + (b.program && !r ? (h - v.h) / 2 : 0)
             for (const l of v.lines) {
               line(l, v.f, x + pad.left, y, v.w - pad.left - pad.right)
               y += l.h
             }
           }
+          if (b.program && r) {
+            const w = total(ws), stroke = (b.stroke ?? 0.5) * pt, fill = b.border ?? '#d5d5dc'
+            for (const edge of [0, ws[0], w])
+              boxes.push({ p: c.p, x: left() + edge - stroke / 2, y: c.y, w: stroke, h: heights[r], fill })
+          }
           c.y += heights[r]
+        }
+        const closeListing = () => {
+          if (!b.program) return
+          const h = (b.stroke ?? 0.5) * pt
+          boxes.push({ p: c.p, x: left(), y: c.y - h / 2, w: total(ws), h, fill: b.border ?? '#d5d5dc' })
         }
         const caps = captionLines(total(ws))
         if (caps.length) {
@@ -565,14 +579,18 @@ export class Layout {
           c.y = putCaption(caps, left(), c.y, total(ws)) + 4
         }
         for (let r = 0; r < rows.length; r++) {
-          const group = Math.max(!r && b.header ? 2 : 1, ...rows[r].map((v) => v.cell.rows ?? 1))
+          // Keep a short tail (often just the closing brace) with the preceding lines.
+          const together = !b.program ? 1 : r === 0 && rows.length <= 7 ? rows.length : (!r || r === rows.length - 4) ? 4 : 1
+          const group = Math.max(together, !r && b.header ? 2 : 1, ...rows[r].map((v) => v.cell.rows ?? 1))
           if (c.y > top && c.y + total(heights.slice(r, r + group)) > bottom) {
+            if (r) closeListing()
             advance()
             if (r && b.header) rowAt(0)
           }
           rowAt(r)
         }
-        if (!b.cellMargins) c.y += 8
+        closeListing()
+        if (!b.cellMargins || b.program) c.y += 8
       } else if (b.type === 'signature') {
         const h = (b.space ?? 17) * mm + 76,
           w = width / b.signers.length,

@@ -161,3 +161,81 @@ const edited = outcome(doc, dest, [{ id: 'grid', set: { rows } }]).now.get('grid
 assert.equal(edited.runs[0].size, 10)
 assert.equal(cellText(edited, '8')[0].italic, true)
 console.log('Document fonts, six citation styles, linked DOCX and PDF navigation, cover fields and reusable formatting passed')
+
+// Circuit, the native dialog and agent-provided snippets share one editable representation.
+{
+  const { blank, plain } = await import('../../src/kinds/doc/data.ts')
+  const { academicEdits } = await import('../../src/kinds/doc/academic.ts')
+  const { adopt } = await import('../../src/kinds/doc/host.ts')
+  const { formats } = await import('../../src/kinds/doc/files.ts')
+  const { program } = await import('../../src/work/program.ts')
+  const { programEdits, listings } = await import('../../src/kinds/doc/listing.ts')
+  const { seat } = await import('../../src/work/model.ts')
+  const fresh = () => new Map(blank().map(b => [b.id, b]))
+  const apply = (m, list) => {
+    const { now, back } = outcome(doc, m, list)
+    for (const [id, item] of now) item ? m.set(id, item) : m.delete(id)
+    return back
+  }
+  const title = 'main.ino'
+  const source = ['#include <Wire.h>', '', 'void loop() {', '  // {{literal}}', '  Serial.println("' + 'reading'.repeat(22) + '");',
+    ...Array.from({ length: 185 }, (_, i) => '  delay(' + i + ');'), '}'].join('\n')
+  const content = t => t.rows.slice(1).map(row => plain(row[1].runs)).join('\n')
+  const f = fresh()
+  const edits = seat(f, [
+    { id: 'page', set: { left: 40, right: 30 } },
+    { id: 'start', set: { runs: [{ text: 'Program in main.ino' }] } },
+    { id: 'listing', data: { type: 'code', name: title, text: source } },
+  ])
+  apply(f, programEdits(f, edits))
+  const b = f.get('listing')
+  assert(b.program && b.header && b.widths[0] + b.widths[1] <= 140)
+  assert.equal(content(b), source)
+  assert.equal(fieldsOf(split(f)).length, 0)
+  const native = adopt(f, program(title, source), { after: 'start' }).edits[0].data
+  assert.deepEqual(native.rows, b.rows)
+  const layout = take(split(f))
+  assert(layout.count > 2)
+  const cells = boxes(layout, 'listing').filter(b => b.cell)
+  for (let p = 0; p < layout.count; p++) assert.equal(cells.filter(c => c.p === p && !c.cell[0]).length, 1)
+  assert.deepEqual(cells.filter(c => c.cell[0] && c.cell[1] === 0).map(c => c.cell[0]), source.split('\n').map((_, i) => i + 1))
+  assert(cells.find(c => c.cell[0] === 5).h > cells.find(c => c.cell[0] === 1).h)
+  assert(cells.filter(c => c.p === layout.count - 1 && c.cell[1] === 1).length >= 4)
+  const word = await writeWord(f, { tools: estimate, picture: () => undefined })
+  const xml = strFromU8(unzipSync(word.data)['word/document.xml'])
+  assert(xml.includes('w:tblHeader') && xml.includes('HyperflowCode') && !xml.includes('w:sdt'))
+  const imported = split((await readWord(word.data, {})).items).blocks.find(v => v.program)
+  assert(imported)
+  assert.equal(content(imported), source)
+  for (const format of formats.filter(f => ['txt', 'md'].includes(f.ext))) {
+    const { data } = await format.write(f)
+    assert(data.includes(source) && !data.includes('191  }'))
+    if (format.ext === 'md') {
+      const reopened = await format.read(new TextEncoder().encode(data))
+      assert.equal(content(reopened.items.find(i => i.program)), source)
+    }
+  }
+  const old = fresh()
+  const legacy = seat(old, ['  1  void setup() {', '  2    delay(5);', '  3', '  4  }'].map((s, i) => ({
+    id: 'old' + i, data: { type: 'text', runs: [{ text: s, code: true, size: 8 }] },
+  })))
+  const auto = programEdits(old, legacy)
+  assert.equal(auto.length, 1)
+  assert.equal(content(auto[0].data), 'void setup() {\n  delay(5);\n\n}')
+  apply(old, legacy)
+  assert.equal(listings(old).length, 1)
+  assert(doc.check(old).some(v => v.text.includes('formatCode')))
+  const before = new Map(old)
+  const undo = apply(old, academicEdits(old, [{ id: 'old0', formatCode: title }]))
+  assert.equal(content(old.get('old0')), content(auto[0].data))
+  assert(!old.has('old3'))
+  apply(old, undo)
+  assert.deepEqual(old, before)
+  const inline = seat(old, [{ id: 'para', data: { type: 'text', runs: [{ text: 'Use ' }, { text: 'INPUT', code: true }] } }])
+  assert.deepEqual(programEdits(old, inline), inline)
+  const parts = programEdits(f, seat(f, [{ id: 'long', data: { type: 'code', name: title, text: 'a\n'.repeat(1100) + 'b' } }]))
+  assert(parts.length >= 2)
+  assert.equal(parts.map(e => content(e.data)).join('\n'), 'a\n'.repeat(1100) + 'b')
+  assert.equal(plain(parts[1].data.rows[1][0].runs), String(parts[0].data.rows.length))
+  console.log('Code layout, headers, Word round-trip, exports, legacy conversion, undo and numbering passed')
+}

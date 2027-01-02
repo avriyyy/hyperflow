@@ -179,7 +179,7 @@ export const look: NonNullable<Kind['look']> = (items) => {
       f,
     )
   }
-  const table = book.blocks.find((b) => b.type === 'table')
+  const table = book.blocks.find((b): b is Table => b.type === 'table' && !b.program)
   if (table) add('table', 'Table borders and fills', 'Give data tables the same header and grid treatment.', tableLook(table))
   const signature = book.blocks.find((b) => b.type === 'signature')
   if (signature)
@@ -299,7 +299,7 @@ export const borrow: NonNullable<Kind['borrow']> = (items, source, picture) => {
       } else edits.push({ id: newId(), data: { type: 'image', at: between(undefined, blocks[0]?.at), ...next } })
     } else if (key === 'table') {
       for (const b of blocks)
-        if (b.type === 'table' && !same(tableLook(b), value)) {
+        if (b.type === 'table' && !b.program && !same(tableLook(b), value)) {
           if (!edits.length) on = b.id
           set(b.id, value as Item)
         }

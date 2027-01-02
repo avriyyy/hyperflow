@@ -20,14 +20,18 @@ const languages: Language[] = [
 ]
 // The groups are comments, strings, marks, words and numbers.
 export function pattern(name: string) {
-  const end = /\.(\w+)$/.exec(name)?.[1].toLowerCase() ?? '',
+  const label = name.slice(name.lastIndexOf('.') + 1).toLowerCase()
+  const aliases = new Map([['arduino', 'ino'], ['c++', 'cpp'], ['python', 'py'], ['javascript', 'js'], ['typescript', 'ts'], ['rust', 'rs'], ['shell', 'sh']])
+  const end = aliases.get(label) ?? label,
     l = languages.find((l) => l.ends.split(' ').includes(end)) ?? languages[0]
   return RegExp(`(${l.comment})|(${l.string ?? '$^'})|(${l.mark ?? '$^'})|${words(l.words)}|\\b(\\d[\\w.]*)\\b`, l.any ? 'gmi' : 'gm')
 }
 export const shades = ['#6d6a78', '#1f7a43', '#9b2f86', '#2a5fb8', '#a4520f']
 export const tidy = (text: string) => text.replace(/\r\n?/g, '\n').replace(/\t/g, '  ').trimEnd()
 export function program(name: string, source: string): Table {
-  const text = tidy(source),
+  // Keep source indentation and spaces in strings. A terminating newline
+  // does not create an additional numbered row in a printed listing.
+  const text = source.replace(/\r\n?/g, '\n').replace(/\n$/, ''),
     code: NonNullable<Table['code']> = []
   let at = 0
   for (const m of text.matchAll(pattern(name))) {

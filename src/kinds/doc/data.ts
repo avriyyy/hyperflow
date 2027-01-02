@@ -134,6 +134,7 @@ export const schema = {
     checked: z.boolean().optional(),
   }),
   table: tableLook.extend({
+    program: z.literal(true).optional(),
     ...captionFields,
     widths: z.array(size).min(1).max(80),
     rows: z.array(z.array(cell).max(80)).min(1).max(1000),

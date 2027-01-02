@@ -488,7 +488,7 @@ export async function writeWord(items: Items, writer: Writing) {
           '<w:' +
           k +
           ' w:val="' +
-          (b.stroke === 0 ? 'nil' : 'single') +
+          (b.stroke === 0 || (b.program && k === 'insideH') ? 'nil' : 'single') +
           '" w:sz="' +
           round((b.stroke ?? 0.5) * 8) +
           '" w:color="' +
@@ -504,7 +504,7 @@ export async function writeWord(items: Items, writer: Writing) {
       '" w:type="dxa"/>' +
       tag('tblBorders', borders) +
       '<w:tblLayout w:type="fixed"/>' + (margins ?? '') +
-      (signature ? val('tblCaption', 'Signature') : '')
+      (signature ? val('tblCaption', 'Signature') : b.program ? val('tblCaption', 'HyperflowCode') : '')
     const carry = new Map<number, { until: number; span: number }>()
     const rows = b.rows
       .map((row, r) => {
@@ -528,8 +528,10 @@ export async function writeWord(items: Items, writer: Writing) {
             'tc',
             tag('tcPr', cp) +
               para(
-                runs((cell?.runs ?? []).map((v) => (!r && b.header ? { bold: true, ...v } : v))),
-                val('jc', cell?.align === 'justify' ? 'both' : cell?.align),
+                (b.program ? plainRuns : runs)((cell?.runs ?? []).map((v) => (!r && b.header ? { bold: true, ...v } : v))),
+                b.program ? properties({ before: !r ? 3 : 0, after: !r ? 3 : 0, left: 0, first: 0, right: 0,
+                  line: 1.15, align: cell?.align ?? 'left', keep: !r || (r >= b.rows.length - 4 && r < b.rows.length - 1) }) + chars({ font: 'Courier New', size: !r ? 9 : 8 }) :
+                  val('jc', cell?.align === 'justify' ? 'both' : cell?.align),
               ),
           )
           col += span

@@ -55,7 +55,7 @@ export function fillRuns(runs: DocRun[], values: Map<string, string>) {
 }
 // Every list of runs of a block, with its place in the item.
 const places = (b: Block): [string, DocRun[]][] =>
-  b.type === 'text' || b.type === 'footnote' ? [['', b.runs]] : b.type === 'table' ? b.rows.flatMap((row, r) => row.map((c, k): [string, DocRun[]] => [r + '/' + k, c.runs])) : []
+  b.type === 'text' || b.type === 'footnote' ? [['', b.runs]] : b.type === 'table' && !b.program ? b.rows.flatMap((row, r) => row.map((c, k): [string, DocRun[]] => [r + '/' + k, c.runs])) : []
 export type Field = { name: string; value: string; ids: string[] }
 const bands = ['header', 'footer', 'firstHeader', 'firstFooter'] as const
 export function fieldsOf(book: Book): Field[] {

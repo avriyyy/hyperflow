@@ -92,7 +92,7 @@ export function docHand(e: Prose): Hand {
   const block = (id: string, is: Item): Act => ({
     id,
     mood: is.type === 'table' ? 'calculate' : 'draw',
-    word: is.type === 'table' ? 'Making a table' : is.type === 'image' ? 'Placing a picture' : undefined,
+    word: is.type === 'table' ? (is.program ? 'Inserting code' : 'Making a table') : is.type === 'image' ? 'Placing a picture' : undefined,
     ms: 760,
     box: boxOfBlock(id),
     pen: (p, b) => ({ x: b.x + b.w * (0.5 + 0.42 * Math.sin(p * 5)), y: b.y + b.h * p }),

@@ -1,3 +1,4 @@
+import { program } from './program'
 import type { Table } from './kind'
 
 // Native editors and other apps get HTML, terminals get plain source or TSV.
@@ -44,7 +45,7 @@ export function pastedBlock(data: DataTransfer, target: 'doc' | 'slides'): Table
   if (code) {
     const text = data.getData('text/plain').replace(/\r\n/g, '\n') || code.textContent || ''
     if (!text || text.length > 100000 || text.split('\n').length > 1000) return
-    return { title: code.getAttribute('data-hyperflow-code')?.slice(0, 40) || 'Code', head: [], rows: [], code: [{ text }] }
+    return program(code.getAttribute('data-hyperflow-code')?.slice(0, 40) || 'Code', text)
   }
   const table = template.content.querySelector('table')
   if (!table?.rows.length || table.rows.length > (target === 'doc' ? 1000 : 200)) return

@@ -7,6 +7,7 @@ import { look, borrow } from './borrow'
 import { wearFormat } from './format'
 import { fieldsOf, guessFields } from './fields'
 import { guide, topics } from './guide'
+import { listings } from './listing'
 import { academicChecks } from './academic'
 import { applyPreset } from './template'
 import { sourceLink, validDoi } from './sources'
@@ -39,7 +40,7 @@ export function documentOutline(l: Layout, part?: string) {
           ' ' +
           b.id +
           ' ' +
-          (b.type === 'text' ? role(b) : b.type === 'break' && b.kind === 'section' ? 'section (' +
+          (b.type === 'text' ? role(b) : b.type === 'table' && b.program ? 'code table' : b.type === 'break' && b.kind === 'section' ? 'section (' +
             l.pageAt(f.page).paper + ', ' + l.pageAt(f.page).columns + ' column(s))' : b.type) +
           ' ' + (l.structure.targets.get(b.id)?.label ? l.structure.targets.get(b.id)!.label + ' ' : '') +
           (b.type === 'text' ? b.runs.map((run) => run.reference ? l.referenceText(run.reference) :
@@ -114,6 +115,10 @@ export const doc: Kind = {
     const book = split(items),
       l = new Layout(book, estimate),
       out: Problem[] = changed ? [] : academicChecks(book, l.references.cited.size)
+    if (!changed) for (const group of listings(items)) {
+      out.push({ id: group.id, level: 'warning', text: 'Code was typed as paragraphs. To use Insert → Code in place, call edit_file with one edit ' +
+        JSON.stringify({ id: group.id, formatCode: group.name }) + '. Keep the original source and its indentation.' })
+    }
     let previous = 0
     const hasCaptions = book.blocks.some((b) => b.type === 'image' && b.caption?.trim())
     const seen = new Map<string, Set<string>>()
@@ -176,7 +181,7 @@ export const doc: Kind = {
       if (invalid && 'error' in invalid) warn('Fix the equation. ' + invalid.error)
       if (runs.some((r) => r.citation?.sources.some(({ id }) => items.get(id)?.type !== 'source')))
         warn('A citation points to a missing source. Restore the source or replace the citation.')
-      if (!ready && /{{[^}]*}}/.test(words(b))) warn('Fill in the remaining fields.')
+      if (!ready && !b.program && /{{[^}]*}}/.test(words(b))) warn('Fill in the remaining fields.')
       if (b.type === 'text') {
         const n = role(b),
           f = face(book.styles, n, b.format)

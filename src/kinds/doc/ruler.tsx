@@ -4,7 +4,8 @@ import type { Prose } from './prose'
 export function Ruler({ engine: e }: { engine: Prose }) {
   const b = e.item,
     { block: section, page: p } = e.section,
-    w = p.w / mm
+    w = p.w / mm,
+    unit = mm * e.zoom
   const f = b?.type === 'text' ? face(e.book.styles, role(b), b.format) : undefined
   const handle = (label: string, value: number, path: string, left: number, max: number, reverse = false) => {
     function change(v: number, join: string) {
@@ -20,7 +21,7 @@ export function Ruler({ engine: e }: { engine: Prose }) {
         className={'doc-grip ' + (path.startsWith('format/') ? 'doc-indent' : '')}
         aria-label={label}
         title={label + ' · ' + value + ' mm'}
-        style={{ left: left * mm }}
+        style={{ left: left * unit }}
         onKeyDown={(ev) => {
           if (['ArrowLeft', 'ArrowRight'].includes(ev.key)) {
             ev.preventDefault()
@@ -42,11 +43,13 @@ export function Ruler({ engine: e }: { engine: Prose }) {
     )
   }
   return (
-    <div className="doc-ruler" aria-label="Ruler in centimetres">
-      <div style={{ left: p.left * mm, right: p.right * mm }} />
-      <svg width={p.w} height={18} aria-hidden="true">
+    <div className="doc-ruler" aria-label="Ruler in centimetres" style={{ width: e.width * e.zoom }}>
+      <div style={{ left: p.left * unit, width: p.inner * e.zoom }} />
+      <svg width={p.w * e.zoom} height={18} aria-hidden="true">
         {Array.from({ length: Math.floor(w / 5) }, (_, i) => {
-          const x = (i + 1) * mm * 5
+          const x = (i + 1) * unit * 5
+          if (x > p.w * e.zoom - 7) return null
+          if (unit < 2.4 && i % 4 !== 3) return i % 2 ? <path key={i} d={'M' + x + ' 7v4'} /> : null
           return i % 2 ? (
             <text key={i} x={x} y={12} textAnchor="middle">
               {(i + 1) / 2}

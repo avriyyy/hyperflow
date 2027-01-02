@@ -605,6 +605,7 @@ export async function readWord(bytes: Uint8Array, r: Reading) {
     }
     const data = clean({
       rows,
+      program: val(pr, 'tblCaption') === 'HyperflowCode' ? true : undefined,
       cellMargins: { top: margin('top'), bottom: margin('bottom'), left: margin('left', mm(108)), right: margin('right', mm(108)) },
       widths,
       header: yes(k(el, 'tr', 'trPr', 'tblHeader')),

@@ -184,6 +184,20 @@ try {
   assert.ok(tools.includes('find_sources') && tools.includes('save_template'))
   assert.match(tool('get_file_guide', { kind: 'doc' }), /topic="academic"/)
   assert.match(tool('get_file_guide', { kind: 'doc', topic: 'academic' }), /skripsi/)
+  assert.match(tool('get_file_guide', { kind: 'doc', topic: 'code' }), /insert_part/)
+  const from = idOf('My circuit'), paper = idOf('My doc')
+  tool('edit_file', { fileId: from, label: 'Add program', edits: [
+    { id: 'firmware', data: { type: 'code', for: 'uno', name: 'main.ino', text: 'void setup() {}\n\nvoid loop() {}' } },
+  ] })
+  const { parts } = JSON.parse(tool('insert_part', { fileId: paper, from }))
+  assert(parts.some(part => part.id === 'firmware' && part.code))
+  const code = JSON.parse(tool('insert_part', { fileId: paper, from, part: 'firmware' }))
+  const [listing] = JSON.parse(tool('analyze_format', { fileId: paper, ids: [code.id] })).blocks
+  assert.equal(listing.program, true)
+  assert.equal(listing.rowCount, 4)
+  assert.equal(listing.firstRows[0][0].runs[0].sample, 'main.ino')
+  console.log('Circuit source inserted as a native document code block')
+
   const report = JSON.parse(tool('create_file', { name: 'Report test', kind: 'doc', requestId: randomUUID() }))
   const init = { fileId: report.fileId, label: 'Set up report', edits: [{ id: 'start', academic: { kind: 'laporan', title: 'Pengujian Pengendali' } }] }
   const revision = JSON.parse(tool('edit_file', init)).rev

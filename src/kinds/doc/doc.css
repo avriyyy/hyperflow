@@ -96,8 +96,15 @@
   scrollbar-width: thin;
   overflow-anchor: none;
 }
+/* Keep the editable layer and the printed page in the same coordinate space.
+   Scaling the finished layout avoids WebKit's minimum font size at low zoom. */
+.doc-paper-area {
+  margin: 0 auto;
+  overflow: clip;
+  overflow-clip-margin: 16px;
+}
 .doc-stack {
-  margin: auto;
+  transform-origin: top left;
   position: relative;
   letter-spacing: normal;
   color-scheme: light;
@@ -462,12 +469,13 @@ p.doc-hint {
   }
 }
 .doc-ruler {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: -25px;
+  position: sticky;
+  z-index: 3;
+  top: 0;
+  margin: 6px auto 8px;
   height: 18px;
-  background: var(--w-press);
+  background: linear-gradient(var(--w-press), var(--w-press)), var(--w-panel);
+  box-shadow: 0 1px var(--w-line);
   color: var(--w-muted);
   font:
     10px Inter,
@@ -507,7 +515,8 @@ p.doc-hint {
   background: var(--w-select);
 }
 .doc-scroll:has(.doc-ruler) {
-  padding-top: 32px;
+  padding-top: 0;
+  scroll-padding-top: 26px;
 }
 
 .doc-page .doc-cell {
@@ -580,4 +589,23 @@ p.doc-hint {
 .doc-outline-stats {
   padding: 0 8px;
   color: var(--w-text);
+}
+
+.doc-spacing {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 10px;
+  & label {
+    display: grid;
+    gap: 5px;
+  }
+  & :is(footer, .w-switch) {
+    grid-column: 1 / -1;
+  }
+  & footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+  }
 }

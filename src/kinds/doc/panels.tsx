@@ -1,10 +1,12 @@
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight, LocateFixed, Search } from 'lucide-react'
 import { Linked } from '../../work/part-picker'
-import { Button, Color, Num, PropertyTabs, Row, Section, Select, Switch, Text } from '../../work/parts'
+import { Button, Color, Num, PropertyTabs, Row, Section, Select, Switch, Text, toast } from '../../work/parts'
 import { captionNumbering, cellText, face, plain, role, words, type Block, type Table, type TextBlock } from './data'
 import { applyGuesses, sameName, spots } from './fields'
 import type { Prose } from './prose'
+import { ProgramDialog } from '../../work/program-dialog'
+import { formatListing, listings, type Listing } from './listing'
 
 export const title = (s: string) => s.replace(/([A-Z\d])/g, ' $1').replace(/^./, (v) => v.toUpperCase())
 export const options = (list: string[]) => list.map((value) => ({ value, label: title(value) }))
@@ -68,6 +70,28 @@ function Fields({ engine: e, guesses }: { engine: Prose; guesses: Prose['guesses
     </Section>
   )
 }
+function CodeSection({ engine: e, b }: { engine: Prose; b: TextBlock }) {
+  const [original, set] = useState<Listing>()
+  const group = (b.style === 'code' || b.runs.some(r => r.code || r.text.trimStart().startsWith('```')))
+    ? listings(e.file.items).find(g => g.ids.includes(b.id)) : undefined
+  if (!group && !original) return null
+  return (
+    <Section title="Code">
+      {group && <Button className="w-text" onClick={() => set(group)}>Format as code</Button>}
+      {original && <ProgramDialog initial={original} close={() => set(undefined)} add={input => {
+        const current = listings(e.file.items).find(g => g.id === original.id)
+        if (!current || current.text !== original.text || current.start !== original.start ||
+            current.ids.length !== original.ids.length || original.ids.some((id, i) => current.ids[i] !== id)) {
+          toast.show('The code changed. Open it again to see the latest version.')
+          return
+        }
+        e.file.edit(formatListing(e.file.items, current, input), 'Formatted code')
+        e.select(current.id)
+      }} />}
+    </Section>
+  )
+}
+
 export function Inspector({ engine: e }: { engine: Prose }) {
   const b = e.item,
     { styles } = e.book,
@@ -99,20 +123,22 @@ export function Inspector({ engine: e }: { engine: Prose }) {
   const format = (
     <>
       {b && <ObjectPanel key={b.id} engine={e} b={b} />}
+      {b?.type === 'text' && <CodeSection key={b.id} engine={e} b={b} />}
       {f && b?.type === 'text' && (
         <Section title="Paragraph" action={<small>{title(role(b))}</small>}>
+          <Num label="Line spacing" value={f.lineHeight?.points ?? f.line} unit={f.lineHeight ? 'pt' : '×'}
+            min={f.lineHeight ? 1 : 0.5} max={f.lineHeight ? 1200 : 12} step={f.lineHeight ? 1 : 0.1}
+            set={(v, j) => e.spacing(f.lineHeight ? { lineHeight: { ...f.lineHeight, points: v } } : { line: v, lineHeight: null }, j)}
+            end={<Button tip="Line spacing options" onClick={() => e.actions.menu('spacing')}>{f.lineHeight ? (f.lineHeight.rule === 'exact' ? 'Exactly' : 'At least') : 'Multiple'} ▾</Button>} />
           <Row>
-            {field(b.id, 'format/before', f.before, 'pt')}
-            {field(b.id, 'format/after', f.after, 'pt')}
+            <Num label="Before" value={f.before} set={(v, j) => e.spacing({ before: v }, j)} unit="pt" min={0} max={1200} />
+            <Num label="After" value={f.after} set={(v, j) => e.spacing({ after: v }, j)} unit="pt" min={0} max={1200} />
           </Row>
           <Row>
             {field(b.id, 'format/left', f.left, 'mm', 0, 500, 0.1)}
             {field(b.id, 'format/right', f.right, 'mm', 0, 500, 0.1)}
           </Row>
-          <Row>
-            {field(b.id, 'format/first', f.first, 'mm', -100, 500, 0.1)}
-            {field(b.id, 'format/line', f.line, '', 0.5, 12, 0.1)}
-          </Row>
+          {field(b.id, 'format/first', f.first, 'mm', -100, 500, 0.1)}
           <Switch label="Keep with next" on={f.keep} set={(v) => set(b.id, 'format/keep', v)} />
           <Switch label="Page break before" on={f.pageBreak} set={(v) => set(b.id, 'format/pageBreak', v)} />
           <Select

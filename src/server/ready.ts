@@ -65,7 +65,7 @@ export function checkFile(owner: string, p: Project, others = true) {
       warn('The smallest letters in this picture are only ' + (Math.round(kind.host.points(items, item) * from.small * 10) / 10) + ' pt. Make it larger, or show a smaller part.')
     if (others && stale(owner, item)) warn('This part of another file is out of date.', typeof item.picture === 'string' ? { refresh: true } : undefined)
     // The sheet looks at its cells itself and says which one it is.
-    if (type !== 'block') {
+    if (type !== 'block' && !(kind.kind === 'doc' && type === 'table' && item.program)) {
       const bands = kind.kind === 'doc' && type === 'page' ? [item.header, item.firstHeader, item.footer, item.firstFooter] : []
       const left = leftover([kind.words(item), ...bands.flatMap((b) => Object.values(b ?? {}))].join('\n'))
       if (left) warn((bands.length || type === 'deck' ? 'The header or footer ' : 'This ') + left)

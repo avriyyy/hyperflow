@@ -4,11 +4,11 @@ import { Button, Dialog } from './parts'
 import { program } from './program'
 
 // Code that somebody pastes. The end of the name says which language it is.
-export function ProgramDialog({ close, add }: { close(): void; add(table: Table): void }) {
-  const [name, call] = useState('main.ino'),
-    [text, type] = useState('')
+export function ProgramDialog({ close, add, initial }: { close(): void; add(table: Table): void; initial?: { name: string; text: string } }) {
+  const [name, call] = useState(initial?.name ?? 'main.ino'),
+    [text, type] = useState(initial?.text ?? '')
   return (
-    <Dialog title="Insert code" close={close} wide>
+    <Dialog title={initial ? 'Format as code' : 'Insert code'} close={close} wide>
       <form
         className="w-program"
         onSubmit={(e) => {
@@ -29,7 +29,7 @@ export function ProgramDialog({ close, add }: { close(): void; add(table: Table)
         <footer>
           <small>The name gives the language: main.ino, app.py, index.ts, query.sql. Colors, letters and borders are yours to change afterwards.</small>
           <Button className="w-main" type="submit" disabled={!text.trim()}>
-            Insert
+            {initial ? 'Apply' : 'Insert'}
           </Button>
         </footer>
       </form>

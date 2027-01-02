@@ -1,6 +1,8 @@
 import { z } from 'zod'
 import { BadEdit, type Items, type Problem } from '../../work/model'
 import { face, level, role, roleNamed, unformatted, words, type Book, type Style } from './data'
+import { formatListing, listings } from './listing'
+import { program } from '../../work/program'
 import { citationStyles } from './sources'
 
 // A starting structure, not an institution's submission template. Expand it
@@ -51,11 +53,20 @@ const names: Record<string, Style> = {
 }
 
 export function academicEdits(items: Items, edits: Record<string, unknown>[]) {
+  if (edits.some(edit => Object.hasOwn(edit, 'formatCode'))) {
+    const [edit] = edits
+    const old = listings(items).find(g => g.id === edit.id)
+    const name = edit.formatCode
+    if (!old || typeof name !== 'string' || !name.trim() || name.length > 80 || edits.length !== 1 ||
+        Object.keys(edit).some(k => k !== 'formatCode' && k !== 'id'))
+      throw new BadEdit('Use one formatCode edit on the first paragraph of the code listing reported by read_file.')
+    return formatListing(items, old, program(name.trim(), old.text))
+  }
   if (!edits.some(edit => Object.hasOwn(edit, 'academic'))) return edits.map(edit => {
     // Some clients place a new paragraph's anchor inside its data.
     if (!edit.data || typeof edit.data !== 'object' || 'before' in edit || 'after' in edit) return edit
     const { before, after, ...data } = edit.data as Record<string, unknown>
-    if (data.type !== 'text' || data.at !== undefined) return edit
+    if ((data.type !== 'text' && data.type !== 'code') || data.at !== undefined) return edit
     if (typeof after === 'string' && before === undefined) return { ...edit, data, after }
     if (typeof before === 'string' && after === undefined) return { ...edit, data, before }
     return edit

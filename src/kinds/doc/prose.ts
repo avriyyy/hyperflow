@@ -12,17 +12,17 @@ import { adopt } from './host'
 import { setFine } from '../../work/desk'
 import { toast } from '../../work/parts'
 import { cleanName, fieldsOf, fillFields, guessFields, makeField, putWords, sameName, spots, type Field } from './fields'
-import { crossReference, latex, level, mm, pt, sectionPage, settings, split, words, type Block, type Book, type CrossReference, type DocRun, type Face } from './data'
+import { crossReference, latex, level, mm, pt, sectionPage, settings, split, words, type Block, type Book, type CrossReference, type DocRun, type Face, type Style, type TextBlock } from './data'
 import { citation, copiedSource, type Citation, type SourceFields } from './sources'
 import { equation, formulaSvg, prepareEquations } from './equations'
 import { Layout, font, type Line } from './layout'
 
-// Some Linux WebKit builds round each glyph to a full pixel at the current zoom.
+// Some Linux WebKit builds round glyphs to full pixels before the page transform.
 // Keep the layout's line breaks and correct only the displayed text advances.
 let pen: CanvasRenderingContext2D | undefined
 let roundsGlyphs: boolean | undefined
-const advances = new WeakMap<Line, { zoom: number; spacing: number }>()
-function lineSpacing(line: Line, face: Face, layout: Layout, zoom: number) {
+const advances = new WeakMap<Line, number>()
+function lineSpacing(line: Line, face: Face, layout: Layout) {
   if (roundsGlyphs === false) return 0
   if (!pen) {
     pen = document.createElement('canvas').getContext('2d')!
@@ -31,18 +31,18 @@ function lineSpacing(line: Line, face: Face, layout: Layout, zoom: number) {
     if (!roundsGlyphs) return 0
   }
   const cached = advances.get(line)
-  if (cached?.zoom === zoom) return cached.spacing
+  if (cached !== undefined) return cached
   let delta = 0, count = 0
   for (const part of line.parts) {
     if (part.tab || part.math || part.target || part.citeTargets || /[\p{Mark}\u200d]/u.test(part.run.text)) return 0
     const look = font(face, part.run)
     const { family, weight } = layout.tools.font(look)
-    pen.font = `${look.italic ? 'italic ' : ''}${weight} ${look.size * zoom}px ${family}`
-    delta += part.w - pen.measureText(part.run.text).width / zoom
+    pen.font = `${look.italic ? 'italic ' : ''}${weight} ${look.size}px ${family}`
+    delta += part.w - pen.measureText(part.run.text).width
     count += Array.from(part.run.text).length
   }
   const spacing = count && Math.abs(delta) > 0.5 ? delta / count : 0
-  advances.set(line, { zoom, spacing })
+  advances.set(line, spacing)
   return spacing
 }
 
@@ -482,7 +482,10 @@ export class Prose {
     if (stack) {
       stack.style.width = this.width + 'px'
       stack.style.height = this.height + 'px'
-      stack.style.zoom = String(zoom)
+      const paper = stack.parentElement!
+      paper.style.width = this.width * zoom + 'px'
+      paper.style.height = this.height * zoom + 'px'
+      stack.style.transform = 'scale(' + zoom + ')'
       if (hold) {
         const page = this.place(hold.p),
           now = away()
@@ -733,7 +736,7 @@ export class Prose {
               style: 'width:' + w + 'px;tab-size:' + w + 'px' + (r.underline ? ';text-decoration:underline' : ''),
             }))
           }
-        const spacing = lineSpacing(l, f, this.layout, this.zoom)
+        const spacing = lineSpacing(l, f, this.layout)
         if (l.to > l.from && (aside || box.h !== first.h || l.extra || spacing))
           list.push(
             Decoration.inline(from + l.from, from + l.to, {
@@ -1039,13 +1042,25 @@ export class Prose {
     }
     this.view.focus()
   }
-  format(fields: Record<string, unknown>) {
-    const edits: Edit[] = []
+  private selectedParagraphs() {
+    const blocks: TextBlock[] = []
     const s = this.view.state
-    s.doc.nodesBetween(s.selection.from, s.selection.to, (n) => {
-      if (n.attrs.id && this.file.get(n.attrs.id)?.type === 'text') edits.push({ id: n.attrs.id, set: fields })
+    s.doc.nodesBetween(s.selection.from, s.selection.to, n => {
+      const block = this.file.get(n.attrs.id) as Block | undefined
+      if (block?.type === 'text') blocks.push(block)
+      return false
     })
-    if (!edits.length && this.item?.type === 'text') edits.push({ id: this.current, set: fields })
+    if (!blocks.length && this.item?.type === 'text') blocks.push(this.item)
+    return blocks
+  }
+  spacing(patch: Pick<Style, 'line' | 'lineHeight' | 'before' | 'after' | 'contextual'>, join?: string) {
+    // A nested null clears an override. Save an explicit null inside the format
+    // to override a fixed line height inherited from a Word paragraph style.
+    const edits = this.selectedParagraphs().map(b => ({ id: b.id, set: { format: { ...b.format, ...patch } } }))
+    if (edits.length) this.file.edit(edits, 'Changed spacing', join)
+  }
+  format(fields: Record<string, unknown>) {
+    const edits = this.selectedParagraphs().map(b => ({ id: b.id, set: fields }))
     this.file.edit(edits, 'Formatted paragraphs')
     this.view.focus()
   }

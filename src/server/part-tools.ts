@@ -62,7 +62,7 @@ export function partTools(
         into: id.optional().describe('The slide, scene or diagram page. The first one when omitted.'),
         after: id.optional().describe('In a document: the block it follows. The end when omitted.'),
         look: z.enum(looks).optional().describe('For diagrams and sheets. auto: no background, colors that can be read on what is behind it. clear: no background, its own colors. page: on white.'),
-        as: z.enum(['picture', 'table']).optional().describe('table: for parts with table in the list, such as the wiring table and the parts list of a circuit. They become a table of this file that can be edited, and are no longer linked. The only way into a sheet.'),
+        as: z.enum(['picture', 'table']).optional().describe('table: use for Circuit programs (code:true) to insert the native Code block in a document or slides, and for wiring or parts tables. They become a table of this file that can be edited, and are no longer linked. The only way into a sheet.'),
         redraw: id.optional().describe('Instead of from: the id of a part that is there already, to draw it again with another look.'),
       },
     },
@@ -93,6 +93,8 @@ export function partTools(
         const parts = partsIn(other)
         if (parts.length !== 1) return said({ from: other.name, parts: parts.slice(0, 200), note: parts.length ? 'Call it again with one of these as part.' : 'This file is still empty.' })
       }
+      if (!as && part && other.kind === 'circuit' && (p.kind === 'doc' || p.kind === 'slides') &&
+          partsIn(other).some(v => v.id === part && v.code)) as = 'table'
       announce('Adding a part of ' + other.name.slice(0, 60), into)
       spend(owner, 'drawings')
       const made = await insertion(owner, p, insertInput.parse({ from, item: part, look, as, where: { part: into, after } }))
