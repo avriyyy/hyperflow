@@ -5,11 +5,12 @@ import type { Project } from '../studio/model'
 import { models } from '../work/models'
 import { db, id, Issue, read, storedFile, transaction } from './store'
 import { itemsOf, keepPicture } from './work'
-import { picture, picturesOf } from './work-draw'
+import { documentLayout, picture, picturesOf } from './work-draw'
 import { render } from './render'
 import { forget, room } from './plan'
 import { name, uid } from './schema'
-
+import { coverPlan, documentChoice, formatTemplate } from '../kinds/doc/template'
+import { split } from '../kinds/doc/data'
 
 const files = import.meta.glob<Template>('../library/templates/*/*.ts', { import: 'default' })
 // Show a range of file types before anyone has chosen one.
@@ -52,17 +53,34 @@ export function copyTemplate(owner: string, t: Template, to: string, take?: stri
   const fresh = <T>(v: T): T => v && JSON.parse(JSON.stringify(v).replace(/[0-9a-f]{8}-[0-9a-f-]{27}/g, (v) => keys.get(v) ?? v))
   return { ...t, items: fresh(t.items), ...(take && { take: fresh(take) }) }
 }
-export function manageTemplate(owner: string, input: { project?: unknown; title?: unknown; template?: unknown; remove?: unknown }) {
+async function plan(p: Project) {
+  if (p.kind !== 'doc') throw new Issue('Select a document to save its format.')
+  return coverPlan(await documentLayout(itemsOf(p)), p.version)
+}
+export async function previewFormat(owner: string, project: unknown, input?: unknown) {
+  const p = read(owner, uid.parse(project)), review = await plan(p)
+  const choice = input ? documentChoice.parse(input) : { version: review.version, through: review.through, fields: {} }
+  const items = formatTemplate(split(itemsOf(p)), review, choice)
+  const bytes = choice.through ? await picture(models.doc, new Map(items.map(i => [i.id, i])), 'page-1', picturesOf(owner, p.id), 480, 'webp') : undefined
+  return { ...review, image: bytes && 'data:image/webp;base64,' + Buffer.from(bytes).toString('base64') }
+}
+export async function manageTemplate(owner: string, input: { project?: unknown; title?: unknown; template?: unknown; remove?: unknown; format?: unknown }) {
+  const format = input.project && input.format ? await plan(read(owner, uid.parse(input.project))) : undefined
   return transaction(() => {
     if (input.project) {
       const p = read(owner, uid.parse(input.project))
       const { assets, tokens, themes } = p
       const boards = p.boards.filter((b) => b.mode !== 'paper').map(({ comments, ...b }) => b)
       const kind = p.kind ?? 'design', key = id()
-      const items = kind === 'design'
+      if (format && p.version !== format.version) throw new Issue('The document changed. Review the cover again before saving.')
+      const items = format
+        ? formatTemplate(split(itemsOf(p)), format, input.format === true
+          ? { version: format.version, through: format.through, fields: {} } : documentChoice.parse(input.format))
+        : kind === 'design'
         ? [{ id: 'canvas', at: 'a0', type: 'design', canvas: { boards, assets, tokens, themes } }]
         : [...itemsOf(p).values()].filter((i) => !['comment', 'suggestion'].includes(i.type))
-      const card = { id: key, kind, title: name.parse(input.title ?? p.name), group: 'Yours', about: '', tags: [] }
+      const card = { id: key, kind, title: name.parse(input.title ?? p.name), group: 'Yours',
+        about: format ? [format.paper, format.body, format.citation].join(' · ') : '', tags: format ? ['document format'] : [] }
       room(owner, 0)
       const t = copyTemplate(owner, { ...card, id: p.id, items }, key)
       const saved = { ...card, parts: pages(t).length }

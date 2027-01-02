@@ -73,6 +73,7 @@ const hints: Record<string, Hint> = {
   move_file_to_folder: ['Move a file to a project', 'change', 'once'],
   move_file: ['Move a file to an organization', 'change', 'once'],
   get_file_guide: ['Read the guide of a kind', 'read'],
+  find_sources: ['Find publications on Crossref', 'read'],
   read_file: ['Read a file', 'read'],
   look_at_file: ['Look at a file', 'read'],
   analyze_format: ['Read the format of a file', 'read'],
@@ -116,8 +117,7 @@ export function hintsOf(tool: string, canEdit = true): { title: string; annotati
       readOnlyHint: reads,
       destructiveHint: !reads && does === 'change',
       idempotentHint: reads || !!once,
-      // Everything happens in the files of one account.
-      openWorldHint: false,
+      openWorldHint: tool === 'find_sources',
     },
   }
 }

@@ -1,4 +1,4 @@
-import { sourceFields, type SourceFields } from './sources'
+import { doiValue, sourceFields, validDoi, type SourceFields } from './sources'
 
 const people = (text: string[]) => text.map((name) => {
   const trimmed = name.trim()
@@ -8,7 +8,7 @@ const people = (text: string[]) => text.map((name) => {
   const parts = trimmed.split(/\s+/)
   return { family: parts.pop() ?? '', given: parts.join(' ') || undefined }
 }).filter((a) => a.family)
-export const doiValue = (s: string) => s.trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i, '')
+export { doiValue } from './sources'
 const year = (text?: string) => Number(text?.match(/\b\d{4}\b/)?.[0]) || undefined
 const kindOf = (name: string): SourceFields['kind'] => {
   switch (name.toLowerCase()) {
@@ -110,23 +110,54 @@ export function parseSources(input: string) {
   return records
 }
 
-export async function lookupDoi(input: string) {
-  const doi = doiValue(input)
-  if (!/^10\.\d{4,9}\/\S+$/i.test(doi) || doi.length > 500) throw Error('Enter a DOI like 10.1234/example.')
+type CrossrefAuthor = { family?: string; given?: string; name?: string }
+type CrossrefWork = {
+  DOI?: string; type?: string; title?: string[]; author?: CrossrefAuthor[]; editor?: CrossrefAuthor[]
+  issued?: { 'date-parts'?: number[][] }; 'container-title'?: string[]
+  publisher?: string; 'publisher-location'?: string; volume?: string; issue?: string; page?: string; 'article-number'?: string
+  resource?: { primary?: { URL?: string } }
+}
+function fromCrossref(m: CrossrefWork) {
+  const doi = validDoi(m.DOI)
+  if (!doi || !m.title?.[0]?.trim()) throw Error('Incomplete Crossref record.')
+  const names = (list: CrossrefAuthor[] = []) =>
+    list.slice(0, 200).flatMap((p) => p.family || p.name ? [{ family: p.family ?? p.name!, given: p.given, literal: !p.family }] : [])
+  return clean({
+    kind: kindOf(m.type ?? ''), title: m.title[0], authors: names(m.author), editors: names(m.editor),
+    year: m.issued?.['date-parts']?.[0]?.[0], container: m['container-title']?.[0],
+    publisher: m.publisher, place: m['publisher-location'], volume: m.volume, issue: m.issue,
+    pages: m.page ?? m['article-number'], doi, url: url(m.resource?.primary?.URL),
+  })
+}
+async function crossref(path: string) {
   try {
-    const response = await fetch('https://api.crossref.org/works/' + encodeURIComponent(doi), { signal: AbortSignal.timeout(12_000) })
-    if (!response.ok) throw Error()
-    const { message: m } = await response.json()
-    const names = (list: { family?: string; given?: string; name?: string }[] = []) =>
-      list.slice(0, 200).flatMap((p) => p.family || p.name ? [{ family: p.family ?? p.name!, given: p.given, literal: !p.family }] : [])
-    if (!m.title?.[0]) throw Error()
-    return clean({
-      kind: kindOf(m.type ?? ''), title: m.title[0], authors: names(m.author), editors: names(m.editor),
-      year: m.issued?.['date-parts']?.[0]?.[0], container: m['container-title']?.[0],
-      publisher: m.publisher, place: m['publisher-location'], volume: m.volume, issue: m.issue,
-      pages: m.page ?? m['article-number'], doi: m.DOI ?? doi, url: url(m.resource?.primary?.URL),
-    })
-  } catch {
-    throw Error('Crossref could not find this source. Check the DOI, try again, or enter the source by hand.')
+    const response = await fetch('https://api.crossref.org/works' + path, { signal: AbortSignal.timeout(12_000) })
+    if (response.ok) return (await response.json()).message
+    if (response.status === 404) return null
+  } catch { /* An unavailable registry does not mean a work does not exist. */ }
+  throw Error('Crossref is unavailable. Retry later or check the original publication directly.')
+}
+
+export async function lookupDoi(input: string) {
+  const doi = validDoi(input)
+  if (!doi) throw Error('Enter a DOI like 10.1234/example.')
+  const record = await crossref('/' + encodeURIComponent(doi))
+  if (validDoi(record?.DOI)?.toLowerCase() !== doi.toLowerCase())
+    throw Error('No matching Crossref record. Check the DOI and the original publisher.')
+  return fromCrossref(record)
+}
+
+// Called only on a deliberate lookup. No document, attachment or user identifiers are supplied here.
+export async function findSources(query: string, limit: number) {
+  const params = new URLSearchParams({ 'query.bibliographic': query.trim(), filter: 'type:journal-article', rows: String(limit) })
+  const data = await crossref('?' + params)
+  const records = new Map<string, SourceFields>()
+  for (const item of data?.items ?? []) {
+    if (item.type !== 'journal-article') continue
+    try {
+      const work = fromCrossref(item)
+      records.set(work.doi!.toLowerCase(), work)
+    } catch { /* Discard incomplete results instead of filling in their metadata. */ }
   }
+  return [...records.values()].slice(0, limit)
 }

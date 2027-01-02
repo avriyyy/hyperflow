@@ -304,6 +304,15 @@ p.doc-hint {
   cursor: pointer;
   min-height: 5px;
 }
+.doc-source-link {
+  position: absolute;
+  z-index: 3;
+  cursor: pointer;
+}
+.doc-source-link:is(:hover, :focus-visible) {
+  box-shadow: inset 0 -1px #376dab;
+  background: #386fb40d;
+}
 .doc-target:hover,
 .doc-target[aria-pressed='true'] {
   outline: 1px solid var(--w-select);

@@ -1,6 +1,6 @@
 import { z } from 'zod'
 import { BadEdit, type Items, type Problem } from '../../work/model'
-import { face, level, role, unformatted, words, type Book, type Style } from './data'
+import { face, level, role, roleNamed, unformatted, words, type Book, type Style } from './data'
 import { citationStyles } from './sources'
 
 // A starting structure, not an institution's submission template. Expand it
@@ -44,7 +44,7 @@ const names: Record<string, Style> = {
   front: { size: 14, align: 'center', weight: 700, line: 1.5, keep: true, after: 18, pageBreak: true },
   heading1: { ...heading, size: 14, align: 'center', numbering: 'chapter', pageBreak: true, before: 0, after: 16 },
   heading2: heading, heading3: heading, heading4: heading,
-  list: { size: 12, line: 1.5, align: 'left', before: 0, after: 0, first: 0 },
+  list: { size: 12, line: 1.5, align: 'justify', before: 0, after: 0, first: 0 },
   quote: { size: 12, line: 1, italic: false, left: 12.5, right: 12.5, first: 0, before: 6, after: 6, align: 'justify' },
   appendix: { size: 14, align: 'center', line: 1.5, pageBreak: true, before: 0, after: 16 },
   caption: { size: 11, align: 'center', color: '#000000', line: 1, after: 6 },
@@ -97,7 +97,7 @@ export function academicEdits(items: Items, edits: Record<string, unknown>[]) {
   if (kind === 'skripsi') {
     text('abstract-title', 'heading1', 'ABSTRAK', { numbering: 'none' })
     text('abstract', 'body', '{{Abstrak}}', { first: 0, line: 1 })
-    text('keywords', 'body', 'Kata kunci — {{Kata kunci}}', { first: 0, before: 12, align: 'left', line: 1 })
+    text('keywords', 'body', 'Kata kunci: {{Kata kunci}}', { first: 0, before: 12, align: 'left', line: 1 })
   }
   text('contents-title', 'front', 'DAFTAR ISI')
   list.push({ id: 'contents', data: { type: 'toc', list: 'contents', dots: true, depth: 3 } })
@@ -146,11 +146,18 @@ export function academicChecks(book: Book, cited: number): Problem[] {
       if (b.type !== 'text') continue
       const value = words(b)
       const f = face(book.styles, role(b), b.format)
+      const prose = roleNamed(role(b)) === 'body' || !!b.list
+      if (prose && b.runs.some(r => !r.code && !r.field && /\u2014/.test(r.text)))
+        once(b.id, 'Rewrite em dash separators as natural sentences with a verb. Preserve exact quotations, titles and code.')
+      if (prose && (f.font !== body.font || b.runs.some(r => !r.code && r.font && r.font !== body.font)))
+        once(b.id, 'Check the paragraph and list fonts against the template. The body font is ' + body.font + '. Keep intentional exceptions.')
       if (level(b.style) && f.numbering !== 'none' && /^\s*\d+(?:\.\d+)+\.?\s+/.test(value))
         once(b.id, 'Remove typed section numbers. This heading is already numbered.')
+      if (b.list && (f.align === 'center' || f.align === 'right' || f.first > 0) && role(b) === 'list')
+        once(b.id, 'Check list alignment against the reference. Keep each marker in a separate column with wrapped lines under the first word.')
       if (b.list && /^\s*(?:[-•]|\(?\d+[.)]|[a-z][.)])\s+/i.test(value))
         once(b.id, 'Remove the typed list marker. The list supplies its own number or bullet.')
-      if (!b.list && role(b) === 'body') {
+      if (!b.list && roleNamed(role(b)) === 'body') {
         if (/^(?:\t| {3,})\S/.test(value) && f.first > 0)
           once(b.id, 'Remove leading spaces or tabs. The body style indents the first line already.')
         if (/^\s*1[.)]\s.+\n\s*2[.)]\s/.test(value))

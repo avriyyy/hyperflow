@@ -1,3 +1,4 @@
+import { LayoutTemplate } from 'lucide-react'
 import { useEffect, useRef, useState, type RefObject } from 'react'
 import type { Account, Summary } from '../studio/model'
 import { focusNow, listenMentions, mention, type Focus } from './desk'
@@ -35,18 +36,19 @@ export function mentionSelection() {
   const spot = spotOf(focusNow())
   if (spot) mention(spot)
 }
-const same = (a: Spot, b: Spot) => JSON.stringify([a.file, a.part, a.ids, a.cell, a.quote]) === JSON.stringify([b.file, b.part, b.ids, b.cell, b.quote])
+const spelled = (spot: Spot) => (spot.template ? '#' : '@') + spot.name
+const same = (a: Spot, b: Spot) => a.template === b.template && JSON.stringify([a.file, a.part, a.ids, a.cell, a.quote]) === JSON.stringify([b.file, b.part, b.ids, b.cell, b.quote])
 
 const inText = (text: string, spots: Spot[]) => {
   // The longest first, so “@Title 2” is not taken for “@Title”.
-  const names = [...new Set(spots.map((s) => s.name))].sort((a, b) => b.length - a.length)
+  const names = [...new Set(spots.map(spelled))].sort((a, b) => b.length - a.length)
   if (!names.length) return [{ text, spot: undefined }]
-  const find = new RegExp('@(?:' + names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'g')
+  const find = new RegExp('(?:' + names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'g')
   const out: { text: string; spot?: Spot }[] = []
   let last = 0
   for (const m of text.matchAll(find)) {
     if (m.index > last) out.push({ text: text.slice(last, m.index) })
-    out.push({ text: m[0], spot: spots.find((s) => s.name === m[0].slice(1)) })
+    out.push({ text: m[0], spot: spots.find((s) => spelled(s) === m[0]) })
     last = m.index + m[0].length
   }
   if (last < text.length) out.push({ text: text.slice(last) })
@@ -62,15 +64,15 @@ export function useMentions(box: RefObject<HTMLTextAreaElement | null>, text: st
     let known = spots.find((s) => same(s, spot))
     if (!known) {
       let name = spot.name
-      for (let n = 2; spots.some((s) => s.name === name); n++) name = spot.name + ' ' + n
+      for (let n = 2; spots.some((s) => s.template === spot.template && s.name === name); n++) name = spot.name + ' ' + n
       known = { ...spot, name }
     }
     const before = text.slice(0, from),
       gap = before && !/\s$/.test(before) ? ' ' : '',
-      word = gap + '@' + known.name + (/^\s/.test(text.slice(to)) ? '' : ' ')
+      word = gap + spelled(known) + (/^\s/.test(text.slice(to)) ? '' : ' ')
     const next = before + word + text.slice(to),
       at = from + word.length
-    const list = spots.includes(known) ? spots : [...spots.filter((s) => next.includes('@' + s.name)), known].slice(-20)
+    const list = spots.includes(known) ? spots : [...spots.filter((s) => next.includes(spelled(s))), known].slice(-20)
     now.current = { text: next, spots: list }
     set(list)
     write(next)
@@ -116,6 +118,7 @@ export function Told({ text, spots, a }: { text: string; spots?: Spot[]; a: Acco
   return (
     <p>
       {inText(text, spots ?? []).map((v, i) => {
+        if (v.spot?.template) return <a key={i} className="w-told" href="/app/library/templates" title="Document templates"><LayoutTemplate />{v.text}</a>
         const f = v.spot && a.projects.find((p) => p.id === v.spot!.file)
         if (!f) return v.spot ? <b key={i}>{v.text}</b> : v.text
         const Icon = about(f.kind).icon

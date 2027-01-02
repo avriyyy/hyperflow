@@ -10,6 +10,7 @@ declare module 'pdfkit' {
     outline: PDFOutline
     addNamedDestination(name: string, type: 'XYZ', x: number | null, y: number | null, zoom: number | null): void
     goTo(x: number, y: number, w: number, h: number, name: string): void
+    link(x: number, y: number, w: number, h: number, url: string): void
     registerFont(name: string, data: ArrayBuffer): void
     font(name: string): {
       _font: {

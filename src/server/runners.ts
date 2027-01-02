@@ -93,6 +93,9 @@ const words = (v: ReturnType<typeof beginRun>['messages'][number]) => {
     v.selected && `Selected in it: ${v.selected.map((id: string, i: number) => id + (v.selectedNames?.[i] ? ` “${v.selectedNames[i]}”` : '')).join(', ')}`,
     v.selectedCells && 'Selected cells: ' + v.selectedCells,
     v.selectedWords && 'Selected words: ' + JSON.stringify(v.selectedWords),
+    ...(v.templates ?? []).map(t => JSON.stringify(t.written) + ' is a library template, ID ' + t.template +
+      '. Use this exact template ID. For a blank active document apply a document template using edit_file with the single edit ' +
+      JSON.stringify({ id: 'start', template: t.template }) + '. Preserve filled documents. For a requested new file use create_file with template. Read the result. Never paste the template name as document content. For a document the selected template overrides the academic starter. Inspect analyze_format page 1 and the preset, fill_fields, then write from body-start if present. Use heading1 through heading4 with the saved case and counters. Do not duplicate the cover, automatic contents or heading numbers.'),
     ...(v.named ?? []).map(
       (n) =>
         n.written +

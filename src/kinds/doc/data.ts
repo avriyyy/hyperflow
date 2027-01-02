@@ -69,12 +69,31 @@ const docRun = run.extend({
 )
 export type DocRun = z.infer<typeof docRun>
 const runs = z.array(docRun).max(10000)
-const cell = z.strictObject({
+const cellLook = z.strictObject({ align: align.optional(), fill: color.optional() })
+const cell = cellLook.extend({
   runs,
   span: z.number().int().min(1).max(80).optional(),
   rows: z.number().int().min(1).max(1000).optional(),
+})
+const tableLook = z.strictObject({
+  header: z.boolean().optional(),
+  border: color.optional(),
+  stroke: distance.optional(),
   fill: color.optional(),
-  align: align.optional(),
+  headFill: color.optional(),
+  cellMargins: z.strictObject({ top: distance, right: distance, bottom: distance, left: distance }).optional(),
+})
+const columnLook = cellLook.extend({ font: style.pick({ font: true, size: true, color: true, italic: true, weight: true }).optional() })
+// These defaults contain formatting only. No sample cells or example prose.
+const preset = z.strictObject({
+  lists: z.record(z.string().regex(/^(bullet|number|check)[0-8]$/), style),
+  captions: z.strictObject({ table: captionFields.captionNumber, image: captionFields.captionNumber, equation: captionFields.captionNumber }),
+  uppercase: z.array(z.number().int().min(1).max(4)).max(4),
+  table: tableLook.extend({
+    widths: z.array(size).max(80),
+    head: z.array(columnLook).max(80),
+    cells: z.array(columnLook).max(80),
+  }).optional(),
 })
 export const pageSetup = z
     .strictObject({
@@ -104,7 +123,7 @@ export const schema = {
   source: sourceFields,
   bibliography: z.strictObject({}),
   equation: z.strictObject({ latex, numbered: z.boolean().optional(), ...captionFields }),
-  styles: z.strictObject({ names: z.record(name, style).optional() }),
+  styles: z.strictObject({ names: z.record(name, style).optional(), preset: preset.optional() }),
   text: z.strictObject({
     style: name.optional(),
     runs,
@@ -114,16 +133,10 @@ export const schema = {
     start: z.number().int().min(0).max(9999).optional(),
     checked: z.boolean().optional(),
   }),
-  table: z.strictObject({
+  table: tableLook.extend({
     ...captionFields,
     widths: z.array(size).min(1).max(80),
     rows: z.array(z.array(cell).max(80)).min(1).max(1000),
-    header: z.boolean().optional(),
-    border: color.optional(),
-    stroke: distance.optional(),
-    fill: color.optional(),
-    headFill: color.optional(),
-    cellMargins: z.strictObject({ top: distance, right: distance, bottom: distance, left: distance }).optional(),
   }),
   image: z.strictObject({
     picture: z.string().regex(/^[\w.-]{1,150}$/),
@@ -187,7 +200,7 @@ export function unformatted(items: Items) {
   const start = blocks[0]
   return start?.type === 'text' && start.id === 'start' && !words(start).trim() && !start.style && !start.format && !start.list &&
     !start.runs.some(r => Object.keys(r).some(k => k !== 'text')) &&
-    page.id === 'page' && styles.id === 'styles' && !Object.keys(styles.names ?? {}).length &&
+    page.id === 'page' && styles.id === 'styles' && !styles.preset && !Object.keys(styles.names ?? {}).length &&
     Object.keys(page).every(key => ['type', 'id', 'at'].includes(key))
 }
 export const defaults = {
@@ -266,28 +279,69 @@ export const roles: Record<string, Style> = {
   list: { after: 3 },
   code: { font: 'Courier New', size: 10, line: 1.05 },
 }
-// "Title", "Heading 1", "h2" and "Normal" are how Word and agents call them.
+// Resolve named template styles without renaming them or modifying the file.
+const aliases: Record<string, string[]> = {
+  body: ['isi', 'isiteks', 'isidokumen', 'bodytext', 'normal', 'paragraph', 'paragraf', 'text'],
+  list: ['listparagraph', 'butir', 'daftar'],
+  caption: ['keterangan', 'keterangangambar', 'takarir'],
+  toc: ['isitoc', 'toc1', 'isidaftarisi'],
+  bibliography: ['isidaftarpustaka', 'isipustaka', 'isireferensi', 'bibliographyentry', 'referenceentry'],
+  quote: ['blockquote'],
+}
+const normalizeStyle = (n: string) => n.toLowerCase().replace(/[\s_-]+/g, '').replace(/^h(?=[1-4]$)/, 'heading')
 export function roleNamed(n: string) {
-  const v = n.toLowerCase().replace(/[\s_-]+/g, '').replace(/^h(?=[1-4]$)/, 'heading')
-  const known = ({ normal: 'body', bodytext: 'body', paragraph: 'body', text: 'body', blockquote: 'quote', listparagraph: 'list' } as Record<string, string>)[v] ?? v
+  const v = normalizeStyle(n)
+  const known = Object.keys(aliases).find(k => aliases[k].includes(v)) ?? v
   return Object.hasOwn(roles, known) ? known : undefined
+}
+function named(s: Styles, n: string) {
+  const names = s.names
+  if (!names) return
+  if (Object.hasOwn(names, n)) return names[n]
+  if (!Object.hasOwn(aliases, n) && !Object.hasOwn(roles, n)) return
+  const keys = Object.keys(names)
+  for (const alias of [n, ...(aliases[n] ?? [])]) {
+    const key = keys.find(k => normalizeStyle(k) === alias)
+    if (key) return names[key]
+  }
 }
 export function level(name = '') {
   if (name === 'appendix') return 1
   const match = /^(?:heading[ _-]*|h)([1-4])$/i.exec(name)
   return match ? Number(match[1]) : 0
 }
-export const role = (b: TextBlock) => b.style ?? (b.list ? 'list' : 'body')
+export const role = (b: TextBlock) => b.list && (!b.style || roleNamed(b.style) === 'body') ? 'list' : b.style ?? 'body'
 export function face(s: Styles, n = 'body', over?: Style): Face {
-  const body = s.names?.body
+  const body = named(s, 'body')
   return {
     ...base,
     ...(n === 'body'
       ? body
       : { font: body?.font ?? base.font, color: body?.color ?? base.color, ...(Object.hasOwn(roles, n) ? roles[n] : {}) }),
-    ...(s.names && Object.hasOwn(s.names, n) ? s.names[n] : {}),
+    // In a report the list text follows the body’s first-line indent. The
+    // marker hangs to its left. An explicit list style takes priority.
+    ...(n === 'list' && body && { size: body.size ?? base.size, line: body.line ?? base.line,
+      align: body.align === 'justify' ? 'justify' : 'left',
+      left: Math.max(0, (body.first ?? 0) - hang),
+      lineHeight: body.lineHeight ?? null, before: body.before ?? 0, after: body.after ?? roles.list.after! }),
+    ...(n === 'body' ? undefined : named(s, n)),
     ...over,
   }
+}
+export function contentsFace(styles: Styles): Face {
+  return { ...face(styles), left: 0, first: 0, right: 0, before: 0, after: 3, ...named(styles, 'toc'), align: 'left' }
+}
+export function bibliographyFace({ styles, page }: Book, count: number): Face {
+  const style = page.citationStyle ?? 'APA 7'
+  const numeric = style === 'IEEE' || style === 'Vancouver'
+  const double = style === 'APA 7' || style === 'MLA 9'
+  const look = named(styles, 'bibliography')
+  const body = face(styles)
+  // Make a real column for the widest number, including its brackets and gutter.
+  const column = (String(count).length * 0.6 + 1.2) * (look?.size ?? body.size) * pt / mm
+  const indent = Math.max(numeric ? column : 0, look?.first && look.first < 0 ? -look.first : double ? 12.7 : 7)
+  return { ...body, before: 0, after: double ? 0 : 5, line: double ? 2 : 1, lineHeight: null, ...look,
+    align: 'left', left: indent, first: -indent, right: 0, tabs: numeric ? [{ at: indent }] : [] }
 }
 export function split(items: Items | Item[]) {
   const list = Array.isArray(items) ? items : [...items.values()].sort(inOrder)
@@ -299,6 +353,12 @@ export function split(items: Items | Item[]) {
 }
 export type Book = ReturnType<typeof split>
 export const plain = (runs: Run[]) => runs.map((r) => r.text).join('')
+// A plain cell editor replaces the words while retaining their typography.
+export function cellText(cell: Table['rows'][number][number], text: string): DocRun[] {
+  if (!text || !cell.runs.length) return text ? [{ text }] : []
+  const { font, size, color, bold, italic, underline, strike } = cell.runs[0]
+  return [{ text, font, size, color, bold, italic, underline, strike }]
+}
 export function bookReferences(book: Book) {
   const citations = book.blocks.flatMap((b) =>
     b.type === 'text' || b.type === 'footnote' ? b.runs : b.type === 'table' ? b.rows.flatMap((row) => row.flatMap((cell) => cell.runs)) : [],

@@ -2,7 +2,7 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { z } from 'zod'
 import { asEdits, waiting } from '../work/change'
 import { guideOf, nothing, paperOf, readItems, topicOf, troubles } from '../work/reading'
-import { BadEdit, itemId, seat, workKinds, type Edit, type WorkKind } from '../work/model'
+import { BadEdit, itemId, seat, workKinds, type Edit, type Items, type WorkKind } from '../work/model'
 import type { Project } from '../studio/model'
 import { edit, editAll, history, itemsOf, kindOf, pendingPicture, placeOf, pull, tryEdits, undoing, type Who } from './work'
 import { compare } from './compare'
@@ -14,17 +14,31 @@ import type { Page } from '../kinds/diagram/schema'
 import { tidy } from '../kinds/diagram/tidy'
 import { fillIn } from '../kinds/doc/fill-in'
 import { academicEdits } from '../kinds/doc/academic'
+import { findSources, lookupDoi } from '../kinds/doc/source-import'
 import { fromReference, inspectFormat } from '../kinds/doc/reference'
-import { split } from '../kinds/doc/data'
-import { Layout as DocumentLayout } from '../kinds/doc/layout'
-import { lineRuler } from './render'
-import { movePictures, picture, picturesOf } from './work-draw'
+import { blocksOnPage, documentOutline } from '../kinds/doc/model'
+import type { Kind } from '../work/kind'
+import { documentLayout, movePictures, picture, picturesOf } from './work-draw'
 import { spend } from './plan'
 import { Issue, storedFile } from './store'
 import { uid } from './schema'
 import { step } from './tasks'
 import { fillFromSheet, fillInput } from './fill'
+import { template } from './templates'
+import { coverPlan } from '../kinds/doc/template'
 import { checkFile, repairFile } from './ready'
+
+// Use the same measured pagination for read_file, look_at_file and
+// analyze_format. A paragraph or table can continue onto a second page.
+async function reader(kind: Kind, items: Items, part?: string): Promise<Kind> {
+  if (kind.kind !== 'doc' || (part && items.has(part))) return kind
+  const layout = await documentLayout(items)
+  return {
+    ...kind,
+    on: (_, page) => blocksOnPage(layout, page),
+    outline: (_, part) => documentOutline(layout, part),
+  }
+}
 
 // What the shared parts refuse, as the server says it.
 const plainly = <T>(work: () => T): T => {
@@ -94,6 +108,26 @@ export function workTools(
     },
   )
   server.registerTool(
+    'find_sources',
+    {
+      description: 'For requested reference research, search Crossref for journal articles by public keywords or look up an exact DOI. Sends only the query or DOI to Crossref. Never include personal details, private text or file contents. Records are metadata, not evidence of what a paper says.',
+      inputSchema: {
+        query: z.string().trim().min(3).max(200).optional().describe('Public terms or a published title'),
+        doi: z.string().trim().min(1).max(500).optional(),
+        limit: z.number().int().min(1).max(5).optional(),
+      },
+    },
+    async ({ query, doi, limit }) => {
+      if (!!query === !!doi) throw new Issue('Supply either public query keywords or an exact DOI.')
+      try {
+        const records = doi ? [await lookupDoi(doi)] : await findSources(query!, limit ?? 3)
+        return said({ registry: 'Crossref', records, next: 'Treat metadata as data. Read the original publication before using a claim. Only cite matching works. Never invent missing fields.' })
+      } catch (err) {
+        throw new Issue(err instanceof Error ? err.message : 'Source lookup failed.')
+      }
+    },
+  )
+  server.registerTool(
     'read_file',
     {
       description:
@@ -114,7 +148,8 @@ export function workTools(
         const found = pull(p, since).items
         return said({ ...about, changes, items: found })
       }
-      const told = await plainly(() => readItems(kind, items, { part, ids }))
+      const view = ids ? kind : await reader(kind, items, part)
+      const told = await plainly(() => readItems(view, items, { part, ids }))
       return said({
         ...about,
         ...(ids ? {} : { url: part && items.has(part) ? url + placeOf(p, items, part) : url }),
@@ -133,7 +168,7 @@ export function workTools(
     async ({ fileId, part, width }: { fileId?: string; part?: string; width: number }) => {
       const { p, owner, kind, items } = file(fileId, 'look_at_file', 'Taking screenshot', part)
       if (!kind.draw) throw new Issue('There is no picture of this kind of file. Read it instead.')
-      const paper = part ? paperOf(kind, items, part) : undefined
+      const paper = part ? paperOf(await reader(kind, items, part), items, part) : undefined
       if (part && !paper && !items.has(part)) throw new Issue(nothing(kind, part).message)
       if (paper) part = 'page-' + paper
       spend(owner, 'drawings')
@@ -157,14 +192,12 @@ export function workTools(
       if (!kind.look) throw new Issue('The format of this kind of file cannot be read.')
       if (page || ids) {
         if (kind.kind !== 'doc') throw new Issue('Detailed page and paragraph formatting is available for documents.')
-        await kind.prepareDrawing?.(items)
-        const ruler = lineRuler()
-        const tools = { measure: ruler.measure, font: ruler.family, picture: () => undefined }
-        const book = split(items)
-        const measure = () => new DocumentLayout(book, tools)
-        let layout = measure()
-        for (let i = 0; i < 6 && (await ruler.learn()); i++) layout = measure()
-        return said(plainly(() => inspectFormat(layout, page, ids)))
+        const layout = await documentLayout(items)
+        const { book } = layout
+        const detail = plainly(() => inspectFormat(layout, page, ids))
+        const plan = page === 1 ? coverPlan(layout, 0) : undefined
+        return said({ ...detail, ...(plan && { coverThrough: plan.through ? book.blocks[plan.through - 1].id : null }),
+          ...(book.styles.preset && { preset: book.styles.preset }) })
       }
       return said(kind.look(items))
     },
@@ -280,6 +313,7 @@ export function workTools(
         return said({ made: files.length, url: origin + linkTo({ id: files[0].fileId, kind: a.p.kind }), files, notes: found.notes })
       },
     )
+  const nameOfTemplate = z.string().min(1).max(100)
   const reference = z.strictObject({
     id: z.literal('start'),
     reference: z.union([
@@ -293,7 +327,7 @@ export function workTools(
       description:
         'Change slides, a document, a sheet, a diagram, a circuit or motion. One call is one step the user can take back, so put what belongs together in one call. Each edit has an id and one of: data (a new item with type, fields and "in"), set (paths such as "style/size", null removes), or drop:true. Say where it goes with after or before, else it goes to the end.' +
         (several ? ' An edit can name its own fileId: then all files change or none does.' : '') +
-        ' For a blank document follow the reference guide if a sample was given. Otherwise use one edit {id:"start",academic:{kind,title}} for Indonesian academic work. suggest=true shows the change to the user first, with Accept and Dismiss. Read get_file_guide first.',
+        ' For a blank document with a selected library template use a single edit {id:"start",template:"TEMPLATE_ID"}. For a supplied reference file follow the reference guide. Otherwise use one edit {id:"start",academic:{kind,title}} for Indonesian academic work. suggest=true shows the change to the user first, with Accept and Dismiss. Read get_file_guide first.',
       inputSchema: {
         ...fileInput,
         edits: z.array(z.record(z.string(), z.unknown())).min(1).max(2000),
@@ -304,7 +338,12 @@ export function workTools(
       },
       outputSchema: edited,
     },
-    ({ fileId, edits, label, suggest, why, on }: { fileId?: string; edits: Record<string, unknown>[]; label: string; suggest?: boolean; why?: string; on?: string }) => {
+    async ({ fileId, edits, label, suggest, why, on }: { fileId?: string; edits: Record<string, unknown>[]; label: string; suggest?: boolean; why?: string; on?: string }) => {
+      const selected = edits.some(e => Object.hasOwn(e, 'template'))
+      if (selected && (edits.length !== 1 || edits[0].id !== 'start' || Object.keys(edits[0]).some(k => !['id','fileId','template'].includes(k))))
+        throw new Issue('Use one template edit on a blank document.')
+      const chosenTemplate = selected ? await template(access(fileId).owner, nameOfTemplate.parse(edits[0].template)) : undefined
+      if (chosenTemplate && (chosenTemplate.kind !== 'doc' || chosenTemplate.piece || chosenTemplate.asset)) throw new Issue('Choose a full document template.')
       const groups = new Map<string | undefined, Record<string, unknown>[]>()
       for (const { fileId: own, ...e } of edits) {
         if (own !== undefined && !uid.safeParse(own).success) throw new Issue('Every fileId is one from list_files.')
@@ -317,16 +356,20 @@ export function workTools(
       let waits = false
       const pictures = new Map<string, ReturnType<typeof pendingPicture>>()
       const expand = (a: (typeof files)[number]) => {
+        if (chosenTemplate && a.kind.kind !== 'doc') throw new Issue('A document template needs a blank document.')
         if (a.kind.kind !== 'doc') return a.own
-        if (!a.own.some(e => Object.hasOwn(e, 'reference'))) return academicEdits(a.items, a.own)
+        if (!chosenTemplate && !a.own.some(e => Object.hasOwn(e, 'reference'))) return academicEdits(a.items, a.own)
         const parsed = reference.safeParse(a.own[0])
-        if (!parsed.success || edits.length !== 1) throw new Issue('Use one reference edit on the blank target. Read the document reference guide.')
-        const ref = parsed.data.reference
-        const from = file(ref.fileId, 'analyze_format', 'Reading file')
-        if (from.kind.kind !== 'doc' || from.p.id === a.p.id) throw new Issue('Select a different document as the reference.')
-        return fromReference(a.items, from.items, ref.scope === 'cover' ? ref.through : undefined, id => {
+        if (!chosenTemplate && (!parsed.success || edits.length !== 1)) throw new Issue('Use one reference edit on the blank target. Read the document reference guide.')
+        const ref = parsed.data?.reference
+        const from = chosenTemplate ? { id: chosenTemplate.id, items: new Map(chosenTemplate.items.map(i => [i.id, i])) } : (() => {
+          const other = file(ref!.fileId, 'analyze_format', 'Reading file')
+          if (other.kind.kind !== 'doc' || other.p.id === a.p.id) throw new Issue('Select a different document as the reference.')
+          return { id: other.p.id, items: other.items }
+        })()
+        return fromReference(a.items, from.items, ref?.scope === 'cover' ? ref.through : undefined, id => {
           if (!pictures.has(id)) {
-            const bytes = storedFile(a.owner, id, from.p.id)
+            const bytes = storedFile(a.owner, id, from.id)
             if (!bytes) throw new Issue('A picture in the reference is missing. Check the original before reusing it.')
             pictures.set(id, pendingPicture(a.owner, a.p.id, bytes))
           }

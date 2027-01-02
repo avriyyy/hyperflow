@@ -78,6 +78,7 @@ function write(items: Items, md: boolean) {
   if ([...items.values()].some((i) => ['comment', 'suggestion'].includes(i.type)))
     notes.add('Comments and suggestions remain in Hyperflow.')
   const escape = (s: string) => s.replace(/[\\*`_[\]~|]/g, '\\$&')
+  const cited = (text: string, url?: string) => url ? '[' + escape(text) + '](<' + url + '>)' : escape(text)
   const inline = (runs: DocRun[], markdown = true) =>
     runs
       .map((r) => {
@@ -86,7 +87,7 @@ function write(items: Items, md: boolean) {
           return markdown ? escape(text) : text
         }
         if (r.equation) return markdown ? '$' + r.equation + '$' : r.equation
-        if (r.citation) return markdown ? escape(refs.inline(r.citation)) : refs.inline(r.citation)
+        if (r.citation) return markdown ? refs.inlineParts(r.citation).map(p => cited(p.text, p.url)).join('') : refs.inline(r.citation)
         const plain = r.text.replaceAll('\f', '\n')
         if (!markdown) return plain
         let s = r.code ? '`' + plain + '`' : escape(plain)
@@ -102,7 +103,7 @@ function write(items: Items, md: boolean) {
   const data = blocks
     .map((b) => {
       if (b.type === 'equation') return md ? '$$\n' + b.latex + '\n$$' : b.latex
-      if (b.type === 'bibliography') return refs.entries.map((entry) => entry.text).join(md ? '\n\n' : '\n')
+      if (b.type === 'bibliography') return refs.entries.map((entry) => md ? cited(entry.text, entry.url) : entry.text).join(md ? '\n\n' : '\n')
       if (!md) {
         notes.add('Plain text keeps only words and line breaks.')
         return b.type === 'text' || b.type === 'footnote' ? inline(b.runs, false) : words(b)

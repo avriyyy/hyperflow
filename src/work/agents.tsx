@@ -1,5 +1,5 @@
-import { ArrowLeft, Check, ChevronRight, CircleDashed, Copy, Eye, EyeOff, MessageCircleQuestion, Mic, MousePointer2, PanelLeft, PictureInPicture2, Redo2, RotateCcw, Settings2, Square, SquarePen, Undo2, X } from 'lucide-react'
-import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode, type UIEvent } from 'react'
+import { ArrowDown, ArrowLeft, LayoutTemplate, Check, ChevronRight, CircleDashed, Copy, Eye, EyeOff, MessageCircleQuestion, Mic, MousePointer2, PanelLeft, PictureInPicture2, Redo2, RotateCcw, Settings2, Square, SquarePen, Undo2, X } from 'lucide-react'
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ago, api, message } from '../studio/client'
 import { AddFiles, Attached, Names, naming, near, Sent, useAttach } from './attach'
 import { AgentLogo } from '../studio/connect-agent'
@@ -9,6 +9,7 @@ import { Cover } from './cover'
 import { Flowy, type Mood } from './crew/flowy'
 import { moodFor, moodSaid, says } from './crew/mood'
 import { desktop } from './desktop'
+import type { TemplateCard } from '../library/model'
 import { inside, listenDraft, lookForRunners, setDrafted, takeHanded, useCrew, useDesk, useFocus, useRunners } from './desk'
 import { fileOffer, Marks, spotOf, Told, useMentions, type Offer } from './mention'
 import { about, urlOf } from './kinds'
@@ -188,7 +189,7 @@ export function Composer({ a, folder, fileId, task, started, halt, question }: {
     if (words) write(words)
   }, [task])
   useEffect(() => {
-    setDrafted({ spots: JSON.parse(marked), ink })
+    setDrafted({ spots: (JSON.parse(marked) as Offer['spot'][]).filter(s => !s.template), ink })
     return () => setDrafted()
   }, [marked, ink])
   useEffect(() => fileId ? listenDraft(fileId, (details) => {
@@ -214,28 +215,48 @@ export function Composer({ a, folder, fileId, task, started, halt, question }: {
     el.style.height = 'auto'
     el.style.height = Math.min(el.scrollHeight, 220) + 'px'
   }, [text])
-  const file = alone ? undefined : open,
-    selection = focus?.file === open?.id ? focus : undefined,
-    picked = selection && (selection.quote ? spotOf(selection)!.name : selection.cell ?? (selection.names.length > 1 ? selection.names.length + ' selected' : selection.names[0]))
+  const file = alone ? undefined : open
+  // A caret or a field selection is transient. Only @ or Quote attaches words.
+  const selection = focus?.file === file?.id ? focus : undefined
   const org = open?.org ?? task?.org ?? orgOf(a),
     here = open?.folder ?? task?.folder ?? folder ?? ''
   const files = near(a, here, org, file?.id)
   const asked = caret < 0 ? undefined : naming(text, caret)?.toLowerCase()
+  const hash = caret < 0 ? undefined : /(?:^|\s)#([^\s#]{0,64})$/.exec(text.slice(0, caret))?.[1].toLowerCase()
+  const [templates, showTemplates] = useState<TemplateCard[]>()
+  const choosing = hash !== undefined
+  useEffect(() => {
+    if (!choosing) return
+    let active = true
+    showTemplates(undefined)
+    api<TemplateCard[]>('templates').then(list => { if (active) showTemplates(list) },
+      e => { if (active) { showTemplates([]); toast.show(message(e)) } })
+    return () => { active = false }
+  }, [choosing])
   // The selection first, then what is in the open file, then other files.
   const names = useMemo((): Offer[] => {
+    if (hash !== undefined) return (templates ?? [])
+      .filter(t => (t.title + ' ' + t.tags.join(' ')).toLowerCase().includes(hash))
+      .sort((a, b) => Number(b.group === 'Yours') - Number(a.group === 'Yours') ||
+        Number(b.kind === file?.kind) - Number(a.kind === file?.kind))
+      .slice(0, 8).map(t => ({
+        spot: { template: true, file: t.id, name: t.title.slice(0, 74) },
+        group: t.group === 'Yours' ? 'Your templates' : 'Templates',
+        hint: about(t.kind).title, icon: LayoutTemplate,
+      }))
     if (asked === undefined) return []
-    const now = file && spotOf(focus),
+    const now = file && spotOf(selection),
       icon = about(open?.kind).icon
     return [
       ...(now && now.name.toLowerCase().includes(asked) ? [{ spot: now, hint: 'Selected', group: open!.name, icon: MousePointer2 }] : []),
       ...(file ? (inside.find?.(asked) ?? []).slice(0, 6).map((v) => ({ ...v, group: open!.name, icon })) : []),
       ...files.filter((f) => f.name.toLowerCase().split(/\s+/).some((w) => w.startsWith(asked)) || f.name.toLowerCase().startsWith(asked)).slice(0, 5).map(fileOffer),
     ]
-  }, [asked, file?.id, focus])
+  }, [asked, file?.id, file?.kind, selection, hash, templates])
   const named = Math.min(at, names.length - 1)
   function mention(f: (typeof names)[number]) {
     stand(-1)
-    said.add(f.spot, text.slice(0, caret).lastIndexOf('@'), caret)
+    said.add(f.spot, text.slice(0, caret).lastIndexOf(f.spot.template ? '#' : '@'), caret)
   }
   async function send(answer = text) {
     const say = answer.trim()
@@ -243,7 +264,7 @@ export function Composer({ a, folder, fileId, task, started, halt, question }: {
     hear.stop(false)
     wait(true)
     try {
-      const about = !question && file && selection && (selection.part || selection.ids.length) ? { part: selection.part, ids: selection.ids.slice(0, 100), names: selection.names.slice(0, 100), cell: selection.cell, quote: selection.quote } : undefined
+      const about = !question && selection?.part ? { part: selection.part } : undefined
       const made = await api<TaskView>(task ? 'tasks/' + task.id : 'tasks', {
         text: say,
         file: question ? question.file : file?.id,
@@ -300,7 +321,6 @@ export function Composer({ a, folder, fileId, task, started, halt, question }: {
           <OpenIcon />
           <span>
             <b>{open.name}</b>
-            {!alone && picked && <> · {picked}</>}
           </span>
         </button>
       )}
@@ -324,6 +344,9 @@ export function Composer({ a, folder, fileId, task, started, halt, question }: {
         }}
       >
         {names.length > 0 && <Names list={names} at={named} pick={mention} />}
+        {choosing && !names.length && <div className="w-names" role="status">
+          <h4>{templates ? 'No matching templates' : 'Loading templates…'}</h4>
+        </div>}
         <Attached to={adds} />
         <div className="w-write">
         <Marks text={text} spots={said.spots} />
@@ -347,6 +370,8 @@ export function Composer({ a, folder, fileId, task, started, halt, question }: {
           onKeyDown={(e) => {
             e.stopPropagation()
             if (hear.on && e.key === 'Escape') return e.preventDefault(), hear.stop()
+            if (choosing && e.key === 'Escape') return stand(-1)
+            if (choosing && !templates && e.key === 'Enter') return e.preventDefault()
             if (names.length && !e.nativeEvent.isComposing) {
               const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]
               if (step) return e.preventDefault(), point((named + step + names.length) % names.length)
@@ -554,67 +579,76 @@ function ResponseFooter({ message, text, runners, task, elapsed }: { message: Sa
 function useFollowResponse(ready: boolean, prompt?: number) {
   const end = useRef<HTMLDivElement>(null)
   const body = useRef<HTMLDivElement>(null)
-  const following = useRef(true)
-  const applied = useRef(0)
-  const frame = useRef(0)
+  const jump = useRef<() => void>(null)
+  const [paused, setPaused] = useState(false)
 
   useLayoutEffect(() => {
     const el = end.current, content = body.current
     if (!el || !content) return
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)')
-    let lastFrame = 0
+    let lastFrame = 0, frame = 0, applied = 0, following = true
+    let width = el.clientWidth, height = el.clientHeight
     const bottom = () => Math.max(0, el.scrollHeight - el.clientHeight)
-    const tick = (now: number) => {
-      frame.current = 0
-      if (!following.current) return
-      const target = bottom()
-      if (Math.abs(Math.min(applied.current, target) - el.scrollTop) >= 1 && target - el.scrollTop >= 12) {
-        following.current = false
-        return
+    // A growing answer moves the bottom without moving the reader. Only pause
+    // if the scroll position changed independently of our last animation frame.
+    const track = (target: number) => {
+      const near = target - el.scrollTop < 3
+      // Docking or resizing can clamp scrollTop before the text wraps again.
+      const resized = width !== el.clientWidth || height !== el.clientHeight
+      width = el.clientWidth
+      height = el.clientHeight
+      const moved = !resized && Math.abs(applied - el.scrollTop) >= 1
+      if ((near || moved) && following !== near) {
+        following = near
+        setPaused(!near)
       }
+      applied = el.scrollTop
+    }
+    const tick = (now: number) => {
+      frame = 0
+      const target = bottom()
+      track(target)
+      if (!following) return
       const remaining = target - el.scrollTop
       if (remaining <= 1 || reduceMotion.matches) {
         el.scrollTop = target
-        applied.current = el.scrollTop
+        applied = el.scrollTop
         return
       }
       const dt = lastFrame ? Math.min(now - lastFrame, 50) : 16
       lastFrame = now
       el.scrollTop += Math.max(1, remaining * (1 - Math.exp(-dt / 60)))
-      applied.current = el.scrollTop
-      frame.current = requestAnimationFrame(tick)
+      applied = el.scrollTop
+      frame = requestAnimationFrame(tick)
     }
+    const onScroll = () => track(bottom())
     const follow = () => {
-      if (following.current && !frame.current) {
+      onScroll()
+      if (following && !frame) {
         lastFrame = 0
-        frame.current = requestAnimationFrame(tick)
+        frame = requestAnimationFrame(tick)
       }
     }
-    following.current = true
-    el.scrollTop = bottom()
-    applied.current = el.scrollTop
+    jump.current = () => {
+      el.scrollTop = bottom()
+      applied = el.scrollTop
+      following = true
+      setPaused(false)
+    }
+    jump.current()
+    el.addEventListener('scroll', onScroll)
     const observer = new ResizeObserver(follow)
     observer.observe(el)
     observer.observe(content)
     return () => {
       observer.disconnect()
-      cancelAnimationFrame(frame.current)
-      frame.current = 0
+      el.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(frame)
+      jump.current = null
     }
   }, [ready, prompt])
 
-  return {
-    end,
-    body,
-    onScroll: (event: UIEvent<HTMLDivElement>) => {
-      const el = event.currentTarget
-      const bottom = Math.max(0, el.scrollHeight - el.clientHeight)
-      // Ignore the frames we applied and the browser clamping a shorter reply.
-      if (Math.abs(Math.min(applied.current, bottom) - el.scrollTop) < 1) return
-      following.current = bottom - el.scrollTop < 12
-      applied.current = el.scrollTop
-    },
-  }
+  return { end, body, paused, jump: () => jump.current?.() }
 }
 
 function Conversation({ a, id, back, now }: { a: Account; id: string; back(): void; now?: string }) {
@@ -625,7 +659,7 @@ function Conversation({ a, id, back, now }: { a: Account; id: string; back(): vo
   const [task, load] = useState<TaskView>(),
     [sure, ask] = useState('')
   const lastPrompt = task?.said.reduce<number | undefined>((last, s) => s.who === 'user' ? s.n : last, undefined)
-  const { end, body, onScroll } = useFollowResponse(!!task, lastPrompt)
+  const { end, body, paused, jump } = useFollowResponse(!!task, lastPrompt)
   // What was said before this was opened does not play again.
   const old = useRef<number>(undefined)
   const stamp = brief && brief.changed + brief.state
@@ -700,9 +734,8 @@ function Conversation({ a, id, back, now }: { a: Account; id: string; back(): vo
         className="w-talk"
         style={{ '--ink': task.color } as CSSProperties}
         ref={end}
-        onScroll={onScroll}
       >
-        <div className="w-talk-body">
+        <div className="w-talk-body" ref={body}>
           {groups.map((g, i) =>
             Array.isArray(g) ? (
               live && i === groups.length - 1 ? <Live key={g[0].n} list={g} task={task} /> : <Steps key={g[0].n} list={g} task={task} take={take} />
@@ -776,6 +809,13 @@ function Conversation({ a, id, back, now }: { a: Account; id: string; back(): vo
           </div>
         </div>
       </div>
+      {paused && (
+        <div className="w-talk-jump">
+          <Button tip="Jump to latest" onClick={jump} onMouseDown={(e) => e.preventDefault()}>
+            <ArrowDown aria-hidden="true" />
+          </Button>
+        </div>
+      )}
       <Composer key={id} a={a} fileId={now} task={brief ?? task} started={load} question={pending && { message: pending, file: promptMessage?.file }} halt={live ? () => void act('stop') : undefined} />
       {sure && (
         <Dialog title="Undo all?" close={() => ask('')}>

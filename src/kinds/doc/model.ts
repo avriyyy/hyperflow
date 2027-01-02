@@ -8,6 +8,8 @@ import { wearFormat } from './format'
 import { fieldsOf, guessFields } from './fields'
 import { guide, topics } from './guide'
 import { academicChecks } from './academic'
+import { applyPreset } from './template'
+import { sourceLink, validDoi } from './sources'
 import { adopt, host } from './host'
 import { piece } from './piece'
 import { readable, wear } from '../../work/brand'
@@ -18,6 +20,37 @@ function luminance(color: string) {
     .map((n) => (n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4))
   return 0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05
 }
+export function blocksOnPage(l: Layout, page: number) {
+  return Array.from(l.pages.get(page - 1) ?? [], i => l.book.blocks[i].id)
+}
+export function documentOutline(l: Layout, part?: string) {
+  const { book } = l
+  return [
+    l.count + (l.tools === estimate ? ' estimated' : '') + ' page(s) · ' + book.page.id + ' (page) · ' + book.styles.id + ' (styles) · each line: p<page on paper> <id> <style> <words>',
+    ...(!part ? fieldsOf(book).slice(0, 80).map((f) => 'field ' + f.name + (f.value ? ' = ' + f.value.replace(/\s+/g, ' ').slice(0, 80) : ' (empty)') + (f.ids.length > 1 ? ', in ' + f.ids.length + ' places' : '')) : []),
+    ...(!part ? book.sources.map((source) => source.id + ' source ' + source.title + (l.references.cited.has(source.id) ? '' : ' (uncited)')) : []),
+    ...book.blocks.flatMap((b, i) => {
+      const f = l.frames[i]
+      if (part && part !== b.id && !l.pages.get(Number(part) - 1)?.has(i)) return []
+      return [
+        'p' +
+          (f.page + 1) +
+          (l.pageNumber(f.page) !== String(f.page + 1) ? ' [' + (l.pageNumber(f.page) || 'unnumbered') + ']' : '') +
+          ' ' +
+          b.id +
+          ' ' +
+          (b.type === 'text' ? role(b) : b.type === 'break' && b.kind === 'section' ? 'section (' +
+            l.pageAt(f.page).paper + ', ' + l.pageAt(f.page).columns + ' column(s))' : b.type) +
+          ' ' + (l.structure.targets.get(b.id)?.label ? l.structure.targets.get(b.id)!.label + ' ' : '') +
+          (b.type === 'text' ? b.runs.map((run) => run.reference ? l.referenceText(run.reference) :
+            run.citation ? l.references.inline(run.citation) : run.equation ?? run.text).join('') : words(b))
+            .replace(/\s+/g, ' ')
+            .slice(0, level(String(b.style)) ? 180 : 65),
+      ]
+    }),
+  ].join('\n')
+}
+
 export const doc: Kind = {
   kind: 'doc',
   title: 'Document',
@@ -47,20 +80,22 @@ export const doc: Kind = {
       for (const n of ['title', 'heading1', 'heading2', 'heading3', 'heading4']) put(n, { ...(heading ? { font: heading } : {}), ...(accent ? { color: accent } : {}) })
     return JSON.stringify(names) === JSON.stringify(styles.names ?? {}) || !items.has(styles.id) ? [] : [{ id: styles.id, set: { names } }]
   },
-  settle(items, changed) {
+  settle(items, changed, was) {
     const { styles } = split(items)
+    const preset = styles.preset && was.get(styles.id)?.preset ? styles.preset : undefined
     return [...changed].flatMap((id) => {
       const b = items.get(id),
         n = b?.type === 'text' && typeof b.style === 'string' ? b.style : undefined
-      if (!n || Object.hasOwn(roles, n) || Object.hasOwn(styles.names ?? {}, n)) return []
-      const known = roleNamed(n)
-      return known ? [{ id, set: { style: known } }] : []
+      const set = b && preset ? applyPreset(preset, b, was.get(id)) : {}
+      if (n && !Object.hasOwn(roles, n) && !Object.hasOwn(styles.names ?? {}, n)) {
+        const known = roleNamed(n)
+        if (known) set.style = known
+      }
+      return Object.keys(set).length ? [{ id, set }] : []
     })
   },
   on(items, page) {
-    const book = split(items),
-      l = new Layout(book, estimate)
-    return book.blocks.filter((_, i) => l.frames[i].page + 1 === page).map((b) => b.id)
+    return blocksOnPage(new Layout(split(items), estimate), page)
   },
   parts(items) {
     const l = new Layout(split(items), estimate)
@@ -73,32 +108,7 @@ export const doc: Kind = {
     return drawPage(l, p >= 0 && p < l.count ? p : 0)
   },
   outline(items, part) {
-    const book = split(items),
-      l = new Layout(book, estimate)
-    return [
-      l.count + ' estimated page(s) · ' + book.page.id + ' (page) · ' + book.styles.id + ' (styles) · each line: p<page on paper> <id> <style> <words>',
-      ...(!part ? fieldsOf(book).slice(0, 80).map((f) => 'field ' + f.name + (f.value ? ' = ' + f.value.replace(/\s+/g, ' ').slice(0, 80) : ' (empty)') + (f.ids.length > 1 ? ', in ' + f.ids.length + ' places' : '')) : []),
-      ...(!part ? book.sources.map((source) => source.id + ' source ' + source.title + (l.references.cited.has(source.id) ? '' : ' (uncited)')) : []),
-      ...book.blocks.flatMap((b, i) => {
-        const f = l.frames[i]
-        if (part && part !== b.id && part !== String(f.page + 1)) return []
-        return [
-          'p' +
-            (f.page + 1) +
-            (l.pageNumber(f.page) !== String(f.page + 1) ? ' [' + (l.pageNumber(f.page) || 'unnumbered') + ']' : '') +
-            ' ' +
-            b.id +
-            ' ' +
-            (b.type === 'text' ? role(b) : b.type === 'break' && b.kind === 'section' ? 'section (' +
-              l.pageAt(f.page).paper + ', ' + l.pageAt(f.page).columns + ' column(s))' : b.type) +
-            ' ' + (l.structure.targets.get(b.id)?.label ? l.structure.targets.get(b.id)!.label + ' ' : '') +
-            (b.type === 'text' ? b.runs.map((run) => run.reference ? l.referenceText(run.reference) :
-              run.citation ? l.references.inline(run.citation) : run.equation ?? run.text).join('') : words(b))
-              .replace(/\s+/g, ' ')
-              .slice(0, level(String(b.style)) ? 180 : 65),
-        ]
-      }),
-    ].join('\n')
+    return documentOutline(new Layout(split(items), estimate), part)
   },
   check(items, changed, ready) {
     const book = split(items),
@@ -127,14 +137,25 @@ export const doc: Kind = {
       if (p.inner - (p.columns - 1) * p.gap * mm < 30 || p.h - (p.top + p.bottom) * mm < 30)
         out.push({ id: p.id, level: 'error', text: 'The margins leave no room for text.' })
     }
+    const locators = new Map<string, string>()
     for (const source of book.sources) {
       if (!l.references.cited.has(source.id)) continue
+      const url = sourceLink(source)
+      const doi = validDoi(source.doi)
+      const key = doi ? doi.toLowerCase() : url
+      if (key) {
+        const duplicate = locators.get(key)
+        if (duplicate) out.push({ id: source.id, level: 'warning', text: 'Same source link as ' + duplicate + '. Check for duplicate records.' })
+        else locators.set(key, source.id)
+      }
+      if (source.doi && !doi) out.push({ id: source.id, level: 'warning', text: 'Invalid DOI. Check it against the publisher record.' })
       const missing = [
         !source.title && 'title',
         !source.authors.length && 'author',
         ['article', 'chapter', 'conference'].includes(source.kind) && !source.container && 'publication title',
         ['book', 'thesis', 'report'].includes(source.kind) && !source.publisher && 'publisher or institution',
-        source.kind === 'web page' && !source.url && !source.doi && 'URL or DOI',
+        ['article', 'conference', 'thesis'].includes(source.kind) && !source.year && 'publication year',
+        !['book', 'chapter'].includes(source.kind) && !url && 'verified URL or DOI if available (never guess)',
       ].filter(Boolean)
       if (missing.length) out.push({ id: source.id, level: 'warning', text: 'Cited source needs ' + missing.join(', ') + '.' })
     }

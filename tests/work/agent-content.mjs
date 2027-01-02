@@ -101,7 +101,11 @@ for (const kind of ['makalah', 'laporan', 'praktikum', 'skripsi', 'proposal']) {
     assert.deepEqual(numbered.frames.slice(index, index + 3).map(f => f.boxes[0].prefix), ['1.', '2.', 'a.'])
     const list = inspectFormat(numbered, undefined, ['nested']).blocks[0]
     assert.equal(list.paragraph.first, -6.35)
-    assert.equal(list.paragraph.left, 12.7)
+    assert.equal(list.paragraph.left, 18.85)
+    assert.equal(list.paragraph.align, 'justify')
+    const first = inspectFormat(numbered, undefined, ['bab3-2-text']).blocks[0]
+    assert.equal(first.paragraph.left, 12.5)
+    assert.equal(first.paragraph.first, -6.35)
     assert.equal(list.paragraph.size, 12)
   } else {
     apply(doc, items, undo)

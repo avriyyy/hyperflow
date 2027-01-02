@@ -12,6 +12,7 @@ import { name, uid } from './schema'
 import { db, id as newId, Issue, read, root, transaction } from './store'
 import { putBack } from './trail'
 import { undo as undoWork } from './work'
+import { templates } from './templates'
 import { checkFolder, onLeave } from './workspace'
 
 // What people ask agents to do, and what came of it. An agent on the computer of the
@@ -169,7 +170,10 @@ export const taskShape = z.object({
     .optional(),
   with: z.array(z.union([z.strictObject({ id: uid }), z.strictObject({ file: uid })])).max(most, 'Attach up to ' + most + ' files.').optional(),
   spots: z
-    .array(z.strictObject({ file: uid, name: z.string().min(1).max(80), part: z.string().max(100).optional(), ids: z.array(z.string().max(100)).max(100).optional(), cell: z.string().max(40).optional(), quote: z.string().max(2000).optional() }))
+    .array(z.union([
+      z.strictObject({ file: z.string().max(100), name: z.string().min(1).max(80), template: z.literal(true) }),
+      z.strictObject({ file: uid, name: z.string().min(1).max(80), part: z.string().max(100).optional(), ids: z.array(z.string().max(100)).max(100).optional(), cell: z.string().max(40).optional(), quote: z.string().max(2000).optional() }),
+    ]))
     .max(20)
     .optional(),
   to: uid.optional(),
@@ -188,7 +192,15 @@ const along = (owner: string, task: string, list: Ask['with'], at: { org?: unkno
       })
     : undefined
 // Only files the person has can be named.
-const known = (owner: string, spots: Ask['spots'], at: { org?: unknown; folder?: unknown }) => (spots?.length ? spots.filter((s) => beside(at, read(owner, s.file))) : undefined)
+function known(owner: string, spots: Ask['spots'], at: { org?: unknown; folder?: unknown }) {
+  if (!spots?.length) return
+  const cards = spots.some(s => 'template' in s) ? templates(owner) : []
+  return spots.filter(s => {
+    if (!('template' in s)) return beside(at, read(owner, s.file))
+    if (!cards.some(t => t.id === s.file)) throw new Issue('This template is no longer available. Choose another with #.')
+    return true
+  })
+}
 export function ask(owner: string, v: Ask) {
   const open = v.file ? read(owner, v.file) : undefined
   // Where the file is, whatever the page believes.
@@ -411,7 +423,8 @@ function brief(r: Row, link: (file: string, kind?: string) => string) {
       // What each @name in the message stands for.
       ...(spots?.length
         ? {
-            named: spots.flatMap((s) => {
+            templates: spots.filter(s => s.template).map(s => ({ written: '#' + s.name, template: s.file })),
+            named: spots.filter(s => !s.template).flatMap((s) => {
               const v = nameOf.get(s.file, r.owner)
               return v ? [{ written: '@' + s.name, fileId: s.file, file: String(v.name), kind: String(v.kind ?? 'design'), ...(s.part && { part: s.part }), ...(s.ids?.length && { ids: s.ids }), ...(s.cell && { cells: s.cell }), ...(s.quote && { words: s.quote }) }] : []
             }),

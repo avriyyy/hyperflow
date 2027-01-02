@@ -1,6 +1,6 @@
 import type { Drawing, DrawTools, Run } from '../../work/kind'
 import { escapeXml as e, link } from '../../work/xml'
-import { bookReferences, face, grid, indents, level, lineOf, marker, mm, number, pt, role, sectionPage, settings, words, type Block, type Book, type CrossReference, type DocRun, type Face } from './data'
+import { bibliographyFace, bookReferences, contentsFace, face, grid, indents, level, lineOf, marker, mm, number, pt, role, sectionPage, settings, words, type Block, type Book, type CrossReference, type DocRun, type Face } from './data'
 
 import { equation, formulaSvg, type Formula } from './equations'
 import { fieldsOf, saying } from './fields'
@@ -16,7 +16,8 @@ export function font(f: Face, r: Run) {
     italic: r.italic ?? f.italic,
   }
 }
-type Fragment = { run: Run; w: number; tab?: { from: number; dots?: number }; target?: string; citeTargets?: { id: string; x: number; w: number }[]; math?: { formula: Formula; scale: number; from: number } }
+type SourceTarget = { id: string; url?: string; title?: string }
+type Fragment = { run: Run; w: number; tab?: { from: number; dots?: number }; target?: string; citeTargets?: (SourceTarget & { x: number; w: number })[]; math?: { formula: Formula; scale: number; from: number } }
 export type Line = { parts: Fragment[]; from: number; to: number; w: number; h: number; extra: number; baseline: number; depth: number; pageBreak?: boolean }
 export type Box = {
   p: number
@@ -38,6 +39,7 @@ export type Box = {
   prefix?: string
   target?: string
   anchor?: string
+  source?: SourceTarget
   cell?: [number, number]
 }
 type Cursor = {
@@ -129,7 +131,7 @@ export function wrap(
     line.extra = (full ? free : Math.min(0, free)) / (gaps - trailingCount)
   }
   function measureAligned() {
-    if (f.align !== 'center' && f.align !== 'right') return
+    if (f.align !== 'center' && f.align !== 'right' && line.parts.length < 2) return
     for (const part of line.parts) {
       if (part.tab || part.math || part.citeTargets) continue
       const measured = measureWord(tools, font(f, part.run))(part.run.text)
@@ -226,7 +228,7 @@ export function wrap(
         let prefix = '', x = 0
         last!.citeTargets = parts.map((part) => {
           prefix += part.text
-          const next = measure(prefix), link = { id: 'source-' + part.id, x, w: next - x }
+          const next = measure(prefix), link = { id: 'source-' + part.id, title: part.title, url: part.url, x, w: next - x }
           x = next
           return link
         })
@@ -236,7 +238,17 @@ export function wrap(
     // An empty field shows its name. The brackets around it take no room.
     const blank = r.text.includes('{{')
     let name: DocRun | undefined
-    for (const word of r.text.match(blank ? /\f|\n|\t|\{\{(?=[^\{\}\n]+\}\})|(?<=\{\{[^\{\}\n]+)\}\}|[^\S\n\t]+|(?:(?!\{\{|\}\})[^\s-])+-?|-+|./gu : /\f|\n|\t|[^\S\n\t]+|[^\s-]+-?|-+/gu) ?? []) {
+    // Keep a measurement and its unit together without modifying the source.
+    const tokens = r.text.match(blank
+      ? /\f|\n|\t|\{\{(?=[^\{\}\n]+\}\})|(?<=\{\{[^\{\}\n]+)\}\}|[^\S\n\t]+|(?:(?!\{\{|\}\})[^\s-])+-?|-+|./gu
+      : /https?:\/\/\S+|\d+(?:[.,]\d+)?[ \u00a0](?:[mkMµ]?(?:Ω|V|A|W|Hz)|°[CF]|mm|cm|km|m|kg|mg|g|ms|s|mL|L|%)[.,;:)]*(?=\s|$)|\f|\n|\t|[^\S\n\t]+|[^\s-]+-?|-+/gu) ?? []
+    // Wrap visible publication URLs at path or query boundaries. Keep the
+    // complete address and character offsets intact for links and copying.
+    const words = !blank && /https?:\/\//.test(r.text)
+      ? tokens.flatMap(token =>
+          /^https?:/.test(token) ? token.split(/(?<=[^/][/+?&_=-])(?=[^/])/u) : token)
+      : tokens
+    for (const word of words) {
       if (blank && (word === '{{' || word === '}}') && (word === '}}') === !!name) {
         name = word === '{{' ? { color: '#245481', mark: '#e2eefb' } as DocRun : undefined
         line.parts.push({ run: { ...r, text: '' }, w: 0 })
@@ -278,7 +290,13 @@ export function wrap(
           if (line.w && line.w + grow(cw) > limit) end()
           add(char, cw)
         }
-      else add(word, w)
+      else {
+        add(word, w)
+        if (word.includes(' ')) {
+          gaps++
+          spaces += measure(' ')
+        }
+      }
     }
   }
   justify(false)
@@ -585,38 +603,46 @@ export class Layout {
           c.y += 24
         }
       } else if (b.type === 'bibliography') {
-        const apa = (this.book.page.citationStyle ?? 'APA 7') === 'APA 7'
-        const entryFace: Face = { ...body, align: 'left', line: apa ? 2 : body.line }
+        const entryFace = bibliographyFace(this.book, this.references.entries.length)
+        const indent = entryFace.left * mm
         for (const entry of this.references.entries) {
-          const indent = (apa ? 12.7 : 7) * mm
-          const lines = wrap(entry.runs, entryFace, (n) => width - (n ? indent : 0), t)
+          const source = { id: 'source-' + entry.source.id, title: entry.source.title, url: entry.url }
+          const inset = (n: number) => n || entry.marker ? indent : 0
+          const lines = wrap(entry.runs, entryFace, n => width - inset(n), t)
+          c.y += entryFace.before * pt
           fit(lines[0].h + (lines[1]?.h ?? 0))
           for (const [n, l] of lines.entries()) {
             fit(l.h)
-            line(l, entryFace, left() + (n ? indent : 0), c.y, width - (n ? indent : 0))
-            if (!n) boxes.at(-1)!.anchor = 'source-' + entry.source.id
+            if (!n && entry.marker) {
+              label(entry.marker, entryFace, left(), c.y, indent)
+              boxes.at(-1)!.source = source
+            }
+            line(l, entryFace, left() + inset(n), c.y, width - inset(n))
+            boxes.at(-1)!.source = source
+            if (!n) boxes.at(-1)!.anchor = source.id
             c.y += l.h
           }
-          if (!apa) c.y += 6
+          c.y += entryFace.after * pt
         }
       } else if (b.type === 'toc') {
         const kind = b.list === 'figures' ? 'image' : b.list === 'tables' ? 'table' : 'heading'
+        const entryFace = contentsFace(styles)
         for (const [id, entry] of this.structure.targets) {
           if (entry.kind !== kind || entry.depth > (b.depth ?? 4) || (kind !== 'heading' && !entry.title && !entry.label)) continue
           const x = (entry.depth - 1) * 16
-          const entryFace: Face = { ...body, align: 'left' }
+          c.y += entryFace.before * pt
           const ls = wrap([{ text: targetText(entry) }], entryFace, () => width - (b.list || b.dots ? 48 : 40) - x, t)
           fit(total(ls.map((l) => l.h)))
           const number = this.pageNumber(this.frames[entry.index]?.page ?? 0)
           const last = ls.at(-1)!
           const baseline = c.y + total(ls.slice(0, -1).map(l => l.h))
           if (number) {
-            label(number, { ...body, align: 'right' }, left(), baseline, width)
+            label(number, { ...entryFace, align: 'right' }, left(), baseline, width)
             boxes.at(-1)!.target = id
           }
           if (number && b.dots) {
-            const dotWidth = t.measure('.', font(body, { text: '.' }))
-            const dots = dotWidth ? Math.max(0, Math.min(400, Math.floor((width - x - last.w - 42) / dotWidth))) : 0
+            const dotWidth = t.measure('.', font(entryFace, { text: '.' }))
+            const dots = dotWidth ? Math.max(0, Math.min(400, Math.floor((width - x - last.w - boxes.at(-1)!.w - 10) / dotWidth))) : 0
             if (dots) label('.'.repeat(dots), entryFace, left() + x + last.w + 5, baseline, width)
           }
           for (const l of ls) {
@@ -624,7 +650,7 @@ export class Layout {
             boxes.at(-1)!.target = id
             c.y += l.h
           }
-          c.y += 4
+          c.y += entryFace.after * pt
         }
       } else if (b.type === 'footnote' && (!b.on || !this.ids.has(b.on))) {
         const f = { ...body, size: 9 },
@@ -836,6 +862,17 @@ export function svgBox(b: Box, t: DrawTools) {
     })
     .join('')
 }
+// Keep the click area for each separate source identical on screen and in PDF.
+export function sourceLinks(b: Box) {
+  const links: (SourceTarget & { x: number; y: number; w: number; h: number })[] = []
+  if (b.source?.url) links.push({ ...b.source, x: b.x, y: b.y, w: b.w, h: b.h })
+  let x = b.x
+  for (const part of b.line?.parts ?? []) {
+    for (const entry of part.citeTargets ?? []) links.push({ ...entry, x: x + entry.x, y: b.y, h: b.h })
+    x += part.w + (b.line?.extra ?? 0) * (part.run.text.split(' ').length - 1)
+  }
+  return links
+}
 function navigation(layout: Layout, p: number, boxes: Box[]): NonNullable<Drawing['navigation']> {
   const anchors: NonNullable<Drawing['navigation']>['anchors'] = []
   const links: NonNullable<Drawing['navigation']>['links'] = []
@@ -849,12 +886,12 @@ function navigation(layout: Layout, p: number, boxes: Box[]): NonNullable<Drawin
   for (const b of boxes) {
     if (b.anchor) anchors.push({ id: b.anchor, x: b.x, y: b.y })
     if (b.target) links.push({ id: b.target, x: b.x, y: b.y, w: b.w, h: b.h })
+    links.push(...sourceLinks(b))
     let x = b.x
     for (const part of b.line?.parts ?? []) {
       const id = part.target ?? (part.run.link?.startsWith('#') ? part.run.link.slice(1) : undefined)
       const w = part.w + (b.line?.extra ?? 0) * (part.run.text.split(' ').length - 1)
       if (id) links.push({ id, x, y: b.y, w, h: b.h })
-      for (const entry of part.citeTargets ?? []) links.push({ ...entry, x: x + entry.x, y: b.y, h: b.h })
       x += w
     }
   }

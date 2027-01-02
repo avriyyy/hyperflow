@@ -119,7 +119,7 @@ export type Drawing = {
   letters?: { text: number; small: number }
   navigation?: {
     anchors: { id: string; x: number; y: number; title?: string; depth?: number }[]
-    links: { id: string; x: number; y: number; w: number; h: number }[]
+    links: { id: string; url?: string; x: number; y: number; w: number; h: number }[]
   }
 }
 

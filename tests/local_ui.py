@@ -89,9 +89,12 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         inspector.get_by_role('tab', name='Format').press('ArrowRight')
         expect(inspector.get_by_role('tab', name='Page')).to_have_attribute('aria-selected', 'true')
         inspector.get_by_role('tab', name='Fields').click()
-        expect(inspector.locator('.doc-fill')).to_have_count(6)
+        expect(inspector.locator('.doc-fill')).to_have_count(7)
+        inspector.get_by_role('button', name='Show Test 1 on the page', exact=True).click()
+        expect(inspector.get_by_label('Field name', exact=True)).to_have_count(0)
+        expect(inspector.get_by_label('Test 7', exact=True)).to_be_in_viewport()
         inspector.get_by_role('button', name='Next fields').click()
-        expect(inspector.get_by_label('Test 7', exact=True)).to_be_visible()
+        expect(inspector.get_by_label('Test 8', exact=True)).to_be_visible()
         inspector.get_by_role('searchbox').fill('Test 62')
         inspector.get_by_label('Test 62', exact=True).fill('Found')
         expect(page.locator('.doc-host .ProseMirror')).to_contain_text('Found')
@@ -214,7 +217,22 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         expect(panel.locator('.w-reply-code').get_by_role('button', name='Copied')).to_be_visible()
         assert page.evaluate('navigator.clipboard.readText()').replace('\r\n', '\n') == 'if (n < 2) {\n  n++\n}'
         paste_into_document('Edit row 2 column 2')
-        panel.locator('.w-talk').evaluate("el => el.style.maxHeight = '160px'")
+        talk = panel.locator('.w-talk')
+        jump = panel.get_by_role('button', name='Jump to latest')
+        def at_latest():
+            page.wait_for_function('''() => {
+              const talk = document.querySelector('.w-talk')
+              return talk && talk.scrollHeight > talk.clientHeight && talk.scrollHeight - talk.scrollTop - talk.clientHeight < 3
+            }''')
+            expect(jump).to_have_count(0)
+        talk.evaluate("el => el.style.maxHeight = '160px'")
+        at_latest()
+        talk.evaluate('el => el.scrollTop -= 12')
+        expect(jump).to_be_visible()
+        jump.click()
+        at_latest()
+        talk.evaluate('el => el.scrollTop = 0')
+        expect(jump).to_be_visible()
         motion = page.evaluate('() => [motion.peak, motion.positions.size, [...motion.moods]]')
         print('Cursor count, distinct positions and moods', motion, flush=True)
         assert sorted(page.evaluate('() => [...controls]')) == ['Send', 'Stop']
@@ -243,11 +261,21 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         assert page.locator('.w-tab[data-on]').first.evaluate("e=>getComputedStyle(e,'::before').animationName") == 'none'
         expect(panel.locator('.w-answer')).to_have_count(1)
         expect(panel.locator('.w-sign[data-live] .flowy')).to_have_count(0)
-        talk = panel.locator('.w-talk')
+        at_latest()
         talk.evaluate('el => { el.scrollTop = 0 }')
+        expect(jump).to_be_visible()
         expect(final_responses).to_have_count(2, timeout=60000)
         assert talk.evaluate('el => el.scrollTop') < 3
-        talk.evaluate('el => { el.scrollTop = el.scrollHeight }')
+        jump.press('Enter')
+        at_latest()
+        # The button must resume following, including later changes in height.
+        talk.evaluate("el => el.style.maxHeight = '115px'")
+        at_latest()
+        talk.evaluate('el => el.scrollTop = 0')
+        expect(jump).to_be_visible()
+        talk.evaluate('el => el.scrollTop = el.scrollHeight')
+        at_latest()
+        talk.evaluate("el => el.style.maxHeight = '160px'")
         for _ in range(100):
             if '"Rani"' in latest_prompt():
                 break
@@ -256,10 +284,7 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         expect(panel.locator('textarea')).to_be_enabled(timeout=20000)
         expect(page.locator('.doc-editor').get_by_text('We open in Bandung.', exact=True)).to_have_count(2, timeout=20000)
         expect(final_responses).to_have_count(2)
-        page.wait_for_function('''() => {
-          const talk = document.querySelector('.w-talk')
-          return talk && talk.scrollHeight - talk.scrollTop - talk.clientHeight < 3
-        }''')
+        at_latest()
         expect(panel.locator('.w-answer').filter(has_text='Opus')).to_have_count(2)
         for answer in panel.locator('.w-answer').filter(has_text='Opus').all():
             expect(answer.get_by_role('img', name='Claude Code')).to_be_visible()

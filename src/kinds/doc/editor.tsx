@@ -30,8 +30,8 @@ import { useFonts } from '../../work/draw'
 import { accepts } from '../../work/files'
 import { newId, many } from '../../work/model'
 import { accept, comment, type Comment } from '../../work/activity'
-import { face, mm, plain, role, roles, split, words } from './data'
-import { Layout, drawPage, svgBox } from './layout'
+import { cellText, face, mm, plain, role, roles, split, words } from './data'
+import { Layout, drawPage, sourceLinks, svgBox } from './layout'
 import { marksOf, Prose } from './prose'
 import { targetText } from './structure'
 import { ReferencePanel } from './reference-panel'
@@ -129,12 +129,19 @@ function Pages({ engine: e }: { engine: Prose }) {
             boxes = l.frames[idx].boxes.filter((v) => v.p === p),
             notes = e.annotations.get(b.id)
           const top = boxes[0]?.y ?? 0
-          if (b.type === 'text' && !notes && !boxes[0]?.check) return null
+          const sources = boxes.flatMap(sourceLinks).filter(s => s.url)
+          if (b.type === 'text' && !notes && !boxes[0]?.check && !sources.length) return null
           const x = Math.min(...boxes.map((v) => v.x)),
             right = Math.max(...boxes.map((v) => v.x + v.w)),
             bottom = Math.max(...boxes.map((v) => v.y + v.h))
           return (
             <div key={b.id}>
+              {sources.map(({ id, url, title, x, y, w, h }, i) => (
+                <a key={'source-' + i} className="doc-source-link" href={url} target="_blank" rel="noopener noreferrer"
+                  title={url} aria-label={'Open source ' + (title || url)}
+                  tabIndex={b.type === 'bibliography' && sources[i - 1]?.id === id ? -1 : 0}
+                  style={{ left: x, top: y, width: w, height: h }} />
+              ))}
               {b.type === 'table' &&
                 !e.file.readOnly &&
                 boxes
@@ -164,7 +171,7 @@ function Pages({ engine: e }: { engine: Prose }) {
                           const value = ev.target.value
                           if (value !== text) {
                             const rows = b.rows.map((a, i) =>
-                              i === row ? a.map((c, j) => (j === col ? { ...c, runs: [{ text: value }] } : c)) : a,
+                              i === row ? a.map((c, j) => (j === col ? { ...c, runs: cellText(c, value) } : c)) : a,
                             )
                             e.file.edit([{ id: b.id, set: { rows } }], 'Edited cell')
                           }
@@ -481,7 +488,7 @@ export default function DocEditor({ file, select, selected, part, brand }: Edito
       e.insert('table', {
         widths: Array(3).fill((e.section.page.inner / mm - (e.section.page.columns - 1) * e.section.page.gap) / e.section.page.columns / 3),
         rows: Array.from({ length: 3 }, () => Array.from({ length: 3 }, () => ({ runs: [] }))),
-        header: true,
+        header: e.book.styles.preset?.table?.header ?? true,
       })
     else if (v === 'signature') e.insert(v, { signers: [{ name: '{{name}}' }, { name: '{{name}}' }] })
     else if (v === 'field') e.field()

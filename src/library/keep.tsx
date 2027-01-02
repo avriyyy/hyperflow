@@ -8,6 +8,7 @@ import type { Where } from '../work/kind'
 import { about } from '../work/kinds'
 import type { Edit, FileKind } from '../work/model'
 import { Button, Dialog, toast, type Choice } from '../work/parts'
+import { SaveFormat } from './save-format'
 import type { TemplateCard } from './model'
 import { Find } from './shelves'
 import { added, useShelf } from './shelf'
@@ -17,7 +18,7 @@ import './templates.css'
 // it, into the library. `pieces` takes a kept part from there and puts it into the open file.
 type Ask = { kind: FileKind; take(card: TemplateCard): Promise<void> }
 type Which = Pick<Summary, 'id' | 'name' | 'kind'>
-export const keep: { open(file: Which): void; flush?(file: string): Promise<void> } = { open: () => {} }
+export const keep: { open(file: Which & { format?: boolean }): void; flush?(file: string): Promise<void> } = { open: () => {} }
 export const pieces: { open(ask: Ask): void } = { open: () => {} }
 type One = Exclude<Choice, '-'>
 export const keepChoice: One = { value: 'keep', label: 'Save to Library…', icon: <BookmarkPlus /> }
@@ -35,7 +36,7 @@ export const intoFile = (file: WorkFile, where: Where, done: (ids: string[]) => 
 export const pieceInto = (file: WorkFile, where: Where, done: (ids: string[]) => void) => pieces.open(intoFile(file, where, done))
 
 export function LibraryDialogs() {
-  const [file, save] = useState<Which>(),
+  const [file, save] = useState<Which & { format?: boolean }>(),
     [ask, choose] = useState<Ask>()
   useEffect(() => {
     keep.open = save
@@ -44,7 +45,8 @@ export function LibraryDialogs() {
   }, [])
   return (
     <>
-      {file && <Keep key={file.id} file={file} close={() => save(undefined)} />}
+      {file?.format ? <SaveFormat file={file} flush={keep.flush} close={() => save(undefined)} />
+        : file && <Keep key={file.id} file={file} close={() => save(undefined)} />}
       {ask && <Pieces ask={ask} close={() => choose(undefined)} />}
     </>
   )
@@ -101,6 +103,9 @@ function Keep({ file, close }: { file: Which; close(): void }) {
         </label>
         {list.length > 1 && (
           <div className="w-keep-what" role="radiogroup" aria-label="What to save">
+            {file.kind === 'doc' && <button type="button" role="radio" aria-checked={false} onClick={() => keep.open({ ...file, format: true })}>
+              <BookmarkPlus /><span><b>Document format</b><small>Cover, empty fields and writing styles</small></span>
+            </button>}
             {list.map((v) => {
               const Icon = v.value === 'chosen' ? SquareDashedMousePointer : v.value === 'file' ? FilePlus2 : about(file.kind).icon
               return (

@@ -3401,21 +3401,22 @@ async function serve(request: Request) {
       return result(templates(owner).filter((c) => (!kind || kind === c.kind) && (!words || JSON.stringify(c).toLowerCase().includes(words.toLowerCase()))))
     })
     server.registerTool('save_template', {
-      description: 'Keep a file in the library of the user as a template. With ids it keeps only that part, such as one slide, a cover or a few layers, which add_from_library puts into other files of this kind. A design also needs pageId.',
-      inputSchema: { fileId: uid, title: name.optional(), ids: z.array(z.string().min(1).max(64)).min(1).max(200).optional(), pageId: uid.optional() },
-    }, ({ fileId, title, ids, pageId }) => {
+      description: 'Keep a file in the library of the user as a template. For a reusable document format set format:true. It keeps page, heading and table styles, probable cover and images, resets fields and excludes body content. Review analyze_format page 1 first. With ids it keeps only that part, such as one slide, a cover or a few layers, which add_from_library puts into other files of this kind. A design also needs pageId.',
+      inputSchema: { fileId: uid, title: name.optional(), format: z.boolean().optional(), ids: z.array(z.string().min(1).max(64)).min(1).max(200).optional(), pageId: uid.optional() },
+    }, async ({ fileId, title, ids, pageId, format }) => {
       const a = access(fileId)
       a.record('save_template')
-      if (!ids) return result(manageTemplate(owner, { project: fileId, title }))
+      if (ids && format) throw new Issue('Choose either a reusable document format or a selected part.')
+      if (!ids) return result(await manageTemplate(owner, { project: fileId, title, format }))
       const { id: key, title: called, kind, piece } = keepPiece(owner, a.p, pieceInput.parse({ project: fileId, title, ids, board: pageId }))
       return result({ id: 'yours/' + key, title: called, part: piece!.word, of: kind })
     })
     server.registerTool('manage_template', {
       description: 'Rename something the user keeps in their library (a template, or yours/… from list_library) with title, or delete it with remove.',
       inputSchema: { template: z.string().max(64), title: name.optional(), remove: z.boolean().optional() },
-    }, (input) => {
+    }, async (input) => {
       access().record('manage_template')
-      return result(manageTemplate(owner, { ...input, template: input.template.replace(/^yours\//, '') }))
+      return result(await manageTemplate(owner, { ...input, template: input.template.replace(/^yours\//, '') }))
     })
     server.registerTool(
       'create_file',

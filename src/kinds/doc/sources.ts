@@ -33,6 +33,22 @@ export type SourceFields = z.infer<typeof sourceFields>
 export type Source = Item & { type: 'source' } & SourceFields
 export type Citation = z.infer<typeof citation>
 export type CitationStyle = typeof citationStyles[number]
+export const doiValue = (s: string) => s.trim().replace(/^(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)/i, '')
+export function validDoi(input?: string) {
+  const doi = doiValue(input ?? '')
+  return doi.length <= 500 && /^10\.\d{4,9}\/[^\s<>\\"]+$/i.test(doi) ? doi : undefined
+}
+// A locator is a destination, not evidence that the publication was checked.
+export function sourceLink(s: Pick<SourceFields, 'doi' | 'url'>) {
+  const doi = validDoi(s.doi)
+  if (doi) return 'https://doi.org/' + doi.replaceAll('#', '%23').replaceAll('?', '%3F')
+  if (!s.url || !/^https?:\/\/[^/\s]/i.test(s.url) || /[\s<>\\"]/.test(s.url)) return
+  try {
+    const url = new URL(s.url)
+    if (url.username || url.password || !url.hostname) return
+    return url.href
+  } catch { return }
+}
 const initial = (name = '', dot = '. ') => name.split(/[\s-]+/).filter(Boolean).map((v) => v[0]).join(dot) + (name ? dot.trimEnd() : '')
 const ordered = (a: string, b: string, locale: Intl.Collator) => locale.compare(a, b)
 const stop = (s: string) => s ? s + (/[.!?]$/.test(s) ? '' : '.') : ''
@@ -63,7 +79,8 @@ export function references(sources: readonly Source[], citations: Iterable<Citat
   )
   const groups = new Map<string, Source[]>()
   for (const source of alphabetical) {
-    const key = (family(source) + '/' + (source.year ?? '')).toLocaleLowerCase()
+    if (numeric || mla || !cited.has(source.id)) continue
+    const key = (source.authors.map(full).join('|') || source.title).toLowerCase() + '/' + (source.year ?? '')
     const group = groups.get(key)
     if (group) group.push(source)
     else groups.set(key, [source])
@@ -102,23 +119,31 @@ export function references(sources: readonly Source[], citations: Iterable<Citat
     })
     const framed = !cite.narrative && style !== 'IEEE'
     const separator = cite.narrative || !numeric ? '; ' : ', '
-    return parts.map((text, i) => ({
-      id: cite.sources[i].id,
-      text: (i ? separator : framed ? '(' : '') + text + (framed && i === parts.length - 1 ? ')' : ''),
-    }))
+    return parts.map((text, i) => {
+      const id = cite.sources[i].id, source = byId.get(id)
+      return { id, url: source && sourceLink(source), title: source?.title,
+        text: (i ? separator : framed ? '(' : '') + text + (framed && i === parts.length - 1 ? ')' : '') }
+    })
   }
   const inline = (cite: Citation) => inlineParts(cite).map((part) => part.text).join('')
   function entry(s: Source) {
     const names = s.authors,
       periodical = s.kind === 'article',
       inCollection = s.kind === 'chapter' || s.kind === 'conference',
-      locator = s.doi ? 'https://doi.org/' + s.doi : s.url,
-      publisher = join([s.place, s.publisher], ': '),
+      locator = sourceLink(s),
+      sameAuthor = (name?: string) => !!name && names.length === 1 && !names[0].given && compare(names[0].family.trim(), name.trim()) === 0,
+      publisher = join([s.place, sameAuthor(s.publisher) ? '' : s.publisher], ': '),
       series = join([s.volume && s.volume + (s.issue ? '(' + s.issue + ')' : ''), s.pages]),
       editors = people((s.editors ?? []).map(full), and),
       collection = join([s.container, lead('edited by ', editors)], ', '),
-      pageRange = lead('pp. ', s.pages),
-      title = s.title || '[Untitled source]'
+      pageRange = lead(s.pages && /^[0-9]+$/.test(s.pages) ? 'p. ' : 'pp. ', s.pages?.replace(/(\d)-(\d)/g, '$1–$2')),
+      title = s.title.trim() || '[Untitled source]'
+    const styled = (text: string, italic?: string, offset = 0) => {
+      const start = italic ? text.indexOf(italic, offset) : -1
+      return italic && start >= 0 ? [
+        { text: text.slice(0, start) }, { text: italic, italic: true }, { text: text.slice(start + italic.length) },
+      ].filter(r => r.text) : [{ text }]
+    }
     const name = names[0] ? join([names[0].family, names[0].given]) : ''
     let entry: (string | undefined)[]
     switch (style) {
@@ -134,23 +159,24 @@ export function references(sources: readonly Source[], citations: Iterable<Citat
         if (!author) [entry[0], entry[2]] = [entry[2], entry[0]]
         const italic = periodical ? join([s.container, s.volume]) : inCollection ? s.container : title
         const text = join(entry, ' ')
-        const start = italic ? text.indexOf(italic, periodical || inCollection ? join(entry.slice(0, 3), ' ').length : author ? join(entry.slice(0, 2), ' ').length : 0) : -1
-        if (italic && start >= 0) return [
-          { text: text.slice(0, start) }, { text: italic, italic: true }, { text: text.slice(start + italic.length) },
-        ].filter(r => r.text)
-        return [{ text }]
+        return styled(text, italic, periodical || inCollection ? join(entry.slice(0, 3), ' ').length : author ? join(entry.slice(0, 2), ' ').length : 0)
       }
       case 'IEEE': {
         const author = names.length > 6 ? join([initial(names[0].given), names[0].family, etc], ' ') :
           people(names.map((a) => join([initial(a.given), a.family], ' ')), and)
-        entry = ['[' + cited.get(s.id) + ']', stop(join([author, periodical || inCollection ? '“' + title + '”' : title,
-          inCollection ? lead('in ', s.container) : s.container, lead('vol. ', s.volume), lead('no. ', s.issue), pageRange,
-          !periodical ? publisher : '', year(s)])), locator]
-        break
+        const container = sameAuthor(s.container) ? '' : s.container
+        const doi = validDoi(s.doi)
+        const details = join([inCollection ? lead('in ', container) : container, lead('vol. ', s.volume), lead('no. ', s.issue),
+          pageRange, s.number, !periodical && publisher !== container ? publisher : '', s.year?.toString(), lead('doi: ', doi)])
+        const quoted = periodical || inCollection || s.kind === 'web page'
+        const work = quoted ? '“' + title + (details ? ',' : '.') + '”' : title
+        const text = join([author, quoted ? join([work, details], ' ') : join([work, details])])
+        const online = !doi && locator ? join([s.accessed && 'Accessed: ' + stop(s.accessed), '[Online]. Available: ' + locator], ' ') : ''
+        return styled(join([quoted && !details ? text : stop(text), online], ' '), quoted ? container : title, author.length)
       }
       case 'Vancouver': {
         const author = join(names.slice(0, 6).map((a) => join([a.family, initial(a.given, '')], ' '))) + (names.length > 6 ? ', ' + etc : '')
-        entry = [cited.get(s.id) + '.', stop(author), stop(title),
+        entry = [stop(author), stop(title),
           periodical ? stop(join([s.container, year(s) + lead(';', join([s.volume, s.issue && '(' + s.issue + ')'], '')) + lead(':', s.pages)], ' ')) :
           stop(join([inCollection ? lead('In: ', collection) : '', publisher, year(s)], '; ')),
           locator]
@@ -177,12 +203,13 @@ export function references(sources: readonly Source[], citations: Iterable<Citat
           locator ? 'Available at: ' + locator : '', s.accessed ? '(Accessed: ' + s.accessed + ').' : '']
         break
     }
-    return [{ text: join(entry, ' ') }]
+    const italic = style === 'Vancouver' ? undefined : periodical || inCollection || s.kind === 'web page' ? s.container : title
+    return styled(join(entry, ' '), italic, entry[0]?.length)
   }
   const entries = (numeric ? [...cited.keys()].map((id) => byId.get(id)!) : alphabetical.filter((s) => cited.has(s.id)))
     .map(source => {
-      const runs = entry(source)
-      return { source, runs, text: runs.map(r => r.text).join('') }
+      const runs = entry(source), marker = numeric ? (style === 'IEEE' ? '[' + cited.get(source.id) + ']' : cited.get(source.id) + '.') : ''
+      return { source, marker, url: sourceLink(source), runs, text: (marker ? marker + ' ' : '') + runs.map(r => r.text).join('') }
     })
   return { cited, inline, inlineParts, entries }
 }

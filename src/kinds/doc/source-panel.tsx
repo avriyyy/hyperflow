@@ -3,7 +3,7 @@ import { Button, Dialog, Row, Select, Switch, Text } from '../../work/parts'
 import { many, newId } from '../../work/model'
 import type { Prose } from './prose'
 import { lookupDoi, parseSources } from './source-import'
-import { citationStyles, sourceFields, sourceTypes, type Citation, type SourceFields } from './sources'
+import { citationStyles, sourceFields, sourceLink, sourceTypes, validDoi, type Citation, type SourceFields } from './sources'
 
 const choices = (values: readonly string[]) => values.map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))
 const empty: SourceFields = { kind: 'article', title: '', authors: [] }
@@ -58,6 +58,8 @@ export function Sources({ engine: e, close }: { engine: Prose; close(): void }) 
       return
     }
     if (!valid.data.title) { fail('Enter a title for the source.'); return }
+    if (draft.doi && !validDoi(draft.doi)) { fail('Enter a DOI or a doi.org link.'); return }
+    if (draft.url && !sourceLink({ url: draft.url })) { fail('Enter a public http or https source URL.'); return }
     const before = editing && e.file.get(editing)
     if (before) e.file.edit([{ id: before.id, data: { ...valid.data, type: 'source', at: before.at } }], 'Edited source')
     else add([valid.data])
@@ -108,6 +110,8 @@ export function Sources({ engine: e, close }: { engine: Prose; close(): void }) 
               {e.book.sources.map((source) => (
                 <li key={source.id}>
                   <Button className="w-text" onClick={() => open(source.id)}>{source.title || 'Untitled source'}</Button>
+                  {sourceLink(source) ? <a href={sourceLink(source)} title={sourceLink(source)} target="_blank" rel="noopener noreferrer">Source</a>
+                    : <small>No link</small>}
                   {!e.layout.references.cited.has(source.id) && <small>Not cited</small>}
                 </li>
               ))}

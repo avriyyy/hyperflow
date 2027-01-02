@@ -2,18 +2,18 @@ import { useState } from 'react'
 import { ChevronLeft, ChevronRight, LocateFixed, Search } from 'lucide-react'
 import { Linked } from '../../work/part-picker'
 import { Button, Color, Num, PropertyTabs, Row, Section, Select, Switch, Text } from '../../work/parts'
-import { captionNumbering, face, plain, role, words, type Block, type Table, type TextBlock } from './data'
+import { captionNumbering, cellText, face, plain, role, words, type Block, type Table, type TextBlock } from './data'
 import { applyGuesses, sameName, spots } from './fields'
 import type { Prose } from './prose'
 
 export const title = (s: string) => s.replace(/([A-Z\d])/g, ' $1').replace(/^./, (v) => v.toUpperCase())
 export const options = (list: string[]) => list.map((value) => ({ value, label: title(value) }))
 // What this document asks for, as a form. Whoever fills it in never touches the format.
-const batch = 6
+const batch = 7
 function Fields({ engine: e, guesses }: { engine: Prose; guesses: Prose['guesses'] }) {
   const [query, search] = useState('')
   const [page, turn] = useState(0)
-  const list = e.fields, here = e.here
+  const list = e.fields
   if (!list.length)
     return (
       <Section title="Fill in">
@@ -65,7 +65,6 @@ function Fields({ engine: e, guesses }: { engine: Prose; guesses: Prose['guesses
           </Button>
         </div>
       ))}
-      {here && <Text key={here.name} label="Field name" value={here.name} set={(v) => e.rename(here.name, v)} />}
     </Section>
   )
 }
@@ -278,7 +277,7 @@ function ObjectPanel({ engine: e, b }: { engine: Prose; b: Block }) {
             </div>
           ))}
         </div>
-        <Text key={r + '-' + c} label="Cell" value={plain(cell.runs)} set={(value) => change({ runs: [{ text: value }] })} />
+        <Text key={r + '-' + c} label="Cell" value={plain(cell.runs)} set={(value) => change({ runs: cellText(cell, value) })} />
         <Num
           label="Column width"
           value={widths[c] ?? 30}

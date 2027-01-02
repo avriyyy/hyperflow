@@ -187,6 +187,7 @@ export function Tabs({ a, folder, now, add, act, flush, agents }: { agents(seen:
     if (what === 'close') return shut(f)
     if (what === 'rename') return name(f.id)
     if (what === 'agents') return go('/app/projects/' + f.id + '/agents')
+    if (what === 'format-template') return keep.open({ ...f, format: true })
     if (what === 'keep') return keep.open(f)
     if (what === 'copy')
       try {
@@ -364,6 +365,7 @@ export function Tabs({ a, folder, now, add, act, flush, agents }: { agents(seen:
             { value: 'rename', label: 'Rename', icon: <Pencil /> },
             { value: 'copy', label: 'Duplicate', icon: <Copy /> },
             ...(folder ? [] : [{ value: 'close', label: 'Close tab', icon: <X /> }]),
+            ...(menu.file.kind === 'doc' ? [{ value: 'format-template', label: 'Save as template…', icon: <LayoutTemplate /> }] : []),
             keepChoice,
             ...(menu.file.kind === 'doc' || menu.file.kind === 'slides' ? [{ value: 'fill', label: 'Fill from a sheet…', icon: <TableProperties /> }] : []),
             ...((menu.file.kind ?? 'design') === 'design' ? [] : [{ value: 'check', label: 'Ready to send?', icon: <ListChecks /> }]),

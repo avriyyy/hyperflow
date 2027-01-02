@@ -181,6 +181,7 @@ try {
   assert.ok(call('take_screenshot', { pageId: design.pageId, mode: 'full' }).content.some(item => item.type === 'image' && item.data.length > 100))
   const tools = ask('tools/list').tools.map(t => t.name)
   assert.ok(tools.includes('tidy_diagram') && tools.includes('fill_fields'))
+  assert.ok(tools.includes('find_sources') && tools.includes('save_template'))
   assert.match(tool('get_file_guide', { kind: 'doc' }), /topic="academic"/)
   assert.match(tool('get_file_guide', { kind: 'doc', topic: 'academic' }), /skripsi/)
   const report = JSON.parse(tool('create_file', { name: 'Report test', kind: 'doc', requestId: randomUUID() }))
@@ -206,6 +207,55 @@ try {
   tool('fill_fields', { fileId: copy.fileId, values: { 'Nama mahasiswa': 'Rani', NIM: '12345' } })
   assert.match(tool('read_file', { fileId: copy.fileId }), /Rani/)
   assert.doesNotMatch(tool('read_file', { fileId: report.fileId }), /Rani/)
+  // A copied cover must keep the image after the template goes away, and
+  // discard filled-in values even when starting directly from the library.
+  await sleep(0)
+  const logo = await api('work/' + copy.fileId + '/picture', {
+    svg: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8" fill="#2377aa"/></svg>',
+  })
+  tool('edit_file', { fileId: copy.fileId, label: 'Insert cover logo', edits: [
+    { id: 'logo', after: 'cover-title', data: { type: 'image', picture: logo.picture, width: 14, height: 14, align: 'center' } },
+  ] })
+  const branded = JSON.parse(tool('save_template', { fileId: copy.fileId, title: 'Logo and fields', format: true }))
+  const student = JSON.parse(tool('create_file', { name: 'New assignment', template: branded.id }))
+  tool('manage_template', { template: branded.id, remove: true })
+  const studentFile = JSON.parse(tool('read_file', { fileId: student.fileId, ids: ['logo', 'author', 'student-id'] }))
+  assert.doesNotMatch(JSON.stringify(studentFile.items), /Rani|12345/)
+  const image = studentFile.items.find(i => i.id === 'logo')
+  assert.equal(image.width, 14)
+  assert.notEqual(image.picture, logo.picture)
+  const svgOf = async (fileId, key) => {
+    const res = await fetch(origin + '/api/work/' + fileId + '/picture/' + key, { headers: { cookie, origin } })
+    assert.equal(res.status, 200)
+    return res.text()
+  }
+  assert.equal(await svgOf(student.fileId, image.picture), await svgOf(copy.fileId, logo.picture))
+  const saved = JSON.parse(tool('save_template', { fileId: report.fileId, title: 'Class format', format: true }))
+  const fresh = JSON.parse(tool('create_file', { name: 'New lab report', kind: 'doc' }))
+  const use = { fileId: fresh.fileId, label: 'Use class format', edits: [{ id: 'start', template: saved.id }] }
+  tool('edit_file', use)
+  assert.throws(() => tool('edit_file', use), /blank/)
+  const freshOutline = JSON.parse(tool('read_file', { fileId: fresh.fileId })).outline
+  assert.doesNotMatch(freshOutline, /PENGUJIAN PENGENDALI|PENDAHULUAN|references bibliography/)
+  assert.match(freshOutline, /contents toc/)
+  assert.match(freshOutline, /body-start body/)
+  tool('edit_file', { fileId: fresh.fileId, label: 'Begin chapter', edits: [
+    { id: 'body-start', set: { style: 'heading1', runs: [{ text: 'Metode' }] } },
+    { id: 'subsection', after: 'body-start', data: { type: 'text', style: 'heading2', runs: [{ text: 'Prosedur' }] } },
+  ] })
+  const written = JSON.parse(tool('read_file', { fileId: fresh.fileId })).outline
+  assert.match(written, /p3 \[1\] body-start heading1 BAB I METODE/)
+  assert.match(written, /subsection heading2 1.1 Prosedur/)
+  tool('edit_file', { fileId: fresh.fileId, label: 'Flow a long step', edits: [
+    { id: 'procedure', after: 'subsection', data: { type: 'text', style: 'list', list: 'number', runs: [{ text: 'Verify the readings at 10 kΩ. '.repeat(220) }] } },
+  ] })
+  const [step] = JSON.parse(tool('analyze_format', { fileId: fresh.fileId, ids: ['procedure'] })).blocks
+  assert.ok(step.endsOn > step.page)
+  const lastPage = { fileId: fresh.fileId, part: 'p' + step.endsOn }
+  assert.ok(JSON.parse(tool('read_file', lastPage)).items.some(x => x.id === 'procedure'))
+  assert.ok(call('look_at_file', { ...lastPage, width: 400 }).content.some(c => c.type === 'image'))
+  tool('manage_template', { template: saved.id, remove: true })
+  assert.match(tool('read_file', { fileId: fresh.fileId }), /BAB I METODE/)
   tool('undo_change', { fileId: report.fileId, rev: revision })
   assert.doesNotMatch(tool('read_file', { fileId: report.fileId }), /BAB I/)
   console.log('Design MCP, retry, file checks, diagram and document tools passed')

@@ -3,7 +3,7 @@ import type { Writing } from '../../work/files'
 import type { Run } from '../../work/kind'
 import type { Items } from '../../work/model'
 import { escapeXml as e } from '../../work/xml'
-import { bookReferences, face, grid, indents, isBullet, level, marker, mm, pattern, role, roles, sectionPage, settings, split, type Block, type DocRun, type Style, type Table, type TextBlock } from './data'
+import { bibliographyFace, bookReferences, contentsFace, face, grid, indents, isBullet, level, marker, mm, pattern, role, roles, sectionPage, settings, split, type Block, type DocRun, type Style, type Table, type TextBlock } from './data'
 import { Layout } from './layout'
 import { equation, prepareEquations } from './equations'
 import { toOmml } from './omml'
@@ -36,7 +36,8 @@ const toggle = (k: string, v?: boolean) => val(k, v == null ? null : v ? 1 : 0)
 const sid = (key: string) => (key === 'body' ? 'Normal' : key.charAt(0).toUpperCase() + key.slice(1))
 const text = (s: string) => '<w:t xml:space="preserve">' + e(s) + '</w:t>'
 const fieldChar = (type: string) => tag('r', '<w:fldChar w:fldCharType="' + type + '"/>')
-const field = (s: string, v = '1') => '<w:fldSimple w:instr=" ' + e(s) + ' ">' + tag('r', text(v)) + '</w:fldSimple>'
+const fieldContent = (s: string, xml: string) => '<w:fldSimple w:instr=" ' + e(s) + ' ">' + xml + '</w:fldSimple>'
+const field = (s: string, v = '1') => fieldContent(s, tag('r', text(v)))
 function runningField(s: string, v: string, pr: string) {
   const boundary = (type: string) => tag('r', pr + '<w:fldChar w:fldCharType="' + type + '"/>')
   return boundary('begin') + tag('r', pr + '<w:instrText xml:space="preserve"> ' + e(s) + ' </w:instrText>') +
@@ -170,7 +171,7 @@ export async function writeWord(items: Items, writer: Writing) {
     }
     return out + plainRuns(slice(at, Infinity), format)
   }
-  function plainRuns(rs: DocRun[], format?: Style) {
+  function plainRuns(rs: DocRun[], format?: Style): string {
     return rs
       .map((r) => {
         if (r.reference) {
@@ -196,12 +197,13 @@ export async function writeWord(items: Items, writer: Writing) {
           const name = 'HyperflowCitation' + docVars.size
           docVars.set(name, JSON.stringify(r.citation))
           const match = r.citation.sources.every((source) => sourceNames.has(source.id))
-          const visible = citations.inline(r.citation)
+          const visible = citations.inlineParts(r.citation).map(part =>
+            plainRuns([{ ...r, citation: undefined, text: part.text, link: part.url }], format)).join('')
           const codes = r.citation.sources.map((source, i) => (i ? ' \\m ' : '') + sourceNames.get(source.id) +
             (source.page && !source.page.includes('"') ? ' \\p "' + source.page + '"' : ''))
           return control(name, match && !r.citation.narrative
-            ? field('CITATION ' + codes.join('') + (/^id(?:-|$)/i.test(p.language) ? ' \\l 1057' : ' \\l 1033'), visible)
-            : tag('r', chars({ ...format, ...r }) + text(visible)))
+            ? fieldContent('CITATION ' + codes.join('') + (/^id(?:-|$)/i.test(p.language) ? ' \\l 1057' : ' \\l 1033'), visible)
+            : visible)
 
         }
         if (r.color?.length === 9 || r.mark?.length === 9) notes.add('Word uses opaque text and highlight colors.')
@@ -421,7 +423,7 @@ export async function writeWord(items: Items, writer: Writing) {
         '"/><w:tab w:val="right" w:pos="' +
         tw(p.inner / mm) +
         '"/></w:tabs>'
-      const fieldStyle = chars({ font: band?.font, size: band?.size ?? 9, color: band?.color ?? '#535964' })
+      const fieldStyle = chars({ font: band?.font ?? face(styles).font, size: band?.size ?? 9, color: band?.color ?? '#535964' })
       content += (single ? slots : placements)
         .map((align) =>
           say(band?.[align] ?? '')
@@ -434,7 +436,7 @@ export async function writeWord(items: Items, writer: Writing) {
                   : v === '{chapter}'
                     ? runningField('STYLEREF 1', '', fieldStyle)
                   : v
-                    ? runs([{ text: v, font: band?.font, size: band?.size ?? 9, color: band?.color ?? '#535964' }])
+                    ? runs([{ text: v, font: band?.font ?? face(styles).font, size: band?.size ?? 9, color: band?.color ?? '#535964' }])
                     : '',
             )
             .join(''),
@@ -672,11 +674,12 @@ export async function writeWord(items: Items, writer: Writing) {
       }
       body += caption(b)
     } else if (b.type === 'bibliography') {
-      const apa = (page.citationStyle ?? 'APA 7') === 'APA 7'
-      const indent = apa ? 12.7 : 7
-      body += control('HyperflowBibliography', citations.entries.map((entry) =>
-        para(runs(entry.runs), properties({ align: 'left', left: indent, first: -indent, ...(apa && { line: 2, after: 0 }) })),
-      ).join('') || para(''))
+      const look = bibliographyFace(book, citations.entries.length)
+      body += control('HyperflowBibliography', citations.entries.map((entry) => {
+        const marker = entry.marker ? plainRuns([{ text: entry.marker, link: entry.url }, { text: '\t' }], look) : ''
+        const content = plainRuns(entry.runs.map(r => ({ ...r, link: entry.url })), look)
+        return para(marker + content, properties(look))
+      }).join('') || para(''))
     } else if (b.type === 'toc') {
       const kind = b.list === 'figures' ? 'image' : b.list === 'tables' ? 'table' : 'heading'
       const command = kind === 'heading' ? 'TOC \\o "1-' + (b.depth ?? 4) + '" \\u \\h' :
@@ -686,14 +689,15 @@ export async function writeWord(items: Items, writer: Writing) {
       const startField = fieldChar('begin') + tag('r', '<w:instrText xml:space="preserve">' +
         e(' ' + command + (b.dots ? '' : ' \\p " "') + ' ') + '</w:instrText>') + fieldChar('separate')
       const endField = fieldChar('end')
+      const look = contentsFace(styles)
       body += control('HyperflowList', entries.map(([id, entry], i) => {
         const page = layout.pageNumber(layout.frames[entry.index].page)
         const tab = '<w:tabs><w:tab w:val="right" w:pos="' + tw(currentPage.inner / mm) +
           (b.dots ? '" w:leader="dot' : '') + '"/></w:tabs>'
-        const content = '<w:hyperlink w:anchor="' + namesById.get(id) + 't">' + runs([{ text: targetText(entry) }]) + '</w:hyperlink>' +
-          (page ? '<w:r><w:tab/>' + text(page) + '</w:r>' : '')
+        const content = '<w:hyperlink w:anchor="' + namesById.get(id) + 't">' + runs([{ text: targetText(entry) }], look) + '</w:hyperlink>' +
+          (page ? '<w:r>' + chars(look) + '<w:tab/>' + text(page) + '</w:r>' : '')
         return para((i ? '' : startField) + content + (i === entries.length - 1 ? endField : ''), tab +
-          properties({ align: 'left', first: 0, left: (entry.depth - 1) * 4, after: 3 }))
+          properties({ ...look, tabs: [], left: (entry.depth - 1) * 4 }))
       }).join('') || para(startField + endField))
       notes.add('Update the contents field in Word after repagination.')
     } else if (b.type === 'footnote' && !blocks.some((x) => x.type === 'text' && x.id === b.on))

@@ -219,8 +219,11 @@ export async function savePDF(file: WorkFile, draw: (tools: DrawTools) => Drawin
         outlines.push({ depth: a.depth, item })
       }
     }
-    for (const l of navigation?.links ?? [])
-      if (destinations.has(l.id) && l.w > 0 && l.h > 0) doc.goTo(l.x * 0.75, l.y * 0.75, l.w * 0.75, l.h * 0.75, l.id)
+    for (const l of navigation?.links ?? []) {
+      if (!(l.w > 0 && l.h > 0)) continue
+      if (l.url && /^https?:\/\//i.test(l.url)) doc.link(l.x * 0.75, l.y * 0.75, l.w * 0.75, l.h * 0.75, l.url)
+      else if (destinations.has(l.id)) doc.goTo(l.x * 0.75, l.y * 0.75, l.w * 0.75, l.h * 0.75, l.id)
+    }
     // Long documents take a while. The page stays alive meanwhile.
     await new Promise((next) => setTimeout(next))
   }

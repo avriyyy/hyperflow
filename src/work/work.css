@@ -599,6 +599,31 @@
 .w-talk-body {
   display: flow-root;
 }
+/* Anchor to the top of the composer, outside the scrolling transcript. */
+.w-talk-jump {
+  position: relative;
+  flex: none;
+  height: 0;
+  z-index: 1;
+  & > .w-button {
+    position: absolute;
+    left: 50%;
+    bottom: 10px;
+    translate: -50% 0;
+    width: 32px;
+    height: 32px;
+    padding: 0 !important;
+    border-radius: 50%;
+    border: 1px solid var(--w-edge);
+    color: var(--w-text) !important;
+    background: var(--w-raise);
+    box-shadow: 0 1px 3px #1612251a, 0 3px 10px #1612251a;
+    & svg.lucide { stroke-width: 2; }
+    @media (hover: hover) {
+      &:hover:enabled { background: color-mix(in srgb, var(--w-raise) 92%, var(--w-text)); }
+    }
+  }
+}
 .w-first {
   display: grid;
   justify-items: center;

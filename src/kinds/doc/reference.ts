@@ -1,5 +1,5 @@
 import { BadEdit, limits, type Items, type Item, type Edit } from '../../work/model'
-import { face, indents, level, mm, pattern, role, split, unformatted, type DocRun, type Face } from './data'
+import { bibliographyFace, contentsFace, face, indents, level, mm, pattern, role, split, unformatted, type DocRun, type Face } from './data'
 import { spots } from './fields'
 import type { Layout } from './layout'
 
@@ -46,6 +46,12 @@ export function inspectFormat(layout: Layout, page?: number, ids?: string[]) {
           runs: typography(f, b.runs),
         }
       }
+      if (b.type === 'toc') return { ...pos, paragraph: contentsFace(book.styles), list: b.list ?? 'contents', depth: b.depth ?? 4, dots: !!b.dots, automatic: true }
+      if (b.type === 'bibliography') return {
+        ...pos, paragraph: bibliographyFace(book, layout.references.entries.length),
+        citationStyle: book.page.citationStyle ?? 'APA 7',
+        sources: layout.references.entries.map(({ source, marker, url }) => ({ id: source.id, marker, url })),
+      }
       if (b.type === 'table') {
         const { rows, ...table } = b
         const body = face(book.styles)
@@ -53,7 +59,6 @@ export function inspectFormat(layout: Layout, page?: number, ids?: string[]) {
           ...c, align: c.align ?? 'left', runs: typography(!i && b.header ? { ...body, weight: 700 } : body, c.runs),
         }))) }
       }
-      if (b.type === 'toc') return { ...pos, list: b.list ?? 'contents', depth: b.depth ?? 4, dots: !!b.dots, automatic: true }
       return { ...b, ...pos }
     }
     const block = describe()

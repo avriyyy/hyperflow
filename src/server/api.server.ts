@@ -1,4 +1,4 @@
-import { templates, template, templatePicture, manageTemplate, designOf } from "./templates";
+import { templates, template, templatePicture, manageTemplate, designOf, previewFormat } from "./templates";
 import { assetAnswer, assetInput, designPiece, keepAsset, keepPiece, own, pieceInput } from "./shelf";
 import { live, leave } from "./live";
 import { syncInstances } from "../studio/instances";
@@ -522,7 +522,8 @@ async function route(request: Request) {
         : await dressProject(owner, input.org ? name.parse(input.org) : "", name.parse(input.folder), input.all === true, { by: user.name }),
     );
   if (path.startsWith("work/")) return workPost(owner, user.name, path, input);
-  if (path === "templates") return json(manageTemplate(owner, input));
+  if (path === "templates/document") return json(await previewFormat(owner, input.project, input.format));
+  if (path === "templates") return json(await manageTemplate(owner, input));
   // Something of one's own for the library: a piece of a file, or a picture or sound.
   if (path === "shelf") {
     if (!input.project) return json(await keepAsset(owner, assetInput.parse(input)));

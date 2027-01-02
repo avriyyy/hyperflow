@@ -75,7 +75,7 @@ export type Along =
   | { id: string; name: string; kind: 'picture' | 'pdf' | 'text' | WorkKind; size: number; w?: number; h?: number; file?: undefined }
   | { file: string; name: string; kind: FileKind }
 // A place in a file, called `name` in the message: a part, items, cells or words of it.
-export type Spot = { file: string; name: string; part?: string; ids?: string[]; cell?: string; quote?: string }
+export type Spot = { file: string; name: string; template?: true; part?: string; ids?: string[]; cell?: string; quote?: string }
 export type ResponseInfo = { name?: string; color: string; app?: string; model?: string; effort?: string; elapsed?: number }
 export type Said = {
   n: number

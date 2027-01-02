@@ -5,6 +5,20 @@ import type { Project } from '../studio/model'
 import { Issue, storedFile, transaction } from './store'
 import { itemsOf, keepPicture, kindOf } from './work'
 import { lineRuler } from './render'
+import { split } from '../kinds/doc/data'
+import { Layout } from '../kinds/doc/layout'
+import { prepareEquations } from '../kinds/doc/equations'
+
+// A layout caches word widths per tools object. Give each pass fresh tools
+// so that the first, unmeasured pass cannot determine the final page breaks.
+export async function documentLayout(items: Items) {
+  await prepareEquations(items.values())
+  const book = split(items), ruler = lineRuler()
+  const measure = () => new Layout(book, { measure: ruler.measure, font: ruler.family, picture: () => undefined })
+  let layout = measure()
+  for (let i = 0; i < 6 && (await ruler.learn()); i++) layout = measure()
+  return layout
+}
 
 // Pictures as they are inside a drawing.
 export const picturesOf = (owner: string, file: string) => (id: string) => {

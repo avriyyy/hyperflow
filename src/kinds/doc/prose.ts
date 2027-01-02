@@ -11,7 +11,7 @@ import { pastedBlock } from '../../work/clipboard-block'
 import { adopt } from './host'
 import { setFine } from '../../work/desk'
 import { toast } from '../../work/parts'
-import { cleanName, fieldsOf, fillFields, guessFields, makeField, putWords, renameField, sameName, spots, type Field } from './fields'
+import { cleanName, fieldsOf, fillFields, guessFields, makeField, putWords, sameName, spots, type Field } from './fields'
 import { crossReference, latex, level, mm, pt, sectionPage, settings, split, words, type Block, type Book, type CrossReference, type DocRun, type Face } from './data'
 import { citation, copiedSource, type Citation, type SourceFields } from './sources'
 import { equation, formulaSvg, prepareEquations } from './equations'
@@ -804,13 +804,6 @@ export class Prose {
     if (!next || (next.i === i && next.from <= at && at <= next.to)) return false
     this.go(next.id, next.from, next.to)
     return true
-  }
-  // The field the caret is in, or that is selected.
-  get here() {
-    return this.view && this.spotAt(this.view.state.doc, this.view.state.selection.from, true)
-  }
-  rename(from: string, to: string) {
-    this.file.edit(renameField(this.book, from, to), 'Renamed a field')
   }
   fill(name: string, value: string) {
     this.file.edit(fillFields(this.book, { [name]: value }), 'Filled in ' + name, 'field ' + name)

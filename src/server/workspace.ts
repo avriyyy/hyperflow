@@ -68,7 +68,8 @@ export function createFile(
   const brand = brandFor(owner, p)
   if (kind && kind !== 'design') {
     p.boards = []
-    fill(p.id, kind, file.items ?? startingIn(brand, kind, t?.items), temporary)
+    const exact = t?.kind === 'doc' && t.items.some(i => i.type === 'styles' && i.preset)
+    fill(p.id, kind, file.items ?? startingIn(exact ? undefined : brand, kind, t?.items), temporary)
   } else {
     if (t) Object.assign(p, designOf(t))
     if (brand) saveTokens(p, brandTokens(p.tokens ?? [], brand))

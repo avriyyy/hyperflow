@@ -1,4 +1,4 @@
-import skill, { academicGuide, referenceGuide } from './skill'
+import skill, { academicGuide, referenceGuide, researchGuide } from './skill'
 
 export const examples = [
   [
@@ -42,7 +42,7 @@ export const topics = {
   'page setup': 'Paper geometry, indents, column widths and band distances are in millimeters. Type and spacing are in points. ' +
     'A section break starts a new page. Set its setup object to override page defaults, including start, numbers, showNumbers, and differentFirst. ' +
     'Header and footer left, center and right support {page}, {pages} and {chapter}. Omit start to continue numbering.',
-  references: 'Use source.kind, title, authors [{family,given}], year, container, publisher, pages, doi and url as applicable. ' +
+  references: researchGuide + '\nUse source.kind, title, authors [{family,given}], year, container, publisher, pages, doi and url as applicable. ' +
     'The page citationStyle chooses APA 7, IEEE, Harvard, MLA 9, Chicago author-date or Vancouver. ' +
     'A generated inline run has text set to U+FFFC (the object replacement character) and one of ' +
     'citation {sources:[{id,page?}],narrative?}, equation (a LaTeX string), or reference {id,format?}. ' +
