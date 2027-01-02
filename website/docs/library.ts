@@ -3,12 +3,16 @@ import { plain, read, type Doc } from '../../src/docs/markdown'
 // The order of the sidebar, of next and previous, and of /docs/llms.txt.
 export const groups: [string, string[]][] = [
   ['Get started', ['what-is-hyperflow', 'desktop-app', 'quickstart', 'templates']],
-  ['Work with agents', ['flowy', 'connect-an-agent', 'design-with-an-agent', 'recipes-and-rules', 'control-an-agent']],
-  ['Agents and code', ['design-to-code', 'mcp-tools', 'mcp']],
-  ['Design on the canvas', ['canvas-basics', 'layout-and-style', 'text-and-fonts', 'images-and-icons', 'variables', 'components']],
-  ['Slides, documents and more', ['slides', 'document', 'sheet', 'diagram', 'motion', 'circuits']],
+  ['Design', ['canvas-basics', 'layout-and-style', 'text-and-fonts', 'images-and-icons', 'variables', 'components', 'design-with-an-agent', 'design-to-code']],
+  ['Slides', ['slides', 'slides-layout', 'slides-present']],
+  ['Document', ['document', 'document-academic', 'document-templates', 'document-citations']],
+  ['Sheet', ['sheet', 'sheet-formulas', 'sheet-charts']],
+  ['Diagram', ['diagram', 'diagram-layout', 'diagram-import']],
+  ['Motion', ['motion', 'motion-timeline', 'motion-export']],
+  ['Circuit', ['circuits', 'circuit-wiring', 'circuit-simulation']],
+  ['Work with agents', ['flowy', 'connect-an-agent', 'recipes-and-rules', 'control-an-agent', 'mcp-tools', 'mcp']],
   ['Import and export', ['paste-code', 'figma', 'export']],
-  ['Files and projects', ['files-and-folders', 'brand-and-parts', 'library', 'share-and-sync', 'work-together', 'workspaces']],
+  ['Files and projects', ['files-and-folders', 'brand-and-parts', 'library', 'storage', 'share-and-sync', 'work-together', 'workspaces']],
   ['Settings and help', ['whats-new', 'your-account', 'keyboard-shortcuts', 'troubleshooting', 'alpha-limits']],
 ]
 const files = import.meta.glob<string>('./pages/*.md', { query: '?raw', import: 'default', eager: true })

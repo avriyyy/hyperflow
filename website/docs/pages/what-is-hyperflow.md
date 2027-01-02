@@ -18,7 +18,7 @@ Hyperflow is an open source desktop workspace. Write a report, test a circuit or
 
 ## Where work lives
 
-The app saves changes to a local database. Keep a [backup](/docs/share-and-sync) before moving computers. Export a copy to send someone a file.
+The app saves changes to a local database. [Find the data folder](/docs/storage) for your operating system and keep a [backup](/docs/share-and-sync) before moving computers. Export a copy to send someone a file.
 
 ## When to use an agent
 

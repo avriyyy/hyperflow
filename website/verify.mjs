@@ -45,6 +45,18 @@ for (const p of pages) {
 }
 for (const route of index)
   if (route !== '/404' && !seen.has(route)) errors('No incoming link', route)
+// A new guide must be reachable from the docs home and Markdown catalog.
+const guides = readdirSync(join(site, 'docs/pages')).filter(name => name.endsWith('.md'))
+const catalog = read('docs/llms.txt')
+const home = read('docs.html')
+for (const name of guides) {
+  const route = '/docs/' + name.slice(0, -3)
+  if (!index.has(route) || !home.includes('href="' + route + '"')) errors('Missing guide', route)
+  if (!catalog.includes('(' + host + route + '.md)')) errors('Missing Markdown guide', route)
+}
+for (const editor of ['Design', 'Slides', 'Document', 'Sheet', 'Diagram', 'Motion', 'Circuit']) {
+  if (!catalog.includes('\n## ' + editor + '\n')) errors('Missing editor section', editor)
+}
 for (const key of ['circuit', 'circuit-2x']) {
   for (const type of ['mp4', 'webp']) {
     const file = `films/${key}.${type}`

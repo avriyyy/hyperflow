@@ -14,6 +14,10 @@ release = json.loads((site / 'release.json').read_text())
 pages = ['/', '/circuits', '/download', '/docs/circuits', '/library?kind=circuits', '/agents',
          '/documents', '/slides', '/sheets', '/diagrams', '/designs', '/motion', '/docs',
          '/pricing', '/support', '/about', '/legal/privacy', '/status']
+pages += ['/docs/' + slug for slug in [
+    'quickstart', 'canvas-basics', 'slides-layout', 'document-templates', 'document-citations',
+    'sheet-formulas', 'diagram-import', 'motion-export', 'circuit-simulation', 'storage',
+]]
 errors=[]
 expect.set_options(timeout=45000)
 with sync_playwright() as pw:
@@ -42,6 +46,17 @@ with sync_playwright() as pw:
             if overflow: errors.append((width,path,overflow))
             name=path.split('?')[0].strip('/').replace('/','-') or 'home'
             if name in ['home','circuits','download','docs-circuits','agents','library','docs','pricing']: capture(name)
+            if path=='/docs':
+                for kind in ['Design', 'Slides', 'Document', 'Sheet', 'Diagram', 'Motion', 'Circuit']:
+                    expect(p.locator('.d-all').get_by_role('heading', name=kind, exact=True)).to_have_count(1)
+            if path in ['/docs/document-templates', '/docs/storage', '/docs/sheet-formulas']:
+                expect(p.locator('.d-table table').first).to_be_visible()
+                capture(name)
+            if path=='/docs/storage':
+                p.locator('button.d-search').click()
+                p.locator('input[aria-label="Search the docs"]').fill('keyframes')
+                expect(p.locator('dialog')).to_contain_text('keyframes', ignore_case=True)
+                p.keyboard.press('Escape')
             if path=='/':
                 github=p.locator('.bar a[href="https://github.com/avriyyy/hyperflow"]')
                 expect(github).to_have_count(1)

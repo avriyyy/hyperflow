@@ -2,6 +2,8 @@
 
 Use Slides to put together a presentation. Keep the points your audience needs on the slides and the details you want to say in speaker notes.
 
+[Layouts, tables and visual hierarchy](/docs/slides-layout) · [Rehearsal and PowerPoint export](/docs/slides-present)
+
 ## Make a deck
 
 1. Choose **Slides** on Home or in a project. The slides stand in a row at the bottom, with **+** at the end for a new one, or press [[Ctrl M]].

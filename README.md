@@ -43,15 +43,19 @@ If you use 0.6.3 or earlier, [download the latest version](https://github.com/av
 
 Start with a [template](https://hyperflow.ink/library#templates) or follow the [editor guides](https://hyperflow.ink/docs). Keep related files in one project. You can [insert a chart from a sheet into a slide](https://hyperflow.ink/docs/brand-and-parts) and refresh it when the numbers change.
 
-| Editor | What you can do |
-| --- | --- |
-| [Documents](https://hyperflow.ink/documents) | Write reports with equations, figures and a table of contents. Export to Word or PDF. |
-| [Slides](https://hyperflow.ink/slides) | Build a deck from project files, present it or download a PowerPoint copy. |
-| [Sheets](https://hyperflow.ink/sheets) | Open Excel or CSV files, calculate totals and chart the results. |
-| [Diagrams](https://hyperflow.ink/diagrams) | Connect steps in a flowchart and export to draw.io, Mermaid or SVG. |
-| [Designs](https://hyperflow.ink/designs) | Draw screens, reuse components and export React or HTML. |
-| [Circuits](https://hyperflow.ink/circuits) · Beta | Wire a board, edit an Arduino sketch and adjust sensor inputs during simulation. |
-| [Motion](https://hyperflow.ink/motion) | Animate a scene, mix audio and export a video or GIF. |
+| Editor | What you can do | Guides |
+| --- | --- | --- |
+| [Design](https://hyperflow.ink/docs/canvas-basics) | Draw screens and reuse components. | [Layout](https://hyperflow.ink/docs/layout-and-style) · [Code handoff](https://hyperflow.ink/docs/design-to-code) |
+| [Slides](https://hyperflow.ink/docs/slides) | Build a deck, present it and download PowerPoint files. | [Layouts](https://hyperflow.ink/docs/slides-layout) · [Rehearsal](https://hyperflow.ink/docs/slides-present) |
+| [Document](https://hyperflow.ink/docs/document) | Write reports with numbered headings, equations and linked references. | [Reports](https://hyperflow.ink/docs/document-academic) · [Templates](https://hyperflow.ink/docs/document-templates) · [Citations](https://hyperflow.ink/docs/document-citations) |
+| [Sheet](https://hyperflow.ink/docs/sheet) | Open Excel or CSV files, calculate totals and chart the results. | [Formulas](https://hyperflow.ink/docs/sheet-formulas) · [Charts](https://hyperflow.ink/docs/sheet-charts) |
+| [Diagram](https://hyperflow.ink/docs/diagram) | Connect steps and export to draw.io, Mermaid or SVG. | [Connectors](https://hyperflow.ink/docs/diagram-layout) · [File formats](https://hyperflow.ink/docs/diagram-import) |
+| [Motion](https://hyperflow.ink/docs/motion) | Animate layers, mix audio and export a video or GIF. | [Timeline](https://hyperflow.ink/docs/motion-timeline) · [Export](https://hyperflow.ink/docs/motion-export) |
+| [Circuit](https://hyperflow.ink/docs/circuits) · Beta | Wire a board, edit an Arduino sketch and simulate sensor readings. | [Wiring](https://hyperflow.ink/docs/circuit-wiring) · [Simulation](https://hyperflow.ink/docs/circuit-simulation) |
+
+### Reuse a report format
+
+In builds with **Save as template**, open the document tab menu and review the cover, logo and fields. Save the format to Library. In a blank document, type `#` in Agents to select that template and `@` to point to source files. New chapters reuse the heading styles, numbering, table of contents settings and paragraph indents. The original body and source records stay in the source document.
 
 ### Try the parking alarm
 
@@ -89,22 +93,19 @@ If you move a portable build, update the MCP command in external clients to poin
 
 Hyperflow saves a new tab on the first edit, rename or move. You can close an untouched tab without leaving a blank file. Imports, templates and files created by an agent are saved immediately.
 
-Projects live in a local SQLite database. Hyperflow has no cloud sync. If you're moving from a hosted edition, export your files from that installation first.
-
-<details>
-<summary>Data folders, backup retention and portable workspaces</summary>
+Projects, documents and saved templates live in `studio.sqlite` inside the [workspace data folder](https://hyperflow.ink/docs/storage). Hyperflow has no cloud sync. If you're moving from a hosted edition, export your files from that installation first.
 
 | System | Default data folder |
 | --- | --- |
 | Linux | `~/.local/share/hyperflow` or `$XDG_DATA_HOME/hyperflow` |
-| macOS | `~/Library/Application Support/Hyperflow Local` |
-| Windows | `%LOCALAPPDATA%\Hyperflow Local\Data` |
+| macOS | `~/Library/Application Support/hyperflow` |
+| Windows | `%LOCALAPPDATA%\hyperflow\Data` |
 
-Quit Hyperflow before [copying your data folder](https://hyperflow.ink/docs/share-and-sync). The app keeps seven daily backups and copies the three newest to `Documents/Hyperflow/Backups` on Linux or `Documents/Hyperflow Local/Backups` on macOS and Windows. Your operating system may sync Documents. Hyperflow does not encrypt workspace files.
+Quit Hyperflow before [copying your data folder](https://hyperflow.ink/docs/share-and-sync). The app keeps seven daily backups and copies the three newest to `Documents/hyperflow/Backups`. Your operating system may sync Documents. Hyperflow does not encrypt workspace files.
 
-For a separate workspace, set `HYPERFLOW_HOME` to an absolute directory. Give external MCP clients the same environment.
+Close earlier desktop versions before upgrading. On first launch, Hyperflow moves the previous desktop data folder into the new location. If two desktop workspaces already exist, back up both and select one. Hyperflow does not merge them.
 
-</details>
+For a separate workspace set `HYPERFLOW_HOME` to an absolute path. Data goes in its `data` subfolder. To move only the data directory, set `HYPERFLOW_DATA` to its exact path. Custom paths skip automatic migration. Give external MCP clients the same environment.
 
 Local editing works offline. Fonts, simulator setup and agent updates may need internet access. By default, Hyperflow [checks GitHub Releases](https://hyperflow.ink/legal/privacy) at startup and every six hours.
 
@@ -170,6 +171,9 @@ After building, run these checks from the repository root.
 ```sh
 npm run typecheck
 npm test
+node tests/folders.mjs
+node tests/work/document-format.mjs
+node tests/work/agent-content.mjs
 node tests/work/desktop-release.mjs
 node tests/work/circuit-route.mjs
 node tests/work/circuit-trials.mjs

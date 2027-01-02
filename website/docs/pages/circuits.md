@@ -2,6 +2,8 @@
 
 Wire a board, edit an Arduino sketch and try different sensor readings while the simulation runs. The video shows an agent building a parking alarm. Open **Distance alarm** to try the same circuit, or start a blank circuit and ask an [agent](/docs/flowy) to build it.
 
+[Boards, pins and wiring](/docs/circuit-wiring) · [Build, simulate and debug](/docs/circuit-simulation)
+
 > Build an Arduino parking alarm. Beep below 50 cm and print the distance.
 
 ## Run the parking alarm

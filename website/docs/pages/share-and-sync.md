@@ -10,17 +10,19 @@ A link to a local file can only identify that file inside the same workspace. It
 
 ## Find the database
 
+See [Find your local data](/docs/storage) for how to open each folder, locate an older workspace and choose a custom data path.
+
 | Operating system | Default folder |
 | --- | --- |
 | Linux | `~/.local/share/hyperflow` |
-| macOS | `~/Library/Application Support/Hyperflow Local` |
-| Windows | `%LOCALAPPDATA%\Hyperflow Local\Data` |
+| macOS | `~/Library/Application Support/hyperflow` |
+| Windows | `%LOCALAPPDATA%\hyperflow\Data` |
 
 Linux uses `$XDG_DATA_HOME/hyperflow` if you set `XDG_DATA_HOME`. Hidden folders may need to be shown in your file manager. An absolute `HYPERFLOW_HOME` points the app and its backups to a separate location.
 
 ## Keep a backup
 
-The engine keeps seven daily backups and copies the three newest to `Documents/Hyperflow/Backups` on Linux or `Documents/Hyperflow Local/Backups` on macOS and Windows. Your OS may sync Documents separately. Hyperflow does not encrypt workspace files.
+The engine keeps seven daily backups and copies the three newest to `Documents/hyperflow/Backups`. Your OS may sync Documents separately. Hyperflow does not encrypt workspace files.
 
 ## Move to another computer
 

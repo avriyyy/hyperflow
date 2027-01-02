@@ -29,13 +29,15 @@ On Windows, launch the installer. On macOS, open the disk image and drag Hyperfl
 2. Open **Home** and create a file or pick a template in **Library**.
 3. To work with a model, open [Agents](/docs/flowy). Your agent may ask for its own sign-in.
 
+Your workspace stays on this computer. [Find your data folder](/docs/storage) for Windows, macOS or Linux, including custom paths and older installations.
+
 ## Check for updates
 
 Starting with **0.6.5**, Hyperflow checks GitHub Releases shortly after launch and every six hours. When a newer stable version is ready, a notice appears above your profile.
 
 1. Finish any edits and active agent tasks. Click **Update** in the sidebar. If the sidebar is folded, click the download arrow and then **Update**.
 2. Hyperflow downloads the matching package and checks its signature and version. Approve the system prompt if one appears.
-3. Hyperflow updates in place and restarts with the same data folder. Check the installed version under **Settings → General → Updates**.
+3. Hyperflow updates in place and restarts. Check [folder migration](/docs/storage) if you previously used an older desktop version. Check the installed version under **Settings → General → Updates**.
 
 Click the version in the sidebar to read the release notes. **Skip this version** hides that notice until a later release. Use **Check for updates** to check manually. You can turn off **Check automatically** in the same settings.
 

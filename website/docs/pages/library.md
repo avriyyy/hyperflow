@@ -22,7 +22,8 @@ Your file keeps its own copy of each asset you add. Use **Undo** to take back an
 
 Under **Yours** in **Library** you find what you kept. You can reuse it across projects in this workspace.
 
-- **Logos, pictures and sounds**: choose **Add files**, or drop them on the page. SVG, PNG, JPEG, WebP, MP3, WAV, M4A, OGG and FLAC work, up to the upload limit of your plan. They show up first in the graphics and sounds of every editor, where **Add yours** adds one without leaving your file.
+- Choose **Add files** or drop files on the page. Hyperflow accepts SVG, PNG, JPEG, WebP, MP3, WAV, M4A, OGG and FLAC. These appear first in the graphics and sounds of each editor. Use **Add yours** there to add another file.
+- To keep the writing style and reset identity fields, choose [Save as template](/docs/document-templates) on the Document tab. Review the first page and choose which lines become placeholders.
 - **Parts of a file**: select what you want to use again, such as the shapes of a header. Open the menu beside the name of the file and choose **Save to Library…**. Pick the selection, or this slide, page, scene or sheet. On the canvas, the menu of a layer has it too.
 - **Whole files**: choose **Whole file** in the same window. New files start from it. See [Templates](/docs/templates).
 

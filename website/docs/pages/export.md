@@ -2,7 +2,21 @@
 
 Take a layer or a whole page out as an image, PDF, SVG or code.
 
-## Save a file
+## Choose an output for each editor
+
+| Editor | Editable handoff | Reading or playback |
+| --- | --- | --- |
+| [Design](/docs/canvas-basics) | SVG or generated code | PNG, WebP, JPG or PDF |
+| [Slides](/docs/slides-present) | PowerPoint | PDF |
+| [Document](/docs/document) | Word, Markdown or text | PDF |
+| [Sheet](/docs/sheet-charts) | Excel | First sheet values in CSV or TSV |
+| [Diagram](/docs/diagram-import) | draw.io, Excalidraw or Mermaid | PDF, SVG or PNG |
+| [Motion](/docs/motion-export) | Project ZIP | MP4, WebM, GIF or a PNG frame |
+| [Circuit](/docs/circuit-simulation) | Sketch ZIP and wiring CSV | Drawing or PDF |
+
+Use the corresponding editor guide for limitations. Keep the original project when an export flattens layers, stores only values or omits interactive behavior.
+
+## Export a Design layer or page
 
 1. Select a layer. Select nothing to take the whole page.
 2. Open **Properties**, find **Export** at the bottom and choose **+**.

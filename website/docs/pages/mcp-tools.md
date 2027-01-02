@@ -29,6 +29,14 @@ A document edit can add a paragraph like this. Replace the file ID and choose an
 }
 ```
 
+## Apply a document format
+
+In builds with [document templates](/docs/document-templates), use the exact template ID supplied by a `#` mention or inspect `list_templates`. For an active blank Document, use a single `edit_file` edit with `{"id":"start","template":"TEMPLATE_ID"}`. For a requested new file, supply the template ID to `create_file`. Preserve an existing document with content.
+
+Use `analyze_format` with page 1 to inspect the cover and with block IDs to compare paragraph styles. Use `fill_fields` for names and course details. Apply native heading levels and reuse the automatic contents. To keep a new format in Library, review the cover first and call `save_template` with `format:true` and the source file ID.
+
+For [citations](/docs/document-citations), `find_sources` accepts public search terms or a DOI. It queries Crossref. Keep private document text out of the query. Verify each record and the relevant passage with the publisher before using it.
+
 ## Use the right check
 
 | Tool | When to use it |

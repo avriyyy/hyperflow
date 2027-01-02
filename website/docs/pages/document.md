@@ -2,6 +2,8 @@
 
 Use Document for reports, letters and other writing that needs a page size, margins, headings and page numbers. Text flows onto the next page as you write.
 
+For a longer project, start with [reports and theses](/docs/document-academic), [reusable formats](/docs/document-templates) or [linked citations](/docs/document-citations).
+
 ## Write and format a page
 
 1. Choose **Document** on Home or in a project. Click in the page and type the title.
@@ -18,10 +20,10 @@ If a heading ends up alone at the bottom of a page, click in it and turn on **Ke
 A cover or a form has parts that differ each time: the title, the course, the names. Make those parts fields. Everything around them stays as it is, and what you type takes the font, size and position that the field already has.
 
 1. Select the words that change, or click where they belong, and choose **Insert**, then **Field**.
-2. With the caret in the field, give it a name such as Title under **Name of this field** in **Properties**. A name used twice is filled in both places.
+2. To choose the exact name, type a field such as `{{Title}}` directly in the text. Using the same name twice fills both places.
 3. Click a field and type. [[Tab]] goes to the next one and [[Shift Tab]] to the one before.
 
-**Properties** lists every field under **Fill in**, so you can also fill them like a form. If a document has dots, `[Name]` or similar gaps, **Make them fields** turns them into fields at once. Delete the words of a field and it asks for them again.
+**Properties → Fields** lists the placeholders under **Fill in**, so you can also fill them like a form. If a document has dots, `[Name]` or similar gaps, **Make them fields** turns them into fields at once. Delete the words of a field and it asks for them again.
 
 In a numbered list with fields, press [[Enter]] at the end of a line to add another line with the same format, for example for the next member of a group.
 

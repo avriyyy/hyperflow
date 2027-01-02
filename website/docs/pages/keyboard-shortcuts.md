@@ -1,6 +1,6 @@
 # Keyboard shortcuts
 
-Shortcuts for the Design canvas. On a Mac, press ⌘ where it says Ctrl.
+Quick keys for each editor, followed by the Design shortcuts. On a Mac, press ⌘ where it says Ctrl.
 
 You can also find this list inside the app. Choose the question mark at the bottom left, then **Keyboard shortcuts**.
 
@@ -15,7 +15,23 @@ Outside the canvas, [[Ctrl K]] searches the workspace and [[Ctrl \]] folds the s
 | Show/Hide comments | [[Shift C]] |
 | Settings | [[Ctrl ,]] |
 
-## Tools
+## By editor
+
+Click in the editor first. Text entry and canvas tools can use the same key for different actions.
+
+| Editor | Shortcuts |
+| --- | --- |
+| [Design](/docs/canvas-basics) | [[F]] frame, [[T]] text, [[Space]] and drag to pan |
+| [Slides](/docs/slides) | [[Ctrl M]] new slide, [[Ctrl D]] duplicate, [[F5]] present |
+| [Document](/docs/document) | [[Ctrl Home]] first text, [[Ctrl End]] last text, [[Tab]] next field inside a form |
+| [Sheet](/docs/sheet) | [[Tab]] next column, [[Enter]] next row, [[Ctrl T]] table |
+| [Diagram](/docs/diagram) | [[Tab]] next step, [[Enter]] sibling, [[Shift 1]] fit |
+| [Motion](/docs/motion-timeline) | [[Space]] play or pause, [[S]] split, [[J]] reverse, [[L]] forward |
+| [Circuit](/docs/circuits) | [[R]] turn, [[X]] mirror, [[Shift 1]] fit, [[F5]] run |
+
+Press [[Ctrl J]] to open [Agents](/docs/flowy). Type `@` to choose a file or `#` for a template.
+
+## Design tools
 
 | Action | Keys |
 | --- | --- |

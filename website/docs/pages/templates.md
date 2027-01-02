@@ -14,8 +14,10 @@ Choose **Use template**. From a project, the new file opens there and takes the 
 
 Open the menu beside a file’s name, choose **Save to Library…** and pick **Whole file**. To keep only a cover or one slide, pick that part instead. See [Library](/docs/library). The saved copy stays in the local workspace. Comments and pending suggestions stay in the original.
 
+For a report, select **Document format** or use **Save as template** on its tab. Review the cover and placeholder names. The [reusable format](/docs/document-templates) keeps heading styles, paragraph settings, list and table conventions. The new assignment starts with a blank body.
+
 In **Library**, choose **Yours**. Open a saved template to rename or remove it. Neither action changes files you made from it.
 
 ## Work with an agent
 
-Ask your agent to find a template by purpose, make a file from it, and replace the examples with your material. See [Tools for agents](/docs/mcp-tools) for what a connected agent can call.
+Type `#` in [Agents](/docs/flowy), enter part of a name and select the template. Use `@` for the file containing your source material. You can also ask the agent to find a template by purpose. See [Tools for agents](/docs/mcp-tools) for what a connected agent can call.

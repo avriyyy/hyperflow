@@ -2,6 +2,8 @@
 
 Use Motion to animate text, pictures and code in a sequence of scenes. The timeline shows when each clip appears. Export a video to watch it outside Hyperflow.
 
+[Timing and keyframes](/docs/motion-timeline) · [Captions, audio and export](/docs/motion-export)
+
 ## Make a scene
 
 1. Choose **Motion** on Home or in a project. Open **Add scene** and pick a starting point.

@@ -1,37 +1,31 @@
 # Quickstart
 
-Make a project, draw your first screen and learn the five moves you will use every day.
+Choose a file type, make one change and check the result. You can complete every exercise here without connecting an agent.
 
-## Open Hyperflow
+## Create a project
 
-Install the [desktop app](/docs/desktop-app) and open it. Enter a display name and choose a theme. You land on **Home**. Press **New project** and give it a name. Its files stand as tabs along the top, and the plus beside them adds another.
+[Install Hyperflow](/download), open it and choose a display name and theme. Select **New project** on Home. Name the project and use the plus button beside its tabs to open a file. Use Drafts for a standalone experiment. Opening an untouched blank tab does not create a saved file. Add content to keep it.
 
-> To see the short tour again, choose **Show me around** in the menu of your avatar.
+## Try an editor
 
-## Make your first screen
+| Open | First action | Check the result |
+| --- | --- | --- |
+| [Design](/docs/canvas-basics) | Press [[F]] to draw a frame and [[T]] to add a label | Move the frame and check that the label follows |
+| [Slides](/docs/slides) | Add a title and press [[Ctrl M]] to create a second slide | Open **Grid view** to check the order |
+| [Document](/docs/document) | Give a title a heading style and insert a table of contents | Rename the heading and check its entry |
+| [Sheet](/docs/sheet) | Put 4 in A1, 6 in A2 and `=SUM(A1:A2)` in A3 | Change A2 to 8 and check that A3 becomes 12 |
+| [Diagram](/docs/diagram) | Place a start shape and add a step from its arrow | Move the second shape and inspect the connector |
+| [Motion](/docs/motion) | Add text to a scene and set an entrance | Press [[Space]] and watch the first second |
+| [Circuit](/docs/circuits) | Open **Distance alarm** from Library and run it | Adjust the distance and watch Serial |
 
-1. In your project, choose **Design**. It opens on an empty page.
-2. Press [[F]] and drag on the canvas to draw a frame. Open **Properties** on the right to see its size, color and layout.
-3. Press [[R]] and drag inside the frame to draw a rectangle. It becomes part of the frame.
-4. Press [[T]], click and type. Press [[Esc]] when you are done.
-5. Click the title of the frame to select it, then change its color under **Fill**.
+## Combine two files
 
-Hyperflow saves while you work, so there is nothing to press. While a change is being written, you see **Saving…** next to the file name.
+Create a small [sheet](/docs/sheet-formulas) of test readings. In a second tab, write a [document](/docs/document-academic) with a heading for results. Under **Insert**, choose **From a file** and pick a chart from the sheet. Check the labels and units at the size they will appear on paper. A Word export takes a snapshot of the chart.
 
-## Learn five keys
+## Ask for a specific edit
 
-| Key | What it does |
-| --- | --- |
-| [[V]] | Go back to the Move tool |
-| [[Space]] and drag | Move around the canvas |
-| [[Ctrl]] and scroll | Zoom where the pointer is |
-| [[Shift 1]] | Fit everything on the screen |
-| [[Ctrl Z]] | Undo |
+Open [Agents](/docs/flowy) with [[Ctrl J]]. Check the active file beside **Sees**. Use `@` to select the source file. A useful first request is “Summarize the three largest changes in this table and state the unit for each value. Leave the source sheet unchanged.”
 
-On a Mac, use ⌘ where these pages say Ctrl. The full list is in [Keyboard shortcuts](/docs/keyboard-shortcuts).
+## Keep and share your work
 
-## Go on from here
-
-- Ask an [installed agent](/docs/flowy) to draw the next screen, in the panel beside your file.
-- Make buttons that keep their shape: [Layout and style](/docs/layout-and-style).
-- Give your colors names: [Tokens](/docs/variables).
+Wait for saving to finish before closing. Reopen the project from Home to continue. Use [Export](/docs/export) for an outside copy and [backup](/docs/share-and-sync) to preserve your editable workspace.

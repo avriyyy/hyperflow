@@ -2,6 +2,8 @@
 
 Use Diagram to map decisions, show how systems connect or trace a sequence of steps. A diagram can hold several pages, each with its own shapes and links.
 
+[Readable flows and connectors](/docs/diagram-layout) · [Import and handoff](/docs/diagram-import)
+
 ## Draw a flow
 
 If you know draw.io or Excalidraw, you know most of this already.

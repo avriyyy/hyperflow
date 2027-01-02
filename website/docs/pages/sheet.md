@@ -2,6 +2,8 @@
 
 Use Sheet to keep records, calculate totals and make charts. One file can hold several sheets. For example, keep your source data on one sheet and a summary on another.
 
+[Formulas and data checks](/docs/sheet-formulas) · [Charts and data exchange](/docs/sheet-charts)
+
 ## Enter data and formulas
 
 1. Choose **Sheet** on Home or in a project. Click a cell and type. Press [[Enter]] to move down or [[Tab]] to move right.
