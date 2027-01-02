@@ -4,14 +4,14 @@
 //   cache   what can be fetched or made again. The system or the person may empty it.
 //   logs    what went wrong, a few days
 //   run     the port and the key of the engine that runs now
-//   shared  Documents/Hyperflow: what the person should find without us
+//   shared  Documents/hyperflow: what the person should find without us
 //
 // The folder is called Hyperflow and not by the identifier of the app. Installers delete the
 // folder with the identifier ("delete application data"), and projects have to outlive that.
 import { randomUUID } from 'node:crypto'
 import { accessSync, constants, existsSync, mkdirSync, readFileSync, renameSync, rmSync, statfsSync, writeFileSync } from 'node:fs'
 import { homedir, platform as system } from 'node:os'
-import { posix, win32 } from 'node:path'
+import { basename, dirname, isAbsolute, join, posix, win32 } from 'node:path'
 
 export function foldersOf(platform = system(), env = process.env, home = homedir()) {
   const path = platform === 'win32' ? win32 : posix
@@ -21,16 +21,16 @@ export function foldersOf(platform = system(), env = process.env, home = homedir
   const one = given(env.HYPERFLOW_HOME)
   if (one) return own(path, env, { data: path.join(one, 'data'), cache: path.join(one, 'cache'), logs: path.join(one, 'logs'), run: path.join(one, 'run'), shared: path.join(one, 'shared') })
   const documents = given(env.HYPERFLOW_DOCUMENTS, path.join(home, 'Documents'))
-  const shared = path.join(documents, platform === 'linux' ? 'Hyperflow' : 'Hyperflow Local')
+  const shared = path.join(documents, 'hyperflow')
   if (platform === 'win32') {
     // Local and not Roaming: a roaming profile is copied over the network at every sign-in.
-    const root = path.join(given(env.LOCALAPPDATA, path.join(home, 'AppData', 'Local')), 'Hyperflow Local')
+    const root = path.join(given(env.LOCALAPPDATA, path.join(home, 'AppData', 'Local')), 'hyperflow')
     return own(path, env, { data: path.join(root, 'Data'), cache: path.join(root, 'Cache'), logs: path.join(root, 'Logs'), run: path.join(root, 'Run'), shared })
   }
   if (platform === 'darwin') {
     const library = path.join(home, 'Library')
-    const data = path.join(library, 'Application Support', 'Hyperflow Local')
-    return own(path, env, { data, cache: path.join(library, 'Caches', 'Hyperflow Local'), logs: path.join(library, 'Logs', 'Hyperflow Local'), run: path.join(data, 'run'), shared })
+    const data = path.join(library, 'Application Support', 'hyperflow')
+    return own(path, env, { data, cache: path.join(library, 'Caches', 'hyperflow'), logs: path.join(library, 'Logs', 'hyperflow'), run: path.join(data, 'run'), shared })
   }
   const state = path.join(given(env.XDG_STATE_HOME, path.join(home, '.local', 'state')), 'hyperflow')
   return own(path, env, {
@@ -108,24 +108,41 @@ export function whoRuns(run) {
 
 // Move the complete SQLite directory (including WAL and fonts) only at startup.
 // Older cloud releases used the same name. Preserve those files separately.
-export function migrateLinux(folders, env = process.env) {
-  if (system() !== 'linux' || posix.isAbsolute(env.HYPERFLOW_HOME ?? '') || posix.isAbsolute(env.HYPERFLOW_DATA ?? '')) return
-  const prior = posix.join(posix.dirname(folders.data), 'hyperflow-local')
-  const priorRun = posix.join(posix.dirname(folders.run), 'hyperflow-local')
-  const oldRun = posix.basename(folders.run) === 'run' ? posix.join(posix.dirname(posix.dirname(folders.run)), 'hyperflow-local/run') : priorRun
-  if (whoRuns(oldRun)) throw Object.assign(Error('busy'), { say: 'Close the previous Hyperflow window before moving your projects.' })
-  if (!existsSync(posix.join(prior, 'studio.sqlite'))) return
-  let archive
-  if (existsSync(folders.data)) {
-    if (!['account.json', 'moved.json'].some(name => existsSync(posix.join(folders.data, name)))) {
-      throw Object.assign(Error('conflict'), { say: 'Both ' + folders.data + ' and ' + prior + ' exist. Choose a data folder with HYPERFLOW_DATA.' })
-    }
-    archive = folders.data + '-legacy-' + randomUUID()
-    renameSync(folders.data, archive)
+export function migrateData(folders, env = process.env, platform = system()) {
+  if (isAbsolute(env.HYPERFLOW_HOME ?? '') || isAbsolute(env.HYPERFLOW_DATA ?? '')) return
+  const { data, run } = folders
+  let prior, oldRun
+  if (platform === 'win32') {
+    const root = join(dirname(dirname(data)), 'Hyperflow Local')
+    prior = join(root, 'Data')
+    oldRun = join(root, 'Run')
+  } else if (platform === 'darwin') {
+    prior = join(dirname(data), 'Hyperflow Local')
+    oldRun = join(prior, 'run')
+  } else {
+    prior = join(dirname(data), 'hyperflow-local')
+    oldRun = basename(run) === 'run'
+      ? join(dirname(dirname(run)), 'hyperflow-local', 'run')
+      : join(dirname(run), 'hyperflow-local')
   }
-  try { renameSync(prior, folders.data) }
-  catch (error) {
-    if (archive && !existsSync(folders.data)) renameSync(archive, folders.data)
-    throw error
+  if (whoRuns(oldRun)) throw Object.assign(Error('busy'), { say: 'Close the previous Hyperflow window before moving your projects.' })
+  const moving = existsSync(join(prior, 'studio.sqlite'))
+  // Earlier account-based releases could occupy this name on a case-insensitive disk.
+  // Never open their database as a new desktop workspace or overwrite either copy.
+  const legacy = ['account.json', 'moved.json'].some(name => existsSync(join(data, name)))
+  if (!moving && !legacy) return
+  if (existsSync(data) && !legacy) {
+    throw Object.assign(Error('conflict'), { say: 'Both ' + data + ' and ' + prior + ' exist. Choose a data folder with HYPERFLOW_DATA.' })
+  }
+  const archive = data + '-legacy-' + randomUUID()
+  try {
+    if (legacy) renameSync(data, archive)
+    if (moving) {
+      mkdirSync(dirname(data), { recursive: true, mode: 0o700 })
+      renameSync(prior, data)
+    }
+  } catch (error) {
+    if (legacy && existsSync(archive) && !existsSync(data)) renameSync(archive, data)
+    throw Object.assign(error, { say: 'Could not prepare ' + data + '. Close Hyperflow and check that you have write access. Your previous folder is ' + (moving ? prior : data) + '.' })
   }
 }

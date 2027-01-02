@@ -13,14 +13,14 @@ import { userInfo } from 'node:os'
 import { join } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { format } from 'node:util'
-import { announce, foldersOf, migrateLinux, troubleWith, whoRuns } from './folders.mjs'
+import { announce, foldersOf, migrateData, troubleWith, whoRuns } from './folders.mjs'
 
 process.umask(0o077)
 const tell = (v) => process.stdout.write(JSON.stringify(v) + '\n')
 const folders = foldersOf()
 async function start() {
   if (whoRuns(folders.run)) return tell({ runs: true })
-  migrateLinux(folders)
+  migrateData(folders)
   const trouble = troubleWith(folders.data)
   if (trouble) return tell({ trouble })
   keepLogs()
