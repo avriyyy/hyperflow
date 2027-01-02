@@ -2,6 +2,10 @@
 
 Hyperflow keeps projects, files, conversations and saved templates in a workspace on your computer. The main database is `studio.sqlite`. An export from an editor is a separate file in the format you choose.
 
+## Save an export
+
+Choose **Download** in the editor and select a format. On Linux, macOS and Windows, the system opens a **Save As** dialog. Choose the folder and file name, then save. Cancel leaves your workspace and existing exports unchanged. For exports made with older versions, check your Downloads folder.
+
 ## Open the workspace folder
 
 ### Linux

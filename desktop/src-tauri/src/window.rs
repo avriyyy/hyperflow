@@ -1,7 +1,7 @@
 //! One window. It shows the page of the engine and nothing else: every other address opens in the
 //! browser of the person.
 use std::{
-    path::{Path, PathBuf},
+    path::PathBuf,
     sync::{
         atomic::{AtomicBool, Ordering},
         Mutex,
@@ -10,7 +10,7 @@ use std::{
 };
 
 use tauri::{
-    webview::{Cookie, DownloadEvent, NewWindowResponse, PageLoadEvent, WebviewWindowBuilder},
+    webview::{Cookie, NewWindowResponse, PageLoadEvent, WebviewWindowBuilder},
     window::Color,
     AppHandle, Manager, Theme, Url, WebviewUrl, WindowEvent,
 };
@@ -52,6 +52,7 @@ pub fn open(app: &AppHandle) -> tauri::Result<()> {
     // A test of the installed app begins on the page it wants to see.
     app.manage(Home { last: Mutex::new(std::env::var("HYPERFLOW_START").ok()), ..Home::default() });
     let (a, b, c) = (app.clone(), app.clone(), app.clone());
+    let downloads = crate::download::Downloads::default();
     let window = WebviewWindowBuilder::new(app, NAME, WebviewUrl::App("index.html".into()))
         .title("Hyperflow")
         .initialization_script(format!("window.__HYPERFLOW_THEME__='{theme}'"))
@@ -78,15 +79,7 @@ pub fn open(app: &AppHandle) -> tauri::Result<()> {
             }
             NewWindowResponse::Deny
         })
-        .on_download(move |_, event| {
-            if let DownloadEvent::Requested { destination, .. } = event {
-                let name = destination.file_name().map(PathBuf::from).unwrap_or_else(|| "Hyperflow".into());
-                if let Ok(dir) = c.path().download_dir() {
-                    *destination = free(&dir, &name);
-                }
-            }
-            true
-        })
+        .on_download(move |_, event| downloads.handle(&c, event))
         .build()?;
     if theme == "System" && matches!(window.theme(), Ok(Theme::Dark)) {
         let _ = window.set_background_color(Some(NIGHT));
@@ -262,19 +255,6 @@ fn local(app: &AppHandle, words: &str) {
         url.set_fragment(Some(words));
     }
     let _ = w.navigate(url);
-}
-
-/// The first name that is free: report.docx, report (2).docx …
-fn free(dir: &Path, name: &Path) -> PathBuf {
-    let (stem, ext) = (name.file_stem().unwrap_or_default().to_string_lossy(), name.extension().map(|e| format!(".{}", e.to_string_lossy())).unwrap_or_default());
-    let mut to = dir.join(name);
-    for n in 2..1000 {
-        if !to.exists() {
-            break;
-        }
-        to = dir.join(format!("{stem} ({n}){ext}"));
-    }
-    to
 }
 
 /// WebKitGTK enlarges the whole page when two fingers spread, and does not tell the page. The page
