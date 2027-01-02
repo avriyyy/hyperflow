@@ -5,6 +5,9 @@ import { scene, hits, type Scene } from './geometry'
 import { arrange, overlaps } from './layout'
 import { draw, linkLabels, wrap } from './render'
 import { guide } from './guide'
+import { fitLabel, flowNode } from './compact'
+import { onPaper } from './ground'
+import { over } from '../../work/legible'
 import { host } from './host'
 import { piece } from './piece'
 
@@ -64,9 +67,12 @@ function check(items: Items, changed?: Set<string>, ready = false) {
         (n.type === 'table' && (n.h < 36 + 20 * n.rows.length || n.rows.some((r) => [r.key, r.name, r.type].join(' ').length * 7 > n.w - 20)))
       )
         warn(n.id, 'The text does not fit. Widen or shorten it.')
-      const bg = luminance(paint(n, page).fill)
-      for (const r of n.text ?? []) {
-        const fg = luminance(r.color && colors.test(r.color) ? r.color : (n.color ?? '#202b41'))
+      const paper = over(page.background ?? '#ffffff', '#ffffff')
+      const drawn = onPaper(s.entries.get(n.id)!, page, paper).entry.item
+      if (drawn.type === 'link' || drawn.type === 'ink') continue
+      const bg = luminance(over(paint(drawn, page).fill, paper))
+      for (const r of drawn.text ?? []) {
+        const fg = luminance(r.color && colors.test(r.color) ? r.color : (drawn.color ?? '#202b41'))
         if (r.text.trim() && Math.max(bg, fg) / Math.min(bg, fg) < (!ready && (r.size ?? n.size ?? 15) >= (r.bold ? 18.67 : 24) ? 3 : 4.5)) {
           warn(n.id, 'The label has low contrast.', r.color ? undefined : [{ id: n.id, set: { color: bg > 0.18 ? '#000000' : '#ffffff' } }])
           break
@@ -146,9 +152,9 @@ function look(items: Items): Look {
   }
   for (const p of pages(items)) {
     add('look', 'Line finish', p.look ?? 'clean', { look: p.look ?? 'clean' })
-    add('layout', 'Direction and spacing', (p.direction === 'TB' ? 'Top down' : 'Left to right') + ', ' + (p.gap ?? 96) + ' px between ranks', {
+    add('layout', 'Direction and spacing', (p.direction === 'TB' ? 'Top down' : 'Left to right') + ', ' + (p.gap ?? 56) + ' px between ranks', {
       direction: p.direction ?? 'LR',
-      gap: p.gap ?? 96,
+      gap: p.gap ?? 56,
     })
     for (const item of scene(items, p).entries.values()) {
       const n = item.item
@@ -262,7 +268,18 @@ export const diagram: Kind = {
       const { type, at, in: parent, id: key, ...fields } = n
       if (!schema[type as keyof typeof schema].safeParse(fields).success) return []
     }
-    const inside = childrenOf(items.values())
-    return [...targets].flatMap((p) => arrange(items, p, undefined, undefined, true, undefined, inside))
+    const fitted: Edit[] = []
+    const draft = new Map(items)
+    for (const id of changed) {
+      const n = items.get(id) as Block | undefined
+      if (!n || n.type !== 'shape' || !n.text?.length || !flowNode(n) || n.locked || n.pinned || n.h || (n.x !== undefined && n.y !== undefined)) continue
+      const page = items.get(n.in!) as Page | undefined
+      if (page?.type !== 'page' || page.exchange || page.syntax === 'sequenceDiagram') continue
+      const set = fitLabel(n, page, n.w)
+      fitted.push({ id, set })
+      draft.set(id, { ...n, ...set })
+    }
+    const inside = childrenOf(draft.values())
+    return [...fitted, ...[...targets].flatMap((p) => arrange(draft, p, undefined, undefined, true, undefined, inside))]
   },
 }

@@ -7,6 +7,7 @@ import { look, borrow } from './borrow'
 import { wearFormat } from './format'
 import { fieldsOf, guessFields } from './fields'
 import { guide, topics } from './guide'
+import { academicChecks } from './academic'
 import { adopt, host } from './host'
 import { piece } from './piece'
 import { readable, wear } from '../../work/brand'
@@ -102,7 +103,7 @@ export const doc: Kind = {
   check(items, changed, ready) {
     const book = split(items),
       l = new Layout(book, estimate),
-      out: Problem[] = []
+      out: Problem[] = changed ? [] : academicChecks(book, l.references.cited.size)
     let previous = 0
     const hasCaptions = book.blocks.some((b) => b.type === 'image' && b.caption?.trim())
     const seen = new Map<string, Set<string>>()

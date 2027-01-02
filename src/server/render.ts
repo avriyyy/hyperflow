@@ -101,9 +101,14 @@ async function learn(wanted: Map<string, [string, string, number]>) {
         if (!text) return void widths.set(key, 0)
         const bar = keyOf('', family, weight)
         if (!bars.has(bar)) bars.set(bar, size('||', family, weight))
-        // Awaited together: a font that fails must not leave one of them unheard.
-        const [full, empty] = await Promise.all([size('|' + text + '|', family, weight), bars.get(bar)!])
-        widths.set(key, Math.max(0, full - empty) / em)
+        // At 400 px/em, a long URL or a row of leaders can exceed Cairo's
+        // surface limit. Measure bounded spans, keeping both side bearings.
+        let advance = 0
+        for (const [part] of text.matchAll(/[\s\S]{1,48}/gu)) {
+          const [full, empty] = await Promise.all([size('|' + part + '|', family, weight), bars.get(bar)!])
+          advance += Math.max(0, full - empty)
+        }
+        widths.set(key, advance / em)
       }),
     )
 }

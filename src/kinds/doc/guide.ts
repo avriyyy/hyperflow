@@ -1,22 +1,12 @@
+import skill, { academicGuide, referenceGuide } from './skill'
+
 export const examples = [
   [
     { id: 'start', set: { style: 'title', runs: [{ text: 'Review of the proposal' }] } },
     { id: 'scope', data: { type: 'text', at: 'a3', style: 'heading1', runs: [{ text: 'Scope' }] } },
     { id: 'request', data: { type: 'text', at: 'a4', runs: [{ text: 'Please confirm which sites the review should cover.' }] } },
   ],
-  [
-    { id: 'page', set: { language: 'id-ID', left: 40, top: 40, right: 30, bottom: 30, 'footer/center': '{page}' } },
-    {
-      id: 'styles',
-      set: {
-        'names/body': { font: 'Times New Roman', size: 12, line: 1.5, first: 12.7, after: 0 },
-        'names/heading1': { numbering: 'chapter', align: 'center', pageBreak: true },
-        'names/heading2': { numbering: 'alpha' },
-        'names/heading3': { numbering: 'number' },
-      },
-    },
-    { id: 'start', set: { style: 'heading1', runs: [{ text: 'Pendahuluan' }] } },
-  ],
+  [{ id: 'start', academic: { kind: 'laporan', title: 'Pengujian Pengendali Irigasi' } }],
   [
     { id: 'start', set: { style: 'heading1', runs: [{ text: 'Decisions required' }] } },
     {
@@ -40,11 +30,15 @@ export const guide =
   'Use verified source items and citation runs, and insert a bibliography. Use equation items for display math. ' +
   'Use captions and reference runs for automatic numbering. Keep footnotes linked to the paragraph with on. ' +
   'Write {{Name}} for a part that is still missing or differs each time: the user clicks it and types, and it keeps its format. ' +
-  'Fill such fields by name with fill_fields. Preserve approved wording, and check the pages before export.'
+  'Fill such fields by name with fill_fields. Preserve approved wording, and check the pages before export. ' +
+  'Use a single toc block for the automatic contents. Only native headings supply its entries and page numbers. ' +
+  'Topics: academic, reference (user template), page setup, references (citations), formatting, examples.\n' + skill
 
 // Agents say after or before. The keys of the order are made for them.
 const noKeys = (key: string, value: unknown) => (key === 'at' ? undefined : value)
 export const topics = {
+  academic: academicGuide,
+  reference: referenceGuide,
   'page setup': 'Paper geometry, indents, column widths and band distances are in millimeters. Type and spacing are in points. ' +
     'A section break starts a new page. Set its setup object to override page defaults, including start, numbers, showNumbers, and differentFirst. ' +
     'Header and footer left, center and right support {page}, {pages} and {chapter}. Omit start to continue numbering.',

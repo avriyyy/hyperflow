@@ -2,6 +2,7 @@ import { linesOf, shares, type Host, type Kind } from '../../work/kind'
 import { covers, reshape, room, rounded, touches, within, type Area } from '../../work/hold'
 import { newId, slot, type Items } from '../../work/model'
 import { contents } from './contents'
+import { estimate, flow, tableCells } from './draw'
 import { color, grids, place, rect, type Box, type Deck, type Page } from './layout'
 
 const live = (d: Deck): Area => ({ x: d.w * d.margin, y: d.h * 0.088, w: d.w * (1 - 2 * d.margin), h: d.h * 0.808 })
@@ -59,18 +60,23 @@ export const adopt: Kind['adopt'] = (items, table, where) => {
       put({ type: 'text', at: 'a4', align: 'left', runs: table.code.map((r) => ({ color: '#22222a', ...r })) }, { x: side + pad / 2, y: top + pad / 2, w: box.w - side - pad, h: box.h - top - pad }),
     ] }
   }
-  const parts = shares(table),
-    // As large as the rows and the longest words allow.
-    letters = (i: number) => Math.min(30, Math.max(3, ...[table.head, ...table.rows].map((r) => (r[i] ?? '').length))),
-    longest = Math.min(...parts.map((v, i) => (v * into.w - 30 * k) / (0.56 * letters(i)))),
-    size = Math.round(Math.max(12 * k, Math.min(26 * k, longest, (into.h / (table.rows.length + 1)) * 0.55))),
-    box = rounded({ ...into, h: Math.min(into.h, (table.rows.length + 1) * size * 2.2) })
-  return {
-    id,
-    edits: [
-      ...clear(box),
-      { id, data: { type: 'table', ...at, ...box, cells: [table.head, ...table.rows], widths: parts.map((v) => Math.round(v * 1000)), size, header: true } },
-    ],
+  const cells = [table.head, ...table.rows]
+  const widths = shares(table).map(v => Math.max(1, Math.round(v * 1000)))
+  const columns = table.align && Object.fromEntries(table.align.map((align, i) => [i, { align }]))
+  // Give wrapped rows more room. A fixed height per row clips long results
+  // even when the lower half of the slide is empty.
+  const fields = { type: 'table', ...at, cells, widths, header: true, ...(columns && { columns }) }
+  const min = Math.max(1, Math.round(12 * k))
+  let size = Math.max(min, Math.round(Math.min(26 * k, into.h / (cells.length * 1.6))))
+  for (;;) {
+    const candidate: Box = { ...fields, ...into, id, size, font: d.theme.body, color: 'text', children: [] }
+    const heights = tableCells(d, candidate).map(row => Math.ceil(Math.max(...row.map(c => flow(c, estimate, c.insets).height)) + size * 0.6))
+    const h = heights.reduce((a, b) => a + b, 0)
+    if (h <= into.h || size === min) {
+      const box = rounded({ ...into, h: Math.min(into.h, h) })
+      return { id, edits: [...clear(box), { id, data: { ...fields, ...box, size, heights } }] }
+    }
+    size = Math.max(min, Math.floor(size * Math.max(0.75, into.h / h)))
   }
 }
 export const host: Host = {

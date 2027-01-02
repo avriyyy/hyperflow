@@ -20,7 +20,7 @@ function Card({ a, file, where }: { a: Account; file: Summary; where?: boolean }
       <Cover file={file} />
       <span>
         <Icon role="img" aria-label={title} />
-        <b>{file.name}</b>
+        <b title={file.name}>{file.name}</b>
       </span>
       <small>
         {where ? (folderOf(a, file) || 'Drafts') + ', ' : ''}

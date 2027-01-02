@@ -21,6 +21,7 @@ import {
 import type { EditorProps } from '../../work/editor'
 import { useInside, useItem } from '../../work/file'
 import { accepts } from '../../work/files'
+import { pastedBlock } from '../../work/clipboard-block'
 import { Button, Menu, Top, download, toast, typing, type Choice } from '../../work/parts'
 import { many, newId, slot, type Item } from '../../work/model'
 import { config, grids, shapes, type Layout, type Page, type Box, type Role, type Layer } from './layout'
@@ -466,9 +467,22 @@ export default function SlidesEditor(props: EditorProps) {
       if (e.type === 'cut' && !f.readOnly) action('delete', chosen, rail)
     }
     function pasted(e: ClipboardEvent) {
-      if (typing(e) || !e.clipboardData || f.readOnly) return
+      if (!e.clipboardData || f.readOnly) return
+      const inText = e.target instanceof Element && e.target.closest('.slides-edit')
+      if (typing(e) && !inText) return
       const data = e.clipboardData,
         plain = data.getData('text/plain')
+      const block = pastedBlock(data, 'slides')
+      if (block) {
+        e.preventDefault()
+        e.stopPropagation()
+        if (inText) editText('')
+        const made = adopt!(f.items, block, { part: id })
+        f.edit(made.edits, block.code ? 'Pasted code' : 'Pasted table')
+        choose([made.id])
+        return
+      }
+      if (inText) return
       const img = [...data.files].find((f) => f.type.startsWith('image/'))
       if (clipboard?.file === f.id && data.getData('application/x-hyperflow-slides') === f.id) paste(clipboard.list)
       else if (img) void upload(img)
@@ -479,12 +493,12 @@ export default function SlidesEditor(props: EditorProps) {
     window.addEventListener('keydown', key)
     window.addEventListener('copy', copy)
     window.addEventListener('cut', copy)
-    window.addEventListener('paste', pasted)
+    window.addEventListener('paste', pasted, true)
     return () => {
       window.removeEventListener('keydown', key)
       window.removeEventListener('copy', copy)
       window.removeEventListener('cut', copy)
-      window.removeEventListener('paste', pasted)
+      window.removeEventListener('paste', pasted, true)
     }
   })
   const thumbnails = useMemo(

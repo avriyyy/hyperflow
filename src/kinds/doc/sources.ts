@@ -128,9 +128,17 @@ export function references(sources: readonly Source[], citations: Iterable<Citat
         const detail = periodical ? join([s.container, series]) :
           inCollection ? join([join(['In', editors, s.container], ' '), s.pages && '(' + pageRange + ')'], ' ') :
           join([s.edition && '(' + s.edition + ' ed.)', s.number], ' ')
-        entry = [stop(author), '(' + year(s) + ').', stop(title), stop(detail), !periodical ? stop(s.publisher ?? '') : '', locator]
+        const publisher = s.publisher || (s.kind === 'web page' ? s.container : '') || ''
+        const repeat = publisher.trim().toLowerCase() === author.trim().toLowerCase()
+        entry = [stop(author), '(' + year(s) + ').', stop(title), stop(detail), !periodical && !repeat ? stop(publisher) : '', locator]
         if (!author) [entry[0], entry[2]] = [entry[2], entry[0]]
-        break
+        const italic = periodical ? join([s.container, s.volume]) : inCollection ? s.container : title
+        const text = join(entry, ' ')
+        const start = italic ? text.indexOf(italic, periodical || inCollection ? join(entry.slice(0, 3), ' ').length : author ? join(entry.slice(0, 2), ' ').length : 0) : -1
+        if (italic && start >= 0) return [
+          { text: text.slice(0, start) }, { text: italic, italic: true }, { text: text.slice(start + italic.length) },
+        ].filter(r => r.text)
+        return [{ text }]
       }
       case 'IEEE': {
         const author = names.length > 6 ? join([initial(names[0].given), names[0].family, etc], ' ') :
@@ -169,9 +177,12 @@ export function references(sources: readonly Source[], citations: Iterable<Citat
           locator ? 'Available at: ' + locator : '', s.accessed ? '(Accessed: ' + s.accessed + ').' : '']
         break
     }
-    return join(entry, ' ')
+    return [{ text: join(entry, ' ') }]
   }
   const entries = (numeric ? [...cited.keys()].map((id) => byId.get(id)!) : alphabetical.filter((s) => cited.has(s.id)))
-    .map((source) => ({ source, text: entry(source) }))
+    .map(source => {
+      const runs = entry(source)
+      return { source, runs, text: runs.map(r => r.text).join('') }
+    })
   return { cited, inline, inlineParts, entries }
 }

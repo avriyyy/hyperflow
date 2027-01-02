@@ -3,7 +3,7 @@ import { useDesk } from '../desk'
 import type { FileKind } from '../model'
 import type { There } from '../task'
 import type { Mood } from './flowy'
-import { moodOf, untilMood } from './mood'
+import { moodOf, settled, untilMood } from './mood'
 
 export type Seen = Omit<There, 'mood'> & { mood: Mood }
 // The open file hears its agents itself, also in a browser, where the desk is silent.
@@ -52,9 +52,14 @@ export function useThere(kinds: (file: string) => FileKind) {
   }, [stamp, next])
   const seen = new Map<string, Seen>()
   for (const a of all.sort((a, b) => b.at - a.at)) {
-    if (a.mood === 'oops' || tasks.some(t => t.state === 'stopped' && t.agent?.id === a.id && t.changed >= a.at)) continue
-    const mood = (a.project === open?.id && open.doing?.get(a.id)) || moodOf(a, kinds(a.project), now)
-    if (mood && !seen.has(a.project)) seen.set(a.project, { ...a, mood })
+    const signal = moodOf(a, kinds(a.project), now)
+    if (!signal || signal === 'oops' || seen.has(a.project)) continue
+    const task = tasks.find(t => t.agent?.id === a.id)
+    if ((task?.state === 'stopped' || task?.state === 'done') && (task.changed >= a.at || signal === 'done')) continue
+    // A cursor can still be playing back edits after the task has finished.
+    const cursor = a.project === open?.id ? open.doing?.get(a.id) : undefined
+    const mood = settled(signal) || signal === 'wait' || !cursor || cursor === 'think' ? signal : cursor
+    seen.set(a.project, { ...a, mood })
   }
   // An agent this app started is still in its file while it thinks longer than its last step is told.
   for (const t of tasks) {

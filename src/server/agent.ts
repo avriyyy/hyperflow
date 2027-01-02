@@ -1,3 +1,4 @@
+import { academicHint } from '../kinds/doc/skill'
 import { canRun } from './circuit-run'
 import { circuitTools } from './circuit-tools'
 import { templates, template, manageTemplate } from './templates'
@@ -266,7 +267,7 @@ async function serve(request: Request) {
     { name: 'hyperflow', version: '1.0.0' },
     {
       instructions:
-        'Hyperflow is a workspace for designs, slides, documents, sheets, diagrams, circuits and motion. For anything but a design: get_file_guide of the kind, read_file, then edit_file, and look_at_file once at the end. ' +
+        'Hyperflow is a workspace for designs, slides, documents, sheets, diagrams, circuits and motion. For anything but a design: get_file_guide of the kind, read_file, then edit_file, and look_at_file once at the end. ' + academicHint + ' ' +
         (tasksOf(owner) && !grant.task
           ? 'When the user wants you to listen for work or to do the tasks they write in Hyperflow, call wait_for_task, do it, answer with reply_task, and call wait_for_task again. '
           : '') +

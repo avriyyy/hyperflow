@@ -21,7 +21,7 @@ export function structure(book: Book) {
   const totals = { image: 0, table: 0, equation: 0 }
   let local = { ...totals }, chapter = 0, appendix = 0, chapterLabel = '1'
   const how = (block: Extract<Book['blocks'][number], { type: 'text' }>) => pattern(block, face(book.styles, role(block), block.format))
-  const numbered = book.blocks.some((b) => b.type === 'text' && b.style === 'heading1' && !b.list && how(b))
+  const numbered = book.blocks.some((b) => b.type === 'text' && level(b.style) === 1 && b.style !== 'appendix' && !b.list && how(b))
   for (const [index, block] of book.blocks.entries()) {
     if (block.type === 'text') {
       const depth = level(block.style)

@@ -150,7 +150,7 @@ export const source = z.strictObject({
 export type Source = z.infer<typeof source>
 export type Part = { id: string; name: string; hint?: string; table?: true; code?: true }
 // A program comes as text in colors instead of rows.
-export type Table = { title: string; head: string[]; rows: string[][]; code?: { text: string; color?: string }[] }
+export type Table = { title: string; head: string[]; rows: string[][]; align?: ('left' | 'center' | 'right')[]; code?: { text: string; color?: string }[] }
 // The lines of a program, each in its colors.
 export function linesOf(code: NonNullable<Table['code']>) {
   const lines: NonNullable<Table['code']>[] = [[]]

@@ -1,8 +1,8 @@
-import type { DrawTools, Kind, Look } from '../../work/kind'
+import type { Kind, Look } from '../../work/kind'
 import { childrenOf, newId, slot, type Items, type Problem } from '../../work/model'
 import { schema } from './schema'
 import { config, place, color, rect, type Box, type Page, type Layer } from './layout'
-import { flow, render, tableCells } from './draw'
+import { estimate, flow, render, tableCells } from './draw'
 import { guide } from './guide'
 import { contents } from './contents'
 import { cellText } from './table'
@@ -17,19 +17,6 @@ export function words(i: Layer) {
   return [i.name, i.runs?.map((r) => r.text).join(''), i.alt, table, i.data?.flat().join(' '), i.notes, i.footer]
     .filter(Boolean)
     .join(' ')
-}
-// The synchronous check has no font service. Use approximate glyph widths, then
-// the very same line breaking as the drawing.
-const estimate: DrawTools = {
-  measure: (s, f) =>
-    [...s].reduce(
-      (n, c) => n + (/[ilI.,' !|:]/.test(c) ? 0.27 : /[MW@]/.test(c) ? 0.86 : /[A-Z]/.test(c) ? 0.66 : c.charCodeAt(0) > 0x2fff ? 1 : 0.52),
-      0,
-    ) *
-    f.size *
-    (f.weight >= 700 ? 1.04 : 1),
-  font: (f) => f,
-  picture: () => undefined,
 }
 const rgb = (c: string) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16) / 255)
 function contrast(fg: string, bg: string, opacity = 1) {

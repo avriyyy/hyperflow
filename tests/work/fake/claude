@@ -116,7 +116,8 @@ async function run() {
     const answer = await tool('edit_file', { fileId: file, label: 'Add a date', edits: [{ id: 'd' + at, data: { type: 'text', runs: [{ text: '12 May' }] } }] })
     log({ news: answer.slice(1) })
   }
-  await speak('text', 'The page now opens with the news and has its date below.\n\n- The opening is one sentence\n- The date stands on its own line\n\nYou can take back both steps in the list above.')
+  await speak('text', 'The page now opens with the news and has its date below.\n\n- The opening is one sentence\n- The date stands on its own line\n\nYou can take back both steps in the list above.' +
+    (/slowly/.test(prompt) ? '' : '\n\n|Test|Output|Status|\n|---|:---:|---:|\n|Fan|`A|B`|**OK**|\n**Example**\n```js\nif (n < 2) {\n  n++\n}\n```'))
   over({ result: 'ok' })
 }
 process.on('SIGTERM', () => (log({ stopped: process.pid }), process.exit(0)))

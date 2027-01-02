@@ -35,6 +35,7 @@ export type Box = {
   math?: { formula: Formula; scale: number; color: string }
   alt?: string
   check?: boolean
+  prefix?: string
   target?: string
   anchor?: string
   cell?: [number, number]
@@ -457,6 +458,7 @@ export class Layout {
             w = width - inset(n) - f.right * mm - (fl?.width ?? 0)
           if (!n && prefix) {
             label(prefix, { ...f, align: 'left' }, x - m + offset(f, w - l.w), c.y, m)
+            boxes.at(-1)!.prefix = prefix
             boxes.at(-1)!.check = b.list === 'check'
           }
           line(l, f, x, c.y, w, true)
@@ -583,37 +585,42 @@ export class Layout {
           c.y += 24
         }
       } else if (b.type === 'bibliography') {
+        const apa = (this.book.page.citationStyle ?? 'APA 7') === 'APA 7'
+        const entryFace: Face = { ...body, align: 'left', line: apa ? 2 : body.line }
         for (const entry of this.references.entries) {
-          const indent = 7 * mm
-          const lines = wrap([{ text: entry.text }], body, (n) => width - (n ? indent : 0), t)
+          const indent = (apa ? 12.7 : 7) * mm
+          const lines = wrap(entry.runs, entryFace, (n) => width - (n ? indent : 0), t)
           fit(lines[0].h + (lines[1]?.h ?? 0))
           for (const [n, l] of lines.entries()) {
             fit(l.h)
-            line(l, body, left() + (n ? indent : 0), c.y, width - (n ? indent : 0))
+            line(l, entryFace, left() + (n ? indent : 0), c.y, width - (n ? indent : 0))
             if (!n) boxes.at(-1)!.anchor = 'source-' + entry.source.id
             c.y += l.h
           }
-          c.y += 6
+          if (!apa) c.y += 6
         }
       } else if (b.type === 'toc') {
         const kind = b.list === 'figures' ? 'image' : b.list === 'tables' ? 'table' : 'heading'
         for (const [id, entry] of this.structure.targets) {
           if (entry.kind !== kind || entry.depth > (b.depth ?? 4) || (kind !== 'heading' && !entry.title && !entry.label)) continue
           const x = (entry.depth - 1) * 16
-          const ls = wrap([{ text: !b.list && !b.dots ? entry.title : targetText(entry) }], body, () => width - (b.list || b.dots ? 48 : 40) - x, t)
+          const entryFace: Face = { ...body, align: 'left' }
+          const ls = wrap([{ text: targetText(entry) }], entryFace, () => width - (b.list || b.dots ? 48 : 40) - x, t)
           fit(total(ls.map((l) => l.h)))
           const number = this.pageNumber(this.frames[entry.index]?.page ?? 0)
+          const last = ls.at(-1)!
+          const baseline = c.y + total(ls.slice(0, -1).map(l => l.h))
           if (number) {
-            label(number, { ...body, align: 'right' }, left(), c.y, width)
+            label(number, { ...body, align: 'right' }, left(), baseline, width)
             boxes.at(-1)!.target = id
           }
           if (number && b.dots) {
             const dotWidth = t.measure('.', font(body, { text: '.' }))
-            const dots = Math.max(0, Math.min(400, Math.floor((width - x - ls[0].w - 42) / Math.max(1, dotWidth))))
-            if (dots) label('.'.repeat(dots), body, left() + x + ls[0].w + 5, c.y, width)
+            const dots = dotWidth ? Math.max(0, Math.min(400, Math.floor((width - x - last.w - 42) / dotWidth))) : 0
+            if (dots) label('.'.repeat(dots), entryFace, left() + x + last.w + 5, baseline, width)
           }
           for (const l of ls) {
-            line(l, body, left() + x, c.y, width - (b.list || b.dots ? 48 : 40) - x)
+            line(l, entryFace, left() + x, c.y, width - (b.list || b.dots ? 48 : 40) - x)
             boxes.at(-1)!.target = id
             c.y += l.h
           }
@@ -736,7 +743,7 @@ export class Layout {
     const out = this.band(p)
     for (const i of new Set([...(this.pages.get(p) ?? []), ...this.repeated]))
       for (const box of this.frames[i].boxes)
-        if ((box.p === p || this.repeated.includes(i)) && (!box.editable || !skipText)) out.push(box)
+        if ((box.p === p || this.repeated.includes(i)) && (!skipText || (!box.editable && !box.prefix))) out.push(box)
     return out
   }
 }
@@ -789,8 +796,21 @@ export function svgBox(b: Box, t: DrawTools) {
             : '')
         )
       }
-      const mark = r.mark ? '<rect x="' + at + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + e(r.mark) + '"/>' : ''
+      const advance = w + extra * (r.text.split(' ').length - 1)
+      const mark = r.mark ? '<rect x="' + at + '" y="' + y + '" width="' + advance + '" height="' + h + '" fill="' + e(r.mark) + '"/>' : ''
       const style = (r.underline || r.link ? 'underline ' : '') + (r.strike ? 'line-through' : '')
+      // The PNG renderer ignores SVG word-spacing. Preserve the layout's
+      // actual word positions, including compressed spaces and mixed styles.
+      let content = e(r.text)
+      if (extra && r.text.includes(' ')) {
+        const measure = measureWord(t, l)
+        let x = at
+        content = Array.from(r.text.matchAll(/ +|[^ ]+/gu), ([part]) => {
+          const start = x
+          x += measure(part) + (part[0] === ' ' ? part.length * extra : 0)
+          return '<tspan x="' + start + '">' + e(part) + '</tspan>'
+        }).join('')
+      }
       const text =
         '<text xml:space="preserve" x="' +
         at +
@@ -806,14 +826,12 @@ export function svgBox(b: Box, t: DrawTools) {
         (l.italic ? 'italic' : 'normal') +
         '" fill="' +
         e(r.color ?? (r.link ? '#155ab2' : f.color)) +
-        '" word-spacing="' +
-        extra +
         '" text-decoration="' +
         (style.trim() || 'none') +
         '">' +
-        e(r.text) +
+        content +
         '</text>'
-      at += w + extra * (r.text.split(' ').length - 1)
+      at += advance
       return mark + (t.links ? link(r.link, text) : text)
     })
     .join('')

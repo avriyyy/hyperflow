@@ -3,7 +3,7 @@ import { settled } from './mood'
 import { Word } from './pointer'
 import type { Seen } from './there'
 
-// Work is going on, so its tab may move.
+// Only active work highlights a tab.
 export const busy = (a: Seen) => a.mood !== 'wait' && !settled(a.mood)
 
 // What an agent says, below its face at the start of the tabs. An agent that only waits says nothing.

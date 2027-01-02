@@ -5,7 +5,8 @@ import { paint, pages, colors, type Link, type Page, type Point, type Placed } f
 import { along, dist, scene, type Entry } from './geometry'
 export { along } from './geometry'
 import { bounds } from './layout'
-import { at as around, carried, edge, type Shade } from './ground'
+import { at as around, carried, edge, onPaper, type Shade } from './ground'
+import { over } from '../../work/legible'
 
 const estimateWidth = (text: string, size: number) =>
   [...text].reduce((sum, c) => sum + (/\s|[ilI.,]/.test(c) ? 0.28 : c.charCodeAt(0) > 1024 ? 1 : 0.56) * size, 0)
@@ -28,7 +29,10 @@ export function wrap(n: Labeled, page: Page, tools?: DrawTools) {
               : 1
         : 1) -
     16
-  const height = n.labelBox ? n.h - padTop - padBottom : n.type === 'shape' && n.shape === 'diamond' ? n.h * 0.58 : n.type === 'table' || n.type === 'group' ? 36 : n.h - 8
+  const height = n.labelBox ? n.h - padTop - padBottom
+    : n.type === 'shape' && n.shape === 'diamond' ? n.h * 0.58
+    : n.type === 'shape' && n.shape === 'ellipse' ? n.h * 0.68
+    : n.type === 'table' || n.type === 'group' ? 36 : n.h - 8
   const lines = [{ width: 0, height: 0, parts: [] as { text: string; run: Run; w: number; family: string; size: number; weight: number }[] }]
   for (const run of n.text ?? []) {
     const size = (run.size ?? n.size ?? 15) * (run.up ? 0.75 : 1),
@@ -51,7 +55,13 @@ export function wrap(n: Labeled, page: Page, tools?: DrawTools) {
         if (word === '\n') continue
       }
       if (!word.trim() && !line.width) continue
-      line.parts.push({ text: word, run, w, ...font, size })
+      // Position each styled run once. With a separate SVG origin for every
+      // word, rounding after zoom could eat spaces, especially in WebKit.
+      const previous = line.parts.at(-1)
+      if (previous?.run === run) {
+        previous.text += word
+        previous.w += w
+      } else line.parts.push({ text: word, run, w, ...font, size })
       line.width += w
       line.height = Math.max(line.height, size * lineHeight)
     }
@@ -77,7 +87,7 @@ function text(n: Labeled, page: Page, tools: DrawTools) {
       if (run.mark && colors.test(run.mark))
         result += '<rect x="' + x + '" y="' + top + '" width="' + w + '" height="' + line.height + '" fill="' + run.mark + '"/>'
       if (text.trim()) {
-        const svg = `<text x="${x}" y="${top + line.height / 2 + size * (run.up === 'super' ? -0.05 : run.up === 'sub' ? 0.65 : 0.34)}" font-family="${esc(family)}" font-size="${size}" font-weight="${weight}" font-style="${run.italic ? 'italic' : 'normal'}" text-decoration="${run.underline ? 'underline' : run.strike ? 'line-through' : 'none'}" fill="${color}">${esc(text)}</text>`
+        const svg = `<text x="${x}" y="${top + line.height / 2 + size * (run.up === 'super' ? -0.05 : run.up === 'sub' ? 0.65 : 0.34)}" xml:space="preserve" text-rendering="geometricPrecision" font-family="${esc(family)}" font-size="${size}" font-weight="${weight}" font-style="${run.italic ? 'italic' : 'normal'}" text-decoration="${run.underline ? 'underline' : run.strike ? 'line-through' : 'none'}" fill="${color}">${esc(text)}</text>`
         result += tools.links ? link(run.link, svg) : svg
       }
       x += w
@@ -351,7 +361,8 @@ export function wire(l: Link, ps: Point[], page: Page, tools: DrawTools, shade?:
   }
   return svg
 }
-export function render(e: Entry, page: Page, tools: DrawTools, shade?: Shade) {
+export function render(e: Entry, page: Page, tools: DrawTools, shade?: Shade, paper?: string) {
+  if (paper) ({ entry: e, shade } = onPaper(e, page, paper))
   const n = e.item
   if (n.hidden) return ''
   const drawing = n.type === 'link'
@@ -377,10 +388,11 @@ export function draw(items: Items, part: string | undefined, tools: DrawTools) {
   }
   const b = s?.box ?? { x: 0, y: 0, w: 0, h: 0 },
     w = Math.ceil(b.w + 64),
-    h = Math.ceil(b.h + 64)
+    h = Math.ceil(b.h + 64),
+    paper = over(page?.background ?? '#ffffff', '#ffffff')
   return {
     w,
     h,
-    svg: `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><rect width="${w}" height="${h}" fill="${page?.background ?? '#ffffff'}"/><g transform="translate(${32 - b.x} ${32 - b.y})">${s?.index.all.map((e) => render(e, page, tools)).join('') ?? ''}</g></svg>`,
+    svg: `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><rect width="${w}" height="${h}" fill="${page?.background ?? '#ffffff'}"/><g transform="translate(${32 - b.x} ${32 - b.y})">${s?.index.all.map((e) => render(e, page, tools, undefined, paper)).join('') ?? ''}</g></svg>`,
   }
 }

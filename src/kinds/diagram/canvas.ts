@@ -1,13 +1,15 @@
 import type { WorkFile } from '../../work/file'
 import { tools } from '../../work/draw'
-import { typing } from '../../work/parts'
+import { toast, typing } from '../../work/parts'
+import { compactFlow } from './compact'
 import { newId, withInside, type Edit } from '../../work/model'
 import { dimensions, sides, words, type Block, type Point, type Box, type End, type Side, type Page, type Link, type Placed } from './schema'
 import { center, dist, hits, minus, nearest, normals, plus, pointsBox, port, rotate, route, scene, type Entry, type Scene } from './geometry'
 import { bounds, overlaps, arrange, type Layout } from './layout'
 import { render, wire, along } from './render'
-import { blockData, insertion, erase, connected, clone, group, nextShape } from './commands'
+import { blockData, insertion, erase, connected, clone, group, nextShape, editLabel } from './commands'
 import { zoomBy } from '../../work/pinch'
+import { over } from '../../work/legible'
 
 const ns = 'http://www.w3.org/2000/svg'
 const origin = { x: 0, y: 0 }
@@ -56,6 +58,7 @@ export class Canvas {
   gesture?: Gesture
   touches = new Map<number, Point>()
   visible = new Map<string, SVGGElement>()
+  paper = '#ffffff'
   unlisten: (() => void)[] = []
   frame = 0
   refresh = 0
@@ -73,6 +76,13 @@ export class Canvas {
     this.handles = handles as SVGGElement
     this.helper = helper as SVGGElement
     this.s = scene(file.items, page, { get: (id) => file.in(id) }, file.items.size > 800)
+    this.updatePaper()
+    const theme = new MutationObserver(() => {
+      this.updatePaper()
+      for (const [id, g] of this.visible) this.content(g, this.s.entries.get(id)!)
+    })
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-studio-theme'] })
+    this.unlisten.push(() => theme.disconnect())
     this.fit(false, true)
     this.watch()
     const abort = new AbortController(),
@@ -188,11 +198,18 @@ export class Canvas {
     }
     this.actions.empty(!this.s.entries.size)
   }
+  updatePaper() {
+    const theme = getComputedStyle(this.host).getPropertyValue('--diagram-paper').trim() || '#ffffff'
+    const bg = this.s.page.background
+    this.paper = bg && bg.toLowerCase() !== '#ffffff' ? over(bg, theme) : theme
+    this.host.style.backgroundColor = this.paper
+  }
   rebuild(force = false) {
     const p = this.file.get(this.s.page.id) as Page
     if (!p || this.closed) return
     const old = this.s
     this.s = scene(this.file.items, p, { get: (id) => this.file.in(id) }, this.file.items.size > 800)
+    if (old.page.background !== p.background) this.updatePaper()
     this.watch()
     for (const [id, g] of this.visible) {
       const before = old.entries.get(id),
@@ -295,7 +312,7 @@ export class Canvas {
       : n.type !== 'link'
         ? `<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" fill="transparent" transform="rotate(${n.rotation ?? 0} ${center(n).x} ${center(n).y})"/>`
         : ''
-    g.innerHTML = hit + render(e, this.s.page, this.tools)
+    g.innerHTML = hit + render(e, this.s.page, this.tools, undefined, this.paper)
     g.setAttribute('aria-label', words(n) || n.type)
   }
   lastWindow?: Box
@@ -524,7 +541,7 @@ export class Canvas {
       input.remove()
       if (input.value !== old && this.file.get(id))
         this.file.edit(
-          [{ id, set: n.type === 'link' ? { label: input.value } : { text: [{ ...n.text?.[0], text: input.value }] } }],
+          [{ id, set: n.type === 'link' ? { label: input.value } : { text: editLabel(n.text, input.value) } }],
           'Changed a label',
         )
     }
@@ -532,7 +549,7 @@ export class Canvas {
     input.select()
     if (typed) input.setRangeText(typed, 0, input.value.length, 'end')
   }
-  async tidy(mode: Layout, keep = false) {
+  async tidy(mode: Layout, keep = false, compact = false) {
     if (this.s.page.syntax === 'sequenceDiagram') {
       let x = 0
       const edits: Edit[] = []
@@ -547,6 +564,16 @@ export class Canvas {
     }
     const dagre = await import('@dagrejs/dagre')
     if (this.closed) return
+    if (compact) {
+      try {
+        const list = compactFlow(this.file.items, this.s.page, mode, dagre.default)
+        this.file.edit(list, 'Compacted flowchart')
+        requestAnimationFrame(() => this.fit())
+      } catch (error) {
+        toast.show((error as Error).message)
+      }
+      return
+    }
     const set = this.selection.length ? new Set(this.selection) : undefined
     const edits = arrange(this.file.items, this.s.page, mode, set, keep, dagre.default)
     if (!set) edits.push({ id: this.s.page.id, set: { direction: mode === 'LR' || mode === 'mindmap' ? 'LR' : 'TB' } })
@@ -941,7 +968,7 @@ export class Canvas {
         }
         const entry = this.s.entries.get(n.id)!
         const item = { ...n, ...set, x: n.x + Number(set.x ?? old.x) - old.x, y: n.y + Number(set.y ?? old.y) - old.y }
-        this.helper.innerHTML = render({ ...entry, item }, this.s.page, this.tools)
+        this.helper.innerHTML = render({ ...entry, item }, this.s.page, this.tools, undefined, this.paper)
       },
       end: () => {
         if (set) this.file.edit([{ id: n.id, set }], handle === 'rotate' ? 'Rotated shape' : 'Resized shape')

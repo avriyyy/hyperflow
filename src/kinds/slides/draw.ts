@@ -4,6 +4,20 @@ import { escapeXml as esc, link } from '../../work/xml'
 import { cellKey, cellStyle, cellText, columnCount, sides, spans } from './table'
 import { color, foot, type Box, type Deck, type Page } from './layout'
 
+// The synchronous check has no font service. Use approximate glyph widths, then
+// the very same line breaking as the drawing.
+export const estimate: DrawTools = {
+  measure: (s, f) =>
+    [...s].reduce(
+      (n, c) => n + (/[ilI.,' !|:]/.test(c) ? 0.27 : /[MW@]/.test(c) ? 0.86 : /[A-Z]/.test(c) ? 0.66 : c.charCodeAt(0) > 0x2fff ? 1 : 0.52),
+      0,
+    ) *
+    f.size *
+    (f.weight >= 700 ? 1.04 : 1),
+  font: (f) => f,
+  picture: () => undefined,
+}
+
 export function paragraphs(b: Box) {
   const out: Run[][] = [[]]
   for (const r of b.runs ?? []) {

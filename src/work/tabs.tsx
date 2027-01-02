@@ -29,8 +29,8 @@ export function AddMenu({ add, button, at, close }: { add(kind: FileKind | 'impo
   return <Menu label="Add to this project" options={kindChoices} pick={(v) => add(v as Parameters<typeof add>[0])} button={button} at={at} close={close} />
 }
 
-// A file an agent is in takes a tint of its color, with a light that passes while it works.
-const tint = (who?: Seen) => who && { 'data-tint': who.mood, 'data-busy': busy(who) ? '' : undefined, style: { '--crew': who.color } as CSSProperties }
+// Keep a steady tint only while the agent is working in this file.
+const tint = (who?: Seen) => who && busy(who) ? { 'data-tint': who.mood, style: { '--crew': who.color } as CSSProperties } : undefined
 
 function Switcher({ folder, list, now, who, add, more }: { who?: Seen; folder: string; list: Summary[]; now?: string; add(kind: FileKind | 'import' | 'template'): void; more(file: Summary, at: { x: number; y: number }): void }) {
   const open = list.find((f) => f.id === now),
@@ -139,8 +139,8 @@ export function Tabs({ a, folder, now, add, act, flush, agents }: { agents(seen:
   const saying = mine ? says[mine.mood] + (settled(mine.mood) ? '' : '…') : ''
   useEffect(() => {
     setTitleWords(saying)
-    return () => setTitleWords('')
   }, [saying])
+  useEffect(() => () => setTitleWords(''), [])
   useEffect(() => {
     keep.flush = flush
   })

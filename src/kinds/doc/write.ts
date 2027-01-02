@@ -672,8 +672,10 @@ export async function writeWord(items: Items, writer: Writing) {
       }
       body += caption(b)
     } else if (b.type === 'bibliography') {
+      const apa = (page.citationStyle ?? 'APA 7') === 'APA 7'
+      const indent = apa ? 12.7 : 7
       body += control('HyperflowBibliography', citations.entries.map((entry) =>
-        para(runs([{ text: entry.text }]), properties({ left: 7, first: -7 })),
+        para(runs(entry.runs), properties({ align: 'left', left: indent, first: -indent, ...(apa && { line: 2, after: 0 }) })),
       ).join('') || para(''))
     } else if (b.type === 'toc') {
       const kind = b.list === 'figures' ? 'image' : b.list === 'tables' ? 'table' : 'heading'
@@ -691,7 +693,7 @@ export async function writeWord(items: Items, writer: Writing) {
         const content = '<w:hyperlink w:anchor="' + namesById.get(id) + 't">' + runs([{ text: targetText(entry) }]) + '</w:hyperlink>' +
           (page ? '<w:r><w:tab/>' + text(page) + '</w:r>' : '')
         return para((i ? '' : startField) + content + (i === entries.length - 1 ? endField : ''), tab +
-          properties({ left: (entry.depth - 1) * 4, after: 3 }))
+          properties({ align: 'left', first: 0, left: (entry.depth - 1) * 4, after: 3 }))
       }).join('') || para(startField + endField))
       notes.add('Update the contents field in Word after repagination.')
     } else if (b.type === 'footnote' && !blocks.some((x) => x.type === 'text' && x.id === b.on))

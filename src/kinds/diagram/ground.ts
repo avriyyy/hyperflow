@@ -1,5 +1,5 @@
 import type { DrawTools } from '../../work/kind'
-import { alpha, carry, contrast, dark, ends, mix, over, readable } from '../../work/legible'
+import { alpha, carry, contrast, dark, ends, legible, mix, over, readable } from '../../work/legible'
 import { extent, hits, type Entry } from './geometry'
 import { bounds, overlaps } from './layout'
 import { colors, paint, type Box, type Page, type Placed, type Point } from './schema'
@@ -12,6 +12,32 @@ export const at = (p: Point, w: number, h: number): Box => ({ x: p.x - w / 2, y:
 
 type Surface = { box: Box; fill: string }
 export type Shade = { ink(label: Box): string; under: string; halo?: string }
+
+// A native diagram is drawn on the editor's canvas and on the export's
+// paper. Resolve its colours at paint time, without changing saved colours.
+export function onPaper(e: Entry, page: Page, paper: string): { entry: Entry; shade?: Shade } {
+  const n = e.item
+  if (n.mx || n.excal || n.type === 'ink') return { entry: e }
+  const look = paint(n, page)
+  const stroke = alpha(look.stroke) ? legible(look.stroke, [paper], 3) ?? look.stroke : look.stroke
+  if (n.type === 'link') return {
+    entry: { ...e, item: { ...n, stroke } },
+    shade: { under: paper, ink: () => carry(text, own, [paper], 4.5) },
+  }
+  let fill = look.fill
+  if (dark(paper) && alpha(fill) === 1 && contrast(fill, own) < 1.45) {
+    const accent = page.palette?.find(c => c.name === n.role)?.value ?? n.stroke
+    fill = mix(paper, accent ?? fill, accent ? 0.21 : 0.09)
+  }
+  const bg = over(fill, paper)
+  const read = (color: string) => {
+    if (!alpha(color)) return color
+    return legible(carry(color, own, [bg], 4.5), [bg], 4.5) ?? color
+  }
+  const item = { ...n, fill, stroke, color: read(n.color ?? text) }
+  if (n.text) item.text = n.text.map(r => r.color && !r.mark && colors.test(r.color) ? { ...r, color: read(r.color) } : r)
+  return { entry: { ...e, item } }
+}
 // What is behind a place: the page, or what is drawn there already. `crosses` says
 // whether something that is not a plain box touches it.
 export function behind(box: Box, on: string[], surfaces: Surface[], crosses?: (b: Box) => boolean) {

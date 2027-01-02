@@ -6,6 +6,9 @@ import { Decoration, DecorationSet, EditorView } from 'prosemirror-view'
 import type { WorkFile } from '../../work/file'
 import { between, many, newId, slot, type Edit, type Item } from '../../work/model'
 import { tools } from '../../work/draw'
+import { shares } from '../../work/kind'
+import { pastedBlock } from '../../work/clipboard-block'
+import { adopt } from './host'
 import { setFine } from '../../work/desk'
 import { toast } from '../../work/parts'
 import { cleanName, fieldsOf, fillFields, guessFields, makeField, putWords, renameField, sameName, spots, type Field } from './fields'
@@ -669,7 +672,14 @@ export class Prose {
           ),
         ) +
         'px;'
-      list.push(Decoration.node(at, at + n.nodeSize, { class: 'doc-paragraph', 'data-id': b.id, style }))
+      // Keep the marker on the browser's text baseline, including the half
+      // leading of 1.5 or double line spacing. SVG exports draw both together.
+      const marker = frame.boxes[0]
+      list.push(Decoration.node(at, at + n.nodeSize, {
+        class: 'doc-paragraph', 'data-id': b.id,
+        ...(marker.prefix ? { 'data-prefix': marker.prefix } : {}),
+        style: style + (marker.prefix ? '--doc-prefix-x:' + (marker.x - first.x) + 'px;' : ''),
+      }))
       const from = at + 1
       n.forEach((child, offset) => {
         if (child.type === schema.nodes.citation || child.type === schema.nodes.reference) {
@@ -1058,6 +1068,7 @@ export class Prose {
     queueMicrotask(() => {
       this.go(type === 'text' ? id : next)
       if (['table', 'image', 'signature', 'footnote', 'equation', 'toc', 'bibliography'].includes(type)) this.select(id)
+      if (type === 'table') this.reveal(id, 0, true)
     })
   }
   async image(blob: Blob, most = 110, library = false) {
@@ -1104,18 +1115,23 @@ export class Prose {
       void this.image(image)
       return true
     }
-    const html = e.clipboardData?.getData('text/html')
-    if (html && /<table[\s>]/i.test(html)) {
-      const template = document.createElement('template')
-      template.innerHTML = html
-      const rows = Array.from(template.content.querySelectorAll('tr'), (tr) =>
-        Array.from(tr.querySelectorAll('td,th'), (td) => ({ runs: [{ text: td.textContent ?? '' }] })),
-      )
-      const n = Math.max(0, ...rows.map((v) => v.length))
-      if (n && n <= 80 && rows.length <= 1000) {
-        this.insert('table', { rows, widths: Array(n).fill(155 / n), header: true })
-        return true
-      }
+    const block = e.clipboardData && pastedBlock(e.clipboardData, 'doc')
+    if (block?.code) {
+      const made = adopt!(this.file.items, block, { after: this.current })
+      this.file.edit(made.edits, 'Pasted code')
+      queueMicrotask(() => {
+        this.select(made.id)
+        this.reveal(made.id, 0, true)
+      })
+      return true
+    }
+    if (block) {
+      const { inner, columns, gap } = this.section.page
+      const width = (inner / mm - (columns - 1) * gap) / columns
+      const rows = [block.head, ...block.rows].map((row, i) =>
+        row.map((text, j) => ({ runs: [{ text, ...(!i && { bold: true }) }], align: block.align?.[j] })))
+      this.insert('table', { rows, widths: shares(block).map(fraction => width * fraction), header: true })
+      return true
     }
     const sources = new Map<string, SourceFields & { id: string }>()
     slice.content.descendants((n) => {

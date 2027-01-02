@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { LocateFixed } from 'lucide-react'
+import { ChevronLeft, ChevronRight, LocateFixed, Search } from 'lucide-react'
 import { Linked } from '../../work/part-picker'
-import { Button, Color, Num, Row, Section, Select, Switch, Text } from '../../work/parts'
+import { Button, Color, Num, PropertyTabs, Row, Section, Select, Switch, Text } from '../../work/parts'
 import { captionNumbering, face, plain, role, words, type Block, type Table, type TextBlock } from './data'
 import { applyGuesses, sameName, spots } from './fields'
 import type { Prose } from './prose'
@@ -9,9 +9,11 @@ import type { Prose } from './prose'
 export const title = (s: string) => s.replace(/([A-Z\d])/g, ' $1').replace(/^./, (v) => v.toUpperCase())
 export const options = (list: string[]) => list.map((value) => ({ value, label: title(value) }))
 // What this document asks for, as a form. Whoever fills it in never touches the format.
-function Fields({ engine: e }: { engine: Prose }) {
-  const list = e.fields, guesses = list.length ? [] : e.guesses, left = list.filter((f) => !f.value).length, here = e.here
-  if (!list.length && !guesses.length) return null
+const batch = 6
+function Fields({ engine: e, guesses }: { engine: Prose; guesses: Prose['guesses'] }) {
+  const [query, search] = useState('')
+  const [page, turn] = useState(0)
+  const list = e.fields, here = e.here
   if (!list.length)
     return (
       <Section title="Fill in">
@@ -24,11 +26,32 @@ function Fields({ engine: e }: { engine: Prose }) {
         </Button>
       </Section>
     )
+  const filter = list.length > batch ? sameName(query) : ''
+  const results = filter ? list.filter((f) => sameName(f.name).includes(filter)) : list
+  const last = Math.max(0, Math.ceil(results.length / batch) - 1)
+  const start = Math.min(page, last) * batch
   return (
-    <Section title={left ? 'Fill in, ' + left + ' left' : 'Filled in'}>
-      {list.slice(0, 60).map((f) => (
-        <div className="doc-fill" key={sameName(f.name)}>
-          <Text label={f.name} value={f.value} placeholder="Empty" live set={(v) => e.fill(f.name, v)} />
+    <Section title={list.some((f) => !f.value) ? 'Fill in' : 'Filled in'} action={last > 0 && (
+      <div className="doc-field-pages">
+        <small aria-live="polite">{start + 1}–{Math.min(results.length, start + batch)} of {results.length}</small>
+        <Button tip="Previous fields" disabled={!start} onClick={() => turn(start / batch - 1)}><ChevronLeft /></Button>
+        <Button tip="Next fields" disabled={page >= last} onClick={() => turn(page + 1)}><ChevronRight /></Button>
+      </div>
+    )}>
+      {list.length > batch && (
+        <div className="w-field doc-field-search">
+          <Search />
+          <input type="search" placeholder="Search fields" aria-label="Search fields" value={query}
+            onKeyDown={(ev) => ev.stopPropagation()}
+            onChange={(ev) => { search(ev.target.value); turn(0) }} />
+        </div>
+      )}
+      {!results.length && <p className="doc-hint">No matching fields</p>}
+      {results.slice(start, start + batch).map((f) => (
+        <div className="doc-fill" key={sameName(f.name)} title={f.name}>
+          <Text label={f.name} value={f.value} placeholder="Empty"
+            live={f.ids.some((id) => ['text', 'footnote', 'table'].includes(e.file.get(id)?.type ?? ''))}
+            set={(v) => e.fill(f.name, v)} />
           <Button
             tip={'Show ' + f.name + ' on the page'}
             onClick={() => {
@@ -42,7 +65,7 @@ function Fields({ engine: e }: { engine: Prose }) {
           </Button>
         </div>
       ))}
-      {here && <Text key={here.name} label="Name of this field" value={here.name} set={(v) => e.rename(here.name, v)} />}
+      {here && <Text key={here.name} label="Field name" value={here.name} set={(v) => e.rename(here.name, v)} />}
     </Section>
   )
 }
@@ -73,22 +96,22 @@ export function Inspector({ engine: e }: { engine: Prose }) {
     )
   }
   const f = b?.type === 'text' ? face(styles, role(b), b.format) : undefined
-  return (
+  const guesses = e.fields.length ? [] : e.guesses
+  const format = (
     <>
-      <Fields engine={e} />
       {b && <ObjectPanel key={b.id} engine={e} b={b} />}
       {f && b?.type === 'text' && (
-        <Section title="Paragraph">
+        <Section title="Paragraph" action={<small>{title(role(b))}</small>}>
           <Row>
             {field(b.id, 'format/before', f.before, 'pt')}
             {field(b.id, 'format/after', f.after, 'pt')}
           </Row>
           <Row>
-            {field(b.id, 'format/left', f.left, 'mm')}
-            {field(b.id, 'format/first', f.first, 'mm', -100)}
+            {field(b.id, 'format/left', f.left, 'mm', 0, 500, 0.1)}
+            {field(b.id, 'format/right', f.right, 'mm', 0, 500, 0.1)}
           </Row>
           <Row>
-            {field(b.id, 'format/right', f.right, 'mm')}
+            {field(b.id, 'format/first', f.first, 'mm', -100, 500, 0.1)}
             {field(b.id, 'format/line', f.line, '', 0.5, 12, 0.1)}
           </Row>
           <Switch label="Keep with next" on={f.keep} set={(v) => set(b.id, 'format/keep', v)} />
@@ -117,6 +140,10 @@ export function Inspector({ engine: e }: { engine: Prose }) {
           </Button>
         </Section>
       )}
+    </>
+  )
+  const page = (
+    <>
       <Section title={section ? "Section page setup" : "Page setup"}>
         <Row>
           <Select
@@ -156,7 +183,7 @@ export function Inspector({ engine: e }: { engine: Prose }) {
         </Row>
         {!section && <Text label="Language" value={p.language} set={(v) => set(p.id, 'language', v)} />}
       </Section>
-      <Section title="Headers and footers">
+      <Section title="Headers and footers" fold="shut">
         <Switch label="Different first page" on={p.differentFirst} set={(v) => set(p.id, 'differentFirst', v)} />
         {(['header', 'footer', 'firstHeader', 'firstFooter'] as const).map((key) =>
           !key.startsWith('first') || p.differentFirst ? (
@@ -194,6 +221,13 @@ export function Inspector({ engine: e }: { engine: Prose }) {
       </Section>
     </>
   )
+  const tabs = [{ name: 'Page', content: page }]
+  if (b) tabs.unshift({ name: 'Format', content: format })
+  if (e.fields.length || guesses.length) {
+    const count = e.fields.filter((f) => !f.value).length
+    return <PropertyTabs tabs={[...tabs, { name: 'Fields', count, content: <Fields engine={e} guesses={guesses} /> }]} />
+  }
+  return b ? <PropertyTabs tabs={tabs} /> : page
 }
 
 function ObjectPanel({ engine: e, b }: { engine: Prose; b: Block }) {

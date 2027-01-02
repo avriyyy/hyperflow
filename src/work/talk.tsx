@@ -1,8 +1,11 @@
-import { ChevronRight } from 'lucide-react'
+import { Check, ChevronRight, Copy, Maximize2 } from 'lucide-react'
 import { memo, useEffect, useRef, useState, type ReactNode } from 'react'
+import { copyBlock } from './clipboard-block'
+import { Button, Dialog, toast } from './parts'
+import { replyTable, type ReplyTable } from './reply-table'
 import type { Now } from './task'
 
-// What agents write: paragraphs, lists, bold, code and links. Nothing else, and never as HTML.
+// Render agent text, including table cells, without interpreting HTML.
 // Words that have just come appear one after another, as if they were being said.
 const Line = memo(function Line({ text, pace, before = 0, caret }: { text: string; pace?: number; before?: number; caret?: boolean }) {
   let n = before
@@ -37,7 +40,73 @@ const Line = memo(function Line({ text, pace, before = 0, caret }: { text: strin
   )
 })
 const wordsIn = (s: string) => s.split(/\s+/).filter(Boolean).length
-export function Words({ text, fresh, stream }: { text: string; fresh?: boolean; stream?: boolean }) {
+function closeMarks(line: string) {
+  for (const mark of ['**', '`']) if (line.split(mark).length % 2 === 0) line = line.endsWith(mark) ? line.slice(0, -mark.length) : line + mark
+  return line
+}
+function CopyBlock({ kind, get }: { kind: 'table' | 'code'; get(): HTMLTableElement | HTMLPreElement | null }) {
+  const [copied, setCopied] = useState(false)
+  useEffect(() => {
+    if (!copied) return
+    const timer = setTimeout(() => setCopied(false), 2000)
+    return () => clearTimeout(timer)
+  }, [copied])
+  return (
+    <Button tip={copied ? 'Copied' : 'Copy ' + kind} onClick={() => {
+      const block = get()
+      if (block) void copyBlock(block).then(() => setCopied(true), () => toast.show('Copying is not allowed here.'))
+    }}>
+      {copied ? <Check /> : <Copy />}
+    </Button>
+  )
+}
+function Code({ language, code, stream }: { language: string; code: string; stream: boolean }) {
+  const ref = useRef<HTMLPreElement>(null)
+  return (
+    <div className="w-reply-code">
+      <div className="w-block-tools">
+        <b>{language || 'Code'}</b>
+        <CopyBlock kind="code" get={() => ref.current} />
+      </div>
+      <pre ref={ref} data-hyperflow-code={language} tabIndex={0}><code>{code}</code>{stream && <i className="w-caret" aria-hidden />}</pre>
+    </div>
+  )
+}
+function Table({ table, stream, large }: { table: ReplyTable; stream: boolean; large?: boolean }) {
+  const [expanded, expand] = useState(false)
+  const ref = useRef<HTMLTableElement>(null)
+  const { header, align, rows } = table
+  return (
+    <div className="w-reply-table">
+      <div className="w-reply-grid" role="region" aria-label="Agent table" tabIndex={0}>
+        <table ref={ref}>
+          <thead>
+            <tr>{header.map((cell, i) => (
+              <th scope="col" key={i} style={{ textAlign: align[i] }}><Line text={cell} /></th>
+            ))}</tr>
+          </thead>
+          <tbody>
+            {rows.map((row, j) => (
+              <tr key={j}>
+                {row.map((cell, i) => {
+                  const caret = stream && j === rows.length - 1 && i === row.length - 1
+                  return <td key={i} style={{ textAlign: align[i] }}><Line text={caret ? closeMarks(cell) : cell} caret={caret} /></td>
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className="w-block-tools">
+        {!large && <Button aria-haspopup="dialog" onClick={() => expand(true)}><Maximize2 />Expand table</Button>}
+        <CopyBlock kind="table" get={() => ref.current} />
+      </div>
+      {expanded && <Dialog title="Table" wide close={() => expand(false)}><Table table={table} stream={stream} large /></Dialog>}
+    </div>
+  )
+}
+
+export const Words = memo(function Words({ text, fresh, stream }: { text: string; fresh?: boolean; stream?: boolean }) {
   const pace = stream ? 0 : fresh ? Math.min(32, 2600 / Math.max(1, wordsIn(text))) : undefined
   const out: ReactNode[] = []
   let list: ReactNode[] = [],
@@ -47,11 +116,31 @@ export function Words({ text, fresh, stream }: { text: string; fresh?: boolean; 
     if (list.length) out.push(kind === 'ol' ? <ol key={out.length}>{list}</ol> : <ul key={out.length}>{list}</ul>)
     list = []
   }
-  const lines = text.split('\n')
-  lines.forEach((line, i) => {
+  const lines = text.split(/\r?\n/)
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i]
+    const fence = /^\s*(`{3,}|~{3,})\s*(.*)$/.exec(line)
+    if (fence) {
+      flush()
+      const first = ++i
+      while (i < lines.length) {
+        const close = lines[i].trim()
+        if (close.startsWith(fence[1]) && [...close].every(c => c === fence[1][0])) break
+        i++
+      }
+      const code = lines.slice(first, i).join('\n')
+      out.push(<Code key={out.length} language={fence[2].split(/\s/)[0]} code={code} stream={!!stream && i === lines.length} />)
+      continue
+    }
+    const table = replyTable(lines, i)
+    if (table) {
+      flush()
+      out.push(<Table key={out.length} table={table} stream={!!stream && table.end === lines.length} />)
+      i = table.end - 1
+      continue
+    }
     const last = !!stream && i === lines.length - 1
-    // A mark that is still open while the words arrive.
-    if (last) for (const mark of ['**', '`']) if (line.split(mark).length % 2 === 0) line = line.endsWith(mark) ? line.slice(0, -mark.length) : line + mark
+    if (last) line = closeMarks(line)
     const item = line.match(/^\s*([-*]|\d+\.)\s+(.*)/)
     if (item) {
       const is = item[1].endsWith('.') ? 'ol' : 'ul'
@@ -72,10 +161,10 @@ export function Words({ text, fresh, stream }: { text: string; fresh?: boolean; 
         )
     }
     if (pace) n += wordsIn(line)
-  })
+  }
   flush()
   return <>{out}</>
-}
+})
 
 export type Speech = { id: string; kind: 'text' | 'thinking'; words: string; since: number; over?: boolean; said?: number }
 // Listens to an agent that works on this task now.

@@ -180,6 +180,16 @@ export const blank = (): Item[] => [
   { type: 'styles', id: 'styles', at: 'a1' },
   { type: 'text', id: 'start', at: 'a2', runs: [] },
 ]
+// Only replace the three untouched defaults. An empty page can still have a template.
+export function unformatted(items: Items) {
+  if (items.size !== 3) return false
+  const { blocks, styles, page } = split(items)
+  const start = blocks[0]
+  return start?.type === 'text' && start.id === 'start' && !words(start).trim() && !start.style && !start.format && !start.list &&
+    !start.runs.some(r => Object.keys(r).some(k => k !== 'text')) &&
+    page.id === 'page' && styles.id === 'styles' && !Object.keys(styles.names ?? {}).length &&
+    Object.keys(page).every(key => ['type', 'id', 'at'].includes(key))
+}
 export const defaults = {
   paper: 'A4',
   width: 210,
@@ -262,7 +272,11 @@ export function roleNamed(n: string) {
   const known = ({ normal: 'body', bodytext: 'body', paragraph: 'body', text: 'body', blockquote: 'quote', listparagraph: 'list' } as Record<string, string>)[v] ?? v
   return Object.hasOwn(roles, known) ? known : undefined
 }
-export const level = (name?: string) => name === 'appendix' ? 1 : /^heading[1-4]$/.test(name ?? '') ? Number(name!.slice(-1)) : 0
+export function level(name = '') {
+  if (name === 'appendix') return 1
+  const match = /^(?:heading[ _-]*|h)([1-4])$/i.exec(name)
+  return match ? Number(match[1]) : 0
+}
 export const role = (b: TextBlock) => b.style ?? (b.list ? 'list' : 'body')
 export function face(s: Styles, n = 'body', over?: Style): Face {
   const body = s.names?.body

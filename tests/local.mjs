@@ -181,6 +181,33 @@ try {
   assert.ok(call('take_screenshot', { pageId: design.pageId, mode: 'full' }).content.some(item => item.type === 'image' && item.data.length > 100))
   const tools = ask('tools/list').tools.map(t => t.name)
   assert.ok(tools.includes('tidy_diagram') && tools.includes('fill_fields'))
+  assert.match(tool('get_file_guide', { kind: 'doc' }), /topic="academic"/)
+  assert.match(tool('get_file_guide', { kind: 'doc', topic: 'academic' }), /skripsi/)
+  const report = JSON.parse(tool('create_file', { name: 'Report test', kind: 'doc', requestId: randomUUID() }))
+  const init = { fileId: report.fileId, label: 'Set up report', edits: [{ id: 'start', academic: { kind: 'laporan', title: 'Pengujian Pengendali' } }] }
+  const revision = JSON.parse(tool('edit_file', init)).rev
+  const outline = JSON.parse(tool('read_file', { fileId: report.fileId })).outline
+  assert.match(outline, /p2 \[i\] contents toc/)
+  assert.match(outline, /p3 \[1\] bab1 heading1 BAB I PENDAHULUAN/)
+  assert.match(outline, /references bibliography/)
+  assert.throws(() => tool('edit_file', init), /blank/)
+  for (const part of ['p1', 'p2', 'p3']) {
+    assert.ok(call('look_at_file', { fileId: report.fileId, part, width: 600 }).content.some(c => c.type === 'image' && c.data.length > 1000))
+  }
+  assert.match(tool('get_file_guide', { kind: 'doc', topic: 'reference' }), /analyze_format/)
+  const cover = JSON.parse(tool('analyze_format', { fileId: report.fileId, page: 1 }))
+  assert.equal(cover.blocks.find(b => b.id === 'author').runs[0].bold, true)
+  assert.equal(cover.blocks.find(b => b.id === 'student-id').runs[0].bold, false)
+  const copy = JSON.parse(tool('create_file', { name: 'Cover copy', kind: 'doc' }))
+  const clone = { fileId: copy.fileId, label: 'Copy cover', edits: [{ id: 'start', reference: { fileId: report.fileId, scope: 'cover', through: 'year' } }] }
+  tool('edit_file', clone)
+  assert.deepEqual(JSON.parse(tool('analyze_format', { fileId: copy.fileId, page: 1 })).blocks, cover.blocks)
+  assert.throws(() => tool('edit_file', clone), /blank/)
+  tool('fill_fields', { fileId: copy.fileId, values: { 'Nama mahasiswa': 'Rani', NIM: '12345' } })
+  assert.match(tool('read_file', { fileId: copy.fileId }), /Rani/)
+  assert.doesNotMatch(tool('read_file', { fileId: report.fileId }), /Rani/)
+  tool('undo_change', { fileId: report.fileId, rev: revision })
+  assert.doesNotMatch(tool('read_file', { fileId: report.fileId }), /BAB I/)
   console.log('Design MCP, retry, file checks, diagram and document tools passed')
   for (const kind of Object.keys(files)) assert.ok(list.includes('My ' + kind), kind)
   // Synchronous MCP clients can block the event loop past the server's keep-alive

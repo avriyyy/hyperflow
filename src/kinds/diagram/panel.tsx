@@ -26,11 +26,11 @@ import {
 } from 'lucide-react'
 import { useItem, type WorkFile } from '../../work/file'
 import { Linked } from '../../work/part-picker'
-import { Section, Row, Text, Num, Select, Button, Color, Switch, Segments, toast } from '../../work/parts'
+import { PropertyTabs, Section, Row, Text, Num, Select, Button, Color, Switch, Segments, toast } from '../../work/parts'
 import { Font } from '../../work/font'
 import type { Edit } from '../../work/model'
 import { heads, shapes, dimensions, paint, type Page, type Block, type Link } from './schema'
-import { align, group, erase, order } from './commands'
+import { align, group, erase, order, editLabel } from './commands'
 import type { Canvas } from './canvas'
 import type { Layout } from './layout'
 
@@ -88,11 +88,14 @@ export function Panel({
         ]}
         set={(v) => direction(v as Layout)}
       />
-      <Num label="Gap" unit="px" min={16} max={500} value={page.gap ?? 96} set={(gap, j) => update({ gap }, j)} />
+      <Num label="Gap" unit="px" min={16} max={500} value={page.gap ?? 56} set={(gap, j) => update({ gap }, j)} />
       <Switch label="Keep placed shapes" on={keep} set={preserve} />
       <Button className="w-main" onClick={() => void canvas()?.tidy(mode, keep)}>
         {n ? 'Tidy selection' : 'Tidy up'}
       </Button>
+      {!n && !keep && !page.exchange && (!page.syntax || page.syntax === 'flowchart') && (mode === 'TB' || mode === 'LR') && (
+        <Button tip="Compact flow" title="Resize and reposition flowchart steps, including pinned shapes" onClick={() => void canvas()?.tidy(mode, false, true)}>Compact flow</Button>
+      )}
     </Section>
   )
   if (!n || !['shape', 'table', 'group', 'link', 'ink'].includes(n.type))
@@ -126,7 +129,7 @@ export function Panel({
     )
   const b = n.type === 'link' ? undefined : dimensions(n),
     style = paint(n, page)
-  return (
+  const object = (
     <>
       <Section
         title={one ? title(n.type === 'shape' ? (n.symbol?.split('.').at(-1)!.replace(/[_-]/g, ' ') ?? n.shape ?? 'rounded') : n.type) : ids.length + ' selected'}
@@ -240,152 +243,160 @@ export function Panel({
           </>
         )}
       </Section>
-      {!n.locked && (
-        <>
-          {n.type === 'link' ? (
-            <Section title="Connection">
+      {!n.locked && n.type === 'link' && (
+        <Section title="Connection">
+          <Select
+            label="Route"
+            options={options(['elbow', 'straight', 'curved'])}
+            value={n.line ?? 'elbow'}
+            set={(line) => change({ line, via: null })}
+          />
+          <Row>
+            {(['start', 'end'] as const).map((k) => (
               <Select
-                label="Route"
-                options={options(['elbow', 'straight', 'curved'])}
-                value={n.line ?? 'elbow'}
-                set={(line) => change({ line, via: null })}
+                key={k}
+                label={title(k)}
+                options={options(heads)}
+                value={n[k] ?? (k === 'end' ? 'arrow' : 'none')}
+                set={(v) => change({ [k]: v })}
               />
-              <Row>
-                {(['start', 'end'] as const).map((k) => (
-                  <Select
-                    key={k}
-                    label={title(k)}
-                    options={options(heads)}
-                    value={n[k] ?? (k === 'end' ? 'arrow' : 'none')}
-                    set={(v) => change({ [k]: v })}
-                  />
-                ))}
-              </Row>
-              {(['startLabel', 'label', 'endLabel'] as const).map((k) => (
-                <Text key={k} label={title(k)} value={n[k] ?? ''} set={(v) => change({ [k]: v.slice(0, 200) })} />
-              ))}
-            </Section>
-          ) : (
-            n.type !== 'ink' && (
-              <>
-                <Section title="Text">
-                  {one && (
-                    <Text
-                      label="Label"
-                      value={n.text?.map((r) => r.text).join('') ?? ''}
-                      set={(v) => change({ text: [{ ...n.text?.[0], text: v.slice(0, 100000) }] })}
-                    />
-                  )}
-                  <Row>
-                    <Num label="Size" min={1} max={500} value={n.size ?? 15} set={(size, j) => change({ size }, j)} />
-                    <div className="diagram-align">
-                      {(
-                        [
-                          ['bold', Bold],
-                          ['italic', Italic],
-                        ] as const
-                      ).map(([k, Icon]) => (
-                        <Button
-                          key={k}
-                          tip={title(k)}
-                          on={!!n.text?.[0]?.[k]}
-                          onClick={() => {
-                            const edits: Edit[] = []
-                            for (const id of ids) {
-                              const target = file.get(id) as Block
-                              if (target && !target.locked && target.type === n.type)
-                                edits.push({ id, set: { text: (target.text ?? [{ text: '' }]).map((r) => ({ ...r, [k]: !n.text?.[0]?.[k] })) } })
-                            }
-                            file.edit(edits, 'Formatted labels')
-                          }}
-                        >
-                          <Icon />
-                        </Button>
-                      ))}
-                    </div>
-                  </Row>
-                  <Font label="Font" value={n.font ?? page.font ?? 'Inter'} set={(font) => change({ font: font ?? null })} />
-                  <Segments
-                    label="Align text"
-                    value={n.align ?? 'center'}
-                    options={[
-                      { value: 'left', label: 'Left', icon: <AlignLeft /> },
-                      { value: 'center', label: 'Center', icon: <AlignCenter /> },
-                      { value: 'right', label: 'Right', icon: <AlignRight /> },
-                    ]}
-                    set={(align) => change({ align })}
-                  />
-                  <Color label="Text color" value={n.color ?? '#202b41'} set={(color, j) => change({ color }, j)} />
-                </Section>
-                {one && n.type === 'table' && (
-                  <Section
-                    title="Rows"
-                    action={
-                      <Button tip="Add row" onClick={() => change({ rows: [...n.rows, { name: 'field' }], h: null })}>
-                        <Plus />
-                      </Button>
-                    }
-                  >
-                    {n.rows.map((row, i) => (
-                      <div key={i} className="diagram-row">
-                        {(['key', 'name', 'type'] as const).map((k) => (
-                          <Text
-                            key={k}
-                            label={title(k)}
-                            value={row[k] ?? ''}
-                            set={(v) => change({ rows: n.rows.map((r, j) => (i === j ? { ...r, [k]: v.slice(0, 200) } : r)) })}
-                          />
-                        ))}
-                        <Button
-                          tip="Delete row"
-                          onClick={() => {
-                            const edits: Edit[] = [{ id: n.id, set: { rows: n.rows.filter((_, j) => i !== j), h: null } }]
-                            for (const link of canvas()?.s.attached.get(n.id) ?? []) {
-                              for (const key of ['from', 'to'] as const) {
-                                const at = link[key]
-                                if ('id' in at && at.id === n.id && at.row !== undefined && at.row >= i)
-                                  edits.push({ id: link.id, set: { [key + '/row']: at.row === i ? null : at.row - 1 } })
-                              }
-                            }
-                            file.edit(edits, 'Removed a row')
-                          }}
-                        >
-                          <Minus />
-                        </Button>
-                      </div>
-                    ))}
-                  </Section>
-                )}
-                <Section title="Fill">
-                  <Color label="Fill" value={style.fill} set={(fill, j) => change({ fill }, j)} clear={() => change({ fill: '#ffffff00' })} />
-                </Section>
-              </>
-            )
-          )}
-          <Section title="Stroke">
-            {page.palette?.length ? (
-              <Select
-                label="Brand role"
-                value={n.role ?? ''}
-                options={[{ value: '', label: 'Custom' }, ...page.palette.map((c) => ({ value: c.name, label: c.name }))]}
-                set={(v) => change({ role: v || null, stroke: null, ...(n.type === 'link' || n.type === 'ink' ? {} : { fill: null }) })}
-              />
-            ) : null}
-            <Color label="Stroke" value={style.stroke} set={(stroke, j) => change({ stroke }, j)} />
-            <Row>
-              <Num label="Width" min={0} max={100} step={0.5} value={n.weight ?? 1.6} set={(weight, j) => change({ weight }, j)} />
-              <Select
-                label="Dash"
-                bare
-                value={n.dash ?? 'solid'}
-                options={options(['solid', 'dashed', 'dotted'])}
-                set={(dash) => change({ dash })}
-              />
-            </Row>
-          </Section>
-          {!one && layout}
-        </>
+            ))}
+          </Row>
+          {(['startLabel', 'label', 'endLabel'] as const).map((k) => (
+            <Text key={k} label={title(k)} value={n[k] ?? ''} set={(v) => change({ [k]: v.slice(0, 200) })} />
+          ))}
+        </Section>
       )}
     </>
   )
+  if (n.locked) return object
+  const tabs = [{ name: one ? title(n.type) : 'Arrange', content: object }]
+  if (n.type !== 'link' && n.type !== 'ink') {
+    tabs.push({ name: 'Text', content: (
+      <Section title="Text">
+        {one && (
+          <Text
+            label="Label"
+            area
+            value={n.text?.map((r) => r.text).join('') ?? ''}
+            set={(v) => change({ text: editLabel(n.text, v.slice(0, 100000)) })}
+          />
+        )}
+        <Row>
+          <Num label="Size" min={1} max={500} value={n.size ?? 15} set={(size, j) => change({ size }, j)} />
+          <div className="diagram-align">
+            {(
+              [
+                ['bold', Bold],
+                ['italic', Italic],
+              ] as const
+            ).map(([k, Icon]) => (
+              <Button
+                key={k}
+                tip={title(k)}
+                on={!!n.text?.[0]?.[k]}
+                onClick={() => {
+                  const edits: Edit[] = []
+                  for (const id of ids) {
+                    const target = file.get(id) as Block
+                    if (target && !target.locked && target.type === n.type)
+                      edits.push({ id, set: { text: (target.text ?? [{ text: '' }]).map((r) => ({ ...r, [k]: !n.text?.[0]?.[k] })) } })
+                  }
+                  file.edit(edits, 'Formatted labels')
+                }}
+              >
+                <Icon />
+              </Button>
+            ))}
+          </div>
+        </Row>
+        <Font label="Font" value={n.font ?? page.font ?? 'Inter'} set={(font) => change({ font: font ?? null })} />
+        <Segments
+          label="Align text"
+          value={n.align ?? 'center'}
+          options={[
+            { value: 'left', label: 'Left', icon: <AlignLeft /> },
+            { value: 'center', label: 'Center', icon: <AlignCenter /> },
+            { value: 'right', label: 'Right', icon: <AlignRight /> },
+          ]}
+          set={(align) => change({ align })}
+        />
+        <Color label="Text color" value={n.color ?? '#202b41'} set={(color, j) => change({ color }, j)} />
+      </Section>
+    ) })
+  }
+  const appearance = (
+    <>
+      {n.type !== 'ink' && n.type !== 'link' && (
+        <Section title="Fill">
+          <Color label="Fill" value={style.fill} set={(fill, j) => change({ fill }, j)} clear={() => change({ fill: '#ffffff00' })} />
+        </Section>
+      )}
+      <Section title="Stroke">
+        {page.palette?.length ? (
+          <Select
+            label="Brand role"
+            value={n.role ?? ''}
+            options={[{ value: '', label: 'Custom' }, ...page.palette.map((c) => ({ value: c.name, label: c.name }))]}
+            set={(v) => change({ role: v || null, stroke: null, ...(n.type === 'link' || n.type === 'ink' ? {} : { fill: null }) })}
+          />
+        ) : null}
+        <Color label="Stroke" value={style.stroke} set={(stroke, j) => change({ stroke }, j)} />
+        <Row>
+          <Num label="Width" min={0} max={100} step={0.5} value={n.weight ?? 1.6} set={(weight, j) => change({ weight }, j)} />
+          <Select
+            label="Dash"
+            bare
+            value={n.dash ?? 'solid'}
+            options={options(['solid', 'dashed', 'dotted'])}
+            set={(dash) => change({ dash })}
+          />
+        </Row>
+      </Section>
+    </>
+  )
+  tabs.push({ name: 'Style', content: appearance })
+  if (!one) tabs.push({ name: 'Layout', content: layout })
+  if (one && n.type === 'table') {
+    tabs.push({ name: 'Rows', content: (
+      <Section
+        title="Rows"
+        action={
+          <Button tip="Add row" onClick={() => change({ rows: [...n.rows, { name: 'field' }], h: null })}>
+            <Plus />
+          </Button>
+        }
+      >
+        {n.rows.map((row, i) => (
+          <div key={i} className="diagram-row">
+            {(['key', 'name', 'type'] as const).map((k) => (
+              <Text
+                key={k}
+                label={title(k)}
+                value={row[k] ?? ''}
+                set={(v) => change({ rows: n.rows.map((r, j) => (i === j ? { ...r, [k]: v.slice(0, 200) } : r)) })}
+              />
+            ))}
+            <Button
+              tip="Delete row"
+              onClick={() => {
+                const edits: Edit[] = [{ id: n.id, set: { rows: n.rows.filter((_, j) => i !== j), h: null } }]
+                for (const link of canvas()?.s.attached.get(n.id) ?? []) {
+                  for (const key of ['from', 'to'] as const) {
+                    const at = link[key]
+                    if ('id' in at && at.id === n.id && at.row !== undefined && at.row >= i)
+                      edits.push({ id: link.id, set: { [key + '/row']: at.row === i ? null : at.row - 1 } })
+                  }
+                }
+                file.edit(edits, 'Removed a row')
+              }}
+            >
+              <Minus />
+            </Button>
+          </div>
+        ))}
+      </Section>
+    ) })
+  }
+  return <PropertyTabs tabs={tabs} />
 }

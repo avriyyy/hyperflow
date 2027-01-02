@@ -1,10 +1,39 @@
 import { between, newId, slot, withInside, type Edit, type Item } from '../../work/model'
 import type { WorkFile } from '../../work/file'
+import type { Run } from '../../work/kind'
 import { dimensions, ref, type Block, type Link, type Point, type End, type Page, type Side } from './schema'
 import { minus, plus, type Scene } from './geometry'
 import { bounds, overlaps } from './layout'
 
 const opposite = { left: 'right', right: 'left', top: 'bottom', bottom: 'top' } as const
+// Both label editors show plain text. Keep the styling of the unchanged parts
+// when editing a caption beneath a bold title or correcting a single word.
+export function editLabel(runs: Run[] = [], value: string): Run[] {
+  const old = runs.map((r) => r.text).join('')
+  if (old === value) return runs
+  if (!value || runs.length < 2) return [{ ...runs[0], text: value }]
+  let start = 0, end = old.length, stop = value.length
+  while (start < end && old[start] === value[start]) start++
+  if (start === end) {
+    const last = runs.at(-1)!
+    return [...runs.slice(0, -1), { ...last, text: last.text + value.slice(start) }]
+  }
+  while (end > start && stop > start && old[end - 1] === value[stop - 1]) {
+    end--
+    stop--
+  }
+  let offset = 0
+  return runs.flatMap((run) => {
+    const from = offset
+    offset += run.text.length
+    if (offset <= start) return [run]
+    if (from > start && from >= end) return [run]
+    const text = run.text.slice(0, Math.max(0, start - from)) +
+      (from <= start ? value.slice(start, stop) : '') + run.text.slice(Math.max(0, end - from))
+    return text ? [{ ...run, text }] : []
+  })
+}
+
 export function insertion(file: WorkFile, parent: string, data: Record<string, unknown>, id = newId()): Edit {
   return { id, data: { in: parent, at: slot(file.in(parent)), ...data } }
 }

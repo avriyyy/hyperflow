@@ -106,7 +106,7 @@ export function arrange(
   inside = childrenOf(items.values()),
 ) {
   const edits: Edit[] = [],
-    gap = page.gap ?? 96
+    gap = page.gap ?? 56
   const groups = new Map<string, Pair[]>()
   function ancestors(id: string) {
     const path = new Map<string, string>()

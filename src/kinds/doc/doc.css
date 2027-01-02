@@ -154,6 +154,14 @@
   overflow-wrap: normal;
   word-break: normal;
 }
+.doc-host .doc-paragraph[data-prefix]::before {
+  content: attr(data-prefix);
+  position: absolute;
+  top: 0;
+  left: var(--doc-prefix-x);
+  pointer-events: none;
+  user-select: none;
+}
 .doc-host .doc-object,
 .doc-newline {
   display: none;
@@ -197,14 +205,52 @@ p.doc-hint {
   line-height: 1.5;
   color: var(--w-muted);
 }
+.doc-field-pages,
 .doc-fill {
   display: flex;
   align-items: center;
   gap: 4px;
 }
+.doc-field-pages small {
+  min-width: 60px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.doc-field-search {
+  padding-left: 8px;
+  color: var(--w-muted);
+  & input { color: var(--w-text); }
+}
+.doc-fill {
+  align-items: flex-end;
+  & > .w-button { margin-bottom: 1px; }
+}
 .doc-fill > .w-field {
   flex: 1;
-  min-width: 0;
+  flex-direction: column;
+  align-items: stretch;
+  height: auto;
+  border: none;
+  gap: 3px;
+  & > label {
+    line-height: 16px;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  &:focus-within > label {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  & input {
+    flex: none;
+    width: 100%;
+    height: 30px;
+    border: 1px solid var(--w-edge);
+    border-radius: 8px;
+    padding: 0 8px;
+    &:focus { border-color: color-mix(in srgb, var(--w-text) 45%, transparent); }
+  }
 }
 .doc-host .doc-comment {
   background: #ffe998;
@@ -334,7 +380,7 @@ p.doc-hint {
   background: var(--w-soft);
 }
 .doc-grid {
-  max-height: 210px;
+  max-height: 132px;
   overflow: auto;
   border: 1px solid var(--w-line);
 }

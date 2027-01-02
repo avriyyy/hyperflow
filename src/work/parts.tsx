@@ -26,6 +26,51 @@ export const Top = into('top')
 // Who works here, beside the overview. The desktop has the way to its agents there.
 export const Who = into('who')
 
+// Keep the controls for a single task in view. The other groups stay mounted so
+// switching tabs doesn't lose a selected cell, a field search or a scroll position.
+type PropertyTab = { name: string; count?: number; content: ReactNode }
+export function PropertyTabs({ tabs }: { tabs: PropertyTab[] }) {
+  const id = useId()
+  const [selected, select] = useState(tabs[0].name)
+  const current = tabs.some((tab) => tab.name === selected) ? selected : tabs[0].name
+  return (
+    <div className="w-property-tabs">
+      <div className="w-segments" role="tablist" aria-label="Properties">
+        {tabs.map(({ name, count }, i) => (
+          <button
+            type="button"
+            key={name}
+            id={id + '-tab-' + i}
+            role="tab"
+            aria-selected={current === name}
+            aria-controls={id + '-panel-' + i}
+            tabIndex={current === name ? 0 : -1}
+            onClick={() => select(name)}
+            onKeyDown={(e) => {
+              const last = tabs.length - 1
+              const next = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i || tabs.length) - 1
+                : e.key === 'Home' ? 0 : e.key === 'End' ? last : undefined
+              if (next === undefined) return
+              e.preventDefault()
+              e.stopPropagation()
+              select(tabs[next].name)
+              document.getElementById(id + '-tab-' + next)?.focus()
+            }}
+          >
+            {name}
+            {!!count && <small aria-label={count + ' remaining'}>{count}</small>}
+          </button>
+        ))}
+      </div>
+      {tabs.map(({ name, content }, i) => (
+        <div key={name} id={id + '-panel-' + i} role="tabpanel" aria-labelledby={id + '-tab-' + i} hidden={current !== name}>
+          {content}
+        </div>
+      ))}
+    </div>
+  )
+}
+
 // A small bar at the bottom left goes above the tools where there is no room for it beside them.
 export function useCorner() {
   const bar = useRef<HTMLDivElement>(null)

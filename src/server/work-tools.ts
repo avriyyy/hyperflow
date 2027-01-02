@@ -4,7 +4,7 @@ import { asEdits, waiting } from '../work/change'
 import { guideOf, nothing, paperOf, readItems, topicOf, troubles } from '../work/reading'
 import { BadEdit, itemId, seat, workKinds, type Edit, type WorkKind } from '../work/model'
 import type { Project } from '../studio/model'
-import { edit, editAll, history, itemsOf, kindOf, placeOf, pull, tryEdits, undoing, type Who } from './work'
+import { edit, editAll, history, itemsOf, kindOf, pendingPicture, placeOf, pull, tryEdits, undoing, type Who } from './work'
 import { compare } from './compare'
 import { linkTo } from '../work/link'
 import { bounds as limits } from '../work/plan'
@@ -13,9 +13,14 @@ import { scene } from '../kinds/diagram/geometry'
 import type { Page } from '../kinds/diagram/schema'
 import { tidy } from '../kinds/diagram/tidy'
 import { fillIn } from '../kinds/doc/fill-in'
+import { academicEdits } from '../kinds/doc/academic'
+import { fromReference, inspectFormat } from '../kinds/doc/reference'
+import { split } from '../kinds/doc/data'
+import { Layout as DocumentLayout } from '../kinds/doc/layout'
+import { lineRuler } from './render'
 import { movePictures, picture, picturesOf } from './work-draw'
 import { spend } from './plan'
-import { Issue } from './store'
+import { Issue, storedFile } from './store'
 import { uid } from './schema'
 import { step } from './tasks'
 import { fillFromSheet, fillInput } from './fill'
@@ -140,12 +145,27 @@ export function workTools(
     'analyze_format',
     {
       description:
-        'What the format of a document, deck, sheet or diagram is: margins, type, colours, spacing, numbering, where the logo stands. Use it when the user wants another file to look like this one, then call suggest_format.',
-      inputSchema: fileInput,
+        'Read the format of a document, deck, sheet or diagram. For documents pass page (1 for the cover) or block ids for exact paragraph and inline formatting, indents, spacing, placement and fields. For a supplied reference read get_file_guide(kind="doc", topic="reference") first.',
+      inputSchema: {
+        ...fileInput,
+        page: z.number().int().min(1).max(60000).optional(),
+        ids: z.array(id).min(1).max(80).optional(),
+      },
     },
-    ({ fileId }: { fileId?: string }) => {
+    async ({ fileId, page, ids }: { fileId?: string; page?: number; ids?: string[] }) => {
       const { kind, items } = file(fileId, 'analyze_format', 'Reading file')
       if (!kind.look) throw new Issue('The format of this kind of file cannot be read.')
+      if (page || ids) {
+        if (kind.kind !== 'doc') throw new Issue('Detailed page and paragraph formatting is available for documents.')
+        await kind.prepareDrawing?.(items)
+        const ruler = lineRuler()
+        const tools = { measure: ruler.measure, font: ruler.family, picture: () => undefined }
+        const book = split(items)
+        const measure = () => new DocumentLayout(book, tools)
+        let layout = measure()
+        for (let i = 0; i < 6 && (await ruler.learn()); i++) layout = measure()
+        return said(plainly(() => inspectFormat(layout, page, ids)))
+      }
       return said(kind.look(items))
     },
   )
@@ -260,13 +280,20 @@ export function workTools(
         return said({ made: files.length, url: origin + linkTo({ id: files[0].fileId, kind: a.p.kind }), files, notes: found.notes })
       },
     )
+  const reference = z.strictObject({
+    id: z.literal('start'),
+    reference: z.union([
+      z.strictObject({ fileId: uid, scope: z.literal('cover'), through: id }),
+      z.strictObject({ fileId: uid, scope: z.literal('template') }),
+    ]),
+  })
   server.registerTool(
     'edit_file',
     {
       description:
         'Change slides, a document, a sheet, a diagram, a circuit or motion. One call is one step the user can take back, so put what belongs together in one call. Each edit has an id and one of: data (a new item with type, fields and "in"), set (paths such as "style/size", null removes), or drop:true. Say where it goes with after or before, else it goes to the end.' +
         (several ? ' An edit can name its own fileId: then all files change or none does.' : '') +
-        ' suggest=true shows the change to the user first, with Accept and Dismiss. Read get_file_guide first.',
+        ' For a blank document follow the reference guide if a sample was given. Otherwise use one edit {id:"start",academic:{kind,title}} for Indonesian academic work. suggest=true shows the change to the user first, with Accept and Dismiss. Read get_file_guide first.',
       inputSchema: {
         ...fileInput,
         edits: z.array(z.record(z.string(), z.unknown())).min(1).max(2000),
@@ -288,8 +315,26 @@ export function workTools(
       const files = [...groups].map(([key, own]) => ({ ...file(key, 'edit_file · ' + label, label), own }))
       if (new Set(files.map((f) => f.p.id)).size < files.length) throw new Issue('Give the fileId with every edit, or with none.')
       let waits = false
+      const pictures = new Map<string, ReturnType<typeof pendingPicture>>()
+      const expand = (a: (typeof files)[number]) => {
+        if (a.kind.kind !== 'doc') return a.own
+        if (!a.own.some(e => Object.hasOwn(e, 'reference'))) return academicEdits(a.items, a.own)
+        const parsed = reference.safeParse(a.own[0])
+        if (!parsed.success || edits.length !== 1) throw new Issue('Use one reference edit on the blank target. Read the document reference guide.')
+        const ref = parsed.data.reference
+        const from = file(ref.fileId, 'analyze_format', 'Reading file')
+        if (from.kind.kind !== 'doc' || from.p.id === a.p.id) throw new Issue('Select a different document as the reference.')
+        return fromReference(a.items, from.items, ref.scope === 'cover' ? ref.through : undefined, id => {
+          if (!pictures.has(id)) {
+            const bytes = storedFile(a.owner, id, from.p.id)
+            if (!bytes) throw new Issue('A picture in the reference is missing. Check the original before reusing it.')
+            pictures.set(id, pendingPicture(a.owner, a.p.id, bytes))
+          }
+          return pictures.get(id)!.id
+        })
+      }
       const parts = files.map((a): { a: (typeof files)[number]; p: Project; list: Edit[]; who: Who; key?: string } => {
-        const list = plainly(() => asEdits(a.items, a.own))
+        const list = plainly(() => asEdits(a.items, expand(a)))
         if (!suggest && !suggests(a.p)) return { a, p: a.p, list, who: { ...a.who, label } }
         const v = plainly(() => waiting(a.items, list, a.who.by, { label, why, on, asked: suggest }))
         if (!v.key) return { a, p: a.p, list, who: { ...a.who, label } }
@@ -298,7 +343,7 @@ export function workTools(
         tryEdits(a.owner, a.p, v.later)
         return { a, p: a.p, list: v.list, who: { ...a.who, label: 'Suggested: ' + label }, key: v.key }
       })
-      const done = editAll(parts[0].a.owner, parts)
+      const done = editAll(parts[0].a.owner, parts, pictures.size ? () => pictures.forEach(p => p.store()) : undefined)
       const saved = done.map(({ rev, changed, items }, i) => {
         const { a, p, key } = parts[i]
         if (key) return { rev, suggestion: key, url: origin + linkTo(p) }
@@ -345,12 +390,13 @@ export function workTools(
     {
       description:
         'Lay out a diagram again so nothing overlaps and few lines cross. direction TB stacks it from top to bottom, which suits a document in portrait and a phone, LR from left to right, which suits a slide. Pinned and locked shapes stay. ids limits it to some shapes. Parts of it that are shown in other files follow with insert_part redraw or check_file fix=true there.',
-      inputSchema: { ...fileInput, part: id.optional().describe('The page. The first one when omitted.'), direction: z.enum(['LR', 'TB', 'tree', 'mindmap']).optional(), ids: z.array(id).max(500).optional() },
+      inputSchema: { ...fileInput, part: id.optional().describe('The page. The first one when omitted.'), direction: z.enum(['LR', 'TB', 'tree', 'mindmap']).optional(), ids: z.array(id).max(500).optional(),
+        compact: z.boolean().optional().describe('Resize and reflow a whole native flowchart, including pinned steps and manual routes. Use for your own new flow or an explicit request to relayout. Locked items are protected.') },
     },
-    async ({ fileId, part, direction, ids }: { fileId?: string; part?: string; direction?: Layout; ids?: string[] }) => {
+    async ({ fileId, part, direction, ids, compact }: { fileId?: string; part?: string; direction?: Layout; ids?: string[]; compact?: boolean }) => {
       const a = file(fileId, 'tidy_diagram', 'Arranging the diagram', part)
       if (a.kind.kind !== 'diagram') throw new Issue('This is for diagrams. This file is ' + a.kind.kind + '.')
-      const { page, list } = await plainly(() => tidy(a.items, { part, direction, ids }))
+      const { page, list } = await plainly(() => tidy(a.items, { part, direction, ids, compact }))
       if (!list.length) return said({ changed: 0, note: 'It is tidy already.' })
       if (suggests(a.p)) throw new Issue('The user lets agents only suggest here. Tell them what you would do.', 403)
       const { rev, items } = edit(a.owner, access(fileId).p, list, { ...a.who, label: 'Tidied the diagram' })

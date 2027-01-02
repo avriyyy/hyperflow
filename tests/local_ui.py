@@ -78,6 +78,26 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
             page.wait_for_timeout(100)
         assert len(saved_ids() - before) == 1
         print('Opening, closing and typing into a new tab passed', flush=True)
+        # Template fields should not push paragraph controls beyond the bottom
+        # of the window. A field beyond the first 60 should still be editable.
+        page.keyboard.insert_text(' '.join('{{Test %d}}' % n for n in range(1, 63)))
+        inspector = page.locator('.w-float')
+        if inspector.get_attribute('data-open') != 'true':
+            inspector.get_by_role('button', name='Properties', exact=True).click()
+        expect(inspector.get_by_role('tab', name='Format')).to_have_attribute('aria-selected', 'true')
+        expect(inspector.get_by_label('First', exact=True)).to_be_visible()
+        inspector.get_by_role('tab', name='Format').press('ArrowRight')
+        expect(inspector.get_by_role('tab', name='Page')).to_have_attribute('aria-selected', 'true')
+        inspector.get_by_role('tab', name='Fields').click()
+        expect(inspector.locator('.doc-fill')).to_have_count(6)
+        inspector.get_by_role('button', name='Next fields').click()
+        expect(inspector.get_by_label('Test 7', exact=True)).to_be_visible()
+        inspector.get_by_role('searchbox').fill('Test 62')
+        inspector.get_by_label('Test 62', exact=True).fill('Found')
+        expect(page.locator('.doc-host .ProseMirror')).to_contain_text('Found')
+        inspector.get_by_role('tab', name='Format').click()
+        assert inspector.bounding_box()['height'] < 440
+        print('Compact document properties, keyboard navigation and field search passed', flush=True)
         def create(kind):
             response = page.request.post(origin + '/api/create', headers={'origin':origin},
                                          data=dict(name='Local ' + kind, kind=kind, folder=''))
@@ -165,10 +185,35 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         expect(final_responses).to_have_count(1, timeout=45000)
         expect(final_responses.first).to_contain_text('Opus')
         expect(panel.locator('.w-answer')).to_have_count(1)
+        expect(page.locator('.w-tab[data-tint], .w-to-agents [data-agent]')).to_have_count(0)
         page.context.grant_permissions(['clipboard-read', 'clipboard-write'], origin=origin)
         final_responses.first.get_by_role('button', name='Copy response').click()
         copied = page.evaluate('navigator.clipboard.readText()')
         assert 'I will write a **short opening**' in copied and 'The page now opens' in copied
+        assert '|---|:---:|---:|' in copied
+        expect(panel.locator('.w-reply-grid th')).to_have_count(3)
+        expect(panel.locator('.w-reply-grid td code')).to_have_text('A|B')
+        expect(panel.locator('.w-theirs p b').filter(has_text='Example')).to_have_count(1)
+        panel.get_by_role('button', name='Expand table').click()
+        dialog = page.get_by_role('dialog', name='Table')
+        dialog.get_by_role('button', name='Copy table').click()
+        expect(dialog.get_by_role('button', name='Copied', exact=True)).to_be_visible()
+        assert page.evaluate('navigator.clipboard.readText()').replace('\r\n', '\n') == 'Test\tOutput\tStatus\nFan\tA|B\tOK'
+        page.keyboard.press('Escape')
+        expect(dialog).to_have_count(0)
+        def paste_into_document(last_cell):
+            page.locator('.doc-host .ProseMirror').focus()
+            page.keyboard.press('Control+v')
+            cell = page.get_by_role('button', name=last_cell, exact=True)
+            expect(cell).to_have_count(1)
+            page.locator('.doc-host .ProseMirror').focus()
+            page.keyboard.press('Control+z')
+            expect(cell).to_have_count(0)
+        paste_into_document('Edit row 2 column 3')
+        panel.get_by_role('button', name='Copy code').click()
+        expect(panel.locator('.w-reply-code').get_by_role('button', name='Copied')).to_be_visible()
+        assert page.evaluate('navigator.clipboard.readText()').replace('\r\n', '\n') == 'if (n < 2) {\n  n++\n}'
+        paste_into_document('Edit row 2 column 2')
         panel.locator('.w-talk').evaluate("el => el.style.maxHeight = '160px'")
         motion = page.evaluate('() => [motion.peak, motion.positions.size, [...motion.moods]]')
         print('Cursor count, distinct positions and moods', motion, flush=True)
@@ -194,6 +239,8 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         panel.locator('textarea').press('Enter')
         expect(panel.locator('.w-theirs').filter(has_text='I will write a short opening').last).to_be_visible(timeout=20000)
         expect(panel.get_by_role('button', name='Stop', exact=True)).to_be_visible()
+        expect(page.locator('.w-to-agents [data-agent]')).to_have_count(1)
+        assert page.locator('.w-tab[data-on]').first.evaluate("e=>getComputedStyle(e,'::before').animationName") == 'none'
         expect(panel.locator('.w-answer')).to_have_count(1)
         expect(panel.locator('.w-sign[data-live] .flowy')).to_have_count(0)
         talk = panel.locator('.w-talk')
@@ -257,7 +304,7 @@ with tempfile.TemporaryDirectory() as home, sync_playwright() as playwright:
         panel.locator('textarea').press('Enter')
         expect(panel).to_contain_text('Sample reply from ACP', timeout=20000)
         expect(panel.locator('.w-answer').last).to_contain_text('Cloud · High')
-        expect(page.locator('.w-to-agents [data-agent]')).to_have_count(1)
+        expect(page.locator('.w-tab[data-tint], .w-to-agents [data-agent]')).to_have_count(0)
         assert (tools / 'agy.log').read_text().splitlines()[-3:] == [
             'session/set_config_option engine=cloud', 'session/set_config_option depth=high', 'session/prompt']
         print('Selected model and reasoning reached the simulated agent', flush=True)
